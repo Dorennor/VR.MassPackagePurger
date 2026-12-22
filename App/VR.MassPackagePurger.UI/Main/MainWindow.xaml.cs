@@ -37,6 +37,7 @@ namespace VR.MassPackagePurger.UI.Main
             this.DataContext = viewModel;
             this.InitializeComponent();
             HorizontalWheel.Attach(this);
+            FastWheel.Attach(this.AppGrid);
             ThemedAppIcon.Attach(this, this.TitleBarIcon);
 
             var settings = viewModel.Settings;
