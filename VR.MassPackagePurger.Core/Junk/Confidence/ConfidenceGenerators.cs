@@ -1,6 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): items named after another installed app get a penalty.
 */
 
 using System;
@@ -118,9 +119,19 @@ namespace UninstallTools.Junk.Confidence
             if (createdJunk.Count == 0) return;
 
             var thisDisplayName = thisUninstaller.DisplayNameTrimmed;
+            var others = otherUninstallers.Where(x => x != thisUninstaller).ToList();
+
+            // `AppX Extended` is still installed: its folders and keys are not leftovers of `AppX`
+            foreach (var junk in createdJunk)
+            {
+                if (MatchStringToProductName(thisUninstaller, junk.Value) is 0 or 1) continue;
+
+                if (others.Any(x => MatchStringToProductName(x, junk.Value) is 0 or 1))
+                    junk.Key.Confidence.Add(ConfidenceRecords.ProgramNameIsStillUsed);
+            }
 
             // Check if any of the other apps match any of the entries, as long as the app names don't contain this app's name
-            var otherFiltered = otherUninstallers.Where(x => x != thisUninstaller && !x.DisplayNameTrimmed.Contains(thisDisplayName)).ToList();
+            var otherFiltered = others.Where(x => !x.DisplayNameTrimmed.Contains(thisDisplayName)).ToList();
             var matchingWithOther = createdJunk.Where(x => otherFiltered.Any(y => y.DisplayNameTrimmed.Contains(x.Value)));
 
             if (createdJunk.Count >= 2)

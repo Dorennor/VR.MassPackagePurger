@@ -1,6 +1,7 @@
 /*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): paths compared by folder, not by text.
 */
 
 using System;
@@ -43,7 +44,7 @@ namespace UninstallTools.Junk.Finders.Registry
                     if (charCount <= 0) continue;
 
                     var fullPath = Environment.ExpandEnvironmentVariables(value.Substring(start, charCount));
-                    if (fullPath.StartsWith(target.InstallLocation, StringComparison.InvariantCultureIgnoreCase))
+                    if (PathTools.SubPathIsInsideBasePath(target.InstallLocation, fullPath, false, true))
                     {
                         var node = new RegistryValueJunk(FirewallRulesKey, valueName, target, this);
                         node.Confidence.Add(ConfidenceRecords.ExplicitConnection);

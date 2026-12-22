@@ -1,6 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): scanners without a parameterless constructor are not created.
 */
 
 using System;
@@ -123,6 +124,7 @@ namespace UninstallTools.Junk
             progressCallback(new ListGenerationProgress(-1, 0, Localisation.Junk_Progress_Startup));
 
             var scanners = ReflectionTools.GetTypesImplementingBase<IJunkCreator>()
+                .Where(x => x.GetConstructor(Type.EmptyTypes) != null)
                 .Attempt(Activator.CreateInstance)
                 .Cast<IJunkCreator>()
                 .ToList();

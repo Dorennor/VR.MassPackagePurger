@@ -1,6 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): shortcut targets compared by folder, not by text.
 */
 
 using System;
@@ -166,7 +167,7 @@ namespace UninstallTools.Junk.Finders.Misc
 
             foreach (var source in _links)
             {
-                if (source.LinkTarget.Contains(target, StringComparison.InvariantCultureIgnoreCase))
+                if (PathTools.SubPathIsInsideBasePath(target, source.LinkTarget, false, true))
                 {
                     var result = CreateJunkNode(source, entry);
                     if (!targetIsSafe)

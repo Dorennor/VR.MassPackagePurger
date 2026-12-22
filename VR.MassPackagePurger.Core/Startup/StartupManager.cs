@@ -1,4 +1,9 @@
-﻿using System;
+﻿/*
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): paths compared by folder, not by text; an entry that runs
+    from another app's folder is not matched by name.
+*/
+
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -29,6 +34,26 @@ namespace UninstallTools.Startup
 
         public static Dictionary<string, Func<IEnumerable<StartupEntryBase>>> Factories { get; }
 
+        private static bool IsInside(StartupEntryBase startup, string location)
+        {
+            // The plain comparison first: it is fast and rules out nearly everything
+            return startup.CommandFilePath.StartsWith(location, StringComparison.OrdinalIgnoreCase)
+                   && PathTools.SubPathIsInsideBasePath(location, startup.CommandFilePath, false, true);
+        }
+
+        /// <summary>
+        /// Executables of a product family can carry the same product name, their folder tells them apart.
+        /// </summary>
+        private static bool RunsFromAnotherApp(StartupEntryBase startup, ApplicationUninstallerEntry uninstaller,
+            IEnumerable<ApplicationUninstallerEntry> uninstallers)
+        {
+            if (startup.CommandFilePath == null || !uninstaller.IsInstallLocationValid() || IsInside(startup, uninstaller.InstallLocation))
+                return false;
+
+            return uninstallers.Any(e => e.IsInstallLocationValid() && IsInside(startup, e.InstallLocation)
+                && !string.Equals(e.DisplayNameTrimmed, uninstaller.DisplayNameTrimmed, StringComparison.OrdinalIgnoreCase));
+        }
+
         /// <summary>
         /// Fill in the ApplicationUninstallerEntry.StartupEntries property with a list of related StartupEntry objects.
         /// Old data is not cleared, only overwritten if necessary.
@@ -51,33 +76,34 @@ namespace UninstallTools.Startup
             {
                 var positives = startups.Where(startup =>
                 {
-                    if (startup.ProgramNameTrimmed?.Equals(uninstaller.DisplayNameTrimmed, StringComparison.OrdinalIgnoreCase) == true)
+                    if (startup.ProgramNameTrimmed?.Equals(uninstaller.DisplayNameTrimmed, StringComparison.OrdinalIgnoreCase) == true
+                        && !RunsFromAnotherApp(startup, uninstaller, uninstallers))
                         return true;
 
                     if (startup.CommandFilePath == null)
                         return false;
 
                     var instLoc = uninstaller.InstallLocation;
-                    if (uninstaller.IsInstallLocationValid() && startup.CommandFilePath.StartsWith(instLoc, StringComparison.OrdinalIgnoreCase))
+                    if (uninstaller.IsInstallLocationValid() && IsInside(startup, instLoc))
                     {
                         // Don't assign if there are any applications with more specific/deep install locations (same depth is fine)
                         var instLocations = uninstallers
                             .Where(e => e.IsInstallLocationValid())
                             .Select(e => e.InstallLocation)
-                            .Where(i => startup.CommandFilePath.StartsWith(i, StringComparison.OrdinalIgnoreCase));
+                            .Where(i => IsInside(startup, i));
 
                         if (!instLocations.Any(i => i.Length > instLoc.Length))
                             return true;
                     }
 
                     var uninLoc = uninstaller.UninstallerLocation;
-                    if (!string.IsNullOrEmpty(uninLoc) && startup.CommandFilePath.StartsWith(uninLoc, StringComparison.OrdinalIgnoreCase))
+                    if (!string.IsNullOrEmpty(uninLoc) && IsInside(startup, uninLoc))
                     {
                         // Don't assign if there are any applications with more specific/deep install locations (same depth is fine)
                         var uninLocations = uninstallers
                             .Where(e => !string.IsNullOrEmpty(e.UninstallerLocation))
                             .Select(e => e.UninstallerLocation)
-                            .Where(i => startup.CommandFilePath.StartsWith(i, StringComparison.OrdinalIgnoreCase));
+                            .Where(i => IsInside(startup, i));
 
                         if (!uninLocations.Any(i => i.Length > uninLoc.Length))
                             return true;

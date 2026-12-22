@@ -1,6 +1,7 @@
 /*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): used folders compared by folder, not by text.
 */
 
 using System;
@@ -43,7 +44,7 @@ namespace UninstallTools.Junk.Finders
         /// </summary>
         public static bool CheckIfDirIsStillUsed(string location, IEnumerable<string> otherInstallLocations)
         {
-            return !string.IsNullOrEmpty(location) && otherInstallLocations.Any(x => x.TrimEnd('\\').StartsWith(location, StringComparison.InvariantCultureIgnoreCase));
+            return !string.IsNullOrEmpty(location) && otherInstallLocations.Any(x => PathTools.SubPathIsInsideBasePath(location, x, false, true));
         }
 
         private static readonly string FullWindowsDirectoryName = PathTools.GetWindowsDirectory().FullName;
