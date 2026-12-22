@@ -5,6 +5,7 @@
 .DESCRIPTION
     For each installer kind (Inno Setup, NSIS, MSI built with WiX 3; a kind whose compiler is missing is skipped) packs the
     test app twice ("MPP Test App", "MPP Test App Two": same publisher, similar names), installs both and removes them with a copy of MPP-console:
+      dry    - simulates the removal of the first: its leftovers are listed, nothing may change
       quiet  - removes the first quietly with its leftovers; the second and its data must stay untouched
       cancel - answers No in the uninstaller's own window; the app must stay
       loud   - answers Yes in the window; the app must be gone
@@ -255,6 +256,14 @@ function Test-Kind([string] $compiler) {
     foreach ($product in $first, $second) {
         Build-Setup $compiler $product
         Install-TestApp $product
+    }
+
+    Write-Output "dry: '$first' is only simulated"
+    $output = Invoke-Uninstall $first '/N /Q /J=Good'
+    Assert-That (@($output -match '^\[').Count -gt 0) 'the dry run lists leftovers'
+    foreach ($product in $first, $second) {
+        foreach ($trace in (Get-Traces $product).GetEnumerator()) { Assert-That (Test-Path -LiteralPath $trace.Value) "$product`: $($trace.Key) is still there" }
+        Assert-That (Test-RunEntry $product) "$product`: autostart entry is still there"
     }
 
     Write-Output "quiet: '$first' with its leftovers, '$second' stays"

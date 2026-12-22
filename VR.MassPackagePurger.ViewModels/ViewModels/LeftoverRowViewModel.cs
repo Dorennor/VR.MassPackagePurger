@@ -2,6 +2,7 @@ using System.Windows.Media;
 
 using CommunityToolkit.Mvvm.ComponentModel;
 
+using VR.MassPackagePurger.Leftovers;
 using VR.MassPackagePurger.Models;
 using VR.MassPackagePurger.Models.Enums;
 using VR.MassPackagePurger.ViewModels.Helpers;
@@ -62,6 +63,14 @@ namespace VR.MassPackagePurger.ViewModels
                         return SymbolRegular.Settings24;
                 }
             }
+        }
+
+        /// <summary>
+        /// App, confidence and path in one line, for copying and the export.
+        /// </summary>
+        public string Describe()
+        {
+            return $"{this.AppName} - {this.ConfidenceText} - {this.Location}";
         }
     }
 }

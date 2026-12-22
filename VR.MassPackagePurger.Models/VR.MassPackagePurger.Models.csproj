@@ -17,6 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Leftovers\VR.MassPackagePurger.Leftovers\VR.MassPackagePurger.Leftovers.csproj" />
     <ProjectReference Include="..\VR.MassPackagePurger.Core\VR.MassPackagePurger.Core.csproj" />
   </ItemGroup>
 

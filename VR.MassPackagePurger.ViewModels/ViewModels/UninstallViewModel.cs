@@ -6,6 +6,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
 using VR.MassPackagePurger.Interfaces;
+using VR.MassPackagePurger.Leftovers;
 using VR.MassPackagePurger.Models;
 using VR.MassPackagePurger.Models.Enums;
 using VR.MassPackagePurger.Models.Settings;
@@ -345,7 +346,7 @@ namespace VR.MassPackagePurger.ViewModels
             if (row is null)
                 return;
 
-            row.Item.TryOpen();
+            this.leftoverService.TryOpen(row.Item);
         }
 
         [RelayCommand]

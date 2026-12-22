@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 
+using VR.MassPackagePurger.Leftovers;
 using VR.MassPackagePurger.Models.Enums;
 using VR.MassPackagePurger.ViewModels.Helpers;
 
@@ -38,7 +39,7 @@ namespace VR.MassPackagePurger.UI.Views
                     {
                         Children =
                         {
-                            new TextBlock { Text = Loc.Get("Orphan_Cat_" + location) },
+                            new TextBlock { Text = Loc.Get("Leftover_Cat_" + location) },
                             new TextBlock
                             {
                                 Text = Loc.Get("Orphan_Note_" + location),

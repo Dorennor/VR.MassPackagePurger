@@ -11,6 +11,7 @@ using Klocman.Tools;
 
 using Microsoft.Win32;
 
+using VR.MassPackagePurger.Common.Registry;
 using VR.MassPackagePurger.Native.Shell;
 
 namespace VR.MassPackagePurger.Startup.RunEntries
@@ -134,7 +135,7 @@ namespace VR.MassPackagePurger.Startup.RunEntries
             using var key = RegistryTools.OpenRegistryKey(this.LocationPath)
                 ?? throw new IOException($"The registry key is gone: {this.LocationPath}");
 
-            RunValueFile.Write(GetBackupPath(folder, BackupName, this.Name, ".reg"), key, this.EntryName);
+            RegistryValueFile.Write(GetBackupPath(folder, BackupName, this.Name, ".reg"), key, this.EntryName);
         }
 
         public override string Describe()

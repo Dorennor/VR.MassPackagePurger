@@ -562,13 +562,13 @@
   <data name="Orphan_Menu" xml:space="preserve"><value>Пошук осиротілих папок…</value></data>
   <data name="Orphan_Search" xml:space="preserve"><value>Шукати</value></data>
   <data name="Orphan_Intro" xml:space="preserve"><value>Шукає папки, що залишилися від видалених програм. Нічого не видаляється без вашого перегляду; файли йдуть у Кошик.</value></data>
-  <data name="Orphan_Cat_ProgramFiles" xml:space="preserve"><value>Program Files</value></data>
-  <data name="Orphan_Cat_ProgramData" xml:space="preserve"><value>ProgramData</value></data>
-  <data name="Orphan_Cat_AppDataRoaming" xml:space="preserve"><value>AppData\Roaming</value></data>
-  <data name="Orphan_Cat_AppDataLocal" xml:space="preserve"><value>AppData\Local</value></data>
-  <data name="Orphan_Cat_AppDataLocalLow" xml:space="preserve"><value>AppData\LocalLow</value></data>
-  <data name="Orphan_Cat_GameSaves" xml:space="preserve"><value>Збереження ігор (Saved Games, My Games)</value></data>
-  <data name="Orphan_Cat_SteamLibraries" xml:space="preserve"><value>Бібліотеки Steam</value></data>
+  <data name="Leftover_Cat_ProgramFiles" xml:space="preserve"><value>Program Files</value></data>
+  <data name="Leftover_Cat_ProgramData" xml:space="preserve"><value>ProgramData</value></data>
+  <data name="Leftover_Cat_AppDataRoaming" xml:space="preserve"><value>AppData\Roaming</value></data>
+  <data name="Leftover_Cat_AppDataLocal" xml:space="preserve"><value>AppData\Local</value></data>
+  <data name="Leftover_Cat_AppDataLocalLow" xml:space="preserve"><value>AppData\LocalLow</value></data>
+  <data name="Leftover_Cat_GameSaves" xml:space="preserve"><value>Збереження ігор (Saved Games, My Games)</value></data>
+  <data name="Leftover_Cat_SteamLibraries" xml:space="preserve"><value>Бібліотеки Steam</value></data>
   <data name="Orphan_Note_ProgramFiles" xml:space="preserve"><value>Папки програм без встановленої програми (як у БЦУ).</value></data>
   <data name="Orphan_Note_ProgramData" xml:space="preserve"><value>Спільні дані програм. Для видалення позначаються лише порожні папки.</value></data>
   <data name="Orphan_Note_AppDataRoaming" xml:space="preserve"><value>Налаштування програм. Позначаються лише порожні папки; решту перегляньте самі.</value></data>
@@ -576,10 +576,10 @@
   <data name="Orphan_Note_AppDataLocalLow" xml:space="preserve"><value>Переважно дані ігор і плагінів браузерів. Позначаються лише порожні папки.</value></data>
   <data name="Orphan_Note_GameSaves" xml:space="preserve"><value>Збереження ігор, яких уже немає. Ніколи не позначаються автоматично.</value></data>
   <data name="Orphan_Note_SteamLibraries" xml:space="preserve"><value>Папки ігор, Workshop і кешу шейдерів, які не використовує жодна встановлена гра Steam.</value></data>
-  <data name="Orphan_Reason_NoApp" xml:space="preserve"><value>Жодна встановлена програма не має такої назви</value></data>
-  <data name="Orphan_Reason_Recent" xml:space="preserve"><value>Змінювалася за останні 30 днів: можливо, ще використовується</value></data>
-  <data name="Orphan_Reason_Saves" xml:space="preserve"><value>Збереження ігор: перегляньте вручну</value></data>
-  <data name="Orphan_Reason_NoManifest" xml:space="preserve"><value>Жодна встановлена гра Steam не використовує цю папку</value></data>
+  <data name="Leftover_Reason_NoInstalledApp" xml:space="preserve"><value>Жодна встановлена програма не має такої назви</value></data>
+  <data name="Leftover_Reason_ChangedRecently" xml:space="preserve"><value>Змінювалася за останні 30 днів: можливо, ще використовується</value></data>
+  <data name="Leftover_Reason_GameSaves" xml:space="preserve"><value>Збереження ігор: перегляньте вручну</value></data>
+  <data name="Leftover_Reason_NoSteamManifest" xml:space="preserve"><value>Жодна встановлена гра Steam не використовує цю папку</value></data>
   <data name="Back" xml:space="preserve"><value>Назад</value></data>
   <data name="Wizard_Summary" xml:space="preserve"><value>До видалення: {0} · {1}</value></data>
   <data name="Wizard_RelatedTitle" xml:space="preserve"><value>Можливо, варто видалити й це</value></data>
@@ -792,4 +792,46 @@
   <data name="Problems_Status" xml:space="preserve"><value>Проблеми: {0}</value></data>
   <data name="Problems_Title" xml:space="preserve"><value>Дещо пропущено</value></data>
   <data name="Problems_Text" xml:space="preserve"><value>Пошук завершено, але ці частини не вдалися:</value></data>
+  <data name="Leftover_Cat_Files" xml:space="preserve"><value>Файли й папки</value></data>
+  <data name="Leftover_Cat_UninstallerFolder" xml:space="preserve"><value>Папка деінсталятора</value></data>
+  <data name="Leftover_Cat_SteamCache" xml:space="preserve"><value>Кеш Steam</value></data>
+  <data name="Leftover_Cat_ErrorReports" xml:space="preserve"><value>Звіти Windows про помилки</value></data>
+  <data name="Leftover_Cat_Prefetch" xml:space="preserve"><value>Prefetch (прискорення запуску)</value></data>
+  <data name="Leftover_Cat_Shortcut" xml:space="preserve"><value>Ярлик</value></data>
+  <data name="Leftover_Cat_Startup" xml:space="preserve"><value>Автозапуск</value></data>
+  <data name="Leftover_Cat_CleanupCommand" xml:space="preserve"><value>Запис менеджера пакетів</value></data>
+  <data name="Leftover_Cat_Registry" xml:space="preserve"><value>Реєстр</value></data>
+  <data name="Leftover_Cat_UninstallerKey" xml:space="preserve"><value>Запис у списку встановлених програм</value></data>
+  <data name="Leftover_Cat_InstallerFolders" xml:space="preserve"><value>Список папок Windows Installer</value></data>
+  <data name="Leftover_Cat_RegisteredApps" xml:space="preserve"><value>Реєстрація в програмах за замовчуванням</value></data>
+  <data name="Leftover_Cat_Com" xml:space="preserve"><value>Класи COM</value></data>
+  <data name="Leftover_Cat_EventLog" xml:space="preserve"><value>Джерело журналу подій</value></data>
+  <data name="Leftover_Cat_Tracing" xml:space="preserve"><value>Налаштування трасування</value></data>
+  <data name="Leftover_Cat_HeapLeaks" xml:space="preserve"><value>Виявлення витоків пам'яті</value></data>
+  <data name="Leftover_Cat_Firewall" xml:space="preserve"><value>Правило брандмауера</value></data>
+  <data name="Leftover_Cat_Compatibility" xml:space="preserve"><value>Налаштування сумісності</value></data>
+  <data name="Leftover_Cat_UserAssist" xml:space="preserve"><value>Статистика запусків меню «Пуск»</value></data>
+  <data name="Leftover_Cat_AudioPolicy" xml:space="preserve"><value>Налаштування мікшера гучності</value></data>
+  <data name="Leftover_Reason_UninstallerKey" xml:space="preserve"><value>Власний запис програми у списку встановлених</value></data>
+  <data name="Leftover_Reason_PointsToApp" xml:space="preserve"><value>Вказує на програму або названий нею</value></data>
+  <data name="Leftover_Reason_StartupMatched" xml:space="preserve"><value>Запускає цю програму</value></data>
+  <data name="Leftover_Reason_ExactName" xml:space="preserve"><value>Назва збігається з назвою програми</value></data>
+  <data name="Leftover_Reason_LooseName" xml:space="preserve"><value>Назва лише приблизно схожа на назву програми</value></data>
+  <data name="Leftover_Reason_PublisherFolder" xml:space="preserve"><value>Лежить у папці чи розділі видавця програми</value></data>
+  <data name="Leftover_Reason_AllSubfoldersMatched" xml:space="preserve"><value>Стане порожньою після очищення</value></data>
+  <data name="Leftover_Reason_EmptyFolder" xml:space="preserve"><value>Порожня папка</value></data>
+  <data name="Leftover_Reason_NoSubfolders" xml:space="preserve"><value>Немає вкладених папок</value></data>
+  <data name="Leftover_Reason_FilesPresent" xml:space="preserve"><value>Містить файли</value></data>
+  <data name="Leftover_Reason_ExecutablesPresent" xml:space="preserve"><value>Містить програми</value></data>
+  <data name="Leftover_Reason_ManyFiles" xml:space="preserve"><value>Містить багато файлів</value></data>
+  <data name="Leftover_Reason_InKnownFolder" xml:space="preserve"><value>Лежить безпосередньо в папці Windows</value></data>
+  <data name="Leftover_Reason_IsPublisherName" xml:space="preserve"><value>Названо за видавцем: тут можуть бути дані інших програм</value></data>
+  <data name="Leftover_Reason_GenericName" xml:space="preserve"><value>Назва надто загальна</value></data>
+  <data name="Leftover_Reason_SimilarApp" xml:space="preserve"><value>Може належати іншій програмі зі схожою назвою</value></data>
+  <data name="Leftover_Reason_NameStillUsed" xml:space="preserve"><value>Таку назву має встановлена програма</value></data>
+  <data name="Leftover_Reason_PublisherStillUsed" xml:space="preserve"><value>У видавця є інші встановлені програми</value></data>
+  <data name="Leftover_Reason_FolderStillUsed" xml:space="preserve"><value>Цю папку використовує інша встановлена програма</value></data>
+  <data name="Leftover_Reason_RunOnce" xml:space="preserve"><value>Запускається лише раз: можливо, це очищення самого деінсталятора</value></data>
+  <data name="Leftover_Reason_StoreApp" xml:space="preserve"><value>Даними програм зі Store керує Windows</value></data>
+  <data name="Leftovers_Removing" xml:space="preserve"><value>Видалення залишків…</value></data>
 </root>

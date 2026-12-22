@@ -1,65 +1,37 @@
-using UninstallTools.Junk.Containers;
-
-using VR.MassPackagePurger.Models.Enums;
+using VR.MassPackagePurger.Leftovers;
 
 namespace VR.MassPackagePurger.Models
 {
     /// <summary>
-    /// One leftover found after an uninstall. <see cref="Junk"/> is the BCU result that knows how to back up and delete it.
+    /// One leftover as the UI sees it, with its texts.
     /// </summary>
     public class LeftoverItem
     {
-        public LeftoverItem(IJunkResult junk)
+        public LeftoverItem(Leftover leftover)
         {
-            this.Junk = junk;
+            this.Leftover = leftover;
         }
 
-        public IJunkResult Junk { get; }
+        public Leftover Leftover { get; }
 
         public required string AppName { get; init; }
 
         /// <summary>
         /// Path of the folder, file or registry key (or a description for startup entries and commands).
         /// </summary>
-        public required string Location { get; init; }
+        public string Location => this.Leftover.Location;
 
         public required string Category { get; init; }
 
-        public LeftoverKind Kind { get; init; }
+        public LeftoverKind Kind => this.Leftover.Kind;
 
-        public LeftoverConfidence Confidence { get; init; }
+        public LeftoverConfidence Confidence => this.Leftover.Score.Confidence;
 
-        public int Score { get; init; }
+        public int Score => this.Leftover.Score.Total;
 
         /// <summary>
         /// Why the search thinks this belongs to the app (one reason per line, with its score).
         /// </summary>
         public required string Reasons { get; init; }
-
-        /// <summary>
-        /// BCU's full text of the item (path, confidence, reasons), for copying and the export.
-        /// </summary>
-        public string ToLongText()
-        {
-            return this.Junk.ToLongString();
-        }
-
-        /// <summary>
-        /// Shows the item in Explorer or Registry Editor.
-        /// </summary>
-        /// <returns>False when it is already gone or can't be opened.</returns>
-        public bool TryOpen()
-        {
-            try
-            {
-                this.Junk.Open();
-
-                return true;
-            }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException or System.ComponentModel.Win32Exception)
-            {
-                return false;
-            }
-        }
     }
 }

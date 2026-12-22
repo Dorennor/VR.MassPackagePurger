@@ -1,3 +1,5 @@
+using System.Runtime.InteropServices;
+
 using Windows.Win32;
 using Windows.Win32.UI.Shell;
 
@@ -77,7 +79,8 @@ namespace VR.MassPackagePurger.Native.Shell
                 if (result.Failed)
                     return null;
 
-                return path.ToString();
+                // The handle's own ToString is the name of its type, not the path.
+                return Marshal.PtrToStringUni(path.DangerousGetHandle());
             }
         }
 

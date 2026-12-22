@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Leftovers of removed apps: finders for files, registry and Windows' own lists, the score that says how surely an item
+    belongs to the app, backup and removal, and the search for folders that belong to no installed app. It knows an app only
+    as LeftoverApp and returns data; texts are the UI's.
+  -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.14" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="VR.MassPackagePurger.Integration.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Common\VR.MassPackagePurger.Common\VR.MassPackagePurger.Common.csproj" />
+    <ProjectReference Include="..\..\Common\VR.MassPackagePurger.Native\VR.MassPackagePurger.Native.csproj" />
+    <ProjectReference Include="..\..\Startup\VR.MassPackagePurger.Startup\VR.MassPackagePurger.Startup.csproj" />
+    <ProjectReference Include="..\..\VR.MassPackagePurger.Core.Tools\VR.MassPackagePurger.Core.Tools.csproj" />
+  </ItemGroup>
+
+</Project>

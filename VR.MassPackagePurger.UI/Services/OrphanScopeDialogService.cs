@@ -1,5 +1,6 @@
 using System.Windows;
 
+using VR.MassPackagePurger.Leftovers;
 using VR.MassPackagePurger.Models.Enums;
 using VR.MassPackagePurger.UI.Views;
 using VR.MassPackagePurger.ViewModels.Interfaces;

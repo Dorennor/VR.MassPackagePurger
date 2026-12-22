@@ -562,13 +562,13 @@
   <data name="Orphan_Menu" xml:space="preserve"><value>Find orphaned folders…</value></data>
   <data name="Orphan_Search" xml:space="preserve"><value>Search</value></data>
   <data name="Orphan_Intro" xml:space="preserve"><value>Looks for folders left behind by removed programs. Nothing is removed without your review; files go to the Recycle Bin.</value></data>
-  <data name="Orphan_Cat_ProgramFiles" xml:space="preserve"><value>Program Files</value></data>
-  <data name="Orphan_Cat_ProgramData" xml:space="preserve"><value>ProgramData</value></data>
-  <data name="Orphan_Cat_AppDataRoaming" xml:space="preserve"><value>AppData\Roaming</value></data>
-  <data name="Orphan_Cat_AppDataLocal" xml:space="preserve"><value>AppData\Local</value></data>
-  <data name="Orphan_Cat_AppDataLocalLow" xml:space="preserve"><value>AppData\LocalLow</value></data>
-  <data name="Orphan_Cat_GameSaves" xml:space="preserve"><value>Game saves (Saved Games, My Games)</value></data>
-  <data name="Orphan_Cat_SteamLibraries" xml:space="preserve"><value>Steam libraries</value></data>
+  <data name="Leftover_Cat_ProgramFiles" xml:space="preserve"><value>Program Files</value></data>
+  <data name="Leftover_Cat_ProgramData" xml:space="preserve"><value>ProgramData</value></data>
+  <data name="Leftover_Cat_AppDataRoaming" xml:space="preserve"><value>AppData\Roaming</value></data>
+  <data name="Leftover_Cat_AppDataLocal" xml:space="preserve"><value>AppData\Local</value></data>
+  <data name="Leftover_Cat_AppDataLocalLow" xml:space="preserve"><value>AppData\LocalLow</value></data>
+  <data name="Leftover_Cat_GameSaves" xml:space="preserve"><value>Game saves (Saved Games, My Games)</value></data>
+  <data name="Leftover_Cat_SteamLibraries" xml:space="preserve"><value>Steam libraries</value></data>
   <data name="Orphan_Note_ProgramFiles" xml:space="preserve"><value>Program folders with no installed program (as in BCU).</value></data>
   <data name="Orphan_Note_ProgramData" xml:space="preserve"><value>Shared data of programs. Only empty folders are checked for removal.</value></data>
   <data name="Orphan_Note_AppDataRoaming" xml:space="preserve"><value>Your program settings. Only empty folders are checked; review the rest.</value></data>
@@ -576,10 +576,10 @@
   <data name="Orphan_Note_AppDataLocalLow" xml:space="preserve"><value>Mostly game and browser-plugin data. Only empty folders are checked.</value></data>
   <data name="Orphan_Note_GameSaves" xml:space="preserve"><value>Saves of games that are no longer installed. Never checked for removal.</value></data>
   <data name="Orphan_Note_SteamLibraries" xml:space="preserve"><value>Game, workshop and shader-cache folders that no installed Steam game uses.</value></data>
-  <data name="Orphan_Reason_NoApp" xml:space="preserve"><value>No installed program has this name</value></data>
-  <data name="Orphan_Reason_Recent" xml:space="preserve"><value>Changed in the last 30 days: something may still use it</value></data>
-  <data name="Orphan_Reason_Saves" xml:space="preserve"><value>Game saves: review by hand</value></data>
-  <data name="Orphan_Reason_NoManifest" xml:space="preserve"><value>No installed Steam game uses this folder</value></data>
+  <data name="Leftover_Reason_NoInstalledApp" xml:space="preserve"><value>No installed program has this name</value></data>
+  <data name="Leftover_Reason_ChangedRecently" xml:space="preserve"><value>Changed in the last 30 days: something may still use it</value></data>
+  <data name="Leftover_Reason_GameSaves" xml:space="preserve"><value>Game saves: review by hand</value></data>
+  <data name="Leftover_Reason_NoSteamManifest" xml:space="preserve"><value>No installed Steam game uses this folder</value></data>
   <data name="Back" xml:space="preserve"><value>Back</value></data>
   <data name="Wizard_Summary" xml:space="preserve"><value>{0} to remove · {1}</value></data>
   <data name="Wizard_RelatedTitle" xml:space="preserve"><value>You might also want to remove</value></data>
@@ -792,4 +792,46 @@
   <data name="Problems_Status" xml:space="preserve"><value>Problems: {0}</value></data>
   <data name="Problems_Title" xml:space="preserve"><value>Some things were skipped</value></data>
   <data name="Problems_Text" xml:space="preserve"><value>The scan went on, but these parts failed:</value></data>
+  <data name="Leftover_Cat_Files" xml:space="preserve"><value>Files and folders</value></data>
+  <data name="Leftover_Cat_UninstallerFolder" xml:space="preserve"><value>Uninstaller folder</value></data>
+  <data name="Leftover_Cat_SteamCache" xml:space="preserve"><value>Steam cache</value></data>
+  <data name="Leftover_Cat_ErrorReports" xml:space="preserve"><value>Windows error reports</value></data>
+  <data name="Leftover_Cat_Prefetch" xml:space="preserve"><value>Prefetch</value></data>
+  <data name="Leftover_Cat_Shortcut" xml:space="preserve"><value>Shortcut</value></data>
+  <data name="Leftover_Cat_Startup" xml:space="preserve"><value>Autostart</value></data>
+  <data name="Leftover_Cat_CleanupCommand" xml:space="preserve"><value>Package manager entry</value></data>
+  <data name="Leftover_Cat_Registry" xml:space="preserve"><value>Registry</value></data>
+  <data name="Leftover_Cat_UninstallerKey" xml:space="preserve"><value>Entry in the list of installed apps</value></data>
+  <data name="Leftover_Cat_InstallerFolders" xml:space="preserve"><value>Windows Installer folder list</value></data>
+  <data name="Leftover_Cat_RegisteredApps" xml:space="preserve"><value>Default apps registration</value></data>
+  <data name="Leftover_Cat_Com" xml:space="preserve"><value>COM classes</value></data>
+  <data name="Leftover_Cat_EventLog" xml:space="preserve"><value>Event log source</value></data>
+  <data name="Leftover_Cat_Tracing" xml:space="preserve"><value>Trace settings</value></data>
+  <data name="Leftover_Cat_HeapLeaks" xml:space="preserve"><value>Memory leak detection</value></data>
+  <data name="Leftover_Cat_Firewall" xml:space="preserve"><value>Firewall rule</value></data>
+  <data name="Leftover_Cat_Compatibility" xml:space="preserve"><value>Compatibility settings</value></data>
+  <data name="Leftover_Cat_UserAssist" xml:space="preserve"><value>Start menu usage list</value></data>
+  <data name="Leftover_Cat_AudioPolicy" xml:space="preserve"><value>Volume mixer settings</value></data>
+  <data name="Leftover_Reason_UninstallerKey" xml:space="preserve"><value>The app's own entry in the list of installed apps</value></data>
+  <data name="Leftover_Reason_PointsToApp" xml:space="preserve"><value>Points to the app or is named by it</value></data>
+  <data name="Leftover_Reason_StartupMatched" xml:space="preserve"><value>Starts this app</value></data>
+  <data name="Leftover_Reason_ExactName" xml:space="preserve"><value>The name matches the app</value></data>
+  <data name="Leftover_Reason_LooseName" xml:space="preserve"><value>The name matches the app only loosely</value></data>
+  <data name="Leftover_Reason_PublisherFolder" xml:space="preserve"><value>Inside a folder or key of the app's publisher</value></data>
+  <data name="Leftover_Reason_AllSubfoldersMatched" xml:space="preserve"><value>Will be empty after the cleanup</value></data>
+  <data name="Leftover_Reason_EmptyFolder" xml:space="preserve"><value>Empty folder</value></data>
+  <data name="Leftover_Reason_NoSubfolders" xml:space="preserve"><value>No subfolders</value></data>
+  <data name="Leftover_Reason_FilesPresent" xml:space="preserve"><value>Holds files</value></data>
+  <data name="Leftover_Reason_ExecutablesPresent" xml:space="preserve"><value>Holds programs</value></data>
+  <data name="Leftover_Reason_ManyFiles" xml:space="preserve"><value>Holds many files</value></data>
+  <data name="Leftover_Reason_InKnownFolder" xml:space="preserve"><value>Directly in a folder of Windows</value></data>
+  <data name="Leftover_Reason_IsPublisherName" xml:space="preserve"><value>Named after the publisher: may hold other apps' data</value></data>
+  <data name="Leftover_Reason_GenericName" xml:space="preserve"><value>The name is too general</value></data>
+  <data name="Leftover_Reason_SimilarApp" xml:space="preserve"><value>May belong to another app with a similar name</value></data>
+  <data name="Leftover_Reason_NameStillUsed" xml:space="preserve"><value>An installed app has this name</value></data>
+  <data name="Leftover_Reason_PublisherStillUsed" xml:space="preserve"><value>The publisher has other installed apps</value></data>
+  <data name="Leftover_Reason_FolderStillUsed" xml:space="preserve"><value>Another installed app uses this folder</value></data>
+  <data name="Leftover_Reason_RunOnce" xml:space="preserve"><value>Runs only once: may be the uninstaller's own cleanup</value></data>
+  <data name="Leftover_Reason_StoreApp" xml:space="preserve"><value>Data of Store apps is managed by Windows</value></data>
+  <data name="Leftovers_Removing" xml:space="preserve"><value>Removing leftovers…</value></data>
 </root>

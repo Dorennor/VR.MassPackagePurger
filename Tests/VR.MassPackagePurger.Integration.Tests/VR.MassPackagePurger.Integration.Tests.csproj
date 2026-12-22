@@ -26,6 +26,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\VR.MassPackagePurger.Core\VR.MassPackagePurger.Core.csproj" />
+    <ProjectReference Include="..\..\Leftovers\VR.MassPackagePurger.Leftovers\VR.MassPackagePurger.Leftovers.csproj" />
     <ProjectReference Include="..\..\Startup\VR.MassPackagePurger.Startup\VR.MassPackagePurger.Startup.csproj" />
     <ProjectReference Include="..\..\Lists\VR.MassPackagePurger.Lists\VR.MassPackagePurger.Lists.csproj" />
     <ProjectReference Include="..\..\Helpers\Automatizer\VR.MassPackagePurger.Helpers.Automatizer\VR.MassPackagePurger.Helpers.Automatizer.csproj" />

@@ -27,6 +27,7 @@ analyzers clean. Next (Legacy_Plan.md phase 0): the first run of the end-to-end 
 0.2.3: loud MSI uninstalls really remove the app (`/X`), and an MSI that is still installed never counts as removed.
 0.2.6: phase 3 started, uninstall lists are our own project (`Lists/VR.MassPackagePurger.Lists`).
 0.2.7: autostart entries are our own project (`Startup/VR.MassPackagePurger.Startup`).
+0.2.8: so is the leftover search (`Leftovers/VR.MassPackagePurger.Leftovers`).
 0.2.5: Legacy_Plan phase 2. All Windows calls of the core live in `Common/VR.MassPackagePurger.Native` (CsWin32), ~25k old lines deleted;
 MPP-console accepts "y" piped from PowerShell with a byte order mark (this is what failed on GitHub after 0.2.4).
 0.2.4: no BCU windows left. The automation and folder-removal windows are ours (`Helpers/Automatizer`, `Helpers/FolderRemoval`,
@@ -139,6 +140,7 @@ Script, Directory (orphan folders in Program Files without registry entry). `Pre
 `InfoAdders/` fill missing info: quiet uninstall strings (MSI/NSIS/Inno), install location, icons, certificates, size, 64-bit, etc.
 
 ### How BCU finds leftovers (`UninstallTools/Junk`)
+Ours works the same way with the same values (`Leftovers/VR.MassPackagePurger.Leftovers`, `Scoring/Scores.cs`); names below are BCU's.
 No database — pure heuristics by name / publisher / paths.
 - Drive: InstallLocation, UninstallerLocation, CommonDrive (Program Files, AppData, ProgramData), Prefetch, WER, SpecificUninstallerKind.
 - Registry: SoftwareRegKey, UninstallerKey, COM, FirewallRule, EventLog, AppCompatFlag, UserAssist, Tracing, DebugTracing,

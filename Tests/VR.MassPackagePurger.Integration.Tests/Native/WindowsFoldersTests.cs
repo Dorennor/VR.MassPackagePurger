@@ -31,6 +31,18 @@ namespace VR.MassPackagePurger.Integration.Tests.Native
         }
 
         [Test]
+        public void KnownFolderId_GivesItsPath()
+        {
+            var windowsFolderId = new Guid("F38BF404-1D43-42F2-9305-67DE0B28FC23");
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(WindowsFolders.TryGet(windowsFolderId), Is.EqualTo(WindowsFolders.WindowsDirectory).IgnoreCase);
+                Assert.That(Path.IsPathFullyQualified(WindowsFolders.Downloads ?? string.Empty), Is.True, WindowsFolders.Downloads);
+            });
+        }
+
+        [Test]
         public void UnknownFolderId_HasNoPath()
         {
             Assert.That(WindowsFolders.TryGet(Guid.NewGuid()), Is.Null);

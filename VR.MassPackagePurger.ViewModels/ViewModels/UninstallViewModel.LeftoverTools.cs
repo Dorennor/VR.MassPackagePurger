@@ -13,7 +13,7 @@ namespace VR.MassPackagePurger.ViewModels
     public partial class UninstallViewModel
     {
         /// <summary>
-        /// Copies the selected rows (the list's SelectedItems) as BCU's long text.
+        /// Copies the selected rows (the list's SelectedItems) one line each.
         /// </summary>
         [RelayCommand]
         private void CopyLeftovers(IList? selected)
@@ -23,7 +23,7 @@ namespace VR.MassPackagePurger.ViewModels
             if (rows.Count == 0)
                 return;
 
-            this.shellService.CopyText(string.Join(Environment.NewLine, rows.Select(row => row.Item.ToLongText())));
+            this.shellService.CopyText(string.Join(Environment.NewLine, rows.Select(row => row.Describe())));
         }
 
         [RelayCommand]
@@ -41,7 +41,7 @@ namespace VR.MassPackagePurger.ViewModels
 
             try
             {
-                File.WriteAllLines(path, rows.Select(row => row.Item.ToLongText()));
+                File.WriteAllLines(path, rows.Select(row => row.Describe()));
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {

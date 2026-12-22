@@ -1,5 +1,5 @@
+using VR.MassPackagePurger.Leftovers;
 using VR.MassPackagePurger.Models;
-using VR.MassPackagePurger.Models.Enums;
 
 namespace VR.MassPackagePurger.Interfaces
 {
@@ -20,5 +20,11 @@ namespace VR.MassPackagePurger.Interfaces
         /// </summary>
         Task<LeftoverRemovalResult> RemoveAsync(IReadOnlyList<LeftoverItem> items, bool backupRegistry, IProgress<CatalogProgress>? progress,
             CancellationToken cancellationToken);
+
+        /// <summary>
+        /// Shows the item in Explorer, Registry Editor or the Windows tool for it.
+        /// </summary>
+        /// <returns>False when it is already gone or can't be opened.</returns>
+        bool TryOpen(LeftoverItem item);
     }
 }

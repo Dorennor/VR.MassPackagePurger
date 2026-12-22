@@ -7,6 +7,7 @@ using CommunityToolkit.Mvvm.Input;
 using Microsoft.Win32;
 
 using VR.MassPackagePurger.Interfaces;
+using VR.MassPackagePurger.Leftovers;
 using VR.MassPackagePurger.Models.Enums;
 using VR.MassPackagePurger.Models.Settings;
 using VR.MassPackagePurger.ViewModels.Helpers;

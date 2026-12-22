@@ -1,6 +1,5 @@
 using UninstallTools;
 using UninstallTools.Factory;
-using UninstallTools.Junk.Finders;
 
 using VR.MassPackagePurger.Integration.Tests.Startup;
 using VR.MassPackagePurger.Startup;
@@ -76,15 +75,6 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
             ApplicationUninstallerFactory.AttachStartupEntries([studio], [entry]);
 
             Assert.That(studio.StartupEntries, Is.EquivalentTo((StartupEntry[])[entry]));
-        }
-
-        [TestCase(@"C:\Apps\Studio Two", false)]
-        [TestCase(@"C:\Apps\Studio", true)]
-        [TestCase(@"c:\apps\studio\", true)]
-        [TestCase(@"C:\Apps\Studio\Plugins", true)]
-        public void FolderIsUsedOnlyByAppsInsideIt(string otherLocation, bool expected)
-        {
-            Assert.That(JunkCreatorBase.CheckIfDirIsStillUsed(@"C:\Apps\Studio", [otherLocation]), Is.EqualTo(expected));
         }
 
         private ApplicationUninstallerEntry AddApp(string name)

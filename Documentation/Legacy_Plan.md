@@ -221,15 +221,23 @@ the scan snapshot (phase 0) unchanged unless the change is meant to change it, a
     Compared read-only on the user's PC: same entries and same apps, except the fixes (BCU_Origin.md). Switching, moving and
     deleting tested on own keys and folders, tasks and services on fakes; not tested on real tasks, services and browser helpers.
     Kept from BCU, to decide later: only tasks of the root folder are listed; a service switched on becomes Automatic even if
-    it was started on demand. For Leftovers: `RegistryTools.ExportRegistry` closes a Registry Editor the user has open
-    (`reg.exe export` would not).
+    it was started on demand.
+  - [x] Leftovers (2026-12-22): `Leftovers/VR.MassPackagePurger.Leftovers` (`AddLeftovers()`), one `ILeftoverFinder` per place,
+    `ILeftoverSearch` and `ILeftoverActions`; `Core/Junk` deleted, our orphan search moved in. It knows an app only as `LeftoverApp`
+    (made by `LeftoverAppFactory` in Services), its texts are ours (`Leftover_Cat_*`, `Leftover_Reason_*`). Compared read-only for
+    179 of the 535 apps on the user's PC: files and SOFTWARE keys identical, other differences only the fixes (BCU_Origin.md);
+    1.6-2 s instead of 31 s.
+    Fixed on the way: since 0.2.5 `WindowsFolders.TryGet` returned a type name instead of the path, so Downloads was unprotected.
+    Left for later: the `Junk*` / `Confidence*` texts in the core's Localisation.resx are unused but kept until the languages are
+    done; opening a key in Registry Editor still closes a running one; keys of products installed for all users
+    (`Installer\UserData\S-1-5-18`) are not searched (as in BCU).
 - [ ] **4. Helpers.** Done 2026-12-22: Automatizer and UniversalUninstaller (`Helpers/FolderRemoval`) are libraries + WPF
   windows on `VR.MassPackagePurger.UI.Shared` (theme, prompts, window helpers of the app); ObjectListView deleted; the core
   opens no windows any more. Left: the scan calls the helpers' logic in-process.
 - [ ] **5. No WinForms left.** `UseWindowsForms` off in every project; BcuCode.props and Core.Shared removed.
 - [ ] **6. Logging.** Microsoft.Extensions.Logging everywhere; LogWriter removed.
 - [ ] **7. Our own projects by theme.** Check Models / Interfaces / Services (and ViewModels folders): move each theme's
-  models / interfaces / services next to the theme projects above (e.g. leftover scanners into `Leftovers`), keep
+  models / interfaces / services next to the theme projects above, keep
   ViewModels / UI as one project each with theme folders. Decide per theme; small themes stay folders, not projects.
 
 **End state (user, 2026-12-22): no "Core (from BCU)" folder.** Everything in it is moved, rewritten or deleted; a new
