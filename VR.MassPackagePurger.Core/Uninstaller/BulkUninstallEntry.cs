@@ -2,8 +2,8 @@
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
     Modified in 2026 by Dorennor for Mass Package Purger (a fork): processes are started, listed and watched through
-    IProcessRunner / IRunningProcess, so tests can run it without starting anything; a cancelled NSIS uninstall is recognised
-    by what is still installed.
+    IProcessRunner / IRunningProcess, so tests can run it without starting anything; an NSIS uninstall that removed nothing
+    is recognised by what is still installed; quiet or loud is decided per entry, not for the whole task.
 */
 
 using System;
@@ -296,15 +296,17 @@ namespace UninstallTools.Uninstaller
             var retry = false;
             try
             {
+                // Each entry's own choice counts (one loud app in a quiet task, "run again" with its window).
+                var isQuiet = options.PreferQuiet && IsSilentPossible && UninstallerEntry.QuietUninstallPossible;
                 var processes = options.Owner.Processes;
                 var processSnapshot = processes.GetProcesses().Select(x => x.Id).ToArray();
 
-                using (var uninstaller = UninstallerEntry.RunUninstaller(processes, options.PreferQuiet, options.Simulate))
+                using (var uninstaller = UninstallerEntry.RunUninstaller(processes, isQuiet, options.Simulate))
                 {
                     // Can be null during simulation
                     if (uninstaller == null) return;
 
-                    if (options.PreferQuiet && UninstallerEntry.QuietUninstallPossible)
+                    if (isQuiet)
                     {
                         try
                         {
@@ -316,8 +318,7 @@ namespace UninstallTools.Uninstaller
                         }
                     }
 
-                    var checkCounters = options.PreferQuiet && options.AutoKillStuckQuiet &&
-                                        UninstallerEntry.QuietUninstallPossible;
+                    var checkCounters = isQuiet && options.AutoKillStuckQuiet;
 
                     var watchedProcesses = new List<IRunningProcess> { uninstaller };
                     int[] previousWatchedProcessIds = { };
@@ -460,9 +461,14 @@ namespace UninstallTools.Uninstaller
                             }
                         }
 
-                        var isLoud = !options.PreferQuiet || !UninstallerEntry.QuietUninstallPossible;
-                        if (_skipLevel == SkipCurrentLevel.None && isLoud && NsisIsStillInstalled())
+                        if (_skipLevel == SkipCurrentLevel.None && NsisIsStillInstalled())
+                        {
+                            // Nobody can cancel a quiet run, so there it is a failure.
+                            if (isQuiet)
+                                throw new IOException("The uninstaller reported success, but the application is still installed.");
+
                             _skipLevel = SkipCurrentLevel.Skip;
+                        }
                     }
                 }
             }
