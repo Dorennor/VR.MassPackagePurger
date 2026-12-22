@@ -81,6 +81,36 @@ namespace VR.MassPackagePurger.Integration.Tests.Apps
             });
         }
 
+        /// <summary>
+        /// Every caught exception is slow and shows up in the debugger's output; most programs are unsigned.
+        /// </summary>
+        [Test]
+        public void UnsignedProgramIsReadWithoutExceptions()
+        {
+            var thrown = new List<Exception>();
+            var testThread = Environment.CurrentManagedThreadId;
+            var app = new AppEntry { IsValid = true, SortedExecutables = [@"C:\NotThere\a.exe", typeof(AppEntry).Assembly.Location] };
+
+            void OnThrown(object? sender, System.Runtime.ExceptionServices.FirstChanceExceptionEventArgs e)
+            {
+                if (Environment.CurrentManagedThreadId == testThread)
+                    thrown.Add(e.Exception);
+            }
+
+            AppDomain.CurrentDomain.FirstChanceException += OnThrown;
+
+            try
+            {
+                Assert.That(app.GetCertificate(), Is.Null);
+            }
+            finally
+            {
+                AppDomain.CurrentDomain.FirstChanceException -= OnThrown;
+            }
+
+            Assert.That(thrown, Is.Empty);
+        }
+
         [TestCase("MsiExec.exe /X{12345678-90AB-CDEF-1234-567890ABCDEF}", true)]
         [TestCase(@"C:\Setup\studio.msi", true)]
         [TestCase(@"C:\Apps\Studio\unins000.exe", false)]

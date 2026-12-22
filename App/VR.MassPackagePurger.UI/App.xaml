@@ -161,10 +161,10 @@
                                     Style="{StaticResource HeaderGripper}" />
                             </Grid>
                             <ControlTemplate.Triggers>
-                                <DataTrigger Binding="{Binding Column.(uiFiltering:ColumnFilter.IsEnabled), RelativeSource={RelativeSource Self}}" Value="True">
+                                <DataTrigger Binding="{Binding Path={x:Static uiFiltering:ColumnFilter.HeaderIsEnabledPath}, RelativeSource={RelativeSource Self}}" Value="True">
                                     <Setter TargetName="FilterButton" Property="Visibility" Value="Visible" />
                                 </DataTrigger>
-                                <DataTrigger Binding="{Binding Column.(uiFiltering:ColumnFilter.IsActive), RelativeSource={RelativeSource Self}}" Value="True">
+                                <DataTrigger Binding="{Binding Path={x:Static uiFiltering:ColumnFilter.HeaderIsActivePath}, RelativeSource={RelativeSource Self}}" Value="True">
                                     <Setter TargetName="FilterButton" Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
                                 </DataTrigger>
                                 <Trigger Property="SortDirection" Value="Ascending">

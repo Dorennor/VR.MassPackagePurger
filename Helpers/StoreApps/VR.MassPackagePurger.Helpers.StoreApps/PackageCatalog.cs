@@ -34,6 +34,9 @@ namespace VR.MassPackagePurger.Helpers.StoreApps
 
                 try
                 {
+                    if (IsHiddenWindowsPart(package))
+                        continue;
+
                     result.Add(new StorePackage(
                         package.Id.FullName,
                         package.Id.Name,
@@ -51,6 +54,14 @@ namespace VR.MassPackagePurger.Helpers.StoreApps
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Parts of Windows registered as packages without a manifest (SystemApps\SxS): not apps, and reading their name throws.
+        /// </summary>
+        private static bool IsHiddenWindowsPart(Package package)
+        {
+            return package.SignatureKind == PackageSignatureKind.System && !File.Exists(Path.Combine(package.InstalledLocation.Path, "AppxManifest.xml"));
         }
 
         /// <inheritdoc />

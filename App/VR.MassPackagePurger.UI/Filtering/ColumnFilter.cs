@@ -14,6 +14,13 @@ namespace VR.MassPackagePurger.UI.Filtering
         public static readonly DependencyProperty IsActiveProperty =
             DependencyProperty.RegisterAttached("IsActive", typeof(bool), typeof(ColumnFilter), new PropertyMetadata(false));
 
+        /// <summary>
+        /// From a column header to its column. As text in the header's template, WPF looks the prefix up twice and throws the first time.
+        /// </summary>
+        public static readonly PropertyPath HeaderIsEnabledPath = new("Column.(0)", IsEnabledProperty);
+
+        public static readonly PropertyPath HeaderIsActivePath = new("Column.(0)", IsActiveProperty);
+
         public static bool GetIsEnabled(DependencyObject element)
         {
             return (bool)element.GetValue(IsEnabledProperty);
