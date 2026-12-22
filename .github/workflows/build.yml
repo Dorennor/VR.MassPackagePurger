@@ -1,0 +1,38 @@
+name: Build and test
+
+on:
+  push:
+    branches: [master]
+    paths-ignore: ['Documentation/**', '**.md']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build
+        run: dotnet build VR.MassPackagePurger.slnx -c Release -warnaserror -p:EnforceCodeStyleInBuild=true
+
+      # The tests uninstall nothing: they run on fakes, temp folders and an own HKCU test key.
+      - name: Unit tests
+        run: dotnet test Tests/VR.MassPackagePurger.Tests -c Release --no-build
+
+      - name: Integration tests
+        if: success() || failure()
+        run: dotnet test Tests/VR.MassPackagePurger.Integration.Tests -c Release --no-build

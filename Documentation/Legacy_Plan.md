@@ -166,7 +166,8 @@ the scan snapshot (phase 0) unchanged unless the change is meant to change it, a
     phase 1), the scan's own tools (Scoop, Chocolatey, es.exe; phase 3), ProcessInspector, UI shell links. Not tested:
     the stall check (reads real performance counters) and the automatizer pipe.
   - [ ] Other seams of layer 2 (file system, registry) come with the themes that need them (phase 3).
-  - [ ] CI: a build + test workflow; then the end-to-end workflow (layer 5) with our test installers.
+  - [ ] CI: build + test workflow written (`.github/workflows/build.yml`: Release build with warnings as errors, both test
+    projects; runs on GitHub from its first push); then the end-to-end workflow (layer 5) with our test installers.
   - [x] Windows Update helper (2026-12-18): `Helpers/WindowsUpdate` library + `.Host` exe, WUA behind
     `IWindowsUpdateAgent`; `list` output byte-identical to before; 22 tests on a fake agent. Fixed on the way: the busy
     wait threw after 20 polls although the installer was free; an unknown HRESULT crashed the helper; the update id
@@ -189,7 +190,10 @@ the scan snapshot (phase 0) unchanged unless the change is meant to change it, a
     back: the copy is what broke some uninstallers (upstream #123), and exit codes 1 / 2 from it would pass as "cancelled"
     without a fallback. Instead the copy is gone and the original always runs; if its registry entry and its exe are both
     still there after exit code 0, it counts as skipped (cancelled), not completed. This also ends the temp files that were
-    never deleted. Quiet NSIS runs are not checked this way yet.
+    never deleted. A quiet run that
+    leaves both behind counts as failed (nobody could cancel it).
+  - [x] Quiet or loud per app (2026-12-22): BCU used one "prefer quiet" for the whole task, so an app set to loud ran quietly
+    next to a quiet one, and "run again" (meant to show the window) ran quietly too. Now each entry's own choice counts.
 - [ ] **1. Quick wins (no moves).**
   - Delete unused Core.Tools code (WinForms controls, dialogs, extensions nobody calls; verified by build).
   - System.Management → 10.x; FlaUI.Adapter.White out; Newtonsoft.Json → System.Text.Json.
