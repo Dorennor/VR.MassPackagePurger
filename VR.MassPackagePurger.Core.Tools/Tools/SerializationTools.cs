@@ -1,6 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): unused members deleted.
 */
 
 using System;
@@ -58,35 +59,6 @@ namespace Klocman.Tools
             {
                 serializer.Serialize(writer.BaseStream, input);
             }
-        }
-
-        public static IDictionary<TKey, TValue> DeserializeDictionary<TKey, TValue>(string filename)
-        {
-            var l = DeserializeFromXml<List<DictSerializeData<TKey, TValue>>>(filename);
-
-            return l.ToDictionary(x => x.Key, x => x.Data);
-        }
-
-        public static void SerializeDictionary<TKey, TValue>(IDictionary<TKey, TValue> source, string filename)
-        {
-            SerializeToXml(filename, source.Select(x => new DictSerializeData<TKey, TValue>(x.Key, x.Value)).ToList());
-        }
-
-        [Serializable]
-        public class DictSerializeData<TKey, TValue>
-        {
-            public DictSerializeData()
-            {
-            }
-
-            public DictSerializeData(TKey key, TValue data)
-            {
-                Key = key;
-                Data = data;
-            }
-
-            public TValue Data { get; set; }
-            public TKey Key { get; set; }
         }
 
         private static bool IsValidXmlCharacter(Rune value)

@@ -1,7 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
-    Modified in 2026 by Dorennor for Mass Package Purger (a fork): shortcut targets compared by folder, not by text.
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): shortcut targets compared by folder, not by text; Windows is called through VR.MassPackagePurger.Native.
 */
 
 using System;
@@ -11,12 +11,13 @@ using System.IO;
 using System.Linq;
 
 using Klocman.Extensions;
-using Klocman.Native;
 using Klocman.Tools;
 
 using UninstallTools.Junk.Confidence;
 using UninstallTools.Junk.Containers;
 using UninstallTools.Properties;
+
+using VR.MassPackagePurger.Native.Shell;
 
 namespace UninstallTools.Junk.Finders.Misc
 {
@@ -31,11 +32,11 @@ namespace UninstallTools.Junk.Finders.Misc
             _links = GetShortcuts();
         }
 
-        private static IEnumerable<string> GetLnkFilesSafe(CSIDL directory, SearchOption option)
+        private static IEnumerable<string> GetLnkFilesSafe(string directory, SearchOption option)
         {
             try
             {
-                return Directory.GetFiles(WindowsTools.GetEnvironmentPath(directory), "*.lnk", option);
+                return Directory.GetFiles(directory, "*.lnk", option);
             }
             catch (Exception ex)
             {
@@ -47,19 +48,19 @@ namespace UninstallTools.Junk.Finders.Misc
 
         private static List<Shortcut> GetShortcuts()
         {
-            var syspath = WindowsTools.GetEnvironmentPath(CSIDL.CSIDL_WINDOWS);
+            var syspath = WindowsFolders.WindowsDirectory;
 
             var results = new List<Shortcut>();
             foreach (var linkFilename in
-                GetLnkFilesSafe(CSIDL.CSIDL_PROGRAMS, SearchOption.AllDirectories)
-                .Concat(GetLnkFilesSafe(CSIDL.CSIDL_COMMON_PROGRAMS, SearchOption.AllDirectories))
-                .Concat(GetLnkFilesSafe(CSIDL.CSIDL_DESKTOPDIRECTORY, SearchOption.TopDirectoryOnly))
-                .Concat(GetLnkFilesSafe(CSIDL.CSIDL_COMMON_DESKTOPDIRECTORY, SearchOption.TopDirectoryOnly))
+                GetLnkFilesSafe(WindowsFolders.Programs, SearchOption.AllDirectories)
+                .Concat(GetLnkFilesSafe(WindowsFolders.CommonPrograms, SearchOption.AllDirectories))
+                .Concat(GetLnkFilesSafe(WindowsFolders.Desktop, SearchOption.TopDirectoryOnly))
+                .Concat(GetLnkFilesSafe(WindowsFolders.CommonDesktop, SearchOption.TopDirectoryOnly))
                 .Distinct())
             {
                 try
                 {
-                    var target = WindowsTools.ResolveShortcut(linkFilename);
+                    var target = VR.MassPackagePurger.Native.Shell.Shortcut.ResolveTarget(linkFilename);
 
                     if (string.IsNullOrEmpty(target) ||
                         PathTools.SubPathIsInsideBasePath(syspath, target, true, true) ||

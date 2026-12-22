@@ -1,6 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): unused members deleted.
 */
 
 using System;
@@ -14,41 +15,6 @@ namespace Klocman.Localising
     public static class LocalisationExtensions
     {
         private static readonly Dictionary<Enum, string> LocalisedEnumNameCache = new();
-
-        /// <summary>
-        ///     Get a fancy name of selected property or field
-        /// </summary>
-        public static string GetLocalisedMemberName<TContainer, TMember>(this TContainer instance,
-            Expression<Func<TContainer, TMember>> selector) where TContainer : class
-        {
-            if (selector.Body is not MemberExpression expression)
-                throw new ArgumentException("Selector is invalid, it has to be in format x => x.Property");
-
-            var member = expression.Member;
-            return GetLocalisedMemberName(member);
-        }
-
-        /// <summary>
-        ///     Get a fancy name of selected property or field
-        /// </summary>
-        public static string GetLocalisedMemberName<TContainer, TMember>(Expression<Func<TContainer, TMember>> selector)
-            where TContainer : class
-        {
-            if (selector.Body is not MemberExpression expression)
-                throw new ArgumentException("Selector is invalid, it has to be in format x => x.Property");
-
-            var member = expression.Member;
-            return GetLocalisedMemberName(member);
-        }
-
-        /// <summary>
-        ///     Get a fancy name of selected property or field
-        /// </summary>
-        public static string GetLocalisedMemberName(MemberInfo member)
-        {
-            return member.GetCustomAttributes(typeof(LocalisedNameAttribute), false)
-                .FirstOrDefault() is not LocalisedNameAttribute attrib ? member.Name : attrib.GetName();
-        }
 
         /// <summary>
         ///     Get a fancy name of this enum

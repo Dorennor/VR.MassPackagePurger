@@ -1,6 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): child processes come from a system snapshot (VR.MassPackagePurger.Native) instead of WMI.
 */
 
 using System;
@@ -9,6 +10,8 @@ using System.Diagnostics;
 using System.Linq;
 using System.Management;
 using System.Text;
+
+using VR.MassPackagePurger.Native.Processes;
 
 namespace Klocman.Extensions
 {
@@ -19,54 +22,19 @@ namespace Klocman.Extensions
             if (process == null) throw new ArgumentNullException(nameof(process));
 
             var results = new List<Process>();
-            try
+            foreach (var id in ProcessTree.GetChildIds(process.Id))
             {
-                var searchString = $"Select * From Win32_Process Where ParentProcessID={process.Id}";
-                using (var mos = new ManagementObjectSearcher(searchString))
-                {
-                    foreach (var mo in mos.Get())
-                    {
-                        //var mo = (ManagementObject) o;
-                        Process resultProcess = null;
-                        try
-                        {
-                            resultProcess = Process.GetProcessById(Convert.ToInt32(mo["ProcessID"]));
-                        }
-                        catch (ArgumentException)
-                        {
-                            // Process exited by now
-                        }
-
-                        if (resultProcess != null)
-                            results.Add(resultProcess);
-                    }
-                }
-            }
-            catch (Exception e1)
-            {
-                Console.WriteLine(@"Failed to GetChildProcesses using ManagementObjectSearcher: " + e1.Message);
-
                 try
                 {
-                    var allProcesses = Process.GetProcesses()
-                        .Attempt(proc => new { proc, parent = ParentProcessUtilities.GetParentProcess(proc.Handle) })
-                        .Where(x => x.parent != null)
-                        .ToList();
-
-                    var newChildren = allProcesses.Where(p => p.parent == process).Select(x => x.proc).ToList();
-                    while (newChildren.Any())
-                    {
-                        results.AddRange(newChildren);
-                        newChildren = allProcesses.Where(p => newChildren.Contains(p.parent)).Select(x => x.proc).ToList();
-                    }
+                    results.Add(Process.GetProcessById(id));
                 }
-                catch (Exception e2)
+                catch (ArgumentException)
                 {
-                    Console.WriteLine(@"Failed to GetChildProcesses using ParentProcessUtilities: " + e2);
+                    // Process exited by now
                 }
             }
 
-            return results.Distinct();
+            return results;
         }
 
         public static string GetCommandLine(this Process process)

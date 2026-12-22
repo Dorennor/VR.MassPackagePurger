@@ -1,6 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): unused members deleted.
 */
 
 using System;
@@ -18,8 +19,6 @@ namespace Klocman.Tools
 {
     public static class PathTools
     {
-        private static Dictionary<string, string> _volumeIdLookup;
-
         private static readonly char[] PathTrimChars = {
             '\\',
             '/',
@@ -78,46 +77,6 @@ namespace Klocman.Tools
             // NEXT LINE
             '\u0085'
         };
-
-        private static void PopulateVolumeIdLookup()
-        {
-            try
-            {
-                _volumeIdLookup = new Dictionary<string, string>();
-
-                var searcher = new ManagementObjectSearcher("root\\CIMV2", "SELECT * FROM Win32_Volume");
-
-                foreach (var queryObj in searcher.Get().OfType<ManagementObject>())
-                {
-                    var id = (queryObj["DeviceID"] as string)?.TrimEnd('\\', '/');
-                    var dl = queryObj["DriveLetter"] as string;
-
-                    if (string.IsNullOrEmpty(id) || string.IsNullOrEmpty(dl))
-                        continue;
-
-                    _volumeIdLookup.Add(id, dl);
-                }
-            }
-            catch (ManagementException e)
-            {
-                Console.WriteLine($@"An error occurred while querying for WMI data: {e.Message}");
-            }
-        }
-
-        /// <summary>
-        /// Convert path from the \\?\Volume{} form to the drive letter form.
-        /// Only works for volumes with assigned drive letters.
-        /// </summary>
-        /// <param name="volumePath">Path to any element with volume in \\?\Volume{} form.</param>
-        public static string ResolveVolumeIdToPath(string volumePath)
-        {
-            if (_volumeIdLookup == null)
-                PopulateVolumeIdLookup();
-
-            _volumeIdLookup.ForEach(x => volumePath = volumePath.Replace(x.Key, x.Value, StringComparison.OrdinalIgnoreCase));
-
-            return volumePath;
-        }
 
         /// <summary>
         /// Get full path of an application available in current environment. Same as writing it's name in CMD.
@@ -335,17 +294,6 @@ namespace Klocman.Tools
             if (path1.Length == 0 || Path.IsPathRooted(path2)) return path2;
 
             return path1 + Path.DirectorySeparatorChar + path2;
-        }
-
-        /// <summary>
-        /// Get a cleaned up list of all paths in the PATH variables of both current user and the machine. Duplicates are removed.
-        /// </summary>
-        public static IEnumerable<string> GetAllEnvironmentPaths()
-        {
-            var parts = Environment.GetEnvironmentVariable("PATH", EnvironmentVariableTarget.User)?.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries) ?? Enumerable.Empty<string>();
-            parts = parts.Concat(Environment.GetEnvironmentVariable("PATH", EnvironmentVariableTarget.Machine)?.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries) ?? Enumerable.Empty<string>());
-
-            return parts.Where(x => !string.IsNullOrEmpty(x)).Select(NormalizePath).Select(Path.GetFullPath).DistinctBy(s => s.ToLower());
         }
 
         /// <summary>

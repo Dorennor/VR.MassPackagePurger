@@ -1,6 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): unused members deleted.
 */
 
 using System;
@@ -14,36 +15,6 @@ namespace Klocman.Tools
             "^[A-Fa-f0-9]{32}$|^({|\\()?[A-Fa-f0-9]{8}-([A-Fa-f0-9]{4}-){3}[A-Fa-f0-9]{12}(}|\\))?$|^({)?[0xA-Fa-f0-9]{3,10}(, {0,1}[0xA-Fa-f0-9]{3,6}){2}, {0,1}({)([0xA-Fa-f0-9]{3,4}, {0,1}){7}[0xA-Fa-f0-9]{3,4}(}})$";
 
         private static readonly Regex GuidMatchRegex = new(GuidMatchPattern, RegexOptions.Compiled);
-
-        /// <summary>
-        /// Extract and parse a guid from the supplied string. Throws if no guid is found.
-        /// </summary>
-        /// <exception cref="ArgumentNullException">The value of 'source' cannot be null. </exception>
-        /// <exception cref="ArgumentException">Failed to parse the input</exception>
-        public static Guid ExtractGuidFromString(string source)
-        {
-            if (source == null)
-                throw new ArgumentNullException(nameof(source));
-
-            try
-            {
-                var braceIndex = source.IndexOfAny(new[] { '{', '(' });
-                if (braceIndex >= 0)
-                {
-                    var endingBraceIndex = source.IndexOfAny(new[] { '}', ')' });
-                    if (endingBraceIndex < 0)
-                        throw new ArgumentException("Invalid brace format");
-
-                    source = source.Substring(braceIndex, endingBraceIndex - braceIndex + 1);
-                }
-                return new Guid(source);
-            }
-            catch (Exception ex)
-            {
-                throw new ArgumentException("Failed to parse the input", ex);
-            }
-            //throw new NotImplementedException();
-        }
 
         /// <summary>
         /// Try to parse the supplied string into a guid. Faster than catching exceptions.

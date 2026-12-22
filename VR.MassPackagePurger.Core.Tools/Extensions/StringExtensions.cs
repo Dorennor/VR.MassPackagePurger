@@ -1,6 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): unused members deleted.
 */
 
 using System;
@@ -106,14 +107,6 @@ namespace Klocman.Extensions
             return value;
         }
 
-        public static StringBuilder AppendIfFormat(this StringBuilder value, bool expression, string format,
-            params object[] args)
-        {
-            if (expression)
-                value.AppendFormat(format, args);
-            return value;
-        }
-
         /// <exception cref="ArgumentException">
         ///     <paramref name="comparisonType" /> is not a valid
         ///     <see cref="T:System.StringComparison" /> value.
@@ -175,17 +168,6 @@ namespace Klocman.Extensions
         }
 
         /// <summary>
-        ///     Remove any non-ascii characters and replace them with their ascii counterparts.
-        ///     Will remove most accents (for example ć -> c). IF no valid ASCII counterpart is found the char is replaced by "?"
-        /// </summary>
-        /// <returns>ASCII compliant string</returns>
-        public static string DownconvertToAscii(this string input)
-        {
-            var tempContentsUnicode = Encoding.GetEncoding(1251).GetBytes(input);
-            return Encoding.ASCII.GetString(tempContentsUnicode);
-        }
-
-        /// <summary>
         ///     Trim this string from all whitespaces and ending pronounciations (eg. '.' ','),
         ///     then remove any of the supplied items from the end of the resulting string.
         ///     This method is greedy, it will remove the same item multiple times if possible.
@@ -227,55 +209,6 @@ namespace Klocman.Extensions
         }
 
         /// <summary>
-        /// Trim all whitespace and specified strings from start and end of this string.
-        /// </summary>
-        public static string ExtendedTrim(this string s, IEnumerable<string> trimmers,
-            StringComparison comparisonType)
-        {
-            if (String.IsNullOrEmpty(s))
-                return String.Empty;
-
-            var trimmerList = trimmers as IList<string> ?? trimmers.ToList();
-            var resultStr = s.Trim();
-
-            bool rerun;
-            do
-            {
-                rerun = false;
-                foreach (var trimmer in trimmerList)
-                {
-                    if (resultStr.EndsWith(trimmer, comparisonType))
-                    {
-                        var cutNum = resultStr.Length - trimmer.Length;
-
-                        if (cutNum <= 0)
-                            return String.Empty;
-
-                        resultStr = resultStr.Substring(0, cutNum).Trim();
-                        rerun = true;
-                    }
-
-                    if (resultStr.StartsWith(trimmer, comparisonType))
-                    {
-                        var cutNum = resultStr.Length - trimmer.Length;
-
-                        if (cutNum <= 0)
-                            return String.Empty;
-
-                        resultStr = resultStr.Substring(trimmer.Length).Trim();
-                        rerun = true;
-                    }
-
-                    if (rerun)
-                        break;
-                }
-            }
-            while (rerun);
-
-            return resultStr;
-        }
-
-        /// <summary>
         ///     Return index of first element found in this string.
         /// </summary>
         /// <param name="str">Target string</param>
@@ -304,25 +237,6 @@ namespace Klocman.Extensions
             return !String.IsNullOrEmpty(input);
         }
 
-        public static string RemoveInvalidPathChars(this string value)
-        {
-            if (value == null)
-                return String.Empty;
-            return StringTools.InvalidPathChars.Aggregate(value,
-                (current, str) => current.Replace(str.ToString(), String.Empty));
-        }
-
-        /// <summary>
-        ///     Remove all possible newline characters in a greedy way.
-        /// </summary>
-        public static string RemoveNewLines(this string value)
-        {
-            if (value == null)
-                return String.Empty;
-
-            return StringTools.NewLineChars.Aggregate(value, (current, str) => current.Replace(str, String.Empty));
-        }
-
         /// <summary>
         ///     Removes all non-word characters using Regex (^\w).
         /// </summary>
@@ -347,31 +261,6 @@ namespace Klocman.Extensions
         }
 
         /// <summary>
-        ///     Convert to - camelCase.
-        /// </summary>
-        public static string ToCamelCase(this string baseStr)
-        {
-            if (String.IsNullOrEmpty(baseStr))
-                return String.Empty;
-
-            baseStr = baseStr.ToPascalCase();
-            return baseStr.Substring(0, 1).ToLowerInvariant() + baseStr.Substring(1);
-        }
-
-        /// <summary>
-        ///     Convert to - Normal case
-        /// </summary>
-        public static string ToNormalCase(this string baseStr)
-        {
-            if (String.IsNullOrEmpty(baseStr))
-                return String.Empty;
-
-            baseStr = baseStr.ToTitleCase().ToLowerInvariant();
-
-            return baseStr.Substring(0, 1).ToUpperInvariant() + baseStr.Substring(1);
-        }
-
-        /// <summary>
         ///     Convert to - PascalCase.
         /// </summary>
         public static string ToPascalCase(this string baseStr)
@@ -384,19 +273,6 @@ namespace Klocman.Extensions
 
             baseStr = CultureInfo.GetCultureInfo("en-US").TextInfo.ToTitleCase(baseStr);
             return String.Join(String.Empty, baseStr.Split(new char[] { }, StringSplitOptions.RemoveEmptyEntries));
-        }
-
-        /// <summary>
-        ///     Calculate a StringFormat object from supplied ContentAlignment.
-        /// </summary>
-        public static StringFormat ToStringFormat(this ContentAlignment a)
-        {
-            var cFormat = new StringFormat();
-            var lNum = (int)Math.Log((double)a, 2);
-            cFormat.LineAlignment = (StringAlignment)(lNum / 4);
-            cFormat.Alignment = (StringAlignment)(lNum % 4);
-            cFormat.Trimming = StringTrimming.None;
-            return cFormat;
         }
 
         /// <summary>

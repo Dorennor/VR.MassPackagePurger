@@ -1,7 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
-    Modified in 2026 by Dorennor for Mass Package Purger (a fork): paths compared by folder, not by text.
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): paths compared by folder, not by text; Windows is called through VR.MassPackagePurger.Native.
 */
 
 using System;
@@ -13,6 +13,8 @@ using Klocman.Tools;
 using UninstallTools.Junk.Confidence;
 using UninstallTools.Junk.Containers;
 using UninstallTools.Properties;
+
+using VR.MassPackagePurger.Native.Shell;
 
 namespace UninstallTools.Junk.Finders.Registry
 {
@@ -54,7 +56,7 @@ namespace UninstallTools.Junk.Finders.Registry
                         var guidEnd = convertedName.IndexOf('}') + 1;
                         Guid g;
                         if (guidEnd > 0 && GuidTools.GuidTryParse(convertedName.Substring(0, guidEnd), out g))
-                            convertedName = KnownFolders.GetKnownFolderPath(g) + convertedName.Substring(guidEnd);
+                            convertedName = WindowsFolders.TryGet(g) + convertedName.Substring(guidEnd);
 
                         // Check for matches
                         if (PathTools.SubPathIsInsideBasePath(target.InstallLocation, convertedName, false, true))

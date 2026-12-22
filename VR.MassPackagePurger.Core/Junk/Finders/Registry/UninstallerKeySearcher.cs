@@ -1,6 +1,7 @@
 /*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): Windows is called through VR.MassPackagePurger.Native.
 */
 
 using System;
@@ -16,6 +17,8 @@ using Klocman.Tools;
 using UninstallTools.Junk.Confidence;
 using UninstallTools.Junk.Containers;
 using UninstallTools.Properties;
+
+using VR.MassPackagePurger.Native.Installer;
 
 namespace UninstallTools.Junk.Finders.Registry
 {
@@ -82,7 +85,7 @@ namespace UninstallTools.Junk.Finders.Registry
 
             if (target.UninstallerKind == UninstallerType.Msiexec && !target.BundleProviderKey.IsEmpty())
             {
-                var upgradeKey = MsiTools.ConvertBetweenUpgradeAndProductCode(target.BundleProviderKey).ToString("N");
+                var upgradeKey = PackedGuid.Pack(target.BundleProviderKey);
 
                 var matchedKeyPaths = _targetKeys
                     .Where(x => x.Value.Equals(upgradeKey, StringComparison.OrdinalIgnoreCase));

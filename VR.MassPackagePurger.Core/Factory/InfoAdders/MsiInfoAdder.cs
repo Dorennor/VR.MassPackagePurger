@@ -1,6 +1,7 @@
 /*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): Windows is called through VR.MassPackagePurger.Native.
 */
 
 using System;
@@ -9,7 +10,8 @@ using System.Linq;
 
 using Klocman.Extensions;
 using Klocman.IO;
-using Klocman.Native;
+
+using VR.MassPackagePurger.Native.Installer;
 
 namespace UninstallTools.Factory.InfoAdders
 {
@@ -53,37 +55,37 @@ namespace UninstallTools.Factory.InfoAdders
         private static void ApplyMsiInfo(ApplicationUninstallerEntry entry, Guid guid)
         {
             // Make sure this is a real msiexec product ID
-            if (!MsiTools.IsInstalled(guid))
+            if (!InstallerProducts.IsInstalled(guid))
                 return;
 
             FillInMissingInfoMsiHelper(() => entry.RawDisplayName, x => entry.RawDisplayName = x, guid,
-                MsiWrapper.INSTALLPROPERTY.INSTALLEDPRODUCTNAME, MsiWrapper.INSTALLPROPERTY.PRODUCTNAME);
+                InstallerProperties.InstalledProductName, InstallerProperties.ProductName);
 
             FillInMissingInfoMsiHelper(() => entry.DisplayVersion, x => entry.DisplayVersion = ApplicationEntryTools.CleanupDisplayVersion(x), guid,
-                MsiWrapper.INSTALLPROPERTY.VERSIONSTRING, MsiWrapper.INSTALLPROPERTY.VERSION);
+                InstallerProperties.VersionString, InstallerProperties.Version);
 
             FillInMissingInfoMsiHelper(() => entry.Publisher, x => entry.Publisher = x, guid,
-                MsiWrapper.INSTALLPROPERTY.PUBLISHER);
+                InstallerProperties.Publisher);
 
             FillInMissingInfoMsiHelper(() => entry.InstallLocation, x => entry.InstallLocation = x, guid,
-                MsiWrapper.INSTALLPROPERTY.INSTALLLOCATION);
+                InstallerProperties.InstallLocation);
 
             FillInMissingInfoMsiHelper(() => entry.InstallSource, x => entry.InstallSource = x, guid,
-                MsiWrapper.INSTALLPROPERTY.INSTALLSOURCE);
+                InstallerProperties.InstallSource);
 
             FillInMissingInfoMsiHelper(() => entry.UninstallerFullFilename, x => entry.UninstallerFullFilename = x, guid,
-                MsiWrapper.INSTALLPROPERTY.LOCALPACKAGE);
+                InstallerProperties.LocalPackage);
 
             FillInMissingInfoMsiHelper(() => entry.DisplayIcon, x => entry.DisplayIcon = x, guid,
-                MsiWrapper.INSTALLPROPERTY.PRODUCTICON);
+                InstallerProperties.ProductIcon);
 
             FillInMissingInfoMsiHelper(() => entry.AboutUrl, x => entry.AboutUrl = x, guid,
-                MsiWrapper.INSTALLPROPERTY.HELPLINK, MsiWrapper.INSTALLPROPERTY.URLUPDATEINFO,
-                MsiWrapper.INSTALLPROPERTY.URLINFOABOUT);
+                InstallerProperties.HelpLink, InstallerProperties.UrlUpdateInfo,
+                InstallerProperties.UrlInfoAbout);
 
             if (entry.InstallDate.IsDefault())
             {
-                var temp = MsiTools.MsiGetProductInfo(guid, MsiWrapper.INSTALLPROPERTY.INSTALLDATE);
+                var temp = InstallerProducts.GetProperty(guid, InstallerProperties.InstallDate);
                 if (temp.IsNotEmpty())
                 {
                     try
@@ -101,11 +103,11 @@ namespace UninstallTools.Factory.InfoAdders
 
             if (string.IsNullOrWhiteSpace(entry.InstallLocation) || entry.SortedExecutables == null)
             {
-                var paths = MsiTools.GetInstalledComponentPaths(guid);
+                var paths = InstallerComponents.Current.GetFiles(guid);
                 if (paths == null) return;
 
                 // Checking .exe paths seems to be pretty reliable
-                var executables = paths.Filenames.Where(x => x.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)).ToArray();
+                var executables = paths.Where(x => x.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)).ToArray();
                 if (executables.Length > 0)
                 {
                     var addedInstallLocation = false;
@@ -138,7 +140,7 @@ namespace UninstallTools.Factory.InfoAdders
                 // If the exe search failed, pick the folder with the most files in it instead (needed with e.g. Net Framework reference assemblies)
                 if (string.IsNullOrWhiteSpace(entry.InstallLocation))
                 {
-                    var bestGuess = paths.Filenames
+                    var bestGuess = paths
                                          .Where(Path.HasExtension)
                                          .GroupBy(Path.GetDirectoryName, StringComparer.OrdinalIgnoreCase)
                                          .Where(x => !UninstallToolsGlobalConfig.IsSystemDirectory(x.Key)) // Deal with apps installing executables to the Windows directory
@@ -154,13 +156,13 @@ namespace UninstallTools.Factory.InfoAdders
         }
 
         private static void FillInMissingInfoMsiHelper(Func<string> get, Action<string> set, Guid guid,
-            params MsiWrapper.INSTALLPROPERTY[] properties)
+            params string[] properties)
         {
             if (string.IsNullOrEmpty(get()))
             {
                 foreach (var item in properties)
                 {
-                    var temp = MsiTools.MsiGetProductInfo(guid, item);
+                    var temp = InstallerProducts.GetProperty(guid, item);
 
                     //IMPORTANT: Do not assign empty strings, they will mess up automatic property creation later on.
                     if (temp.IsNotEmpty())

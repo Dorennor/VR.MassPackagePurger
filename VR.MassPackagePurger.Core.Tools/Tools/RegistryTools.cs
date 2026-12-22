@@ -1,7 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
-    Modified in 2026 by Dorennor for Mass Package Purger (a fork): a unique temp file for each registry export.
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): a unique temp file for each registry export; unused members deleted.
 */
 
 using System;
@@ -33,16 +33,6 @@ namespace Klocman.Tools
         private const string HkuShortRootName2 = "HKU";
         private const string HkccRootName = "HKEY_CURRENT_CONFIG";
         private const string HkccShortRootName = "HKCC";
-
-        /// <summary>
-        ///     Rename subkey.
-        /// </summary>
-        public static void RenameSubKey(this RegistryKey parentKey,
-            string subKeyName, string newSubKeyName)
-        {
-            CopySubKey(parentKey, subKeyName, newSubKeyName);
-            parentKey.DeleteSubKeyTree(subKeyName);
-        }
 
         /// <summary>
         ///     Move subkey under a new parent.
@@ -89,17 +79,6 @@ namespace Klocman.Tools
                 using (var sourceSubKey = sourceKey.OpenSubKey(sourceSubKeyName, true))
                     RecurseCopyKey(sourceSubKey, destSubKey);
             }
-        }
-
-        public static void AddRegToRegistry(string fullFilename, bool silent)
-        {
-            if (fullFilename == null)
-                throw new ArgumentNullException(nameof(fullFilename));
-            if (!File.Exists(fullFilename) || !fullFilename.EndsWith(".reg", StringComparison.CurrentCultureIgnoreCase))
-                throw new ArgumentException(Localisation.RegistryTools_AddRegToRegistry_FileNotExist,
-                    nameof(fullFilename));
-
-            RunRegeditCommand($"{(silent ? "/s " : string.Empty)}\"{fullFilename}\"");
         }
 
         /// <summary>

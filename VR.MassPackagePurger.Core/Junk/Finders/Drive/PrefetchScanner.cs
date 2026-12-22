@@ -1,7 +1,7 @@
 /*
     Copyright (c) 2020 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
-    Modified in 2026 by Dorennor for Mass Package Purger (a fork): files shared with other apps are not removed by default.
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): files shared with other apps are not removed by default; Windows is called through VR.MassPackagePurger.Native.
 */
 
 using System;
@@ -16,6 +16,8 @@ using Klocman.Tools;
 using UninstallTools.Junk.Confidence;
 using UninstallTools.Junk.Containers;
 
+using VR.MassPackagePurger.Native.Shell;
+
 namespace UninstallTools.Junk.Finders.Drive
 {
     public class PrefetchScanner : JunkCreatorBase
@@ -28,7 +30,7 @@ namespace UninstallTools.Junk.Finders.Drive
 
             try
             {
-                var prefetchDir = Path.Combine(WindowsTools.GetEnvironmentPath(Klocman.Native.CSIDL.CSIDL_WINDOWS), "Prefetch");
+                var prefetchDir = Path.Combine(WindowsFolders.WindowsDirectory, "Prefetch");
                 if (!Directory.Exists(prefetchDir)) return;
 
                 _pfFiles = Directory.GetFiles(prefetchDir)

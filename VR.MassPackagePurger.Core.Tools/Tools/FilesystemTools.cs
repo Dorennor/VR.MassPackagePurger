@@ -1,6 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): unused members deleted.
 */
 
 using System;
@@ -66,77 +67,5 @@ namespace Klocman.Tools
 
             return MachineType.Unknown;
         }
-
-        public static void CopyRecursive(string sourcePath, string targetPath)
-        {
-            CopyRecursive(new DirectoryInfo(sourcePath), new DirectoryInfo(targetPath));
-        }
-
-        public static void CopyRecursive(DirectoryInfo source, DirectoryInfo target)
-        {
-            // Check if the target directory exists, if not, create it.
-            if (Directory.Exists(target.FullName) == false)
-            {
-                Directory.CreateDirectory(target.FullName);
-            }
-
-            // Copy each file into it’s new directory.
-            foreach (var fi in source.GetFiles())
-            {
-                //Console.WriteLine(@"Copying {0}\{1}", target.FullName, fi.Name);
-                fi.CopyTo(Path.Combine(target.ToString(), fi.Name), true);
-            }
-
-            // Copy each subdirectory using recursion.
-            foreach (var diSourceSubDir in source.GetDirectories())
-            {
-                var nextTargetSubDir =
-                    target.CreateSubdirectory(diSourceSubDir.Name);
-                CopyRecursive(diSourceSubDir, nextTargetSubDir);
-            }
-        }
-
-        public static bool CreateSymlink(string symlinkFileName, string targetFileName, SymbolicLinkType type)
-        {
-            return CreateSymbolicLink(symlinkFileName, targetFileName, type) != 0;
-        }
-
-        public static void MoveDirectory(string sourcePath, string targetPath)
-        {
-            MoveDirectory(new DirectoryInfo(sourcePath), new DirectoryInfo(targetPath));
-        }
-
-        public static void MoveDirectory(DirectoryInfo source, DirectoryInfo target)
-        {
-            if (source.RootEquals(target))
-                Directory.Move(source.FullName, target.FullName);
-            else
-            {
-                CopyRecursive(source, target);
-                source.Delete(true);
-            }
-        }
-
-        public static void CompressDirectory(string dirFullName) => CompressDirectory(dirFullName, ManagementOptions.InfiniteTimeout);
-
-        public static void CompressDirectory(string dirFullName, TimeSpan timeout)
-        {
-            var objPath = "Win32_Directory.Name=" + "\"" + dirFullName.Replace(@"\", @"\\") + "\"";
-            using (var dir = new ManagementObject(objPath))
-            {
-                var outParams = dir.InvokeMethod("Compress", null, new InvokeMethodOptions { Timeout = timeout });
-                if (outParams == null) throw new ArgumentNullException(nameof(outParams));
-                var ret = (uint)outParams.Properties["ReturnValue"].Value;
-                if (ret != 0)
-                    throw new IOException("Win32_Directory.Compress returned " + ret);
-            }
-        }
-
-        [DllImport("shlwapi.dll")]
-        public static extern bool PathIsNetworkPath(string pszPath);
-
-        [DllImport("kernel32.dll", EntryPoint = "CreateSymbolicLinkW", CharSet = CharSet.Unicode)]
-        private static extern int CreateSymbolicLink([In] string lpSymlinkFileName, [In] string lpTargetFileName,
-            SymbolicLinkType dwFlags);
     }
 }

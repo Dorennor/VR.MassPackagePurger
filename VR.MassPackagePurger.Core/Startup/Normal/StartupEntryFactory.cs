@@ -1,7 +1,7 @@
 /*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
-    Modified in 2026 by Dorennor for Mass Package Purger (a fork): a failure is reported (ErrorReports) instead of opening a message box.
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): a failure is reported (ErrorReports) instead of opening a message box; Windows is called through VR.MassPackagePurger.Native.
 */
 
 using System;
@@ -12,10 +12,10 @@ using System.Linq;
 using System.Security;
 
 using Klocman.Extensions;
-using Klocman.Native;
 using Klocman.Tools;
 
 using VR.MassPackagePurger.Common.Errors;
+using VR.MassPackagePurger.Native.Shell;
 
 namespace UninstallTools.Startup.Normal
 {
@@ -45,9 +45,9 @@ namespace UninstallTools.Startup.Normal
             new StartupPointData(false, true, true, false, @"HKCU\RunOnce)",
                 @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\RunOnce"),
             new StartupPointData(false, false, false, false, @"User\Startup",
-                WindowsTools.GetEnvironmentPath(CSIDL.CSIDL_STARTUP)),
+                WindowsFolders.Startup),
             new StartupPointData(true, false, false, false, @"Common\Startup",
-                WindowsTools.GetEnvironmentPath(CSIDL.CSIDL_COMMON_STARTUP))
+                WindowsFolders.CommonStartup)
         }.AsEnumerable();
 
         /// <summary>
@@ -77,7 +77,7 @@ namespace UninstallTools.Startup.Normal
                 StartupEntry result;
                 try
                 {
-                    result = new StartupEntry(point, Path.GetFileName(name), WindowsTools.ResolveShortcut(name));
+                    result = new StartupEntry(point, Path.GetFileName(name), Shortcut.ResolveTarget(name));
                 }
                 catch (Exception ex)
                 {

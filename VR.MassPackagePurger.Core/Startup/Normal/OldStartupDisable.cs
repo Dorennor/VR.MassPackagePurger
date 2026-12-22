@@ -1,6 +1,7 @@
 /*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): Windows is called through VR.MassPackagePurger.Native.
 */
 
 using System;
@@ -10,12 +11,13 @@ using System.IO;
 using System.Linq;
 
 using Klocman.Extensions;
-using Klocman.Native;
 using Klocman.Tools;
 
 using Microsoft.Win32;
 
 using UninstallTools.Properties;
+
+using VR.MassPackagePurger.Native.Shell;
 
 namespace UninstallTools.Startup.Normal
 {
@@ -31,7 +33,7 @@ namespace UninstallTools.Startup.Normal
         ///     Path used to store link backups of disabled entries
         /// </summary>
         private static readonly string DriveDisableBackupPath =
-            Path.Combine(WindowsTools.GetEnvironmentPath(CSIDL.CSIDL_WINDOWS), "pss");
+            Path.Combine(WindowsFolders.WindowsDirectory, "pss");
 
         /// <summary>
         ///     Registry key used to store information about disabled links

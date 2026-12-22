@@ -1,4 +1,8 @@
-﻿using System;
+﻿/*
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): Windows is called through VR.MassPackagePurger.Native.
+*/
+
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
@@ -8,7 +12,6 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-using Klocman.Native;
 using Klocman.Tools;
 
 using UninstallTools.Factory.InfoAdders;
@@ -16,6 +19,8 @@ using UninstallTools.Factory.Json;
 using UninstallTools.Junk.Confidence;
 using UninstallTools.Junk.Containers;
 using UninstallTools.Properties;
+
+using VR.MassPackagePurger.Native.Shell;
 
 namespace UninstallTools.Factory
 {
@@ -38,14 +43,14 @@ namespace UninstallTools.Factory
         {
             try
             {
-                var userProfilePath = WindowsTools.GetEnvironmentPath(CSIDL.CSIDL_PROFILE);
+                var userProfilePath = WindowsFolders.UserProfile;
                 _scoopUserPath = Environment.GetEnvironmentVariable("SCOOP");
                 if (string.IsNullOrEmpty(_scoopUserPath))
                     _scoopUserPath = Path.Combine(userProfilePath, "scoop");
 
                 _scoopGlobalPath = Environment.GetEnvironmentVariable("SCOOP_GLOBAL");
                 if (string.IsNullOrEmpty(_scoopGlobalPath))
-                    _scoopGlobalPath = Path.Combine(WindowsTools.GetEnvironmentPath(CSIDL.CSIDL_COMMON_APPDATA), "scoop");
+                    _scoopGlobalPath = Path.Combine(WindowsFolders.CommonAppData, "scoop");
 
                 if (TrySetScoopRootFromShim())
                     Trace.WriteLine($"[Factory] Detected Scoop shim under {_scoopUserPath}");
@@ -343,7 +348,7 @@ namespace UninstallTools.Factory
                         {
                             try
                             {
-                                var icon = potentialIcon.EndsWith(".ico", StringComparison.OrdinalIgnoreCase) ? new Icon(potentialIcon) : DrawingTools.ExtractAssociatedIcon(potentialIcon);
+                                var icon = potentialIcon.EndsWith(".ico", StringComparison.OrdinalIgnoreCase) ? new Icon(potentialIcon) : AssociatedIcon.Extract(potentialIcon);
                                 if (icon == null || icon.Size == Size.Empty) continue;
                                 entry.IconBitmap = icon;
                                 break;

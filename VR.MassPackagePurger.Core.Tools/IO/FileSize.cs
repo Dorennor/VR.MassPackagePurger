@@ -1,6 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): unused members deleted.
 */
 
 using System;
@@ -23,11 +24,6 @@ namespace Klocman.IO
             Mb,
             Gb,
             Tb
-        }
-
-        public static FileSize SumFileSizes(IEnumerable<FileSize> sizes)
-        {
-            return FromKilobytes(sizes.Sum(x => x.GetKbSize()));
         }
 
         public static readonly FileSize Empty = new(0);
@@ -106,36 +102,6 @@ namespace Klocman.IO
             if (treatEmptyAsLargest && _sizeInKb <= 0)
                 return long.MaxValue;
             return _sizeInKb;
-        }
-
-        /// <summary>
-        ///     Returns string representation of the unif of this FileSize.
-        ///     (eg. Megabytes, Kilobytes)
-        /// </summary>
-        public string GetUnitName()
-        {
-            return GetUnitName(_sizeInKb);
-        }
-
-        /// <inheritdoc cref="GetUnitName()"/>
-        public static string GetUnitName(long sizeInKb)
-        {
-            var tempSize = sizeInKb;
-            if (tempSize <= 0)
-                return string.Empty;
-
-            if (tempSize < 1000)
-                return Localisation.FileSize_KB_Long;
-
-            tempSize /= 1024;
-            if (tempSize < 1000)
-                return Localisation.FileSize_MB_Long;
-
-            tempSize /= 1024;
-            if (tempSize < 1000)
-                return Localisation.FileSize_GB_Long;
-
-            return Localisation.FileSize_TB_Long;
         }
 
         public float GetCompactSize(out SizeRange sizeRange)
@@ -241,19 +207,6 @@ namespace Klocman.IO
         public void WriteXml(XmlWriter writer)
         {
             writer.WriteValue(_sizeInKb);
-        }
-
-        public long GetRoundedKbSize()
-        {
-            var size = _sizeInKb;
-            if (size <= 0) return 0;
-            var result = 1;
-            while (size >= 1024)
-            {
-                size /= 1024;
-                result *= 1024;
-            }
-            return result;
         }
     }
 }

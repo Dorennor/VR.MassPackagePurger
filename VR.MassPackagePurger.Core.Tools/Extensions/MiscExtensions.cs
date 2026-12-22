@@ -1,6 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): unused members deleted.
 */
 
 using System;
@@ -34,12 +35,6 @@ namespace Klocman.Extensions
         public static bool IsEmpty(this Guid obj)
         {
             return Guid.Empty.Equals(obj);
-        }
-
-        public static bool IsZeroOrNull(this Version obj)
-        {
-            return obj == null || obj.Equals(new Version(0, 0, 0, 0))
-                || obj.Equals(new Version(0, 0, 0)) || obj.Equals(new Version(0, 0));
         }
     }
 }

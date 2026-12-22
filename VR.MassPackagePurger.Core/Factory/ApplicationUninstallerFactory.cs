@@ -1,7 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
-    Modified in 2026 by Dorennor for Mass Package Purger (a fork): duplicate candidates scored in parallel; timing trace; a failure is reported (ErrorReports) instead of opening a message box.
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): duplicate candidates scored in parallel; timing trace; a failure is reported (ErrorReports) instead of opening a message box; Windows is called through VR.MassPackagePurger.Native.
 */
 
 using System;
@@ -19,6 +19,7 @@ using UninstallTools.Properties;
 using UninstallTools.Startup;
 
 using VR.MassPackagePurger.Common.Errors;
+using VR.MassPackagePurger.Native.Installer;
 
 namespace UninstallTools.Factory
 {
@@ -39,7 +40,7 @@ namespace UninstallTools.Factory
                 var msiProgress = new ListGenerationProgress(currentStep++, totalStepCount, Localisation.Progress_MSI);
                 callback(msiProgress);
                 var msiGuidCount = 0;
-                var msiProducts = MsiTools.MsiEnumProducts().DoForEach(x =>
+                var msiProducts = InstallerProducts.GetAll().DoForEach(x =>
                 {
                     msiProgress.Inner = new ListGenerationProgress(0, -1, string.Format(Localisation.Progress_MSI_sub, ++msiGuidCount));
                     callback(msiProgress);
@@ -47,8 +48,8 @@ namespace UninstallTools.Factory
 
                 // Run some factories in a separate thread -----------------------------------------------------------------
                 concurrentFactory.Start();
-                // Start populating lookups now before they are needed since they can take a few seconds
-                Task.Run(MsiTools.InitLookups);
+                // Read in the background for this scan: it takes a moment and is needed later
+                InstallerComponents.Reload();
 
                 // Find stuff mentioned in registry ------------------------------------------------------------------------
                 IList<ApplicationUninstallerEntry> registryResults;

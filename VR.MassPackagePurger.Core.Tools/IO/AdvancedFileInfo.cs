@@ -1,6 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): unused members deleted.
 */
 
 using System;
@@ -31,13 +32,6 @@ namespace Klocman.IO
         {
             get { return _fileInfo.CreationTime; }
             set { _fileInfo.CreationTime = value; }
-        }
-
-        [LocalisedName(typeof(Localisation), nameof(Localisation.FileInfo_LastAccessTime))]
-        public DateTime LastAccessTime
-        {
-            get { return _fileInfo.LastAccessTime; }
-            set { _fileInfo.LastAccessTime = value; }
         }
 
         [LocalisedName(typeof(Localisation), nameof(Localisation.FileInfo_LastWriteTime))]
@@ -91,20 +85,8 @@ namespace Klocman.IO
             : new Version(_versionInfo.FileMajorPart, _versionInfo.FileMinorPart, _versionInfo.FileBuildPart,
                 _versionInfo.FilePrivatePart);
 
-        [LocalisedName(typeof(Localisation), nameof(Localisation.FileInfo_InternalName))]
-        public string InternalName => _versionInfo?.InternalName;
-
         [LocalisedName(typeof(Localisation), nameof(Localisation.FileInfo_Language))]
         public string Language => _versionInfo?.Language;
-
-        [LocalisedName(typeof(Localisation), nameof(Localisation.FileInfo_LegalCopyright))]
-        public string LegalCopyright => _versionInfo?.LegalCopyright;
-
-        [LocalisedName(typeof(Localisation), nameof(Localisation.FileInfo_LegalTrademarks))]
-        public string LegalTrademarks => _versionInfo?.LegalTrademarks;
-
-        [LocalisedName(typeof(Localisation), nameof(Localisation.FileInfo_OriginalFilename))]
-        public string OriginalFilename => _versionInfo?.OriginalFilename;
 
         [LocalisedName(typeof(Localisation), nameof(Localisation.FileInfo_ProductName))]
         public string ProductName => _versionInfo?.ProductName;

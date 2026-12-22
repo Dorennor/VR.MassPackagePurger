@@ -1,6 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): unused members deleted.
 */
 
 using System;
@@ -23,18 +24,6 @@ namespace Klocman.Tools
     public static class ProcessTools
     {
         public static bool Is64BitProcess => IntPtr.Size == 8;
-
-        /// <summary>
-        ///     Kill all of process's children, grandchildren, etc.
-        /// </summary>
-        /// <param name="pid">Process ID.</param>
-        public static void KillChildProcesses(int pid)
-        {
-            foreach (var id in GetChildProcesses(pid))
-            {
-                KillProcessAndChildProcesses(id);
-            }
-        }
 
         /// <summary>
         ///     Get IDs of all child processes
@@ -63,25 +52,6 @@ namespace Klocman.Tools
                     return Enumerable.Empty<int>();
                 }
                 return processById.GetChildProcesses().Select(x => x.Id);
-            }
-        }
-
-        /// <summary>
-        ///     Kill a process, and all of its children, grandchildren, etc.
-        /// </summary>
-        /// <param name="pid">Process ID.</param>
-        public static void KillProcessAndChildProcesses(int pid)
-        {
-            KillChildProcesses(pid);
-
-            try
-            {
-                var proc = Process.GetProcessById(pid);
-                proc.Kill();
-            }
-            catch (ArgumentException)
-            {
-                // Process already exited.
             }
         }
 
@@ -278,95 +248,6 @@ namespace Klocman.Tools
                     fullCommand.Substring(breakIndex));
 
             throw new FormatException(Localisation.Error_SeparateArgsFromCommand_NoDot + "\n" + fullCommand);
-        }
-
-        /// <summary>
-        ///     Change default culture info for new threads
-        /// </summary>
-        /// <param name="culture"></param>
-        public static void SetDefaultCulture(CultureInfo culture)
-        {
-            var type = typeof(CultureInfo);
-
-            if (Environment.Version.Major < 4)
-            {
-                // Fields used before .Net 4.0
-                try
-                {
-                    type.InvokeMember("m_userDefaultCulture",
-                        BindingFlags.SetField | BindingFlags.NonPublic | BindingFlags.Static,
-                        null,
-                        culture,
-                        new object[] { culture });
-
-                    type.InvokeMember("m_userDefaultUICulture",
-                        BindingFlags.SetField | BindingFlags.NonPublic | BindingFlags.Static,
-                        null,
-                        culture,
-                        new object[] { culture });
-
-                    return;
-                }
-                catch
-                {
-                    //Ignore failure, try next
-                }
-            }
-
-            try
-            {
-                type.InvokeMember("s_userDefaultCulture",
-                    BindingFlags.SetField | BindingFlags.NonPublic | BindingFlags.Static,
-                    null,
-                    culture,
-                    new object[] { culture });
-
-                type.InvokeMember("s_userDefaultUICulture",
-                    BindingFlags.SetField | BindingFlags.NonPublic | BindingFlags.Static,
-                    null,
-                    culture,
-                    new object[] { culture });
-            }
-            catch
-            {
-                //Ignore failure
-            }
-        }
-
-        /// <summary>
-        ///     Bring to foreground main window of all processes with name of the executing process
-        /// </summary>
-        public static void ShowMainWindow()
-        {
-            ShowMainWindow(Process.GetCurrentProcess().ProcessName);
-        }
-
-        /// <summary>
-        ///     Bring to foreground main window of all processes with supplied name
-        /// </summary>
-        /// <param name="processName">Name of the processes to bring to foreground</param>
-        public static void ShowMainWindow(string processName)
-        {
-            foreach (var p in Process.GetProcessesByName(processName))
-            {
-                ShowWindow(p.MainWindowHandle, 1); //SW_SHOWNORMAL = 1
-                SetForegroundWindow(p.MainWindowHandle);
-            }
-        }
-
-        [DllImport("user32.dll", SetLastError = true)]
-        private static extern bool SetForegroundWindow(IntPtr hwnd);
-
-        [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Auto)]
-        private static extern bool ShowWindow(IntPtr hwnd, int nCmdShow);
-
-        public static Icon GetIconFromEntryExe()
-        {
-            var location = Assembly.GetEntryAssembly()?.Location;
-            if (location == null) throw new ArgumentException("Failed to get location of EntryAssembly");
-            if (location.EndsWith(".dll")) location = location.Substring(0, location.Length - 3) + "exe";
-            var icon = DrawingTools.ExtractAssociatedIcon(location);
-            return icon;
         }
 
         /// <summary>

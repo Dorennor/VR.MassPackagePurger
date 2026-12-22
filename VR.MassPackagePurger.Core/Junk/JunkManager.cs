@@ -1,7 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
-    Modified in 2026 by Dorennor for Mass Package Purger (a fork): scanners without a parameterless constructor are not created; a failure is reported (ErrorReports) instead of opening a message box.
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): scanners without a parameterless constructor are not created; a failure is reported (ErrorReports) instead of opening a message box; Windows is called through VR.MassPackagePurger.Native.
 */
 
 using System;
@@ -16,6 +16,7 @@ using UninstallTools.Junk.Containers;
 using UninstallTools.Properties;
 
 using VR.MassPackagePurger.Common.Errors;
+using VR.MassPackagePurger.Native.Shell;
 
 namespace UninstallTools.Junk
 {
@@ -100,7 +101,7 @@ namespace UninstallTools.Junk
                 }
             }
 
-            AddRange(Enum.GetValues<Klocman.Native.CSIDL>().Attempt(WindowsTools.GetEnvironmentPath));
+            AddRange(WindowsFolders.GetAll());
 
             var knownFolderstype = Type.GetType("Windows.Storage.KnownFolders, Microsoft.Windows.SDK.NET", false);
             // Might not be available on some systems

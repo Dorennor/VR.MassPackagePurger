@@ -1,17 +1,18 @@
-﻿using System;
+﻿/*
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): error codes moved to VR.MassPackagePurger.Native.
+*/
+
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text;
-using System.Text.RegularExpressions;
-
-using Microsoft.Win32.Interop;
 
 namespace Klocman
 {
-    internal static partial class HelperTools
+    internal static class HelperTools
     {
         public static void SetupEncoding()
         {
@@ -23,40 +24,6 @@ namespace Klocman
             {
                 /*Old .NET v4 without support for unicode output*/
             }
-        }
-
-        [GeneratedRegex(@"0x[\d\w]{8}")] private static partial Regex HrefRegex();
-
-        /// <summary>
-        /// Try to extract the error code from an exception. The message is expected to contain a code in the format 0xXXXXXXXX
-        /// otherwise HResult is returned as-is instead.
-        /// </summary>
-        public static ResultWin32 ExtractHrefCode(Exception error)
-        {
-            if (error == null) throw new ArgumentNullException(nameof(error));
-            var code = ExtractHrefCode(error.Message);
-            if (code == ResultWin32.INVALID_ERROR_CODE) return (ResultWin32)error.HResult;
-            return code;
-        }
-
-        /// <summary>
-        /// Try to extract the error code from an error message. The message is expected to contain a code in the format 0xXXXXXXXX
-        /// where X is a hexadecimal digit. If the code is not found or is invalid, ResultWin32.INVALID_ERROR_CODE is returned.
-        /// </summary>
-        public static ResultWin32 ExtractHrefCode(string errorMessage)
-        {
-            if (errorMessage == null) throw new ArgumentNullException(nameof(errorMessage));
-            var errorCode = HrefRegex().Match(errorMessage).Captures.FirstOrDefault()?.Value;
-
-            if (string.IsNullOrEmpty(errorCode) || errorCode.Length < 8)
-                return ResultWin32.INVALID_ERROR_CODE;
-
-            int.TryParse(errorCode[2..], NumberStyles.HexNumber, CultureInfo.InvariantCulture,
-                out var errorNumber);
-
-            var code = (ResultWin32)errorNumber;
-
-            return Enum.IsDefined(code) ? code : ResultWin32.INVALID_ERROR_CODE;
         }
 
         /// <summary>

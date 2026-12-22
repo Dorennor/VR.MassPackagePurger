@@ -1,6 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): unused members deleted.
 */
 
 using System.IO;
@@ -13,20 +14,6 @@ namespace Klocman.Extensions
 {
     public static class XmlExtensions
     {
-        /// <summary>
-        ///     Get element with supplied name. If the element doesn't exist crate it.
-        /// </summary>
-        public static XElement GetOrCreateElement(this XElement baseElement, XName name)
-        {
-            var element = baseElement.Element(name);
-            if (element == null)
-            {
-                element = new XElement(name);
-                baseElement.Add(element);
-            }
-            return element;
-        }
-
         public static string Serialize(this XmlSerializer serializer, object value, bool indent = false)
         {
             if (value == null) return null;

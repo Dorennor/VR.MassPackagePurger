@@ -1,12 +1,15 @@
 /*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): Windows is called through VR.MassPackagePurger.Native.
 */
 
 using System.Linq;
 using System.Security.Cryptography.X509Certificates;
 
 using Klocman.IO;
+
+using VR.MassPackagePurger.Native.Installer;
 
 namespace UninstallTools.Factory.InfoAdders
 {
@@ -26,7 +29,7 @@ namespace UninstallTools.Factory.InfoAdders
 
                 // Check executables before this because signatures in MSI store are modified and won't verify
                 if (result == null && entry.UninstallerKind == UninstallerType.Msiexec)
-                    result = MsiTools.GetCertificate(entry.BundleProviderKey);
+                    result = InstallerProducts.GetCertificate(entry.BundleProviderKey);
 
                 // If no certs were found finally check the uninstaller
                 if (result == null && !string.IsNullOrEmpty(entry.UninstallerFullFilename))

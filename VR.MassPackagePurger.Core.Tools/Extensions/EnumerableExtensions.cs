@@ -1,6 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): unused members deleted.
 */
 
 using System;
@@ -36,24 +37,6 @@ namespace Klocman.Extensions
             finally
             {
                 disposable?.Dispose();
-            }
-        }
-
-        /// <summary>
-        ///     Executes a lambda on each item as it is enumerated. Doesn't enumerate.
-        ///     WARNING: Will only run for the items that are enumerated. Enumerating twice will
-        ///     run the action twice.
-        /// </summary>
-        /// <typeparam name="T"></typeparam>
-        /// <param name="baseEnumerable">Base enumerable</param>
-        /// <param name="action">Action to execute on each of the enumerated items.</param>
-        public static IEnumerable<T> Do<T>(this IEnumerable<T> baseEnumerable,
-            Action<T> action)
-        {
-            foreach (var item in baseEnumerable)
-            {
-                action(item);
-                yield return item;
             }
         }
 

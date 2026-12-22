@@ -1,6 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): unused members deleted.
 */
 
 using System;
@@ -17,43 +18,6 @@ namespace Klocman.IO
     /// </summary>
     public class Arguments
     {
-        /// <summary>
-        /// Splits the command line. When main(string[] args) is used escaped quotes (ie a path "c:\folder\")
-        /// Will consume all the following command line arguments as the one argument.
-        /// This function ignores escaped quotes making handling paths much easier.
-        /// </summary>
-        /// <param name="commandLine">The command line.</param>
-        /// <param name="removeMatchingQuotes">If false, leave the quotes</param>
-        /// <returns></returns>
-        public static string[] SplitCommandLine(string commandLine, bool removeMatchingQuotes = true)
-        {
-            var translatedArguments = new StringBuilder(commandLine);
-            var escaped = false;
-            for (var i = 0; i < translatedArguments.Length; i++)
-            {
-                if (translatedArguments[i] == '"')
-                {
-                    escaped = !escaped;
-                }
-                if (translatedArguments[i] == ' ' && !escaped)
-                {
-                    translatedArguments[i] = '\n';
-                }
-            }
-
-            var toReturn = translatedArguments.ToString().Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries);
-
-            if (removeMatchingQuotes)
-            {
-                for (var i = 0; i < toReturn.Length; i++)
-                {
-                    toReturn[i] = RemoveMatchingQuotes(toReturn[i]);
-                }
-            }
-
-            return toReturn;
-        }
-
         public static string RemoveMatchingQuotes(string stringToTrim)
         {
             var firstQuoteIndex = stringToTrim.IndexOf('"');

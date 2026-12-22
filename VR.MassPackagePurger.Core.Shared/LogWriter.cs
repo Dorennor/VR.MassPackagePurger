@@ -1,6 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): unused members deleted.
 */
 
 using System;
@@ -68,61 +69,6 @@ namespace Klocman
         }
 
         private bool Disposed { get; set; }
-
-        /// <summary>
-        /// Start logging to a file reflecting the calling assembly name.
-        /// Hooks console out and error. Dispose before exiting.
-        /// If logging is already active, it will be restarted with the new calling assembly name.
-        /// </summary>
-        public static LogWriter StartLogging()
-        {
-            _currentLogger?.Dispose();
-
-            var location = CreateLogFilenameForAssembly(Assembly.GetCallingAssembly());
-            return _currentLogger = StartLogging(location);
-        }
-
-        /// <summary>
-        /// Start logging to a file.
-        /// Hooks console out and error. Dispose before exiting.
-        /// </summary>
-        private static LogWriter StartLogging(string logPath)
-        {
-            try
-            {
-                // Limit log size to 100 kb
-                var fileInfo = new FileInfo(logPath);
-                if (fileInfo.Exists && fileInfo.Length > 1024 * 100)
-                    fileInfo.Delete();
-
-                // Create new log writer
-                var logWriter = new LogWriter(logPath);
-
-                // Make sure we can write to the file
-                logWriter.WriteSeparator();
-                logWriter.WriteLine("Application startup");
-                logWriter.Flush();
-
-                Console.SetOut(logWriter);
-                Console.SetError(logWriter);
-
-                Trace.Listeners.Add(new TextWriterTraceListener(logWriter));
-
-                return logWriter;
-            }
-            catch (Exception ex)
-            {
-                // Ignore logging errors
-                Console.WriteLine(ex);
-                return null;
-            }
-        }
-
-        public void WriteSeparator()
-        {
-            if (Disposed) return;
-            base.WriteLine("--------------------------------------------------");
-        }
 
         public override void WriteLine(string value)
         {

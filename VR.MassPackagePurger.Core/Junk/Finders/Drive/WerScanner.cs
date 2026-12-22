@@ -1,6 +1,7 @@
 /*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): Windows is called through VR.MassPackagePurger.Native.
 */
 
 using System;
@@ -15,6 +16,8 @@ using UninstallTools.Junk.Confidence;
 using UninstallTools.Junk.Containers;
 using UninstallTools.Properties;
 
+using VR.MassPackagePurger.Native.Shell;
+
 namespace UninstallTools.Junk.Finders.Drive
 {
     public class WerScanner : JunkCreatorBase
@@ -27,8 +30,8 @@ namespace UninstallTools.Junk.Finders.Drive
         {
             Archives = new[]
             {
-                WindowsTools.GetEnvironmentPath(Klocman.Native.CSIDL.CSIDL_COMMON_APPDATA),
-                WindowsTools.GetEnvironmentPath(Klocman.Native.CSIDL.CSIDL_LOCAL_APPDATA)
+                WindowsFolders.CommonAppData,
+                WindowsFolders.LocalAppData
             }.SelectMany(x => new[]
             {
                 Path.Combine(x, @"Microsoft\Windows\WER\ReportArchive"),

@@ -1,6 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): unused members deleted.
 */
 
 using System;
@@ -20,17 +21,6 @@ namespace Klocman.Extensions
         public static string GetKeyName(this RegistryKey obj)
         {
             return obj.Name.Substring(obj.Name.LastIndexOf('\\') + 1);
-        }
-
-        /// <summary>
-        ///     Lazily open and return all subkeys.
-        /// </summary>
-        public static IEnumerable<RegistryKey> GetSubKeys(this RegistryKey obj, bool writable)
-        {
-            if (obj == null)
-                throw new NullReferenceException();
-
-            return obj.GetSubKeyNames().Select(x => obj.OpenSubKey(x, writable));
         }
 
         public static IEnumerable<string> TryGetValueNames(this RegistryKey key)

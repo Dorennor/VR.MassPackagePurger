@@ -1,6 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): unused members deleted; Windows is called through VR.MassPackagePurger.Native.
 */
 
 using System;
@@ -10,29 +11,16 @@ using System.IO;
 using System.Linq;
 using System.Text;
 
-using Klocman.Native;
 using Klocman.Tools;
+
+using VR.MassPackagePurger.Native.Shell;
 
 namespace Klocman.IO
 {
     public static class DismTools
     {
-        public static readonly string DismFullPath = Path.Combine(WindowsTools.GetEnvironmentPath(CSIDL.CSIDL_SYSTEM),
+        public static readonly string DismFullPath = Path.Combine(WindowsFolders.SystemDirectory,
             "Dism.exe");
-
-        private static bool? _dismIsAvailable;
-
-        public static bool DismIsAvailable
-        {
-            get
-            {
-                if (!_dismIsAvailable.HasValue)
-                {
-                    _dismIsAvailable = File.Exists(DismFullPath);
-                }
-                return _dismIsAvailable.Value;
-            }
-        }
 
         /// <summary>
         /// Get a list of feature names and their status (true for enabled)
@@ -94,45 +82,10 @@ namespace Klocman.IO
             return output;
         }
 
-        public static WindowsFeatureInfo GetFeatureInfo(string featureName)
-        {
-            var output = RunDismCommand("/english /format:list /online /get-featureinfo /featurename=" +
-                                        '\"' + featureName + '\"');
-
-            return FromDismOutput(output);
-        }
-
         public static string GetDismUninstallString(string featureName, bool silent)
         {
             return string.Format("Dism.exe /norestart {1}/online /disable-feature /featurename=\"{0}\"",
                 featureName, silent ? "/quiet " : string.Empty);
-        }
-
-        private static WindowsFeatureInfo FromDismOutput(string output)
-        {
-            var result = new WindowsFeatureInfo();
-
-            foreach (var line in output
-                .Split(StringTools.NewLineChars.ToArray(), StringSplitOptions.RemoveEmptyEntries))
-            {
-                if (!line.Contains(':'))
-                    continue;
-
-                var data = line.Substring(line.IndexOf(':') + 1).TrimStart();
-
-                if (line.StartsWith("Feature Name", StringComparison.Ordinal))
-                    result.FeatureName = data;
-                else if (line.StartsWith("State", StringComparison.Ordinal))
-                    result.Enabled = data.Equals("Enabled", StringComparison.InvariantCultureIgnoreCase);
-                else if (line.StartsWith("Display Name", StringComparison.Ordinal))
-                    result.DisplayName = data;
-                else if (line.StartsWith("Restart Required", StringComparison.Ordinal))
-                    result.RestartRequired = data;
-                else if (line.StartsWith("Description", StringComparison.Ordinal))
-                    result.Description = data;
-            }
-
-            return string.IsNullOrEmpty(result.FeatureName) ? null : result;
         }
     }
 }

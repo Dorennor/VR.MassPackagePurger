@@ -1,6 +1,7 @@
 /*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): Windows is called through VR.MassPackagePurger.Native.
 */
 
 using System;
@@ -11,8 +12,9 @@ using System.Management;
 using System.Runtime.InteropServices;
 using System.Security;
 
-using Klocman.Native;
 using Klocman.Tools;
+
+using VR.MassPackagePurger.Native.Shell;
 
 namespace UninstallTools.Startup.Service
 {
@@ -51,7 +53,7 @@ namespace UninstallTools.Startup.Service
 
                     // Don't show system services
                     if (queryObj["PathName"] is not string filename || filename.Contains(
-                        WindowsTools.GetEnvironmentPath(CSIDL.CSIDL_WINDOWS),
+                        WindowsFolders.WindowsDirectory,
                         StringComparison.InvariantCultureIgnoreCase))
                         continue;
 

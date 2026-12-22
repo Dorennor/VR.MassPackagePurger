@@ -1,4 +1,8 @@
-﻿using System;
+﻿/*
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): Windows is called through VR.MassPackagePurger.Native.
+*/
+
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
@@ -7,10 +11,11 @@ using System.Linq;
 using System.Reflection;
 
 using Klocman.Extensions;
-using Klocman.Native;
 using Klocman.Tools;
 
 using UninstallTools.Factory;
+
+using VR.MassPackagePurger.Native.Shell;
 
 namespace UninstallTools
 {
@@ -35,10 +40,9 @@ namespace UninstallTools
                 "install", "settings", "config", "configuration", "users", "data"
             };
 
-            var allKnownFolders = Enum.GetValues<CSIDL>().Attempt(WindowsTools.GetEnvironmentPath)
-                                      .Where(x => !string.IsNullOrWhiteSpace(x)).Attempt(Path.GetFullPath)
+            var allKnownFolders = WindowsFolders.GetAll().Attempt(Path.GetFullPath)
                                       .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
-            _downloadsDir = KnownFolders.GetKnownFolderPath(new Guid("374DE290-123F-4565-9164-39C4925E467B"));
+            _downloadsDir = WindowsFolders.Downloads;
             if (!string.IsNullOrWhiteSpace(_downloadsDir))
             {
                 _downloadsDir = Path.GetFullPath(_downloadsDir);
@@ -55,22 +59,22 @@ namespace UninstallTools
                 "InstallShield Installation Information", "Installer", "winsxs", "WindowsApps", "DirectX", "DirectXRedist"
             };
 
-            WindowsDirectory = WindowsTools.GetEnvironmentPath(CSIDL.CSIDL_WINDOWS);
+            WindowsDirectory = WindowsFolders.WindowsDirectory;
 
             StockProgramFiles = new[]
             {
-                WindowsTools.GetEnvironmentPath(CSIDL.CSIDL_PROGRAM_FILES),
-                WindowsTools.GetProgramFilesX86Path()
+                WindowsFolders.ProgramFiles,
+                WindowsFolders.ProgramFilesX86
             }.Distinct().ToList();
 
             // JunkSearchDirs --------------
-            var localData = WindowsTools.GetEnvironmentPath(CSIDL.CSIDL_LOCAL_APPDATA);
+            var localData = WindowsFolders.LocalAppData;
             var paths = new List<string>
             {
-                WindowsTools.GetEnvironmentPath(CSIDL.CSIDL_PROGRAMS),
-                WindowsTools.GetEnvironmentPath(CSIDL.CSIDL_COMMON_PROGRAMS),
-                WindowsTools.GetEnvironmentPath(CSIDL.CSIDL_APPDATA),
-                WindowsTools.GetEnvironmentPath(CSIDL.CSIDL_COMMON_APPDATA),
+                WindowsFolders.Programs,
+                WindowsFolders.CommonPrograms,
+                WindowsFolders.AppData,
+                WindowsFolders.CommonAppData,
                 localData
                 //Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments) danger?
             };
@@ -91,8 +95,8 @@ namespace UninstallTools
 
             AppInfoCachePath = Path.Combine(AssemblyLocation, "InfoCache.xml");
 
-            _pf32 = WindowsTools.GetProgramFilesX86Path();
-            _pf64 = WindowsTools.GetEnvironmentPath(CSIDL.CSIDL_PROGRAM_FILES);
+            _pf32 = WindowsFolders.ProgramFilesX86;
+            _pf64 = WindowsFolders.ProgramFiles;
             if (string.IsNullOrWhiteSpace(_pf64) || PathTools.PathsEqual(_pf32, _pf64)) _pf64 = null;
         }
 
@@ -227,9 +231,9 @@ namespace UninstallTools
             if (includeUserDirectories && CustomProgramFiles != null)
                 pfDirectories.AddRange(CustomProgramFiles.Where(x => !pfDirectories.Any(y => PathTools.PathsEqual(x, y))));
 
-            pfDirectories.Add(Path.Combine(WindowsTools.GetEnvironmentPath(CSIDL.CSIDL_APPDATA), "Programs"));
-            pfDirectories.Add(Path.Combine(WindowsTools.GetEnvironmentPath(CSIDL.CSIDL_LOCAL_APPDATA), "Programs"));
-            pfDirectories.Add(Path.Combine(WindowsTools.GetEnvironmentPath(CSIDL.CSIDL_COMMON_APPDATA), "Programs"));
+            pfDirectories.Add(Path.Combine(WindowsFolders.AppData, "Programs"));
+            pfDirectories.Add(Path.Combine(WindowsFolders.LocalAppData, "Programs"));
+            pfDirectories.Add(Path.Combine(WindowsFolders.CommonAppData, "Programs"));
 
             var output = new List<DirectoryInfo>(pfDirectories.Count);
             foreach (var directory in pfDirectories)
@@ -311,7 +315,7 @@ namespace UninstallTools
             {
                 try
                 {
-                    return DrawingTools.ExtractAssociatedIcon(path);
+                    return AssociatedIcon.Extract(path);
                 }
                 catch (Exception ex)
                 {
