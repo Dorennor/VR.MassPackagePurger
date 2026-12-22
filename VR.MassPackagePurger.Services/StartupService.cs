@@ -3,6 +3,7 @@ using Klocman.Tools;
 using UninstallTools.Startup;
 using UninstallTools.Startup.Normal;
 
+using VR.MassPackagePurger.Common.Processes;
 using VR.MassPackagePurger.Interfaces;
 using VR.MassPackagePurger.Models;
 
@@ -10,6 +11,13 @@ namespace VR.MassPackagePurger.Services
 {
     public class StartupService : IStartupService
     {
+        private readonly IProcessRunner processes;
+
+        public StartupService(IProcessRunner processes)
+        {
+            this.processes = processes;
+        }
+
         public Task<IReadOnlyList<StartupItem>> LoadAsync()
         {
             return Task.Run<IReadOnlyList<StartupItem>>(() =>
@@ -69,7 +77,7 @@ namespace VR.MassPackagePurger.Services
         {
             var start = ProcessTools.SeparateArgsFromCommand(item.Command).ToProcessStartInfo();
             start.UseShellExecute = true;
-            System.Diagnostics.Process.Start(start);
+            using var process = this.processes.Start(start);
         }
 
         private static System.Drawing.Icon? TryGetIcon(string? path)

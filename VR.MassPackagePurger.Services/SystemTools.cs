@@ -6,6 +6,7 @@ using Klocman.Tools;
 
 using Microsoft.Win32;
 
+using VR.MassPackagePurger.Common.Processes;
 using VR.MassPackagePurger.Interfaces;
 
 namespace VR.MassPackagePurger.Services
@@ -16,6 +17,13 @@ namespace VR.MassPackagePurger.Services
         private const string FrequencyValue = "SystemRestorePointCreationFrequency";
         private const string TroubleshooterFile = "MicrosoftProgram_Install_and_Uninstall.meta.diagcab";
         private const string ShowHideUpdatesFile = "wushowhide.diagcab";
+
+        private readonly IProcessRunner processes;
+
+        public SystemTools(IProcessRunner processes)
+        {
+            this.processes = processes;
+        }
 
         public bool IsRestoreAvailable => SysRestore.SysRestoreAvailable();
 
@@ -52,7 +60,7 @@ namespace VR.MassPackagePurger.Services
 
         public void StartDiskCleanup()
         {
-            Process.Start(new ProcessStartInfo("cleanmgr.exe") { UseShellExecute = true });
+            using var process = this.processes.Start(new ProcessStartInfo("cleanmgr.exe") { UseShellExecute = true });
         }
 
         /// <summary>
@@ -61,27 +69,27 @@ namespace VR.MassPackagePurger.Services
         /// </summary>
         public void StartUninstallTroubleshooter()
         {
-            StartDiagnosticPackage(TroubleshooterFile);
+            this.StartDiagnosticPackage(TroubleshooterFile);
         }
 
         public void StartShowHideUpdates()
         {
-            StartDiagnosticPackage(ShowHideUpdatesFile);
+            this.StartDiagnosticPackage(ShowHideUpdatesFile);
         }
 
-        private static void StartDiagnosticPackage(string fileName)
+        private void StartDiagnosticPackage(string fileName)
         {
             var path = Path.Combine(AppContext.BaseDirectory, "Resources", fileName);
 
             if (!File.Exists(path))
                 throw new FileNotFoundException("The Microsoft diagnostic package is missing next to the app", path);
 
-            Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
+            using var process = this.processes.Start(new ProcessStartInfo(path) { UseShellExecute = true });
         }
 
         public void InstallNetFx3()
         {
-            Process.Start(new ProcessStartInfo(DismTools.DismFullPath, "/Online /Enable-Feature /FeatureName:NetFx3 /All")
+            using var process = this.processes.Start(new ProcessStartInfo(DismTools.DismFullPath, "/Online /Enable-Feature /FeatureName:NetFx3 /All")
             {
                 UseShellExecute = true,
             });

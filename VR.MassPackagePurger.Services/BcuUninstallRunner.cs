@@ -1,5 +1,6 @@
 using UninstallTools.Uninstaller;
 
+using VR.MassPackagePurger.Common.Processes;
 using VR.MassPackagePurger.Interfaces;
 using VR.MassPackagePurger.Models;
 using VR.MassPackagePurger.Models.Settings;
@@ -12,10 +13,12 @@ namespace VR.MassPackagePurger.Services
     public class BcuUninstallRunner : IUninstallRunner
     {
         private readonly AppSettings settings;
+        private readonly IProcessRunner processes;
 
-        public BcuUninstallRunner(AppSettings settings)
+        public BcuUninstallRunner(AppSettings settings, IProcessRunner processes)
         {
             this.settings = settings;
+            this.processes = processes;
         }
 
         public IUninstallSession Start(IReadOnlyList<UninstallRequest> requests)
@@ -39,7 +42,7 @@ namespace VR.MassPackagePurger.Services
 
             var configuration = new BulkUninstallConfiguration(options.IgnoreBcuProtection, requests.Any(request => request.Quiet), options.Simulate,
                 options.KillStuckQuiet, options.RetryFailedQuiet);
-            var task = UninstallManager.CreateBulkUninstallTask([.. items.Select(item => item.Entry)], configuration);
+            var task = UninstallManager.CreateBulkUninstallTask([.. items.Select(item => item.Entry)], configuration, this.processes);
 
             // As BCU: several at a time when allowed, but never two that show their own windows.
             task.OneLoudLimit = options.OneLoudAtATime;

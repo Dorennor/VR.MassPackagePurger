@@ -2,6 +2,7 @@ using System.Text;
 
 using Microsoft.Extensions.DependencyInjection;
 
+using VR.MassPackagePurger.Common.Processes;
 using VR.MassPackagePurger.Interfaces;
 using VR.MassPackagePurger.Models.Storage;
 using VR.MassPackagePurger.Services;
@@ -51,6 +52,7 @@ namespace VR.MassPackagePurger.Cli
         {
             var services = new ServiceCollection();
             services.AddSingleton(TimeProvider.System);
+            services.AddSingleton<IProcessRunner, SystemProcessRunner>();
             services.AddSingleton(new AppPaths(AppContext.BaseDirectory));
             services.AddSingleton<ISettingsStore, JsonSettingsStore>();
 

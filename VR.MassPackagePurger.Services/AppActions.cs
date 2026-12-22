@@ -4,6 +4,7 @@ using Klocman.Tools;
 
 using UninstallTools.Uninstaller;
 
+using VR.MassPackagePurger.Common.Processes;
 using VR.MassPackagePurger.Interfaces;
 using VR.MassPackagePurger.Models;
 using VR.MassPackagePurger.Models.Enums;
@@ -12,13 +13,20 @@ namespace VR.MassPackagePurger.Services
 {
     public class AppActions : IAppActions
     {
+        private readonly IProcessRunner processes;
+
+        public AppActions(IProcessRunner processes)
+        {
+            this.processes = processes;
+        }
+
         public void Modify(InstalledApp app)
         {
             if (string.IsNullOrEmpty(app.ModifyPath))
                 throw new InvalidOperationException("The app has no modify command.");
 
             var command = ProcessTools.SeparateArgsFromCommand(app.ModifyPath);
-            using var process = Process.Start(new ProcessStartInfo(command.FileName, command.Arguments ?? string.Empty)
+            using var process = this.processes.Start(new ProcessStartInfo(command.FileName, command.Arguments ?? string.Empty)
             {
                 UseShellExecute = true,
             });
@@ -48,7 +56,7 @@ namespace VR.MassPackagePurger.Services
                     throw new ArgumentOutOfRangeException(nameof(action), action, null);
             }
 
-            using var process = Process.Start(new ProcessStartInfo("msiexec.exe", arguments) { UseShellExecute = true });
+            using var process = this.processes.Start(new ProcessStartInfo("msiexec.exe", arguments) { UseShellExecute = true });
         }
 
         public bool Rename(InstalledApp app, string newName)
@@ -117,7 +125,7 @@ namespace VR.MassPackagePurger.Services
         {
             var arguments = $"/c takeown /f \"{folder}\" && icacls \"{folder}\" /grant *S-1-5-32-544:F && pause";
 
-            using var process = Process.Start(new ProcessStartInfo("cmd.exe", arguments) { UseShellExecute = true });
+            using var process = this.processes.Start(new ProcessStartInfo("cmd.exe", arguments) { UseShellExecute = true });
         }
     }
 }

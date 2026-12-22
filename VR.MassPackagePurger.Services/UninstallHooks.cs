@@ -6,6 +6,7 @@ using System.Runtime.InteropServices;
 using Klocman.IO;
 using Klocman.Tools;
 
+using VR.MassPackagePurger.Common.Processes;
 using VR.MassPackagePurger.Interfaces;
 
 namespace VR.MassPackagePurger.Services
@@ -15,7 +16,13 @@ namespace VR.MassPackagePurger.Services
         private const uint EsContinuous = 0x80000000;
         private const uint EsSystemRequired = 0x00000001;
 
+        private readonly IProcessRunner processes;
         private long restorePointId = long.MinValue;
+
+        public UninstallHooks(IProcessRunner processes)
+        {
+            this.processes = processes;
+        }
 
         public Task<string?> BeginRestorePointAsync(int appCount)
         {
@@ -57,7 +64,7 @@ namespace VR.MassPackagePurger.Services
                     try
                     {
                         var command = ProcessTools.SeparateArgsFromCommand(line);
-                        using var process = Process.Start(new ProcessStartInfo(command.FileName, command.Arguments ?? string.Empty)
+                        using var process = this.processes.Start(new ProcessStartInfo(command.FileName, command.Arguments ?? string.Empty)
                         {
                             UseShellExecute = true,
                         });
