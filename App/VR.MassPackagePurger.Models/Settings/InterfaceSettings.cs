@@ -5,6 +5,10 @@ namespace VR.MassPackagePurger.Models.Settings
     /// </summary>
     public class InterfaceSettings
     {
+        public const double DefaultTreemapHeight = 124;
+
+        private const double OldTreemapHeight = 140;
+
         public DoubleClickAction DoubleClick { get; set; } = DoubleClickAction.ShowDetails;
 
         public DetailsView DetailsView { get; set; } = DetailsView.SlideOver;
@@ -57,14 +61,31 @@ namespace VR.MassPackagePurger.Models.Settings
         public bool CopyPatternUnescape { get; set; }
 
         /// <summary>
-        /// BCU View → Show treemap, and its height under the list.
+        /// BCU View → Show treemap. On by default since 0.6.0.
         /// </summary>
-        public bool ShowTreemap { get; set; }
+        public bool ShowTreemap { get; set; } = true;
 
         /// <summary>
-        /// Treemap height in device-independent pixels (it scales with the display). 140 since 0.2.0 (was 180; user: a fifth
-        /// smaller); a height the user dragged is kept.
+        /// Treemap height in device-independent pixels (it scales with the display). The default fits two rows of tiles with
+        /// two lines of name and the size; a height the user dragged is kept.
         /// </summary>
-        public double TreemapHeight { get; set; } = 140;
+        public double TreemapHeight { get; set; } = DefaultTreemapHeight;
+
+        /// <summary>
+        /// False in files from before 0.6.0, where the treemap was off and higher by default: they get the new defaults once.
+        /// </summary>
+        public bool HasTreemapDefaults { get; set; }
+
+        public void Normalize()
+        {
+            if (this.HasTreemapDefaults)
+                return;
+
+            this.HasTreemapDefaults = true;
+            this.ShowTreemap = true;
+
+            if (this.TreemapHeight == OldTreemapHeight)
+                this.TreemapHeight = DefaultTreemapHeight;
+        }
     }
 }

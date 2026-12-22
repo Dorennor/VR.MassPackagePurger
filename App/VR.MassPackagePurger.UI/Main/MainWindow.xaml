@@ -804,7 +804,7 @@
             </StackPanel>
         </DockPanel>
 
-        <Grid Grid.Row="3" Margin="24,4,24,16">
+        <Grid Grid.Row="3" Margin="24,12,24,16">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition x:Name="FilterColumn" Width="230" />
                 <ColumnDefinition x:Name="FilterSplitterColumn" Width="12" />

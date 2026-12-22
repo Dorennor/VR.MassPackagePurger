@@ -69,6 +69,7 @@ namespace VR.MassPackagePurger.Models.Settings
             this.Filters ??= new();
             this.Notes ??= [];
             this.Interface ??= new();
+            this.Interface.Normalize();
             this.Scan ??= new();
             this.Scan.CustomProgramFolders ??= [];
             this.Uninstall ??= new();

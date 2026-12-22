@@ -24,8 +24,9 @@ namespace VR.MassPackagePurger.UI.Apps
                 new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender));
 
         private const double Gap = 1.5;
-        private const double MinLabelWidth = 64;
-        private const double MinLabelHeight = 30;
+        private const double MinLabelWidth = 54;
+        private const double MinLabelHeight = 22;
+        private const double LabelMargin = 3;
 
         private readonly List<(AppItemViewModel App, Rect Bounds)> tiles = [];
         private List<AppItemViewModel> apps = [];
@@ -90,16 +91,34 @@ namespace VR.MassPackagePurger.UI.Apps
                 if (bounds.Width < MinLabelWidth || bounds.Height < MinLabelHeight)
                     continue;
 
-                var label = new FormattedText(app.Name + "\n" + app.SizeText, CultureInfo.CurrentCulture, this.FlowDirection,
-                    new Typeface("Segoe UI"), 11.5, textBrush, dpi)
-                {
-                    MaxTextWidth = bounds.Width - 10,
-                    MaxTextHeight = bounds.Height - 8,
-                    Trimming = TextTrimming.CharacterEllipsis,
-                };
-
-                drawingContext.DrawText(label, new Point(bounds.X + 5, bounds.Y + 4));
+                this.DrawLabel(drawingContext, app, bounds, textBrush, dpi);
             }
+        }
+
+        /// <summary>
+        /// The name gives way to the size: a long one is cut, so the size always shows where two lines fit.
+        /// </summary>
+        private void DrawLabel(DrawingContext drawingContext, AppItemViewModel app, Rect bounds, Brush brush, double dpi)
+        {
+            var width = bounds.Width - 10;
+            var size = this.CreateText(app.SizeText, width, 1, brush, dpi);
+            var lines = (int)((bounds.Height - (2 * LabelMargin)) / size.Height);
+            var name = this.CreateText(app.Name, width, Math.Max(1, lines - 1), brush, dpi);
+            var position = new Point(bounds.X + 5, bounds.Y + LabelMargin);
+            drawingContext.DrawText(name, position);
+
+            if (lines > 1)
+                drawingContext.DrawText(size, new Point(position.X, position.Y + name.Height));
+        }
+
+        private FormattedText CreateText(string text, double width, int lines, Brush brush, double dpi)
+        {
+            return new FormattedText(text, CultureInfo.CurrentCulture, this.FlowDirection, new Typeface("Segoe UI"), 11.5, brush, dpi)
+            {
+                MaxTextWidth = width,
+                MaxLineCount = lines,
+                Trimming = TextTrimming.CharacterEllipsis,
+            };
         }
 
         protected override void OnRenderSizeChanged(SizeChangedInfo sizeInfo)

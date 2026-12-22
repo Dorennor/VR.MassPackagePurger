@@ -122,6 +122,24 @@ namespace VR.MassPackagePurger.Tests.Settings
             });
         }
 
+        [TestCase("""{ "Interface": { "ShowTreemap": false, "TreemapHeight": 140 } }""", true, InterfaceSettings.DefaultTreemapHeight)]
+        [TestCase("""{ "Interface": { "ShowTreemap": false, "TreemapHeight": 200 } }""", true, 200)]
+        [TestCase("""{ "Interface": { "ShowTreemap": false, "TreemapHeight": 140, "HasTreemapDefaults": true } }""", false, 140)]
+        public void OldFilesGetTheTreemapOnce(string json, bool isShown, double height)
+        {
+            var paths = new AppPaths(this.directory);
+            Directory.CreateDirectory(this.directory);
+            File.WriteAllText(paths.SettingsFilePath, json);
+
+            var settings = new JsonSettingsStore(paths).Load().Interface;
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(settings.ShowTreemap, Is.EqualTo(isShown));
+                Assert.That(settings.TreemapHeight, Is.EqualTo(height));
+            });
+        }
+
         [Test]
         public void NeighboursOfABadValueStay()
         {
