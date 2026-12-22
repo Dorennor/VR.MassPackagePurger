@@ -1,7 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
-    Modified in 2026 by Dorennor for Mass Package Purger (a fork): scanners without a parameterless constructor are not created.
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): scanners without a parameterless constructor are not created; a failure is reported (ErrorReports) instead of opening a message box.
 */
 
 using System;
@@ -10,11 +10,12 @@ using System.Diagnostics;
 using System.Linq;
 
 using Klocman.Extensions;
-using Klocman.Forms.Tools;
 using Klocman.Tools;
 
 using UninstallTools.Junk.Containers;
 using UninstallTools.Properties;
+
+using VR.MassPackagePurger.Common.Errors;
 
 namespace UninstallTools.Junk
 {
@@ -148,7 +149,7 @@ namespace UninstallTools.Junk
                     progressCallback(scannerProgress);
 
                     try { results.AddRange(junkCreator.FindJunk(target)); }
-                    catch (SystemException ex) { PremadeDialogs.GenericError(ex); }
+                    catch (SystemException ex) { ErrorReports.Report($"{junkCreator.CategoryName}, {target.DisplayName}", ex); }
                 }
             }
 

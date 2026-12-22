@@ -1,16 +1,18 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): a failure is reported (ErrorReports) instead of opening a message box.
 */
 
 using System;
 using System.IO;
 
-using Klocman.Forms.Tools;
 
 using Microsoft.Win32.TaskScheduler;
 
 using UninstallTools.Properties;
+
+using VR.MassPackagePurger.Common.Errors;
 
 namespace UninstallTools.Startup.Task
 {
@@ -50,7 +52,7 @@ namespace UninstallTools.Startup.Task
                 }
                 catch (Exception e)
                 {
-                    PremadeDialogs.GenericError(e);
+                    ErrorReports.Report(SourceTask.Name, e);
                 }
             }
         }

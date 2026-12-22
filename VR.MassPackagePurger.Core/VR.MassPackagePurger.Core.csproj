@@ -1,5 +1,5 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-	<!--  Modified in 2026 by Dorennor for Mass Package Purger (a fork): moved and renamed into the Mass Package Purger solution, shared settings from BcuCode.props; COM references removed (late-bound instead), unused WinForms parts dropped.  -->
+	<!--  Modified in 2026 by Dorennor for Mass Package Purger (a fork): moved and renamed into the Mass Package Purger solution, shared settings from BcuCode.props; COM references removed (late-bound instead), unused WinForms parts dropped; System.Management 10.  -->
 	<PropertyGroup>
 		<OutputType>Library</OutputType>
 		<RootNamespace>UninstallTools</RootNamespace>
@@ -18,7 +18,7 @@
 		<Content Include="es.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageReference Include="System.Management" Version="[8.*,9)" />
+		<PackageReference Include="System.Management" Version="10.0.0" />
 		<PackageReference Include="TaskScheduler" Version="2.12.2" />
 	</ItemGroup>
 	

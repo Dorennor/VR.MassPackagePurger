@@ -1,7 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
-    Modified in 2026 by Dorennor for Mass Package Purger (a fork): duplicate candidates scored in parallel; timing trace.
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): duplicate candidates scored in parallel; timing trace; a failure is reported (ErrorReports) instead of opening a message box.
 */
 
 using System;
@@ -11,13 +11,14 @@ using System.Linq;
 using System.Threading.Tasks;
 
 using Klocman.Extensions;
-using Klocman.Forms.Tools;
 using Klocman.IO;
 using Klocman.Tools;
 
 using UninstallTools.Factory.InfoAdders;
 using UninstallTools.Properties;
 using UninstallTools.Startup;
+
+using VR.MassPackagePurger.Common.Errors;
 
 namespace UninstallTools.Factory
 {
@@ -177,7 +178,7 @@ namespace UninstallTools.Factory
                     }
                     catch (Exception ex)
                     {
-                        PremadeDialogs.GenericError(ex);
+                        ErrorReports.Report(factory.Key, ex);
                     }
                 }
 
@@ -189,7 +190,7 @@ namespace UninstallTools.Factory
                 }
                 catch (Exception ex)
                 {
-                    PremadeDialogs.GenericError(ex);
+                    ErrorReports.Report("Startup entries", ex);
                 }
 
                 return mergedResults;
@@ -289,7 +290,7 @@ namespace UninstallTools.Factory
                 }
                 catch (Exception ex)
                 {
-                    PremadeDialogs.GenericError(ex);
+                    ErrorReports.Report(kvp.DisplayName, ex);
                 }
             }
 

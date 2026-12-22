@@ -12,8 +12,8 @@
 
   <!--  Same versions as the BCU core for now; all move to 10.x together (Legacy_Plan.md phase 1).  -->
   <ItemGroup>
-    <PackageReference Include="System.Management" Version="[8.*,9)" />
-    <PackageReference Include="System.ServiceProcess.ServiceController" Version="[8.*,9)" />
+    <PackageReference Include="System.Management" Version="10.0.0" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="10.0.0" />
   </ItemGroup>
 
 </Project>
