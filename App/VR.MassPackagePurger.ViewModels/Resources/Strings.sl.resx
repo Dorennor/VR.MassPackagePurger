@@ -627,7 +627,6 @@
   <data name="Backup_AskText" xml:space="preserve"><value>Shranim označene registrske vnose v datoteke .reg, preden se odstranijo? Z dvoklikom na tako datoteko vnose povrnete.</value></data>
   <data name="Backup_AskYes" xml:space="preserve"><value>Izvozi</value></data>
   <data name="Tb_Uninstall_Tip" xml:space="preserve"><value>Odstrani označene programe ali izbranega (Del)</value></data>
-  <data name="Tb_UninstallQuietly_Tip" xml:space="preserve"><value>Odstrani brez oken odstranjevalcev, kjer je mogoče (Shift+Del)</value></data>
   <data name="Tb_Properties_Tip" xml:space="preserve"><value>Vse, kar je znano o izbranem programu (Alt+Enter)</value></data>
   <data name="Tb_Settings_Tip" xml:space="preserve"><value>Nastavitve (Ctrl+P)</value></data>
   <data name="Tb_Target" xml:space="preserve"><value>Odstrani s ciljanjem</value></data>
@@ -663,7 +662,6 @@
   <data name="Group_NoPublisher" xml:space="preserve"><value>Ni založnika</value></data>
   <data name="Group_NoVersion" xml:space="preserve"><value>Ni različice</value></data>
   <data name="Group_Version" xml:space="preserve"><value>Različica {0}</value></data>
-  <data name="Sources_None" xml:space="preserve"><value>Nobeden</value></data>
   <data name="Sources_None_Tip" xml:space="preserve"><value>Počisti oznake vseh virov in nato označi samo potrebne</value></data>
   <data name="Sources_Multi_Tip" xml:space="preserve"><value>Ctrl + klik izbere več virov, Shift + klik obseg; klik na polje izbranega vira nato velja za vse izbrane.</value></data>
   <data name="Sources_All_Tip" xml:space="preserve"><value>Označi vse vire</value></data>

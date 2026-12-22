@@ -627,7 +627,6 @@
   <data name="Backup_AskText" xml:space="preserve"><value>Lưu các mục registry đã đánh dấu vào tệp .reg trước khi xóa? Nhấp đúp vào tệp đó để khôi phục các mục.</value></data>
   <data name="Backup_AskYes" xml:space="preserve"><value>Xuất</value></data>
   <data name="Tb_Uninstall_Tip" xml:space="preserve"><value>Gỡ các ứng dụng đã đánh dấu, hoặc ứng dụng đang chọn (Del)</value></data>
-  <data name="Tb_UninstallQuietly_Tip" xml:space="preserve"><value>Gỡ mà không hiện cửa sổ của trình gỡ khi có thể (Shift+Del)</value></data>
   <data name="Tb_Properties_Tip" xml:space="preserve"><value>Mọi thông tin về ứng dụng đang chọn (Alt+Enter)</value></data>
   <data name="Tb_Settings_Tip" xml:space="preserve"><value>Cài đặt (Ctrl+P)</value></data>
   <data name="Tb_Target" xml:space="preserve"><value>Gỡ theo mục tiêu</value></data>
@@ -663,7 +662,6 @@
   <data name="Group_NoPublisher" xml:space="preserve"><value>Không có nhà phát hành</value></data>
   <data name="Group_NoVersion" xml:space="preserve"><value>Không có phiên bản</value></data>
   <data name="Group_Version" xml:space="preserve"><value>Phiên bản {0}</value></data>
-  <data name="Sources_None" xml:space="preserve"><value>Không mục nào</value></data>
   <data name="Sources_None_Tip" xml:space="preserve"><value>Bỏ đánh dấu mọi nguồn, rồi chỉ đánh dấu những nguồn bạn cần</value></data>
   <data name="Sources_Multi_Tip" xml:space="preserve"><value>Ctrl + nhấp chọn nhiều nguồn, Shift + nhấp chọn một dải; khi đó nhấp ô của một nguồn đã chọn sẽ áp dụng cho tất cả nguồn đã chọn.</value></data>
   <data name="Sources_All_Tip" xml:space="preserve"><value>Đánh dấu mọi nguồn</value></data>

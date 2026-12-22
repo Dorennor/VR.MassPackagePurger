@@ -627,7 +627,6 @@
   <data name="Backup_AskText" xml:space="preserve"><value>Uložit zaškrtnuté položky registru před odebráním do souborů .reg? Dvojí kliknutí na takový soubor je vrátí zpět.</value></data>
   <data name="Backup_AskYes" xml:space="preserve"><value>Exportovat</value></data>
   <data name="Tb_Uninstall_Tip" xml:space="preserve"><value>Odinstalovat zaškrtnuté aplikace nebo tu vybranou (Del)</value></data>
-  <data name="Tb_UninstallQuietly_Tip" xml:space="preserve"><value>Odinstalovat bez oken odinstalátorů, pokud to jde (Shift+Del)</value></data>
   <data name="Tb_Properties_Tip" xml:space="preserve"><value>Vše, co je o vybrané aplikaci známo (Alt+Enter)</value></data>
   <data name="Tb_Settings_Tip" xml:space="preserve"><value>Nastavení (Ctrl+P)</value></data>
   <data name="Tb_Target" xml:space="preserve"><value>Odinstalovat ukázáním</value></data>
@@ -663,7 +662,6 @@
   <data name="Group_NoPublisher" xml:space="preserve"><value>Bez vydavatele</value></data>
   <data name="Group_NoVersion" xml:space="preserve"><value>Bez verze</value></data>
   <data name="Group_Version" xml:space="preserve"><value>Verze {0}</value></data>
-  <data name="Sources_None" xml:space="preserve"><value>Žádné</value></data>
   <data name="Sources_None_Tip" xml:space="preserve"><value>Zrušit zaškrtnutí všech zdrojů a pak zaškrtnout jen potřebné</value></data>
   <data name="Sources_Multi_Tip" xml:space="preserve"><value>Ctrl + kliknutí vybere více zdrojů, Shift + kliknutí rozsah; kliknutí na políčko vybraného zdroje pak platí pro všechny vybrané.</value></data>
   <data name="Sources_All_Tip" xml:space="preserve"><value>Zaškrtnout všechny zdroje</value></data>

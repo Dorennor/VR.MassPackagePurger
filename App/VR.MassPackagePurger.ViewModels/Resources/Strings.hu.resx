@@ -627,7 +627,6 @@
   <data name="Backup_AskText" xml:space="preserve"><value>Mentse a bejelölt bejegyzéseket .reg-fájlokba a törlésük előtt? Egy ilyen fájlra duplán kattintva a bejegyzések visszakerülnek.</value></data>
   <data name="Backup_AskYes" xml:space="preserve"><value>Exportálás</value></data>
   <data name="Tb_Uninstall_Tip" xml:space="preserve"><value>A bejelölt vagy a kijelölt alkalmazás eltávolítása (Del)</value></data>
-  <data name="Tb_UninstallQuietly_Tip" xml:space="preserve"><value>Eltávolítás az eltávolítók saját ablaka nélkül, ahol lehet (Shift+Del)</value></data>
   <data name="Tb_Properties_Tip" xml:space="preserve"><value>Minden, ami a kijelölt alkalmazásról tudható (Alt+Enter)</value></data>
   <data name="Tb_Settings_Tip" xml:space="preserve"><value>Beállítások (Ctrl+P)</value></data>
   <data name="Tb_Target" xml:space="preserve"><value>Eltávolítás célzással</value></data>
@@ -663,7 +662,6 @@
   <data name="Group_NoPublisher" xml:space="preserve"><value>Nincs kiadó</value></data>
   <data name="Group_NoVersion" xml:space="preserve"><value>Nincs verzió</value></data>
   <data name="Group_Version" xml:space="preserve"><value>{0} verzió</value></data>
-  <data name="Sources_None" xml:space="preserve"><value>Egyik sem</value></data>
   <data name="Sources_None_Tip" xml:space="preserve"><value>Minden forrás jelölésének törlése, majd csak a szükségesek bejelölése</value></data>
   <data name="Sources_Multi_Tip" xml:space="preserve"><value>Ctrl + kattintás több forrást választ, Shift + kattintás egy tartományt; egy kiválasztott forrás négyzetére kattintva mind változik.</value></data>
   <data name="Sources_All_Tip" xml:space="preserve"><value>Minden forrás bejelölése</value></data>

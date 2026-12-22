@@ -627,7 +627,6 @@
   <data name="Backup_AskText" xml:space="preserve"><value>هل تريد حفظ إدخالات السجل المؤشَّرة في ملفات .reg قبل إزالتها؟ انقر نقرًا مزدوجًا على الملف لاستعادة الإدخالات.</value></data>
   <data name="Backup_AskYes" xml:space="preserve"><value>تصدير</value></data>
   <data name="Tb_Uninstall_Tip" xml:space="preserve"><value>إلغاء تثبيت التطبيقات المؤشَّرة أو التطبيق المحدد (Del)</value></data>
-  <data name="Tb_UninstallQuietly_Tip" xml:space="preserve"><value>إلغاء التثبيت دون نوافذ برامج الإزالة عند الإمكان (Shift+Del)</value></data>
   <data name="Tb_Properties_Tip" xml:space="preserve"><value>كل ما هو معروف عن التطبيق المحدد (Alt+Enter)</value></data>
   <data name="Tb_Settings_Tip" xml:space="preserve"><value>الإعدادات (Ctrl+P)</value></data>
   <data name="Tb_Target" xml:space="preserve"><value>إلغاء التثبيت بالتصويب</value></data>
@@ -663,7 +662,6 @@
   <data name="Group_NoPublisher" xml:space="preserve"><value>بلا ناشر</value></data>
   <data name="Group_NoVersion" xml:space="preserve"><value>بلا إصدار</value></data>
   <data name="Group_Version" xml:space="preserve"><value>الإصدار {0}</value></data>
-  <data name="Sources_None" xml:space="preserve"><value>لا شيء</value></data>
   <data name="Sources_None_Tip" xml:space="preserve"><value>ألغِ تأشير كل المصادر، ثم أشّر ما تحتاجه فقط</value></data>
   <data name="Sources_Multi_Tip" xml:space="preserve"><value>يحدد Ctrl + نقر عدة مصادر، وShift + نقر نطاقًا؛ عندها ينطبق النقر على خانة مصدر محدد على كل المصادر المحددة.</value></data>
   <data name="Sources_All_Tip" xml:space="preserve"><value>تأشير كل المصادر</value></data>

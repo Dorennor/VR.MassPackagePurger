@@ -627,7 +627,6 @@
   <data name="Backup_AskText" xml:space="preserve"><value>移除前將勾選的登錄項目儲存為 .reg 檔案？按兩下該檔案即可還原項目。</value></data>
   <data name="Backup_AskYes" xml:space="preserve"><value>匯出</value></data>
   <data name="Tb_Uninstall_Tip" xml:space="preserve"><value>解除安裝勾選的應用程式或選取的應用程式 (Del)</value></data>
-  <data name="Tb_UninstallQuietly_Tip" xml:space="preserve"><value>盡可能不顯示解除安裝程式自己的視窗進行解除安裝 (Shift+Del)</value></data>
   <data name="Tb_Properties_Tip" xml:space="preserve"><value>選取應用程式的所有已知資訊 (Alt+Enter)</value></data>
   <data name="Tb_Settings_Tip" xml:space="preserve"><value>設定 (Ctrl+P)</value></data>
   <data name="Tb_Target" xml:space="preserve"><value>指定目標解除安裝</value></data>
@@ -663,7 +662,6 @@
   <data name="Group_NoPublisher" xml:space="preserve"><value>無發行者</value></data>
   <data name="Group_NoVersion" xml:space="preserve"><value>無版本</value></data>
   <data name="Group_Version" xml:space="preserve"><value>版本 {0}</value></data>
-  <data name="Sources_None" xml:space="preserve"><value>無</value></data>
   <data name="Sources_None_Tip" xml:space="preserve"><value>取消勾選所有來源，然後只勾選需要的</value></data>
   <data name="Sources_Multi_Tip" xml:space="preserve"><value>Ctrl + 按一下可選取多個來源，Shift + 按一下可選取一個範圍；此時按一下任一選取來源的核取方塊會套用至所有選取的來源。</value></data>
   <data name="Sources_All_Tip" xml:space="preserve"><value>勾選所有來源</value></data>

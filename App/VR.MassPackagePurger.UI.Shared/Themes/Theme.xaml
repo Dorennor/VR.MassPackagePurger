@@ -40,12 +40,6 @@
         x:Key="AccentSoftBrush"
         Opacity="0.16"
         Color="{DynamicResource SystemAccentColor}" />
-    <DropShadowEffect
-        x:Key="FloatingShadow"
-        BlurRadius="28"
-        Opacity="0.45"
-        ShadowDepth="6"
-        Color="Black" />
 
     <!--  Rows of plain lists (leftovers): theme colours instead of the system's white list and blue selection.  -->
     <Style x:Key="FlatListItem" TargetType="ListViewItem">

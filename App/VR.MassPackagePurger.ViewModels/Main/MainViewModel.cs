@@ -53,11 +53,6 @@ namespace VR.MassPackagePurger.ViewModels.Main
         private bool isApplyingRange;
         private readonly AppLanguage startupLanguage;
 
-        // Selected when the user drags the slider or picks dates; not shown as a chip.
-        private readonly ChoiceOption<SizeFilter> customSizeOption = new(SizeFilter.Custom, Loc.Get("Custom"));
-
-        private readonly ChoiceOption<DateFilter> customDateOption = new(DateFilter.Custom, Loc.Get("Custom"));
-
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(IsReady))]
         private bool isLoading;
@@ -123,9 +118,11 @@ namespace VR.MassPackagePurger.ViewModels.Main
         private DateTime? dateTo;
 
         [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(IsCustomSize))]
         private ChoiceOption<SizeFilter> selectedSizeFilter;
 
         [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(IsCustomDate))]
         private ChoiceOption<DateFilter> selectedDateFilter;
 
         [ObservableProperty]
@@ -254,6 +251,7 @@ namespace VR.MassPackagePurger.ViewModels.Main
             new(SizeFilter.Over1Gb, Loc.Get("Size_Over1Gb")),
             new(SizeFilter.Over10Gb, Loc.Get("Size_Over10Gb")),
             new(SizeFilter.Unknown, Loc.Get("Size_Unknown")),
+            new(SizeFilter.Custom, Loc.Get("Custom")),
         ];
 
         public IReadOnlyList<ChoiceOption<DateFilter>> DateFilterOptions { get; } =
@@ -264,7 +262,19 @@ namespace VR.MassPackagePurger.ViewModels.Main
             new(DateFilter.LastYear, Loc.Get("Date_LastYear")),
             new(DateFilter.OlderThanYear, Loc.Get("Date_OlderThanYear")),
             new(DateFilter.Unknown, Loc.Get("Date_Unknown")),
+            new(DateFilter.Custom, Loc.Get("Custom")),
         ];
+
+        /// <summary>
+        /// The exact bounds are shown only for "Custom", so the pane fits more.
+        /// </summary>
+        public bool IsCustomSize => this.SelectedSizeFilter.Value == SizeFilter.Custom;
+
+        public bool IsCustomDate => this.SelectedDateFilter.Value == DateFilter.Custom;
+
+        private ChoiceOption<SizeFilter> CustomSizeOption => this.SizeFilterOptions[^1];
+
+        private ChoiceOption<DateFilter> CustomDateOption => this.DateFilterOptions[^1];
 
         public IReadOnlyList<ChoiceOption<AppTheme>> ThemeOptions { get; } =
         [
@@ -736,7 +746,7 @@ namespace VR.MassPackagePurger.ViewModels.Main
             if (this.SelectedSizeFilter.Value == SizeFilter.Custom)
                 this.OnFilterChanged();
             else
-                this.SelectedSizeFilter = this.customSizeOption;
+                this.SelectedSizeFilter = this.CustomSizeOption;
         }
 
         private void OnDateRangeEdited()
@@ -747,7 +757,7 @@ namespace VR.MassPackagePurger.ViewModels.Main
             if (this.SelectedDateFilter.Value == DateFilter.Custom)
                 this.OnFilterChanged();
             else
-                this.SelectedDateFilter = this.customDateOption;
+                this.SelectedDateFilter = this.CustomDateOption;
         }
 
         private void UpdateSizeRangeText()
@@ -815,13 +825,13 @@ namespace VR.MassPackagePurger.ViewModels.Main
 
                 if (filters.Size == SizeFilter.Custom)
                 {
-                    this.SelectedSizeFilter = this.customSizeOption;
+                    this.SelectedSizeFilter = this.CustomSizeOption;
                     this.SetSizeRange(filters.SizeMinBytes, filters.SizeMaxBytes);
                 }
 
                 if (filters.InstallDate == DateFilter.Custom)
                 {
-                    this.SelectedDateFilter = this.customDateOption;
+                    this.SelectedDateFilter = this.CustomDateOption;
                     this.SetDateRange(filters.DateFrom, filters.DateTo);
                 }
 

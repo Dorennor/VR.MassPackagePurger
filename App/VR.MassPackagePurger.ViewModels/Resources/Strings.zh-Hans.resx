@@ -627,7 +627,6 @@
   <data name="Backup_AskText" xml:space="preserve"><value>移除前将勾选的注册表条目保存为 .reg 文件？双击该文件即可恢复条目。</value></data>
   <data name="Backup_AskYes" xml:space="preserve"><value>导出</value></data>
   <data name="Tb_Uninstall_Tip" xml:space="preserve"><value>卸载勾选的应用或所选应用 (Del)</value></data>
-  <data name="Tb_UninstallQuietly_Tip" xml:space="preserve"><value>尽可能不显示卸载程序自己的窗口进行卸载 (Shift+Del)</value></data>
   <data name="Tb_Properties_Tip" xml:space="preserve"><value>所选应用的全部已知信息 (Alt+Enter)</value></data>
   <data name="Tb_Settings_Tip" xml:space="preserve"><value>设置 (Ctrl+P)</value></data>
   <data name="Tb_Target" xml:space="preserve"><value>定位卸载</value></data>
@@ -663,7 +662,6 @@
   <data name="Group_NoPublisher" xml:space="preserve"><value>无发布者</value></data>
   <data name="Group_NoVersion" xml:space="preserve"><value>无版本</value></data>
   <data name="Group_Version" xml:space="preserve"><value>版本 {0}</value></data>
-  <data name="Sources_None" xml:space="preserve"><value>无</value></data>
   <data name="Sources_None_Tip" xml:space="preserve"><value>取消勾选所有来源，然后只勾选需要的</value></data>
   <data name="Sources_Multi_Tip" xml:space="preserve"><value>Ctrl + 单击可选择多个来源，Shift + 单击可选择一个范围；此时单击任一所选来源的复选框会应用到所有所选来源。</value></data>
   <data name="Sources_All_Tip" xml:space="preserve"><value>勾选所有来源</value></data>

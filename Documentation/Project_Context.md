@@ -66,6 +66,9 @@ Since 0.6.0 (2026-12-23):
 - Every step of the uninstall window runs through `ContinueAsync`: an error ends in the summary, because the window can't be closed while it works.
 - `App.OnStartup` starts the scan before the window is built. MSI components are read by 4 workers: 24 were slower.
 - `CheckedApps` restores checks after a scan, by full identity only (key, name, source, folder, uninstall command, no twins). Never by position.
+- Main window: the menu is moved into the title bar while it fits (`MainWindow.Header.cs`; name and version are in the taskbar and About). The selection
+  bar under the list is always there, so rows never move when the first check is set or the last one removed. Exact size and date bounds show for "Custom" only.
+- Window edges are 24 px; dates are written by `DateFormatter`, sizes by `SizeFormatter` (units per language, `Size_Units`).
 - `History.json` next to the exe: one entry per run of the uninstall window (not simulations, not the console).
 
 Versions:

@@ -627,7 +627,6 @@
   <data name="Backup_AskText" xml:space="preserve"><value>Зберегти позначені записи реєстру у .reg-файли перед видаленням? Подвійний клік по такому файлу поверне записи.</value></data>
   <data name="Backup_AskYes" xml:space="preserve"><value>Експортувати</value></data>
   <data name="Tb_Uninstall_Tip" xml:space="preserve"><value>Видалити позначені програми або вибрану (Del)</value></data>
-  <data name="Tb_UninstallQuietly_Tip" xml:space="preserve"><value>Видалити без власних вікон деінсталяторів, де можливо (Shift+Del)</value></data>
   <data name="Tb_Properties_Tip" xml:space="preserve"><value>Усе, що відомо про вибрану програму (Alt+Enter)</value></data>
   <data name="Tb_Settings_Tip" xml:space="preserve"><value>Налаштування (Ctrl+P)</value></data>
   <data name="Tb_Target" xml:space="preserve"><value>Видалити за ціллю</value></data>
@@ -663,7 +662,6 @@
   <data name="Group_NoPublisher" xml:space="preserve"><value>Без видавця</value></data>
   <data name="Group_NoVersion" xml:space="preserve"><value>Без версії</value></data>
   <data name="Group_Version" xml:space="preserve"><value>Версія {0}</value></data>
-  <data name="Sources_None" xml:space="preserve"><value>Жодного</value></data>
   <data name="Sources_None_Tip" xml:space="preserve"><value>Зняти всі джерела, щоб потім позначити лише потрібні</value></data>
   <data name="Sources_Multi_Tip" xml:space="preserve"><value>Ctrl + клік вибирає кілька джерел, Shift + клік — діапазон; клік по галочці вибраного джерела діє на всі вибрані.</value></data>
   <data name="Sources_All_Tip" xml:space="preserve"><value>Позначити всі джерела</value></data>

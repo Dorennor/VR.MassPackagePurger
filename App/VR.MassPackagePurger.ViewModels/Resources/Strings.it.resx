@@ -627,7 +627,6 @@
   <data name="Backup_AskText" xml:space="preserve"><value>Salvare le voci di registro spuntate in file .reg prima di rimuoverle? Con un doppio clic su un file simile le voci tornano.</value></data>
   <data name="Backup_AskYes" xml:space="preserve"><value>Esporta</value></data>
   <data name="Tb_Uninstall_Tip" xml:space="preserve"><value>Disinstalla le app spuntate, o quella selezionata (Del)</value></data>
-  <data name="Tb_UninstallQuietly_Tip" xml:space="preserve"><value>Disinstalla senza le finestre proprie delle app, quando possibile (Shift+Del)</value></data>
   <data name="Tb_Properties_Tip" xml:space="preserve"><value>Tutto ciò che si sa dell'app selezionata (Alt+Enter)</value></data>
   <data name="Tb_Settings_Tip" xml:space="preserve"><value>Impostazioni (Ctrl+P)</value></data>
   <data name="Tb_Target" xml:space="preserve"><value>Disinstalla puntando</value></data>
@@ -663,7 +662,6 @@
   <data name="Group_NoPublisher" xml:space="preserve"><value>Nessun editore</value></data>
   <data name="Group_NoVersion" xml:space="preserve"><value>Nessuna versione</value></data>
   <data name="Group_Version" xml:space="preserve"><value>Versione {0}</value></data>
-  <data name="Sources_None" xml:space="preserve"><value>Nessuna</value></data>
   <data name="Sources_None_Tip" xml:space="preserve"><value>Togli la spunta a tutte le origini, poi spunta solo quelle che ti servono</value></data>
   <data name="Sources_Multi_Tip" xml:space="preserve"><value>Ctrl + clic sceglie più origini, Shift + clic un intervallo; un clic sulla casella di un'origine scelta vale allora per tutte quelle scelte.</value></data>
   <data name="Sources_All_Tip" xml:space="preserve"><value>Spunta tutte le origini</value></data>

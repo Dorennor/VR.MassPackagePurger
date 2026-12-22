@@ -627,7 +627,6 @@
   <data name="Backup_AskText" xml:space="preserve"><value>Enregistrer les entrées de registre cochées dans des fichiers .reg avant de les supprimer ? Un double-clic sur un tel fichier les rétablit.</value></data>
   <data name="Backup_AskYes" xml:space="preserve"><value>Exporter</value></data>
   <data name="Tb_Uninstall_Tip" xml:space="preserve"><value>Désinstaller les applis cochées, ou celle sélectionnée (Del)</value></data>
-  <data name="Tb_UninstallQuietly_Tip" xml:space="preserve"><value>Désinstaller sans les fenêtres des désinstalleurs si possible (Shift+Del)</value></data>
   <data name="Tb_Properties_Tip" xml:space="preserve"><value>Tout ce que l'on sait de l'appli sélectionnée (Alt+Enter)</value></data>
   <data name="Tb_Settings_Tip" xml:space="preserve"><value>Paramètres (Ctrl+P)</value></data>
   <data name="Tb_Target" xml:space="preserve"><value>Désinstaller par cible</value></data>
@@ -663,7 +662,6 @@
   <data name="Group_NoPublisher" xml:space="preserve"><value>Sans éditeur</value></data>
   <data name="Group_NoVersion" xml:space="preserve"><value>Sans version</value></data>
   <data name="Group_Version" xml:space="preserve"><value>Version {0}</value></data>
-  <data name="Sources_None" xml:space="preserve"><value>Aucune</value></data>
   <data name="Sources_None_Tip" xml:space="preserve"><value>Décocher toutes les sources, puis cocher seulement celles qu'il vous faut</value></data>
   <data name="Sources_Multi_Tip" xml:space="preserve"><value>Ctrl + clic choisit plusieurs sources, Shift + clic une plage ; un clic sur la case d'une source choisie s'applique alors à toutes.</value></data>
   <data name="Sources_All_Tip" xml:space="preserve"><value>Cocher toutes les sources</value></data>

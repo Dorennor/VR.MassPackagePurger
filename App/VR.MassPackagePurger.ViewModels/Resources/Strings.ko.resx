@@ -627,7 +627,6 @@
   <data name="Backup_AskText" xml:space="preserve"><value>체크한 레지스트리 항목을 제거하기 전에 .reg 파일로 저장할까요? 그 파일을 두 번 클릭하면 항목이 복원됩니다.</value></data>
   <data name="Backup_AskYes" xml:space="preserve"><value>내보내기</value></data>
   <data name="Tb_Uninstall_Tip" xml:space="preserve"><value>체크한 앱 또는 선택한 앱을 제거합니다 (Del)</value></data>
-  <data name="Tb_UninstallQuietly_Tip" xml:space="preserve"><value>가능하면 제거 프로그램 창 없이 제거합니다 (Shift+Del)</value></data>
   <data name="Tb_Properties_Tip" xml:space="preserve"><value>선택한 앱에 대한 모든 정보 (Alt+Enter)</value></data>
   <data name="Tb_Settings_Tip" xml:space="preserve"><value>설정 (Ctrl+P)</value></data>
   <data name="Tb_Target" xml:space="preserve"><value>대상 지정 제거</value></data>
@@ -663,7 +662,6 @@
   <data name="Group_NoPublisher" xml:space="preserve"><value>게시자 없음</value></data>
   <data name="Group_NoVersion" xml:space="preserve"><value>버전 없음</value></data>
   <data name="Group_Version" xml:space="preserve"><value>버전 {0}</value></data>
-  <data name="Sources_None" xml:space="preserve"><value>없음</value></data>
   <data name="Sources_None_Tip" xml:space="preserve"><value>모든 원본의 체크를 해제한 다음 필요한 것만 체크하세요</value></data>
   <data name="Sources_Multi_Tip" xml:space="preserve"><value>Ctrl + 클릭으로 여러 원본을, Shift + 클릭으로 범위를 선택합니다. 선택한 원본의 확인란을 클릭하면 선택한 모든 원본에 적용됩니다.</value></data>
   <data name="Sources_All_Tip" xml:space="preserve"><value>모든 원본 체크</value></data>

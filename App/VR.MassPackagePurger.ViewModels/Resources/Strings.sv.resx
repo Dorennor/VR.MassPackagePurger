@@ -627,7 +627,6 @@
   <data name="Backup_AskText" xml:space="preserve"><value>Spara de ikryssade registerposterna i .reg-filer innan de tas bort? Ett dubbelklick på en sådan fil återställer posterna.</value></data>
   <data name="Backup_AskYes" xml:space="preserve"><value>Exportera</value></data>
   <data name="Tb_Uninstall_Tip" xml:space="preserve"><value>Avinstallera de ikryssade apparna, eller den markerade (Del)</value></data>
-  <data name="Tb_UninstallQuietly_Tip" xml:space="preserve"><value>Avinstallera utan avinstallerarnas egna fönster när det går (Shift+Del)</value></data>
   <data name="Tb_Properties_Tip" xml:space="preserve"><value>Allt som är känt om den markerade appen (Alt+Enter)</value></data>
   <data name="Tb_Settings_Tip" xml:space="preserve"><value>Inställningar (Ctrl+P)</value></data>
   <data name="Tb_Target" xml:space="preserve"><value>Avinstallera via mål</value></data>
@@ -663,7 +662,6 @@
   <data name="Group_NoPublisher" xml:space="preserve"><value>Ingen utgivare</value></data>
   <data name="Group_NoVersion" xml:space="preserve"><value>Ingen version</value></data>
   <data name="Group_Version" xml:space="preserve"><value>Version {0}</value></data>
-  <data name="Sources_None" xml:space="preserve"><value>Inga</value></data>
   <data name="Sources_None_Tip" xml:space="preserve"><value>Avmarkera alla källor och kryssa sedan bara för dem du behöver</value></data>
   <data name="Sources_Multi_Tip" xml:space="preserve"><value>Ctrl + klick väljer flera källor, Shift + klick ett intervall; ett klick på en vald källas kryssruta gäller då alla valda.</value></data>
   <data name="Sources_All_Tip" xml:space="preserve"><value>Kryssa för alla källor</value></data>

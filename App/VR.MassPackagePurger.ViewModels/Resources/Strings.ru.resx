@@ -627,7 +627,6 @@
   <data name="Backup_AskText" xml:space="preserve"><value>Сохранить отмеченные записи реестра в файлы .reg перед удалением? Двойной щелчок по такому файлу вернёт записи.</value></data>
   <data name="Backup_AskYes" xml:space="preserve"><value>Экспортировать</value></data>
   <data name="Tb_Uninstall_Tip" xml:space="preserve"><value>Удалить отмеченные программы или выбранную (Del)</value></data>
-  <data name="Tb_UninstallQuietly_Tip" xml:space="preserve"><value>Удалить без окон деинсталляторов, где возможно (Shift+Del)</value></data>
   <data name="Tb_Properties_Tip" xml:space="preserve"><value>Всё, что известно о выбранной программе (Alt+Enter)</value></data>
   <data name="Tb_Settings_Tip" xml:space="preserve"><value>Настройки (Ctrl+P)</value></data>
   <data name="Tb_Target" xml:space="preserve"><value>Удалить по цели</value></data>
@@ -663,7 +662,6 @@
   <data name="Group_NoPublisher" xml:space="preserve"><value>Без издателя</value></data>
   <data name="Group_NoVersion" xml:space="preserve"><value>Без версии</value></data>
   <data name="Group_Version" xml:space="preserve"><value>Версия {0}</value></data>
-  <data name="Sources_None" xml:space="preserve"><value>Ни одного</value></data>
   <data name="Sources_None_Tip" xml:space="preserve"><value>Снять все источники, а затем отметить только нужные</value></data>
   <data name="Sources_Multi_Tip" xml:space="preserve"><value>Ctrl + щелчок выбирает несколько источников, Shift + щелчок — диапазон; щелчок по флажку выбранного источника действует на все выбранные.</value></data>
   <data name="Sources_All_Tip" xml:space="preserve"><value>Отметить все источники</value></data>

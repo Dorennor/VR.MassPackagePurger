@@ -627,7 +627,6 @@
   <data name="Backup_AskText" xml:space="preserve"><value>İşaretli kayıt defteri girdileri kaldırılmadan önce .reg dosyalarına kaydedilsin mi? Girdileri geri getirmek için böyle bir dosyaya çift tıklayın.</value></data>
   <data name="Backup_AskYes" xml:space="preserve"><value>Dışa aktar</value></data>
   <data name="Tb_Uninstall_Tip" xml:space="preserve"><value>İşaretli uygulamaları veya seçili olanı kaldır (Del)</value></data>
-  <data name="Tb_UninstallQuietly_Tip" xml:space="preserve"><value>Mümkün olduğunda kaldırıcıların kendi pencereleri olmadan kaldır (Shift+Del)</value></data>
   <data name="Tb_Properties_Tip" xml:space="preserve"><value>Seçili uygulama hakkında bilinen her şey (Alt+Enter)</value></data>
   <data name="Tb_Settings_Tip" xml:space="preserve"><value>Ayarlar (Ctrl+P)</value></data>
   <data name="Tb_Target" xml:space="preserve"><value>Hedefleyerek kaldır</value></data>
@@ -663,7 +662,6 @@
   <data name="Group_NoPublisher" xml:space="preserve"><value>Yayımcı yok</value></data>
   <data name="Group_NoVersion" xml:space="preserve"><value>Sürüm yok</value></data>
   <data name="Group_Version" xml:space="preserve"><value>Sürüm {0}</value></data>
-  <data name="Sources_None" xml:space="preserve"><value>Hiçbiri</value></data>
   <data name="Sources_None_Tip" xml:space="preserve"><value>Tüm kaynakların işaretini kaldır, sonra yalnızca gerekenleri işaretle</value></data>
   <data name="Sources_Multi_Tip" xml:space="preserve"><value>Ctrl + tıklama birkaç kaynağı, Shift + tıklama bir aralığı seçer; seçili bir kaynağın kutusuna tıklamak o zaman seçili olanların tümüne uygulanır.</value></data>
   <data name="Sources_All_Tip" xml:space="preserve"><value>Tüm kaynakları işaretle</value></data>

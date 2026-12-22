@@ -627,7 +627,6 @@
   <data name="Backup_AskText" xml:space="preserve"><value>Zapisać zaznaczone wpisy rejestru do plików .reg przed usunięciem? Dwukrotne kliknięcie takiego pliku przywróci wpisy.</value></data>
   <data name="Backup_AskYes" xml:space="preserve"><value>Eksportuj</value></data>
   <data name="Tb_Uninstall_Tip" xml:space="preserve"><value>Odinstaluj zaznaczone aplikacje lub wybraną (Del)</value></data>
-  <data name="Tb_UninstallQuietly_Tip" xml:space="preserve"><value>Odinstaluj bez okien dezinstalatorów, gdy to możliwe (Shift+Del)</value></data>
   <data name="Tb_Properties_Tip" xml:space="preserve"><value>Wszystko, co wiadomo o wybranej aplikacji (Alt+Enter)</value></data>
   <data name="Tb_Settings_Tip" xml:space="preserve"><value>Ustawienia (Ctrl+P)</value></data>
   <data name="Tb_Target" xml:space="preserve"><value>Odinstaluj wskazane</value></data>
@@ -663,7 +662,6 @@
   <data name="Group_NoPublisher" xml:space="preserve"><value>Brak wydawcy</value></data>
   <data name="Group_NoVersion" xml:space="preserve"><value>Brak wersji</value></data>
   <data name="Group_Version" xml:space="preserve"><value>Wersja {0}</value></data>
-  <data name="Sources_None" xml:space="preserve"><value>Żadne</value></data>
   <data name="Sources_None_Tip" xml:space="preserve"><value>Odznacz wszystkie źródła, a potem zaznacz tylko potrzebne</value></data>
   <data name="Sources_Multi_Tip" xml:space="preserve"><value>Ctrl + kliknięcie wybiera kilka źródeł, Shift + kliknięcie zakres; kliknięcie pola wybranego źródła działa wtedy na wszystkie wybrane.</value></data>
   <data name="Sources_All_Tip" xml:space="preserve"><value>Zaznacz wszystkie źródła</value></data>

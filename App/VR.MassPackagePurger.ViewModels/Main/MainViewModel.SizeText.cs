@@ -109,7 +109,7 @@ namespace VR.MassPackagePurger.ViewModels.Main
             if (this.SelectedSizeFilter.Value == SizeFilter.Custom)
                 this.OnFilterChanged();
             else
-                this.SelectedSizeFilter = this.customSizeOption;
+                this.SelectedSizeFilter = this.CustomSizeOption;
         }
 
         /// <summary>

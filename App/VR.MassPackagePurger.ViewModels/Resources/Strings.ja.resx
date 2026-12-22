@@ -627,7 +627,6 @@
   <data name="Backup_AskText" xml:space="preserve"><value>チェックしたレジストリ エントリを、削除前に .reg ファイルに保存しますか? そのファイルをダブルクリックすると元に戻せます。</value></data>
   <data name="Backup_AskYes" xml:space="preserve"><value>エクスポート</value></data>
   <data name="Tb_Uninstall_Tip" xml:space="preserve"><value>チェックしたアプリ、または選択中のアプリをアンインストールします (Del)</value></data>
-  <data name="Tb_UninstallQuietly_Tip" xml:space="preserve"><value>可能ならアンインストーラーのウィンドウを出さずに実行します (Shift+Del)</value></data>
   <data name="Tb_Properties_Tip" xml:space="preserve"><value>選択したアプリのすべての情報 (Alt+Enter)</value></data>
   <data name="Tb_Settings_Tip" xml:space="preserve"><value>設定 (Ctrl+P)</value></data>
   <data name="Tb_Target" xml:space="preserve"><value>ターゲット アンインストール</value></data>
@@ -663,7 +662,6 @@
   <data name="Group_NoPublisher" xml:space="preserve"><value>発行元なし</value></data>
   <data name="Group_NoVersion" xml:space="preserve"><value>バージョンなし</value></data>
   <data name="Group_Version" xml:space="preserve"><value>バージョン {0}</value></data>
-  <data name="Sources_None" xml:space="preserve"><value>なし</value></data>
   <data name="Sources_None_Tip" xml:space="preserve"><value>すべてのソースのチェックを外してから、必要なものだけをチェックします</value></data>
   <data name="Sources_Multi_Tip" xml:space="preserve"><value>Ctrl + クリックで複数のソース、Shift + クリックで範囲を選択します。選択したソースのチェック ボックスをクリックすると、選択したすべてに適用されます。</value></data>
   <data name="Sources_All_Tip" xml:space="preserve"><value>すべてのソースをチェック</value></data>

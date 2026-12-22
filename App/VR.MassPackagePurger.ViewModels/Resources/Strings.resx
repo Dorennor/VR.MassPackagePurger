@@ -627,7 +627,6 @@
   <data name="Backup_AskText" xml:space="preserve"><value>Save the checked registry entries to .reg files before removing them? Double-click such a file to bring the entries back.</value></data>
   <data name="Backup_AskYes" xml:space="preserve"><value>Export</value></data>
   <data name="Tb_Uninstall_Tip" xml:space="preserve"><value>Uninstall the checked apps, or the selected one (Del)</value></data>
-  <data name="Tb_UninstallQuietly_Tip" xml:space="preserve"><value>Uninstall without the uninstallers&apos; own windows where possible (Shift+Del)</value></data>
   <data name="Tb_Properties_Tip" xml:space="preserve"><value>Everything known about the selected app (Alt+Enter)</value></data>
   <data name="Tb_Settings_Tip" xml:space="preserve"><value>Settings (Ctrl+P)</value></data>
   <data name="Tb_Target" xml:space="preserve"><value>Target uninstall</value></data>
@@ -663,7 +662,6 @@
   <data name="Group_NoPublisher" xml:space="preserve"><value>No publisher</value></data>
   <data name="Group_NoVersion" xml:space="preserve"><value>No version</value></data>
   <data name="Group_Version" xml:space="preserve"><value>Version {0}</value></data>
-  <data name="Sources_None" xml:space="preserve"><value>None</value></data>
   <data name="Sources_None_Tip" xml:space="preserve"><value>Uncheck every source, then check only the ones you need</value></data>
   <data name="Sources_Multi_Tip" xml:space="preserve"><value>Ctrl + click picks several sources, Shift + click a range; a check box click on a picked source then applies to all picked ones.</value></data>
   <data name="Sources_All_Tip" xml:space="preserve"><value>Check every source</value></data>

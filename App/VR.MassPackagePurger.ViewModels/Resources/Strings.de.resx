@@ -627,7 +627,6 @@
   <data name="Backup_AskText" xml:space="preserve"><value>Die angekreuzten Registrierungseinträge vor dem Entfernen in .reg-Dateien speichern? Ein Doppelklick auf so eine Datei bringt die Einträge zurück.</value></data>
   <data name="Backup_AskYes" xml:space="preserve"><value>Exportieren</value></data>
   <data name="Tb_Uninstall_Tip" xml:space="preserve"><value>Die angekreuzten Apps oder die ausgewählte deinstallieren (Del)</value></data>
-  <data name="Tb_UninstallQuietly_Tip" xml:space="preserve"><value>Wenn möglich ohne die Fenster der Deinstaller deinstallieren (Shift+Del)</value></data>
   <data name="Tb_Properties_Tip" xml:space="preserve"><value>Alles, was über die ausgewählte App bekannt ist (Alt+Enter)</value></data>
   <data name="Tb_Settings_Tip" xml:space="preserve"><value>Einstellungen (Ctrl+P)</value></data>
   <data name="Tb_Target" xml:space="preserve"><value>Per Ziel deinstallieren</value></data>
@@ -663,7 +662,6 @@
   <data name="Group_NoPublisher" xml:space="preserve"><value>Kein Herausgeber</value></data>
   <data name="Group_NoVersion" xml:space="preserve"><value>Keine Version</value></data>
   <data name="Group_Version" xml:space="preserve"><value>Version {0}</value></data>
-  <data name="Sources_None" xml:space="preserve"><value>Keine</value></data>
   <data name="Sources_None_Tip" xml:space="preserve"><value>Alle Quellen abwählen und dann nur die nötigen ankreuzen</value></data>
   <data name="Sources_Multi_Tip" xml:space="preserve"><value>Ctrl + Klick wählt mehrere Quellen, Shift + Klick einen Bereich; ein Klick auf das Kästchen einer gewählten Quelle gilt dann für alle gewählten.</value></data>
   <data name="Sources_All_Tip" xml:space="preserve"><value>Alle Quellen ankreuzen</value></data>

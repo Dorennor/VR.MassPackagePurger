@@ -627,7 +627,6 @@
   <data name="Backup_AskText" xml:space="preserve"><value>¿Guardar las entradas del registro marcadas en archivos .reg antes de eliminarlas? Un doble clic en ese archivo las recupera.</value></data>
   <data name="Backup_AskYes" xml:space="preserve"><value>Exportar</value></data>
   <data name="Tb_Uninstall_Tip" xml:space="preserve"><value>Desinstalar las aplicaciones marcadas, o la seleccionada (Del)</value></data>
-  <data name="Tb_UninstallQuietly_Tip" xml:space="preserve"><value>Desinstalar sin las ventanas propias de los desinstaladores si es posible (Shift+Del)</value></data>
   <data name="Tb_Properties_Tip" xml:space="preserve"><value>Todo lo que se sabe de la aplicación seleccionada (Alt+Enter)</value></data>
   <data name="Tb_Settings_Tip" xml:space="preserve"><value>Configuración (Ctrl+P)</value></data>
   <data name="Tb_Target" xml:space="preserve"><value>Desinstalar señalando</value></data>
@@ -663,7 +662,6 @@
   <data name="Group_NoPublisher" xml:space="preserve"><value>Sin editor</value></data>
   <data name="Group_NoVersion" xml:space="preserve"><value>Sin versión</value></data>
   <data name="Group_Version" xml:space="preserve"><value>Versión {0}</value></data>
-  <data name="Sources_None" xml:space="preserve"><value>Ninguno</value></data>
   <data name="Sources_None_Tip" xml:space="preserve"><value>Desmarcar todos los orígenes y marcar después solo los necesarios</value></data>
   <data name="Sources_Multi_Tip" xml:space="preserve"><value>Ctrl + clic elige varios orígenes, Shift + clic un rango; un clic en la casilla de uno elegido se aplica a todos los elegidos.</value></data>
   <data name="Sources_All_Tip" xml:space="preserve"><value>Marcar todos los orígenes</value></data>

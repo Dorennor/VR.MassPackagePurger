@@ -627,7 +627,6 @@
   <data name="Backup_AskText" xml:space="preserve"><value>De aangevinkte registeritems in .reg-bestanden opslaan voordat ze worden verwijderd? Een dubbelklik op zo'n bestand zet de items terug.</value></data>
   <data name="Backup_AskYes" xml:space="preserve"><value>Exporteren</value></data>
   <data name="Tb_Uninstall_Tip" xml:space="preserve"><value>De aangevinkte apps of de geselecteerde de-installeren (Del)</value></data>
-  <data name="Tb_UninstallQuietly_Tip" xml:space="preserve"><value>De-installeren zonder de vensters van de verwijderprogramma's waar mogelijk (Shift+Del)</value></data>
   <data name="Tb_Properties_Tip" xml:space="preserve"><value>Alles wat bekend is over de geselecteerde app (Alt+Enter)</value></data>
   <data name="Tb_Settings_Tip" xml:space="preserve"><value>Instellingen (Ctrl+P)</value></data>
   <data name="Tb_Target" xml:space="preserve"><value>De-installeren via doel</value></data>
@@ -663,7 +662,6 @@
   <data name="Group_NoPublisher" xml:space="preserve"><value>Geen uitgever</value></data>
   <data name="Group_NoVersion" xml:space="preserve"><value>Geen versie</value></data>
   <data name="Group_Version" xml:space="preserve"><value>Versie {0}</value></data>
-  <data name="Sources_None" xml:space="preserve"><value>Geen</value></data>
   <data name="Sources_None_Tip" xml:space="preserve"><value>Alle bronnen uitvinken en dan alleen de nodige aanvinken</value></data>
   <data name="Sources_Multi_Tip" xml:space="preserve"><value>Ctrl + klik kiest meerdere bronnen, Shift + klik een reeks; een klik op het vakje van een gekozen bron geldt dan voor alle gekozen bronnen.</value></data>
   <data name="Sources_All_Tip" xml:space="preserve"><value>Alle bronnen aanvinken</value></data>

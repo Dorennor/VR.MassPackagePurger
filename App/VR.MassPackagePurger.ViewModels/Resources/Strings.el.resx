@@ -627,7 +627,6 @@
   <data name="Backup_AskText" xml:space="preserve"><value>Αποθήκευση των τσεκαρισμένων καταχωρίσεων μητρώου σε αρχεία .reg πριν αφαιρεθούν; Με διπλό κλικ σε ένα τέτοιο αρχείο οι καταχωρίσεις επιστρέφουν.</value></data>
   <data name="Backup_AskYes" xml:space="preserve"><value>Εξαγωγή</value></data>
   <data name="Tb_Uninstall_Tip" xml:space="preserve"><value>Απεγκατάσταση των τσεκαρισμένων εφαρμογών ή της επιλεγμένης (Del)</value></data>
-  <data name="Tb_UninstallQuietly_Tip" xml:space="preserve"><value>Απεγκατάσταση χωρίς τα παράθυρα των απεγκαταστατών, όπου γίνεται (Shift+Del)</value></data>
   <data name="Tb_Properties_Tip" xml:space="preserve"><value>Όλα όσα είναι γνωστά για την επιλεγμένη εφαρμογή (Alt+Enter)</value></data>
   <data name="Tb_Settings_Tip" xml:space="preserve"><value>Ρυθμίσεις (Ctrl+P)</value></data>
   <data name="Tb_Target" xml:space="preserve"><value>Απεγκατάσταση με στόχευση</value></data>
@@ -663,7 +662,6 @@
   <data name="Group_NoPublisher" xml:space="preserve"><value>Χωρίς εκδότη</value></data>
   <data name="Group_NoVersion" xml:space="preserve"><value>Χωρίς έκδοση</value></data>
   <data name="Group_Version" xml:space="preserve"><value>Έκδοση {0}</value></data>
-  <data name="Sources_None" xml:space="preserve"><value>Κανένα</value></data>
   <data name="Sources_None_Tip" xml:space="preserve"><value>Αποεπιλέξτε όλες τις πηγές και τσεκάρετε μόνο όσες χρειάζεστε</value></data>
   <data name="Sources_Multi_Tip" xml:space="preserve"><value>Ctrl + κλικ επιλέγει πολλές πηγές, Shift + κλικ ένα εύρος· το κλικ στο πλαίσιο μιας επιλεγμένης πηγής ισχύει τότε για όλες τις επιλεγμένες.</value></data>
   <data name="Sources_All_Tip" xml:space="preserve"><value>Τσεκάρισμα όλων των πηγών</value></data>

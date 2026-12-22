@@ -185,6 +185,14 @@ namespace VR.MassPackagePurger.UI.Main
             menu.IsOpen = true;
         }
 
+        private void OnSourcesMoreClick(object sender, RoutedEventArgs e)
+        {
+            var menu = this.SourcesMoreButton.ContextMenu;
+            menu.PlacementTarget = this.SourcesMoreButton;
+            menu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
+            menu.IsOpen = true;
+        }
+
         private void OnSearchOptionsClick(object sender, RoutedEventArgs e)
         {
             var menu = this.SearchOptionsButton.ContextMenu;
