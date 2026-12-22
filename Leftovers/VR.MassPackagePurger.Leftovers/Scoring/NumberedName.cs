@@ -26,6 +26,16 @@ namespace VR.MassPackagePurger.Leftovers.Scoring
             return number.Length > 0 && version is not null && (version + '.').StartsWith(number + '.', StringComparison.Ordinal);
         }
 
+        /// <summary>
+        /// Too long for a version or a sequel: Ren'Py adds the time to the name of a game, "Typical-1528877933".
+        /// </summary>
+        public static bool IsTime(string number)
+        {
+            const int shortestTime = 9;
+
+            return number.Length >= shortestTime && !number.Contains('.');
+        }
+
         [GeneratedRegex(@"^(?=.*[^\d\s._-])(?<text>.*?[^\s._-])[\s._-]*?(?:(?<=[\s._-])[vV])?(?<![\d.])(?<number>\d+(?:\.\d+)*)$")]
         private static partial Regex NumberAtEnd();
     }

@@ -66,6 +66,89 @@ namespace VR.MassPackagePurger.Integration.Tests.Leftovers
             Assert.That(found.Score.Confidence, Is.EqualTo(expected));
         }
 
+        [TestCase(@"Godot\app_userdata\Studio Game", true)]
+        [TestCase(@"RenPy\Studio Game-1528877933", true)]
+        [TestCase(@"RenPy\Studio_Game", true)]
+        [TestCase(@"Other\Folder\Studio Game", false)]
+        [TestCase(@"RenPy\Studio Game 2", false)]
+        public void GameInTheFolderOfItsEngineIsLikely(string path, bool expected)
+        {
+            using var place = new LeftoverTestPlace();
+            place.AddFile($@"Data\{path}\save.bin");
+
+            var found = place.Find(new FolderFinder(), TestApps.Create("Studio Game", string.Empty))
+                .Single(item => item.Location.EndsWith(path, StringComparison.Ordinal));
+
+            Assert.That(found.Score.Confidence >= LeftoverConfidence.Good, Is.EqualTo(expected));
+        }
+
+        [TestCase(false, LeftoverConfidence.Questionable)]
+        [TestCase(true, LeftoverConfidence.Bad)]
+        public void FolderNamedAsAProgramIsOnlyAHint(bool otherHasItToo, LeftoverConfidence expected)
+        {
+            using var place = new LeftoverTestPlace();
+            place.AddFile(@"Data\XyzDesktop\a.txt");
+            place.AddFile(@"Apps\Main\1.0\bin\XyzDesktop.exe");
+            var programs = ProgramNames.Read(Path.Combine(place.Folder, "Apps", "Main"));
+            var removed = new LeftoverApp { Name = "Studio", ProductName = "Studio", ProgramNames = programs };
+            var others = new List<LeftoverApp>();
+
+            if (otherHasItToo)
+                others.Add(new() { Name = "Player", ProductName = "Player", ProgramNames = programs });
+
+            var found = place.Find(new FolderFinder(), removed, [.. others]).Single();
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(found.Location, Does.EndWith("XyzDesktop"));
+                Assert.That(found.Score.Confidence, Is.EqualTo(expected));
+            });
+        }
+
+        [TestCase(@"Programs\EA Desktop\bin", true)]
+        [TestCase(@"Programs\Other", false)]
+        public void SecondEntryOfAnAppDoesNotKeepItsFolders(string uninstallerFolder, bool expected)
+        {
+            using var place = new LeftoverTestPlace();
+            place.AddFile(@"Data\EADesktop\a.txt");
+            place.AddFile(@"Programs\EA Desktop\EADesktop.exe");
+            var programs = new HashSet<string> { "eadesktop" };
+            var app = new LeftoverApp { Name = "EA app", ProductName = "EA app", InstallLocation = Path.Combine(place.Folder, "Programs", "EA Desktop"), ProgramNames = programs };
+            var second = new LeftoverApp { Name = "EA app", ProductName = "EA app", UninstallerLocation = place.AddFolder(uninstallerFolder), ProgramNames = programs };
+
+            var found = place.Find(new FolderFinder(), app, second).Single(item => item.Location.EndsWith("EADesktop", StringComparison.Ordinal));
+
+            Assert.That(found.Score.Confidence >= LeftoverConfidence.Questionable, Is.EqualTo(expected));
+        }
+
+        [TestCase("lghub.exe", true)]
+        [TestCase("setup.exe", false)]
+        public void AppWithoutAFolderIsKnownByItsUninstallersFolder(string program, bool expected)
+        {
+            using var place = new LeftoverTestPlace();
+            place.AddFile(@"Data\LGHUB\settings.db");
+            var folder = Path.GetDirectoryName(place.AddFile($@"Programs\LGHUB\{program}"));
+            var names = ProgramNames.Read(new LeftoverApp { Name = "Logitech G HUB", ProductName = "Logitech G HUB", UninstallerLocation = folder });
+            var app = new LeftoverApp { Name = "Logitech G HUB", ProductName = "Logitech G HUB", Publisher = "Logitech", UninstallerLocation = folder, ProgramNames = names };
+
+            var found = place.Find(new FolderFinder(), app);
+
+            Assert.That(found.Any(item => item.Location.EndsWith(@"Data\LGHUB", StringComparison.Ordinal) && item.Score.Confidence >= LeftoverConfidence.Good), Is.EqualTo(expected));
+        }
+
+        [TestCase("Epic Games", LeftoverConfidence.Good)]
+        [TestCase("Rockstar Games", LeftoverConfidence.Bad)]
+        public void SameShortNameBelongsToThePublisherAroundIt(string publisher, LeftoverConfidence expected)
+        {
+            using var place = new LeftoverTestPlace();
+            place.AddFile($@"Data\{publisher}\Launcher\a.txt");
+
+            var found = place.Find(new FolderFinder(), TestApps.Create("Epic Games Launcher", "Epic Games"), TestApps.Create("Rockstar Games Launcher", "Rockstar Games"))
+                .Single(item => item.Location.EndsWith("Launcher", StringComparison.Ordinal));
+
+            Assert.That(found.Score.Confidence, Is.EqualTo(expected));
+        }
+
         [Test]
         public void PublisherKeyWithAValueStays()
         {

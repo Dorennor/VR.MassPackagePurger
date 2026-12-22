@@ -870,4 +870,5 @@
   <data name="AppUpdate_Failed" xml:space="preserve"><value>La actualización no funcionó. Inténtelo más tarde o descargue la nueva versión de GitHub.</value></data>
   <data name="Set_CheckUpdates" xml:space="preserve"><value>Buscar actualizaciones al iniciar</value></data>
   <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>Pregunta a GitHub por la última versión. No se envía nada sobre sus programas y no se instala nada sin su clic.</value></data>
+  <data name="Leftover_Reason_NamedAsProgram" xml:space="preserve"><value>Se llama como uno de los programas de la aplicación</value></data>
 </root>

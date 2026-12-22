@@ -62,6 +62,10 @@ namespace VR.MassPackagePurger.Leftovers.Finders
                 if (level == DeepestLevel)
                     continue;
 
+                // Its folders are named after apps as if they were in AppData itself
+                if (EngineFolders.IsOne(names))
+                    names = [];
+
                 var inside = this.Find(context, app, folder, names);
                 found.AddRange(inside);
 
@@ -105,12 +109,19 @@ namespace VR.MassPackagePurger.Leftovers.Finders
                 return null;
 
             var records = NameScorer.Score(app, context.FolderNames.Find(app), folder.Name, parent.Folder.FullName, level);
+            var isNamedAsProgram = level == 0 && app.ProgramNames.Contains(NameKey.Create(folder.Folder.Name));
+
+            if (isNamedAsProgram && !records.Contains(Scores.ExactName))
+                records = [.. records, Scores.NamedAsProgram];
 
             if (!records.Any(record => record.Change > 0))
                 return null;
 
             var leftover = new FileSystemLeftover(folder.Folder, app, this.Category);
             leftover.Score.Add(records);
+
+            if (isNamedAsProgram && !records.Contains(Scores.ExactName) && context.Owners.FindByProgram(folder.Folder.Name, app) is { } sameProgram)
+                leftover.Score.Add(Scores.BelongsToOther with { Detail = sameProgram.Name });
 
             if (GenericNames.Contains(folder.Name, StringComparer.OrdinalIgnoreCase))
                 leftover.Score.Add(Scores.GenericName);

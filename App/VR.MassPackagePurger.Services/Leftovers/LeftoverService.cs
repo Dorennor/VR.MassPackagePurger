@@ -189,7 +189,7 @@ namespace VR.MassPackagePurger.Services.Leftovers
             foreach (var (entry, app) in known)
             {
                 if (saves.TryGetValue(app, out var found))
-                    apps.Add(LeftoverAppFactory.Create(entry, programFiles, new([.. app.Places, .. found], app.Signer, app.InstalledAt)));
+                    apps.Add(LeftoverAppFactory.Create(entry, programFiles, new([.. app.Places, .. found], app.Signer, app.InstalledAt, app.ProgramNames)));
                 else
                     apps.Add(app);
             }
@@ -223,14 +223,14 @@ namespace VR.MassPackagePurger.Services.Leftovers
         {
             var app = LeftoverAppFactory.Create(entry, programFiles);
 
-            return LeftoverAppFactory.Create(entry, programFiles, new(this.places.ReadData(app), InstalledAt: GetCreationTime(app.InstallLocation)));
+            return LeftoverAppFactory.Create(entry, programFiles, new(this.places.ReadData(app), InstalledAt: GetCreationTime(app.InstallLocation), ProgramNames: ProgramNames.Read(app)));
         }
 
         private AppTraces ReadTraces(AppEntry entry, IReadOnlyList<string> programFiles)
         {
             var app = LeftoverAppFactory.Create(entry, programFiles);
 
-            return new(this.places.Read(app), AppCertificates.ReadSigner(entry), GetCreationTime(app.InstallLocation));
+            return new(this.places.Read(app), AppCertificates.ReadSigner(entry), GetCreationTime(app.InstallLocation), ProgramNames.Read(app));
         }
 
         private static DateTime? GetCreationTime(string? folder)

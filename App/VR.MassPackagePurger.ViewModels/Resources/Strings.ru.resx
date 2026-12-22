@@ -870,4 +870,5 @@
   <data name="AppUpdate_Failed" xml:space="preserve"><value>Обновить не удалось. Попробуйте позже или загрузите новую версию с GitHub.</value></data>
   <data name="Set_CheckUpdates" xml:space="preserve"><value>Проверять обновления при запуске</value></data>
   <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>Запрашивает у GitHub последнюю версию. Сведения о ваших программах не отправляются, и без вашего щелчка ничего не устанавливается.</value></data>
+  <data name="Leftover_Reason_NamedAsProgram" xml:space="preserve"><value>Носит имя одного из файлов программы</value></data>
 </root>

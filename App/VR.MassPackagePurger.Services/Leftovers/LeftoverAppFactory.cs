@@ -43,6 +43,7 @@ namespace VR.MassPackagePurger.Services.Leftovers
                 StoreAppId = storeAppId,
                 Executables = [.. entry.GetSortedExecutables()],
                 Places = traces.Places,
+                ProgramNames = traces.ProgramNames ?? new HashSet<string>(),
                 StartupEntries = [.. entry.StartupEntries ?? []],
                 ExtraFolders = [.. entry.ExtraLeftoverFolders],
                 CleanupCommands = [.. entry.CleanupCommands],

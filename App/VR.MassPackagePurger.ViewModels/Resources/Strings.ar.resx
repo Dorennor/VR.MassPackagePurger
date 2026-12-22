@@ -870,4 +870,5 @@
   <data name="AppUpdate_Failed" xml:space="preserve"><value>لم ينجح التحديث. حاول لاحقًا أو نزّل الإصدار الجديد من GitHub.</value></data>
   <data name="Set_CheckUpdates" xml:space="preserve"><value>التحقق من التحديثات عند بدء التشغيل</value></data>
   <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>يسأل GitHub عن أحدث إصدار. لا يُرسل أي شيء عن برامجك، ولا يُثبَّت شيء دون نقرتك.</value></data>
+  <data name="Leftover_Reason_NamedAsProgram" xml:space="preserve"><value>يحمل اسم أحد برامج التطبيق</value></data>
 </root>

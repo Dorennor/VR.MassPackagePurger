@@ -79,7 +79,7 @@ namespace VR.MassPackagePurger.Leftovers.Scoring
             var (text, number) = NumberedName.Split(itemName);
             var name = NameKey.Create(itemName);
 
-            if (NumberedName.IsVersion(number, app.Version))
+            if (NumberedName.IsVersion(number, app.Version) || NumberedName.IsTime(number))
                 name = NameKey.Create(text);
 
             return name.Length > 0 && (name == NameKey.Create(app.ProductName) || name == NameKey.WithoutPublisher(app));
@@ -93,6 +93,7 @@ namespace VR.MassPackagePurger.Leftovers.Scoring
             var (text, number) = NumberedName.Split(itemName);
 
             return number.Length > 0
+                && !NumberedName.IsTime(number)
                 && NameKey.AreEqual(text, app.ProductName)
                 && !NameKey.AreEqual(itemName, app.FullName)
                 && !NumberedName.IsVersion(number, app.Version);

@@ -870,4 +870,5 @@
   <data name="AppUpdate_Failed" xml:space="preserve"><value>Posodobitev ni uspela. Poskusite pozneje ali prenesite novo različico z GitHuba.</value></data>
   <data name="Set_CheckUpdates" xml:space="preserve"><value>Ob zagonu preveri posodobitve</value></data>
   <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>GitHub vpraša po najnovejši različici. O vaših programih se ne pošlje nič in brez vašega klika se nič ne namesti.</value></data>
+  <data name="Leftover_Reason_NamedAsProgram" xml:space="preserve"><value>Poimenovano kot eden od programov aplikacije</value></data>
 </root>

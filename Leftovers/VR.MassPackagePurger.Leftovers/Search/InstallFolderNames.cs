@@ -34,6 +34,17 @@ namespace VR.MassPackagePurger.Leftovers.Search
 
             var name = (string?)null;
 
+            // Uninstallers may also be in a place of their own: only next to a program of the folder's name, "LGHUB\lghub.exe"
+            if (app.InstallLocation is null)
+            {
+                var folderName = Path.GetFileName(FolderPath.Normalize(app.UninstallerLocation));
+
+                if (app.ProgramNames.Contains(NameKey.Create(folderName)))
+                    return folderName;
+
+                return null;
+            }
+
             for (var folder = FolderPath.Normalize(app.InstallLocation); folder is not null; folder = Path.GetDirectoryName(folder))
             {
                 if (this.sharedFolders.Contains(folder) || SystemFolders.IsKnown(folder))

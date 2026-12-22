@@ -16,7 +16,7 @@ fork of BCU + upstream PRs in a separate repo (following the author's docs/stand
 
 ## Current status and next steps (resume here)
 
-**Resume here (2026-12-22, 0.4.0).** No BCU project is left; the code is ours, by theme (README "Solution layout"). The smarter
+**Resume here (2026-12-22, 0.5.0).** No BCU project is left; the code is ours, by theme (README "Solution layout"). The smarter
 leftover analysis (Plan.md stage 3b), in-app updates and the value-by-value settings reading are built; the user tested uninstalls many
 times (2026-12-22). Left, only if the user wants it: learned weights for the leftover ratings.
 
@@ -26,9 +26,14 @@ Leftover search, how it decides (0.3.0). Rule: nothing gets lost; a weak match i
 - **Owners** (`Search/AppOwners`): every item is compared with all installed apps. Another app's item is "unlikely, belongs to X"; a place
   two apps name stays unlikely whatever else fits. Versions of one app are told apart by number.
 - **Names** (`Scoring/NameKey`, `NumberedName`): only letters and digits count; short names need a second sign; rare words weigh more.
+- **Programs** (`Places/ProgramNames`, 0.5.0): a data folder with the name of one of the app's .exe files (`Link2EA` of the EA app) is offered as "unsure",
+  not ticked; in the orphan search it belongs to that app. An app that names no folder is known by the folder of its uninstaller when
+  a program there has the same name (`LGHUB\lghub.exe`).
+- **Engines** (`Search/EngineFolders`, 0.5.0): `Godot\app_userdata` and `RenPy` hold a folder per game, rated as if it were in AppData itself.
+- Two entries of one app (setup program and its package) don't protect each other's folders (`AppOwners.IsSame`).
 - **Saves** are a group of their own, never ticked by default or by "Check likely"; the console never removes them.
 - **Compared with 0.2.20** (`SearchComparisonTests`, 71 real apps and 800 Steam games as fake folders; results of the old search in the
-  `.tsv` files): rated sure 101 -> 132 of 140 places of apps, 418 -> 829 of 1007 places of games; wrongly sure 8 -> 0 and 19 -> 2.
+  `.tsv` files): rated sure 101 -> 132 of 140 places of apps, 418 -> 837 of 1007 places of games; wrongly sure 8 -> 0 and 19 -> 2.
   Limits: the games have no publisher, and their engine files are made up from the known places.
 - PCGamingWiki is not asked directly: the Ludusavi list had every installed game of the user (31 of 31).
 
@@ -54,6 +59,7 @@ and an installer with exactly that name.
 `Settings.json`: a value that can't be read gets its default, the rest stays (`SettingsReader`); the file as it was is kept as `Settings.old.json`.
 
 Versions:
+- 0.5.0: leftovers named after the app's programs or kept by the Godot and Ren'Py engines are found; a "Launcher" of another publisher is no longer offered as "unsure".
 - 0.4.0: updates from inside the app; one unreadable value no longer resets all settings.
 - 0.3.2: a publisher key left empty is offered like the folders; "No" in an Inno uninstaller counts as skipped and is not asked again. The orphan search rates a data folder with files as unlikely when an installed app keeps data in it or a folder inside has its name (`GOG Sp. z o.o\GOG GALAXY`); empty folders stay likely.
 - 0.3.1: the operation menus are off only while the list loads, no longer until an app is selected; their items show what needs a selection.

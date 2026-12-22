@@ -18,6 +18,7 @@ namespace VR.MassPackagePurger.Leftovers.Search
         private readonly ILookup<string, LeftoverApp> byName;
         private readonly ILookup<string, LeftoverApp> byPublisher;
         private readonly ILookup<string, LeftoverApp> byWord;
+        private readonly ILookup<string, LeftoverApp> byProgram;
 
         private readonly InstallFolderNames folderNames;
 
@@ -26,6 +27,7 @@ namespace VR.MassPackagePurger.Leftovers.Search
             this.folderNames = folderNames;
             this.byName = installed.SelectMany(this.GetNames).ToLookup(pair => pair.Key, pair => pair.Value);
             this.byPublisher = installed.ToLookup(app => NameKey.Create(app.Publisher));
+            this.byProgram = installed.SelectMany(app => app.ProgramNames.Select(name => KeyValuePair.Create(name, app))).ToLookup(pair => pair.Key, pair => pair.Value);
             this.byWord = installed.SelectMany(app => NameKey.GetWords(app.ProductName).Select(word => KeyValuePair.Create(word, app)))
                 .ToLookup(pair => pair.Key, pair => pair.Value);
         }
@@ -45,12 +47,16 @@ namespace VR.MassPackagePurger.Leftovers.Search
         {
             var product = NameKey.Create(app.FullName);
             var others = this.Find(names).Where(other => !IsSame(app, other)).ToList();
+            var isInPublisherFolder = names.SkipLast(1).Any(name => NameKey.AreEqual(app.Publisher, name));
+
+            // "Launcher" is what is left of "Epic Games Launcher" by Epic Games, but in "Rockstar Games" it is another one
+            var isLeftOfName = !isInPublisherFolder && NameKey.WithoutPublisher(app) == NameKey.Create(names[^1]) && !NameKey.AreEqual(app.ProductName, names[^1]);
             var isOwnName = NameMatcher.IsNameOf(app, names[^1]) || NameKey.AreEqual(app.ProductName, names[^1])
                 || NameKey.AreEqual(this.folderNames.Find(app), names[^1]);
 
             if (others.Find(other => NameKey.Create(other.FullName) == product) is { } version)
                 leftover.Score.Add(Scores.SharedWithOther with { Detail = version.Name });
-            else if (others.Count > 0 && (!isOwnName || !NameKey.AreEqual(app.FullName, names[^1]) && NameKey.AreEqual(others[0].FullName, names[^1])))
+            else if (others.Count > 0 && (!isOwnName || isLeftOfName || !NameKey.AreEqual(app.FullName, names[^1]) && NameKey.AreEqual(others[0].FullName, names[^1])))
                 leftover.Score.Add(Scores.BelongsToOther with { Detail = others[0].Name });
 
             if (NameMatcher.IsPublisherName(app, names[^1]) && this.FindOfPublisher(app) is { } sibling)
@@ -65,6 +71,15 @@ namespace VR.MassPackagePurger.Leftovers.Search
         public LeftoverApp? FindOwner(IReadOnlyList<string> names)
         {
             return this.Find(names).FirstOrDefault(app => app.Installer != InstallerKind.StoreApp);
+        }
+
+        /// <summary>
+        /// Another installed app that has a program of this name.
+        /// </summary>
+        /// <param name="app">The one that is removed, null when the folder belongs to no known app.</param>
+        public LeftoverApp? FindByProgram(string name, LeftoverApp? app)
+        {
+            return this.byProgram[NameKey.Create(name)].FirstOrDefault(other => app is null || !IsSame(app, other));
         }
 
         /// <summary>
@@ -153,6 +168,16 @@ namespace VR.MassPackagePurger.Leftovers.Search
                 yield return new(folderKey, app);
         }
 
+        /// <summary>
+        /// The entry names no folder of its own, but its uninstaller is in the other's.
+        /// </summary>
+        private static bool IsUninstalledFrom(LeftoverApp entry, LeftoverApp other)
+        {
+            return entry.InstallLocation is null
+                && FolderPath.Normalize(other.InstallLocation) is { } folder
+                && FolderPath.IsInside(folder, FolderPath.Normalize(entry.UninstallerLocation));
+        }
+
         private static bool IsPackageOf(LeftoverApp app, LeftoverApp package)
         {
             return NameKey.AreEqual(app.ProductName, package.ProductName);
@@ -173,6 +198,10 @@ namespace VR.MassPackagePurger.Leftovers.Search
             var location = FolderPath.Normalize(app.InstallLocation);
 
             if (location is not null && location.Equals(FolderPath.Normalize(other.InstallLocation), StringComparison.OrdinalIgnoreCase))
+                return true;
+
+            // A setup program and the package it installed, "EA app" twice: only one of them says where the app is
+            if (app.Name.Equals(other.Name, StringComparison.OrdinalIgnoreCase) && (IsUninstalledFrom(app, other) || IsUninstalledFrom(other, app)))
                 return true;
 
             return string.IsNullOrEmpty(other.RegistryPath) && !string.IsNullOrEmpty(app.RegistryPath) && app.Name.Equals(other.Name, StringComparison.OrdinalIgnoreCase);

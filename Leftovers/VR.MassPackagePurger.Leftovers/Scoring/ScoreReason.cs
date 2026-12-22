@@ -43,5 +43,6 @@ namespace VR.MassPackagePurger.Leftovers.Scoring
         RareWord,
         CommonWords,
         CreatedWithApp,
+        NamedAsProgram,
     }
 }

@@ -43,6 +43,16 @@ namespace VR.MassPackagePurger.Integration.Tests.Leftovers
         }
 
         [Test]
+        public void FolderNamedAsAProgramBelongsToItsApp()
+        {
+            using var place = new LeftoverTestPlace();
+            place.AddFile(@"Data\XyzDesktop\a.txt");
+            var app = new LeftoverApp { Name = "Studio", ProductName = "Studio", ProgramNames = new HashSet<string> { "xyzdesktop" } };
+
+            Assert.That(Scan(place, app).Score.Records.Single(record => record.Reason == ScoreReason.BelongsToOther).Detail, Is.EqualTo("Studio"));
+        }
+
+        [Test]
         public void EmptyFolderStaysLikelyWhoeverItBelongsTo()
         {
             using var place = new LeftoverTestPlace();

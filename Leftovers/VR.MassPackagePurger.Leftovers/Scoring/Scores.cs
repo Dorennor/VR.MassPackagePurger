@@ -35,6 +35,11 @@ namespace VR.MassPackagePurger.Leftovers.Scoring
         public static readonly ScoreRecord RecordedByInstaller = new(5, ScoreReason.RecordedByInstaller);
         public static readonly ScoreRecord NamedByPrograms = new(4, ScoreReason.NamedByPrograms);
 
+        /// <summary>
+        /// "EADesktop" of the EA app, which has an EADesktop.exe. Alone it is only a hint: the user decides.
+        /// </summary>
+        public static readonly ScoreRecord NamedAsProgram = new(1, ScoreReason.NamedAsProgram);
+
         public static readonly ScoreRecord NamedBySaveList = new(5, ScoreReason.NamedBySaveList);
 
         /// <summary>

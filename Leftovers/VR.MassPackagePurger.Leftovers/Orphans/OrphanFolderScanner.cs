@@ -135,12 +135,15 @@ namespace VR.MassPackagePurger.Leftovers.Orphans
         }
 
         /// <summary>
-        /// An installed app that says it keeps its data in the folder, or that a folder inside is named after: "GOG Sp. z o.o\GOG GALAXY".
+        /// An installed app that says it keeps its data in the folder, that has a program of its name, or that a folder inside is named after: "GOG Sp. z o.o\GOG GALAXY".
         /// </summary>
         private LeftoverApp? FindOwner(DirectoryInfo folder)
         {
             if (this.context.FindWithPlace(folder.FullName) is { } app)
                 return app;
+
+            if (this.context.Owners.FindByProgram(folder.Name, null) is { } sameName)
+                return sameName;
 
             return SafeDirectories(folder).Select(child => this.context.Owners.FindOwner([folder.Name, child.Name])).FirstOrDefault(owner => owner is not null);
         }

@@ -870,4 +870,5 @@
   <data name="AppUpdate_Failed" xml:space="preserve"><value>La mise à jour a échoué. Réessayez plus tard ou téléchargez la nouvelle version depuis GitHub.</value></data>
   <data name="Set_CheckUpdates" xml:space="preserve"><value>Rechercher des mises à jour au démarrage</value></data>
   <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>Demande à GitHub la dernière version. Rien n'est envoyé sur vos programmes et rien n'est installé sans votre clic.</value></data>
+  <data name="Leftover_Reason_NamedAsProgram" xml:space="preserve"><value>Porte le nom d'un des programmes de l'appli</value></data>
 </root>

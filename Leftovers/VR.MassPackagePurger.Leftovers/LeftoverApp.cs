@@ -95,6 +95,11 @@ namespace VR.MassPackagePurger.Leftovers
         /// </summary>
         public IReadOnlyList<AppPlace> Places { get; init; } = [];
 
+        /// <summary>
+        /// What its programs are called (<see cref="Places.ProgramNames"/>), read while it was still installed.
+        /// </summary>
+        public IReadOnlySet<string> ProgramNames { get; init; } = new HashSet<string>();
+
         public IReadOnlyList<StartupEntry> StartupEntries { get; init; } = [];
 
         /// <summary>

@@ -870,4 +870,5 @@
   <data name="AppUpdate_Failed" xml:space="preserve"><value>업데이트하지 못했습니다. 나중에 다시 시도하거나 GitHub에서 새 버전을 다운로드하세요.</value></data>
   <data name="Set_CheckUpdates" xml:space="preserve"><value>시작할 때 업데이트 확인</value></data>
   <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>GitHub에서 최신 버전을 확인합니다. 앱에 관한 정보는 전송되지 않으며, 클릭하지 않으면 아무것도 설치되지 않습니다.</value></data>
+  <data name="Leftover_Reason_NamedAsProgram" xml:space="preserve"><value>앱 프로그램 중 하나와 이름이 같음</value></data>
 </root>

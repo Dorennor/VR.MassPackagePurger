@@ -870,4 +870,5 @@
   <data name="AppUpdate_Failed" xml:space="preserve"><value>更新失败。请稍后重试，或从 GitHub 下载新版本。</value></data>
   <data name="Set_CheckUpdates" xml:space="preserve"><value>启动时检查更新</value></data>
   <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>向 GitHub 查询最新版本。不会发送有关您的程序的任何信息，未经您点击不会安装任何内容。</value></data>
+  <data name="Leftover_Reason_NamedAsProgram" xml:space="preserve"><value>与应用的某个程序同名</value></data>
 </root>
