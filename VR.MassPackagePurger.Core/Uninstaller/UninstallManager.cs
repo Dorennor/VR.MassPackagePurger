@@ -3,13 +3,14 @@
     Apache License Version 2.0
     Modified in 2026 by Dorennor for Mass Package Purger (a fork): the uninstaller's start info is built by
     CreateUninstallStartInfo, so tests can check the exact command without starting anything; processes are started through
-    IProcessRunner; NSIS uninstallers always run as they are (no temp copy, no safe mode).
+    IProcessRunner; NSIS uninstallers always run as they are (no temp copy, no safe mode); an MSI registered with "change" (/I) is uninstalled with /X.
 */
 
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Text.RegularExpressions;
 using System.Threading;
 
 using Klocman.Extensions;
@@ -138,7 +139,7 @@ namespace UninstallTools.Uninstaller
                 // Fall back to the non-quiet uninstaller
                 try
                 {
-                    startInfo = ProcessTools.SeparateArgsFromCommand(entry.UninstallString).ToProcessStartInfo();
+                    startInfo = ProcessTools.SeparateArgsFromCommand(GetLoudCommand(entry)).ToProcessStartInfo();
                     Debug.Assert(!startInfo.FileName.Contains(' ') || File.Exists(startInfo.FileName));
                 }
                 catch (FormatException)
@@ -163,6 +164,18 @@ namespace UninstallTools.Uninstaller
 
             // Cant do shit, capt'n
             throw new NoWayToUninstallException();
+        }
+
+        /// <summary>
+        ///     MSI products are usually registered with "MsiExec.exe /I{code}": the change / repair dialog. Without a dialog of
+        ///     its own the package then does nothing and reports success. Windows' own "Uninstall" removes them, so /X is used.
+        /// </summary>
+        private static string GetLoudCommand(ApplicationUninstallerEntry entry)
+        {
+            if (entry.UninstallerKind != UninstallerType.Msiexec)
+                return entry.UninstallString;
+
+            return Regex.Replace(entry.UninstallString, @"^(\s*""?[^""]*msiexec(?:\.exe)?""?\s+)/I\s*(\{[0-9A-F-]{36}\}\s*)$", "$1/X$2", RegexOptions.IgnoreCase);
         }
 
         public static bool QuietUninstallerIsCLI(this ApplicationUninstallerEntry entry)

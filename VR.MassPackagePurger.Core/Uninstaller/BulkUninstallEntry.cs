@@ -2,7 +2,7 @@
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
     Modified in 2026 by Dorennor for Mass Package Purger (a fork): processes are started, listed and watched through
-    IProcessRunner / IRunningProcess, so tests can run it without starting anything; an NSIS uninstall that removed nothing
+    IProcessRunner / IRunningProcess, so tests can run it without starting anything; an NSIS or MSI uninstall that removed nothing
     is recognised by what is still installed; quiet or loud is decided per entry, not for the whole task.
 */
 
@@ -461,7 +461,7 @@ namespace UninstallTools.Uninstaller
                             }
                         }
 
-                        if (_skipLevel == SkipCurrentLevel.None && NsisIsStillInstalled())
+                        if (_skipLevel == SkipCurrentLevel.None && (NsisIsStillInstalled() || MsiIsStillInstalled()))
                         {
                             // Nobody can cancel a quiet run, so there it is a failure.
                             if (isQuiet)
@@ -529,6 +529,17 @@ namespace UninstallTools.Uninstaller
             return UninstallerEntry.UninstallerKind == UninstallerType.Nsis &&
                    UninstallerEntry.IsRegistered && UninstallerEntry.RegKeyStillExists() &&
                    File.Exists(UninstallerEntry.UninstallerFullFilename);
+        }
+
+        /// <summary>
+        ///     Windows Installer keeps the "{product code}" key exactly as long as the product is installed. MsiExec also returns 0
+        ///     after a repair or change. Keys with other names are written by the package itself and may stay behind.
+        /// </summary>
+        private bool MsiIsStillInstalled()
+        {
+            return UninstallerEntry.UninstallerKind == UninstallerType.Msiexec && UninstallerEntry.IsRegistered &&
+                   Guid.TryParse(UninstallerEntry.RegistryKeyName, out var keyCode) && keyCode == UninstallerEntry.BundleProviderKey &&
+                   UninstallerEntry.RegKeyStillExists();
         }
 
         private static IEnumerable<string> SafeGetProcessNames(IEnumerable<IRunningProcess> processes)
