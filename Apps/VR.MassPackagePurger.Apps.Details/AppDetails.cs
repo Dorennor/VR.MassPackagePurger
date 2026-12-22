@@ -48,11 +48,12 @@ namespace VR.MassPackagePurger.Apps.Details
                 new InstallSize(),
                 new ProgramIcon(),
                 new SteamCommands(options, helpers),
-                new InstallDate(helpers),
                 new UninstallerSearch(),
                 new UninstallerKind(),
                 new BrowserMark(),
                 new FolderRemovalCommands(helpers),
+                // Last: it depends on which uninstaller was found
+                new InstallDate(helpers),
             ];
         }
 

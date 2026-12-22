@@ -28,6 +28,8 @@ namespace VR.MassPackagePurger.Integration.Tests.Apps.Details
             this.Add("Studio.exe", 3000);
             var uninstaller = this.Add("unins000.exe", 1000);
             this.Add("unins000.dat", 96);
+            var installed = new DateTime(2024, 5, 6, 7, 8, 9);
+            File.SetCreationTime(uninstaller, installed);
             var app = new AppEntry { RawDisplayName = "Studio", InstallLocation = this.root.FullName };
 
             this.AddAll(app);
@@ -38,7 +40,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Apps.Details
                 Assert.That(app.UninstallString, Is.EqualTo(uninstaller));
                 Assert.That(app.UninstallerKind, Is.EqualTo(UninstallerType.InnoSetup));
                 Assert.That(app.EstimatedSize, Is.EqualTo(FileSize.FromKilobytes(4)));
-                Assert.That(app.InstallDate, Is.EqualTo(File.GetCreationTime(uninstaller)));
+                Assert.That(app.InstallDate, Is.EqualTo(installed));
             });
         }
 
