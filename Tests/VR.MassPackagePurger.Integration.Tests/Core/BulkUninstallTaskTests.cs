@@ -69,6 +69,22 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         }
 
         [Test]
+        public void LoudEntryStaysLoudInAQuietTask()
+        {
+            var runner = new FakeProcessRunner();
+            var process = FakeProcess.Exited(0);
+            runner.OnStart = _ => process;
+
+            Run(runner, Quiet(), CreateEntry("App", quiet: false));
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(runner.Commands, Is.EqualTo((string[])[LoudCommand]));
+                Assert.That(process.HasLowPriority, Is.False);
+            });
+        }
+
+        [Test]
         public void SimulationStartsNothing()
         {
             var runner = new FakeProcessRunner();
@@ -142,13 +158,15 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
             });
         }
 
-        // NSIS returns 0 at once even when the user cancels in its window: what is left decides.
-        [TestCase(UninstallerType.Nsis, true, true, UninstallStatus.Skipped)]
-        [TestCase(UninstallerType.Nsis, true, false, UninstallStatus.Completed)]
-        [TestCase(UninstallerType.Nsis, false, true, UninstallStatus.Completed)]
-        [TestCase(UninstallerType.Nsis, false, false, UninstallStatus.Completed)]
-        [TestCase(UninstallerType.InnoSetup, true, true, UninstallStatus.Completed)]
-        public void LoudNsisWithEverythingStillInPlaceWasCancelled(UninstallerType kind, bool keyStays, bool fileStays, UninstallStatus expected)
+        // NSIS returns 0 at once even when nothing was removed: what is left decides (loud: cancelled, quiet: failed).
+        [TestCase(UninstallerType.Nsis, false, true, true, UninstallStatus.Skipped)]
+        [TestCase(UninstallerType.Nsis, true, true, true, UninstallStatus.Failed)]
+        [TestCase(UninstallerType.Nsis, true, false, false, UninstallStatus.Completed)]
+        [TestCase(UninstallerType.Nsis, false, true, false, UninstallStatus.Completed)]
+        [TestCase(UninstallerType.Nsis, false, false, true, UninstallStatus.Completed)]
+        [TestCase(UninstallerType.Nsis, false, false, false, UninstallStatus.Completed)]
+        [TestCase(UninstallerType.InnoSetup, false, true, true, UninstallStatus.Completed)]
+        public void NsisWithEverythingStillInPlaceRemovedNothing(UninstallerType kind, bool quiet, bool keyStays, bool fileStays, UninstallStatus expected)
         {
             var id = Guid.NewGuid().ToString("N");
             var keyPath = @"Software\VR.MassPackagePurger.Tests\" + id;
@@ -174,11 +192,20 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
                 entry.UninstallerEntry.IsRegistered = true;
                 entry.UninstallerEntry.RegistryPath = @"HKEY_CURRENT_USER\" + keyPath;
 
-                Run(runner, Loud(), entry);
+                var configuration = Loud();
+                var arguments = string.Empty;
+
+                if (quiet)
+                {
+                    configuration = Quiet();
+                    arguments = "/VERYSILENT";
+                }
+
+                Run(runner, configuration, entry);
 
                 Assert.Multiple(() =>
                 {
-                    Assert.That(runner.Commands, Is.EqualTo((string[])[uninstaller + "|"]));
+                    Assert.That(runner.Commands, Is.EqualTo((string[])[uninstaller + "|" + arguments]));
                     Assert.That(entry.CurrentStatus, Is.EqualTo(expected));
                 });
             }
