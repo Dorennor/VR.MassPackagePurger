@@ -40,6 +40,24 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         }
 
         [Test]
+        public void ItemNamedAfterAnInstalledLongerNamedAppBelongsToThatApp()
+        {
+            // One item alone, as the registry scanner passes them.
+            var suite = App("Contoso Studio");
+            var extended = Junk("Contoso Studio Two", suite);
+            var own = Junk("Contoso Studio", suite);
+
+            Test(suite, [suite, App("Contoso Studio Two")], extended);
+            Test(suite, [suite, App("Contoso Studio Two")], own);
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(extended.Key.Confidence, Does.Contain(ConfidenceRecords.ProgramNameIsStillUsed));
+                Assert.That(own.Key.Confidence, Is.Empty);
+            });
+        }
+
+        [Test]
         public void OnlyTheClosestOfSimilarFoldersIsSpared()
         {
             var appX = App("AppX");

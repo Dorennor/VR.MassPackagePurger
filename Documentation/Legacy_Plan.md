@@ -165,9 +165,13 @@ the scan snapshot (phase 0) unchanged unless the change is meant to change it, a
     (`Tests/Shared`). Not through it: UninstallUsingMsi / Modify in UninstallManager (nobody calls them, delete in
     phase 1), the scan's own tools (Scoop, Chocolatey, es.exe; phase 3), ProcessInspector, UI shell links. Not tested:
     the stall check (reads real performance counters) and the automatizer pipe.
+  - [x] Real uninstalls on the laptop with our own test app (2026-12-22): `Tests/UninstallTestApp` +
+    `tools\TestUninstall.ps1` (quiet with leftovers, cancelled, loud). Found and fixed in BCU's leftover search: removing
+    "X" also offered the shortcut, autostart entry and registry key of an installed "X Two". Not covered: NSIS, MSI,
+    a stuck uninstaller. To check in phase 3: `ApplicationEntryTools` merges scan entries with the same text comparison.
   - [ ] Other seams of layer 2 (file system, registry) come with the themes that need them (phase 3).
-  - [ ] CI: build + test workflow written (`.github/workflows/build.yml`: Release build with warnings as errors, both test
-    projects; runs on GitHub from its first push); then the end-to-end workflow (layer 5) with our test installers.
+  - [ ] CI: build + test workflow done, green since 2026-12-22 (`.github/workflows/build.yml`: Release build with warnings as errors, both test
+    projects); then the end-to-end workflow (layer 5) with our test installers.
   - [x] Windows Update helper (2026-12-18): `Helpers/WindowsUpdate` library + `.Host` exe, WUA behind
     `IWindowsUpdateAgent`; `list` output byte-identical to before; 22 tests on a fake agent. Fixed on the way: the busy
     wait threw after 20 polls although the installer was free; an unknown HRESULT crashed the helper; the update id
@@ -178,9 +182,9 @@ the scan snapshot (phase 0) unchanged unless the change is meant to change it, a
   - [x] Oculus helper (2026-12-18): `Helpers/Oculus` library + `.Host` exe, registry / WMI / client / service behind
     `IOculusEnvironment`, Newtonsoft.Json replaced by System.Text.Json; 14 tests on a fake library (no Oculus on the
     user's PC, so no output comparison: `/query` is empty before and after). Fixed: broken manifest failed the whole
-    list, nested match stopped a removal halfway, a library listed twice (volume id + drive letter). Known risk kept and
-    pinned by a test: removal deletes every library entry whose name *contains* the canonical name (another app
-    "name-extra" too); narrow it once the real library layout is checked.
+    list, nested match stopped a removal halfway, a library listed twice (volume id + drive letter). 2026-12-22: compared with the original
+    BCU 6.3 exe on a fake library. Fixed: manifests with comments / trailing commas are read again; removing an app no longer
+    deletes another installed app whose name contains its name (BCU does).
   - [x] Script (tweaks) helper (2026-12-18): `Helpers/Script` library + `.Host` exe, registry behind `ITweakRegistry`;
     `list` output byte-identical; 37 tests (every tweak on an in-memory registry, ids equal to BCU's formula, command
     line, the real adapter only under an own HKCU test key). Fixed: value tweaks opened their keys read-only and never

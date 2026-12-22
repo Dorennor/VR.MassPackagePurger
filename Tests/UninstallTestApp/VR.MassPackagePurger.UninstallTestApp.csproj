@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--  A harmless app to install and really uninstall (tools\TestUninstall.ps1). It is packed twice under two product names.  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>MppTestApp</AssemblyName>
+    <RootNamespace>VR.MassPackagePurger.UninstallTestApp</RootNamespace>
+    <AssemblyTitle>MPP Test App</AssemblyTitle>
+  </PropertyGroup>
+
+</Project>

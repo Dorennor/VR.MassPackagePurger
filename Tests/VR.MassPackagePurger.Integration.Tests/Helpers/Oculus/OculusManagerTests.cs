@@ -105,6 +105,15 @@ namespace VR.MassPackagePurger.Integration.Tests.Helpers.Oculus
         }
 
         [Test]
+        public void CommentsAndTrailingCommasAreAcceptedAsInBcu()
+        {
+            this.AddApp("contoso-space-game", """{ /* note */ "canonicalName": "contoso-space-game", }""");
+
+            Assert.That(this.Query(), Has.Count.EqualTo(1));
+            Assert.That(this.errors, Is.Empty);
+        }
+
+        [Test]
         public void OnlyJsonFilesAreManifests()
         {
             File.WriteAllText(Path.Combine(this.library, "Manifests", "contoso-space-game.txt"), """{ "canonicalName": "contoso-space-game" }""");
@@ -153,16 +162,24 @@ namespace VR.MassPackagePurger.Integration.Tests.Helpers.Oculus
         }
 
         [Test]
-        public void KnownRiskAppWhoseNameContainsTheRemovedOneIsDeletedToo()
+        public void AppWhoseNameContainsTheRemovedOneStays()
         {
-            // BCU matches *name* anywhere in the library: removing "contoso-space" also deletes "contoso-space-extra".
-            // Pinned so the fix (Legacy_Plan.md) is a visible change.
-            this.AddApp("contoso-space", """{ "canonicalName": "contoso-space" }""");
-            this.AddApp("contoso-space-extra", """{ "canonicalName": "contoso-space-extra" }""");
+            // BCU deleted every *name* match in the library, so "contoso-space-extra" went with "contoso-space".
+            var removed = this.AddApp("contoso-space", """{ "canonicalName": "contoso-space" }""");
+            var other = this.AddApp("contoso-space-extra", """{ "canonicalName": "contoso-space-extra" }""");
+            var sharedName = Path.Combine(other, "contoso-space.dat");
+            File.WriteAllText(sharedName, "x");
+            var ownAssets = Directory.CreateDirectory(Path.Combine(this.library, "Software", "StoreAssets", "contoso-space_assets")).FullName;
 
             new OculusManager(this.environment, TextWriter.Null).RemoveApp("contoso-space", this.errors.Add);
 
-            Assert.That(Directory.Exists(Path.Combine(this.library, "Software", "contoso-space-extra")), Is.False);
+            Assert.Multiple(() =>
+            {
+                Assert.That(Directory.Exists(removed), Is.False);
+                Assert.That(Directory.Exists(ownAssets), Is.False);
+                Assert.That(File.Exists(sharedName), Is.True);
+                Assert.That(File.Exists(Path.Combine(this.library, "Manifests", "contoso-space-extra.json")), Is.True);
+            });
         }
 
         [Test]

@@ -176,7 +176,7 @@ Order: UI + base first → then the test app (see "Uninstall test app") → only
 - [ ] Command line (BCU-console args: /uninstall list, /quiet, /simulate ...) — later.
 
 ### Uninstall test app (before any real uninstall test)
-- [ ] `tests/UninstallTestApp`: tiny exe + Inno Setup script (our usual Inno flow), own AppId, installs to Program Files,
+- [x] `Tests/UninstallTestApp` (run by `tools\TestUninstall.ps1`, 2026-12-22): tiny exe + Inno Setup script (our usual Inno flow), own AppId, installs to Program Files,
       writes leftovers on purpose (AppData, LocalLow\Publisher\Product, registry HKCU\Software\Publisher, a startup entry,
       an empty publisher folder), so uninstall + leftover search can be tested repeatedly. Install it, uninstall it with our app,
       check leftovers; repeat for quiet / loud / click-through.

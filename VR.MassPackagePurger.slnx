@@ -61,6 +61,7 @@
   <Project Path="VR.MassPackagePurger.UI/VR.MassPackagePurger.UI.csproj" />
   <Project Path="VR.MassPackagePurger.Cli/VR.MassPackagePurger.Cli.csproj" />
   <Folder Name="/Tests/">
+    <Project Path="Tests/UninstallTestApp/VR.MassPackagePurger.UninstallTestApp.csproj" />
     <Project Path="Tests/VR.MassPackagePurger.Tests/VR.MassPackagePurger.Tests.csproj" />
     <Project Path="Tests/VR.MassPackagePurger.Integration.Tests/VR.MassPackagePurger.Integration.Tests.csproj" />
   </Folder>
