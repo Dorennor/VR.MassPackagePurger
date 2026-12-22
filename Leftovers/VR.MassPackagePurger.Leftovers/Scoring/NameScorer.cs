@@ -56,20 +56,6 @@ namespace VR.MassPackagePurger.Leftovers.Scoring
         }
 
         /// <summary>
-        /// Found only by a loose name, in a folder or key of another installed app: that app's own.
-        /// </summary>
-        /// <param name="parentNames">Names of the folders or keys the item is in.</param>
-        public static bool IsPartOfOther(LeftoverApp app, IReadOnlyList<LeftoverApp> installed, IReadOnlyList<ScoreRecord> records,
-            IEnumerable<string> parentNames)
-        {
-            if (!records.Contains(Scores.LooseName) || records.Contains(Scores.PointsToApp))
-                return false;
-
-            return parentNames.Any(name => !NameMatcher.IsNameOf(app, name)
-                && installed.Any(other => !ReferenceEquals(other, app) && NameMatcher.IsNameOf(other, name)));
-        }
-
-        /// <summary>
         /// Lowers the score of items next to each other that rather belong to an app with a similar name: "Studio Two" when
         /// "Studio" was removed.
         /// </summary>

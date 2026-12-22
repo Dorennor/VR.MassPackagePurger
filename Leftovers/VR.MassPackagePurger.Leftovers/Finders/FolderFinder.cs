@@ -31,18 +31,17 @@ namespace VR.MassPackagePurger.Leftovers.Finders
                 .Select(folder => new FolderNode(new(folder)))
                 .ToList();
 
-            return app => roots.SelectMany(root => this.Find(context, app, root, []));
+            return app => roots.SelectMany(root => this.Find(context, app, root, 0));
         }
 
-        private List<FileSystemLeftover> Find(SearchContext context, LeftoverApp app, FolderNode parent, IReadOnlyList<string> parentNames)
+        private List<FileSystemLeftover> Find(SearchContext context, LeftoverApp app, FolderNode parent, int level)
         {
-            var level = parentNames.Count;
             var siblings = new List<KeyValuePair<Leftover, string>>();
             var found = new List<FileSystemLeftover>();
 
             foreach (var folder in parent.Children)
             {
-                var leftover = this.Rate(context, app, folder, parent, parentNames);
+                var leftover = this.Rate(context, app, folder, parent, level);
 
                 if (leftover is not null)
                 {
@@ -53,7 +52,7 @@ namespace VR.MassPackagePurger.Leftovers.Finders
                 if (level == DeepestLevel)
                     continue;
 
-                var inside = this.Find(context, app, folder, [.. parentNames, folder.Name]);
+                var inside = this.Find(context, app, folder, level + 1);
                 found.AddRange(inside);
 
                 if (leftover is not null && WillBeEmpty(folder, inside))
@@ -70,15 +69,14 @@ namespace VR.MassPackagePurger.Leftovers.Finders
             return !folder.HasOtherContent && folder.Children.All(child => inside.Any(leftover => ReferenceEquals(leftover.Item, child.Folder)));
         }
 
-        private FileSystemLeftover? Rate(SearchContext context, LeftoverApp app, FolderNode folder, FolderNode parent,
-            IReadOnlyList<string> parentNames)
+        private FileSystemLeftover? Rate(SearchContext context, LeftoverApp app, FolderNode folder, FolderNode parent, int level)
         {
             if (folder.IsKnown)
                 return null;
 
-            var records = NameScorer.Score(app, folder.Name, parent.Folder.FullName, parentNames.Count);
+            var records = NameScorer.Score(app, folder.Name, parent.Folder.FullName, level);
 
-            if (!records.Any(record => record.Change > 0) || NameScorer.IsPartOfOther(app, context.Installed, records, parentNames))
+            if (!records.Any(record => record.Change > 0))
                 return null;
 
             var leftover = new FileSystemLeftover(folder.Folder, app, this.Category);

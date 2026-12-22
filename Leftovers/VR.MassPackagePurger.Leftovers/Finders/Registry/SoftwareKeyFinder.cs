@@ -53,7 +53,7 @@ namespace VR.MassPackagePurger.Leftovers.Finders.Registry
                 var location = FolderPath.Normalize(app.InstallLocation);
 
                 foreach (var root in nodes)
-                    this.Find(context, app, location, root, [], found);
+                    this.Find(context, app, location, root, 0, found);
 
                 this.AddMirrored(app, found);
 
@@ -61,11 +61,9 @@ namespace VR.MassPackagePurger.Leftovers.Finders.Registry
             };
         }
 
-        private void Find(SearchContext context, LeftoverApp app, string? location, SoftwareKeyNode parent, IReadOnlyList<string> parentNames,
+        private void Find(SearchContext context, LeftoverApp app, string? location, SoftwareKeyNode parent, int level,
             Dictionary<string, RegistryKeyLeftover> found)
         {
-            var level = parentNames.Count;
-
             foreach (var key in parent.Children)
             {
                 var records = new List<ScoreRecord>(NameScorer.Score(app, key.Name, parent.Path, level));
@@ -73,7 +71,7 @@ namespace VR.MassPackagePurger.Leftovers.Finders.Registry
                 if (key.Folders.Any(folder => FolderPath.IsInside(location, folder)))
                     records.Add(Scores.PointsToApp);
 
-                if (records.Count > 0 && !NameScorer.IsPartOfOther(app, context.Installed, records, parentNames))
+                if (records.Count > 0)
                 {
                     var leftover = new RegistryKeyLeftover(key.Path, app, this.Category);
                     leftover.Score.Add(records);
@@ -82,7 +80,7 @@ namespace VR.MassPackagePurger.Leftovers.Finders.Registry
                 }
 
                 if (level < DeepestLevel)
-                    this.Find(context, app, location, key, [.. parentNames, key.Name], found);
+                    this.Find(context, app, location, key, level + 1, found);
             }
         }
 
