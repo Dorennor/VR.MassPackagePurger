@@ -30,5 +30,18 @@ namespace VR.MassPackagePurger.Leftovers.Scoring
         ChangedRecently,
         GameSaves,
         NoSteamManifest,
+        NamedByApp,
+        RecordedByInstaller,
+        NamedByPrograms,
+        NamedBySaveList,
+        ShortName,
+        BelongsToOther,
+        SharedWithOther,
+        VersionFolder,
+        InstallFolderName,
+        OtherNumber,
+        RareWord,
+        CommonWords,
+        CreatedWithApp,
     }
 }

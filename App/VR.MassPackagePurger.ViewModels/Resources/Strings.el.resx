@@ -702,6 +702,30 @@
   <data name="Leftovers_Export" xml:space="preserve"><value>Εξαγωγή υπολειμμάτων</value></data>
   <data name="Leftovers_ExportFilter" xml:space="preserve"><value>Αρχείο κειμένου (*.txt)|*.txt</value></data>
   <data name="Leftovers_ExportFailed" xml:space="preserve"><value>Δεν ήταν δυνατή η αποθήκευση της λίστας: {0}</value></data>
+  <data name="Leftovers_CheckLikely" xml:space="preserve"><value>Επιλογή όλων εκτός από τις απίθανες αντιστοιχίσεις</value></data>
+  <data name="Leftovers_CheckEverything" xml:space="preserve"><value>Επιλογή όλων, μαζί με τις απίθανες αντιστοιχίσεις</value></data>
+  <data name="Leftovers_CheckEverything_Title" xml:space="preserve"><value>Επιλογή όλων;</value></data>
+  <data name="Leftovers_CheckEverything_Text" xml:space="preserve"><value>Απίθανες αντιστοιχίσεις: {0} από {1}. Μπορεί να ανήκουν σε άλλες εφαρμογές, οι οποίες ίσως σταματήσουν να λειτουργούν αν αφαιρεθούν.</value></data>
+  <data name="Leftovers_CheckEverything_Ok" xml:space="preserve"><value>Επιλογή όλων</value></data>
+  <data name="Wizard_Remembering" xml:space="preserve"><value>Αναζήτηση των θέσεων δεδομένων των εφαρμογών…</value></data>
+  <data name="Leftovers_SaveListUpdate" xml:space="preserve"><value>Λήψη της λίστας αποθηκευμένων παιχνιδιών…</value></data>
+  <data name="Leftovers_SavesOf" xml:space="preserve"><value>{0}: αποθηκευμένα παιχνίδια</value></data>
+  <data name="Leftovers_CheckEverything_Saves" xml:space="preserve"><value>Αποθηκευμένα παιχνίδια: {0}. Αν τα αφαιρέσετε, θα χάσετε την πρόοδό σας σε αυτά τα παιχνίδια.</value></data>
+  <data name="Set_SaveList" xml:space="preserve"><value>Αναγνώριση αποθηκευμένων παιχνιδιών</value></data>
+  <data name="Set_SaveList_Desc" xml:space="preserve"><value>Κατεβάζει περίπου μία φορά την εβδομάδα μια δημόσια λίστα με τις θέσεις όπου τα παιχνίδια αποθηκεύουν την πρόοδο (Ludusavi, PCGamingWiki). Δεν αποστέλλεται τίποτα για αυτόν τον υπολογιστή.</value></data>
+  <data name="Leftover_Reason_NamedByApp" xml:space="preserve"><value>Τα αρχεία της ίδιας της εφαρμογής αναφέρουν αυτή τη θέση</value></data>
+  <data name="Leftover_Reason_RecordedByInstaller" xml:space="preserve"><value>Δημιουργήθηκε από το πρόγραμμα εγκατάστασης της εφαρμογής</value></data>
+  <data name="Leftover_Reason_NamedByPrograms" xml:space="preserve"><value>Έχει το όνομα της εταιρείας και του προϊόντος που αναφέρονται στα προγράμματα της εφαρμογής</value></data>
+  <data name="Leftover_Reason_NamedBySaveList" xml:space="preserve"><value>Υπάρχει στη λίστα αποθηκευμένων παιχνιδιών</value></data>
+  <data name="Leftover_Reason_ShortName" xml:space="preserve"><value>Σύντομο όνομα: μπορεί να είναι σύμπτωση</value></data>
+  <data name="Leftover_Reason_BelongsToOther" xml:space="preserve"><value>Ανήκει σε άλλη εφαρμογή</value></data>
+  <data name="Leftover_Reason_SharedWithOther" xml:space="preserve"><value>Το χρησιμοποιεί και άλλη εγκατεστημένη εφαρμογή</value></data>
+  <data name="Leftover_Reason_VersionFolder" xml:space="preserve"><value>Φάκελος της έκδοσης που αφαιρέθηκε</value></data>
+  <data name="Leftover_Reason_InstallFolderName" xml:space="preserve"><value>Έχει το όνομα του φακέλου εγκατάστασης της εφαρμογής</value></data>
+  <data name="Leftover_Reason_OtherNumber" xml:space="preserve"><value>Έχει διαφορετικό αριθμό από την εφαρμογή: ίσως είναι συνέχεια ή άλλη έκδοση</value></data>
+  <data name="Leftover_Reason_CreatedWithApp" xml:space="preserve"><value>Δημιουργήθηκε όταν εγκαταστάθηκε η εφαρμογή</value></data>
+  <data name="Leftover_Reason_RareWord" xml:space="preserve"><value>Καμία άλλη εγκατεστημένη εφαρμογή δεν έχει αυτή τη λέξη στο όνομά της</value></data>
+  <data name="Leftover_Reason_CommonWords" xml:space="preserve"><value>Και άλλες εφαρμογές έχουν αυτές τις λέξεις στο όνομά τους</value></data>
   <data name="Status_Certificates" xml:space="preserve"><value>Έλεγχος υπογραφών…</value></data>
   <data name="Status_Updates" xml:space="preserve"><value>Φόρτωση ενημερώσεων των Windows…</value></data>
   <data name="Op_CopyAdvanced" xml:space="preserve"><value>Προχωρημένα…</value></data>

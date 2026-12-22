@@ -117,6 +117,7 @@ namespace VR.MassPackagePurger.UI
             services.AddSingleton<ILoggerProvider>(provider => new SkippedPartProvider(provider.GetRequiredService<ProblemLog>().Add));
             services.AddSingleton<IAppCatalog, AppCatalog>();
             services.AddSingleton<IProtectedPaths, ProtectedPaths>();
+            services.AddSingleton<ISaveListUpdater, SaveListUpdater>();
             services.AddSingleton<ILeftoverService, LeftoverService>();
             services.AddSingleton<IUninstallRunner, UninstallRunner>();
             services.AddTransient<IUninstallHooks, UninstallHooks>();

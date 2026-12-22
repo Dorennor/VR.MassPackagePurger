@@ -78,6 +78,16 @@ namespace VR.MassPackagePurger.UI.Shared.Views
             }
         }
 
+        /// <summary>
+        /// Enter cancels: for questions nobody should confirm by accident.
+        /// </summary>
+        public void SetCancelAsDefault()
+        {
+            this.OkButton.IsDefault = false;
+            this.CancelButton.IsDefault = true;
+            this.Loaded += (_, _) => this.CancelButton.Focus();
+        }
+
         private void OnOk(object sender, RoutedEventArgs e)
         {
             this.DialogResult = true;

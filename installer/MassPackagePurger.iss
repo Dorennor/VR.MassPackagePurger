@@ -72,7 +72,7 @@ Name: "tr"; MessagesFile: "compiler:Languages\Turkish.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 
 [Files]
-Source: "{#SourceDir}\*"; DestDir: "{app}"; Excludes: "Settings.json,\Logs\*,\Backups\*"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#SourceDir}\*"; DestDir: "{app}"; Excludes: "Settings.json,\Logs\*,\Backups\*,\Cache\*"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{autoprograms}\{#ShortName}"; Filename: "{app}\{#AppExe}"; WorkingDir: "{app}"

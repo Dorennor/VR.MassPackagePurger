@@ -116,6 +116,8 @@ namespace VR.MassPackagePurger.Leftovers.Orphans
                 if (DateTime.Now - content.LastWrite < RecentlyChanged)
                     leftover.Score.Add(new ScoreRecord(-3, ScoreReason.ChangedRecently));
 
+                leftover.HoldsGameSaves = saves;
+
                 // Saves are precious and their folder names rarely match the game: at most "unsure", never checked.
                 var total = leftover.Score.Total;
 

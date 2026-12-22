@@ -632,10 +632,17 @@
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                     <Button
                         Margin="0,0,4,0"
-                        Command="{Binding CheckAllLeftoversCommand}"
+                        Command="{Binding CheckLikelyLeftoversCommand}"
                         Style="{StaticResource FlatButton}"
-                        ToolTip="{helpers:Tr CheckAllShown}">
+                        ToolTip="{helpers:Tr Leftovers_CheckLikely}">
                         <ui:SymbolIcon Symbol="CheckboxChecked24" />
+                    </Button>
+                    <Button
+                        Margin="0,0,4,0"
+                        Command="{Binding CheckEveryLeftoverCommand}"
+                        Style="{StaticResource FlatButton}"
+                        ToolTip="{helpers:Tr Leftovers_CheckEverything}">
+                        <ui:SymbolIcon Symbol="CheckboxWarning24" />
                     </Button>
                     <Button
                         Command="{Binding UncheckAllLeftoversCommand}"

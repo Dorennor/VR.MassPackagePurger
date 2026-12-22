@@ -28,6 +28,11 @@ namespace VR.MassPackagePurger.Models.Settings
         public bool ShowRisky { get; set; } = true;
 
         /// <summary>
+        /// Downloads the public list of game saves about once a week, so that saves are recognized.
+        /// </summary>
+        public bool UseSaveList { get; set; } = true;
+
+        /// <summary>
         /// Export registry leftovers to .reg files before deleting them: always, never, or ask (files always go to the Recycle Bin).
         /// </summary>
         public AskMode RegistryBackup { get; set; } = AskMode.Always;

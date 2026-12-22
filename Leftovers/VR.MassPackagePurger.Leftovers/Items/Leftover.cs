@@ -28,6 +28,11 @@ namespace VR.MassPackagePurger.Leftovers
 
         public LeftoverScore Score { get; } = new();
 
+        /// <summary>
+        /// Holds a game's saves, or is one of them: never to be chosen automatically, however surely it is the game's.
+        /// </summary>
+        public bool HoldsGameSaves { get; set; }
+
         public abstract LeftoverKind Kind { get; }
 
         /// <summary>

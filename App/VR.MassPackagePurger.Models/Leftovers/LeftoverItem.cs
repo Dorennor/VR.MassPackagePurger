@@ -27,6 +27,11 @@ namespace VR.MassPackagePurger.Models.Leftovers
 
         public LeftoverConfidence Confidence => this.Leftover.Score.Confidence;
 
+        /// <summary>
+        /// Shown in a group of its own and never checked automatically.
+        /// </summary>
+        public bool IsGameSave => this.Leftover.HoldsGameSaves;
+
         public int Score => this.Leftover.Score.Total;
 
         /// <summary>

@@ -8,7 +8,8 @@ namespace VR.MassPackagePurger.ViewModels
         /// <summary>
         /// Yes/cancel question; <paramref name="details"/> is shown in a scrollable list (e.g. the affected apps).
         /// </summary>
-        bool Confirm(string title, string message, string okText, string details = "", bool dangerous = false);
+        /// <param name="cancelByDefault">Enter cancels.</param>
+        bool Confirm(string title, string message, string okText, string details = "", bool dangerous = false, bool cancelByDefault = false);
 
         void ShowInfo(string title, string message, string details = "");
 

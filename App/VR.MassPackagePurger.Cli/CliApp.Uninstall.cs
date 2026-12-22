@@ -54,6 +54,9 @@ namespace VR.MassPackagePurger.Cli
                     return Cancelled(output);
             }
 
+            if (options.JunkLevel is not null)
+                await this.leftovers.RememberAsync(targets);
+
             var stopped = this.RunUninstallers(targets, options, output, out var leftoverTargets);
 
             if (stopped)

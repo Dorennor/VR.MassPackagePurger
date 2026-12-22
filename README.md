@@ -30,7 +30,7 @@ of its author and contributors.
 | `Apps/VR.MassPackagePurger.Apps.Sources` | Where apps come from: registry, program folders, Steam, Store, Oculus, Chocolatey, Scoop, Windows features and updates, tweaks. |
 | `Apps/VR.MassPackagePurger.Apps.Details` | Fills in what a source did not know: programs, icon, size, date, kind of uninstaller, quiet commands. |
 | `Apps/VR.MassPackagePurger.Apps.Scanning` | The app scan: runs the sources, joins their lists, adds details and autostart entries. |
-| `Leftovers/VR.MassPackagePurger.Leftovers` | Leftovers of removed apps: finders, score, backup and removal; folders that belong to no app. |
+| `Leftovers/VR.MassPackagePurger.Leftovers` | Leftovers of removed apps: what an app says about its own places, finders, owners, score, backup and removal; folders that belong to no app. |
 | `Startup/VR.MassPackagePurger.Startup` | Autostart entries: Run keys, Startup folders, scheduled tasks, services, browser helpers. |
 | `Uninstall/VR.MassPackagePurger.Uninstall` | Runs uninstallers: one or several at a time, waits for what they start, stuck ones, exit codes. |
 | `App/` | The program itself. Inside each project the folders are themes: apps, filtering, uninstall, leftovers, startup, lists, settings. |
@@ -70,6 +70,7 @@ rights at start, like BCU. Output: `App\VR.MassPackagePurger.UI\bin\<configurati
 - **WPF-UI** — MIT, © Leszek Pomianowski and contributors. **CommunityToolkit.Mvvm** — MIT, © .NET Foundation and contributors.
 - **TaskScheduler** — MIT, © David Hall. **FlaUI** — MIT, © Roemer and contributors.
 - **Debloat-Windows-10** by W4RH4WK and contributors (Beer-ware) — some of the Windows tweaks.
+- **[Ludusavi Manifest](https://github.com/mtkennerly/ludusavi-manifest)** — MIT, © Matthew T. Kennerly and contributors, compiled mainly from [PCGamingWiki](https://www.pcgamingwiki.com): where games keep their saves. Downloaded once a week (can be turned off); a sample of it is in the tests.
 - **Sift4** by [Siderite](https://siderite.blogspot.com/2014/11/super-fast-and-accurate-string-distance.html) — how similar two names are.
 - **Microsoft troubleshooters** (`Resources\*.diagcab`: "Program Install and Uninstall", shipped by BCU; "Show or hide updates") — © Microsoft, unmodified.
 

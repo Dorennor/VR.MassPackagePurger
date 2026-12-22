@@ -16,9 +16,23 @@ fork of BCU + upstream PRs in a separate repo (following the author's docs/stand
 
 ## Current status and next steps (resume here)
 
-**Resume here (2026-12-22, 0.2.20).** No BCU project is left; the code is ours, by theme (README "Solution layout"). Next, in this order:
-1. Steam uninstalls, tested together with the user.
-2. Smarter leftover analysis (Plan.md stage 3).
+**Resume here (2026-12-22, 0.3.0).** No BCU project is left; the code is ours, by theme (README "Solution layout"). The smarter
+leftover analysis (Plan.md stage 3b) is built; the user tests it. Next, in this order:
+1. What the user's test of 0.3.0 shows; Steam uninstalls, tested together with the user.
+2. Settings: one value a new version can't read resets all of `Settings.json`; reset only that value and keep a copy of the old file.
+3. In-app updates.
+
+Leftover search, how it decides (0.3.0). Rule: nothing gets lost; a weak match is rated lower with its reason, never dropped. No word lists.
+- **The app's own word** (`Places/`, read before the uninstall): Unity `app.info`, Unreal project, Electron / Squirrel, Inno log, Windows
+  Installer components, company and product of the programs, signer, install time. For games also the Ludusavi list (`Saves/`).
+- **Owners** (`Search/AppOwners`): every item is compared with all installed apps. Another app's item is "unlikely, belongs to X"; a place
+  two apps name stays unlikely whatever else fits. Versions of one app are told apart by number.
+- **Names** (`Scoring/NameKey`, `NumberedName`): only letters and digits count; short names need a second sign; rare words weigh more.
+- **Saves** are a group of their own, never ticked by default or by "Check likely"; the console never removes them.
+- **Compared with 0.2.20** (`SearchComparisonTests`, 71 real apps and 800 Steam games as fake folders; results of the old search in the
+  `.tsv` files): rated sure 101 -> 132 of 140 places of apps, 418 -> 829 of 1007 places of games; wrongly sure 8 -> 0 and 19 -> 2.
+  Limits: the games have no publisher, and their engine files are made up from the known places.
+- PCGamingWiki is not asked directly: the Ludusavi list had every installed game of the user (31 of 31).
 
 Languages: a new text goes into `Strings.resx` and all 22 `Strings.<code>.resx`, a change in the help into all 23
 `UI/Help/Help.<code>.html`; `TranslationTests` fails when a text, a placeholder or a part of a help page is missing. No native
@@ -34,6 +48,7 @@ included). Settings.json, Backups and Logs stay on update and uninstall. First G
 when the user asks. In-app updates are still to do.
 
 Versions:
+- 0.3.0: smarter leftover search (above), more places (file types, context menus, tasks in folders, empty publisher folders), game saves as their own group, "Check likely" and "Check everything".
 - 0.2.20: the stricter leftover names of 0.2.19 are taken back (user: they could cost real finds); the search is the one of 0.2.18 until the smarter analysis (Plan.md stage 3).
 - 0.2.19 (never released): late Windows updates no longer move the list under the mouse (likely how a wrong app got ticked and uninstalled); every confirmed app is logged; "check all" skips unlikely leftovers; rating at the left of a leftover; icon on the setup window.
 - 0.2.18: Windows tweaks and updates without a date no longer show the date of our own helper programs.

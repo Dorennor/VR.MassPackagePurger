@@ -702,6 +702,30 @@
   <data name="Leftovers_Export" xml:space="preserve"><value>Resten exporteren</value></data>
   <data name="Leftovers_ExportFilter" xml:space="preserve"><value>Tekstbestand (*.txt)|*.txt</value></data>
   <data name="Leftovers_ExportFailed" xml:space="preserve"><value>De lijst kon niet worden opgeslagen: {0}</value></data>
+  <data name="Leftovers_CheckLikely" xml:space="preserve"><value>Alles aanvinken behalve onwaarschijnlijke resultaten</value></data>
+  <data name="Leftovers_CheckEverything" xml:space="preserve"><value>Alles aanvinken, ook onwaarschijnlijke resultaten</value></data>
+  <data name="Leftovers_CheckEverything_Title" xml:space="preserve"><value>Alles aanvinken?</value></data>
+  <data name="Leftovers_CheckEverything_Text" xml:space="preserve"><value>Onwaarschijnlijke resultaten: {0} van {1}. Ze horen mogelijk bij andere apps, die na het verwijderen misschien niet meer werken.</value></data>
+  <data name="Leftovers_CheckEverything_Ok" xml:space="preserve"><value>Alles aanvinken</value></data>
+  <data name="Wizard_Remembering" xml:space="preserve"><value>Zoeken waar de apps hun gegevens bewaren…</value></data>
+  <data name="Leftovers_SaveListUpdate" xml:space="preserve"><value>Lijst met opgeslagen games ophalen…</value></data>
+  <data name="Leftovers_SavesOf" xml:space="preserve"><value>{0}: opgeslagen games</value></data>
+  <data name="Leftovers_CheckEverything_Saves" xml:space="preserve"><value>Opgeslagen games: {0}. Als u ze verwijdert, bent u uw voortgang in deze games kwijt.</value></data>
+  <data name="Set_SaveList" xml:space="preserve"><value>Opgeslagen games herkennen</value></data>
+  <data name="Set_SaveList_Desc" xml:space="preserve"><value>Downloadt ongeveer één keer per week een openbare lijst van waar games hun voortgang opslaan (Ludusavi, PCGamingWiki). Er wordt niets over deze pc verzonden.</value></data>
+  <data name="Leftover_Reason_NamedByApp" xml:space="preserve"><value>De eigen bestanden van de app noemen deze plek</value></data>
+  <data name="Leftover_Reason_RecordedByInstaller" xml:space="preserve"><value>Gemaakt door het installatieprogramma van de app</value></data>
+  <data name="Leftover_Reason_NamedByPrograms" xml:space="preserve"><value>Genoemd naar het bedrijf en product in de programma's van de app</value></data>
+  <data name="Leftover_Reason_NamedBySaveList" xml:space="preserve"><value>Staat in de lijst met opgeslagen games</value></data>
+  <data name="Leftover_Reason_ShortName" xml:space="preserve"><value>Korte naam: kan toeval zijn</value></data>
+  <data name="Leftover_Reason_BelongsToOther" xml:space="preserve"><value>Hoort bij een andere app</value></data>
+  <data name="Leftover_Reason_SharedWithOther" xml:space="preserve"><value>Wordt ook gebruikt door een andere geïnstalleerde app</value></data>
+  <data name="Leftover_Reason_VersionFolder" xml:space="preserve"><value>Map van de verwijderde versie</value></data>
+  <data name="Leftover_Reason_InstallFolderName" xml:space="preserve"><value>Heet hetzelfde als de installatiemap van de app</value></data>
+  <data name="Leftover_Reason_OtherNumber" xml:space="preserve"><value>Heeft een ander nummer dan de app: misschien een vervolg of een andere versie</value></data>
+  <data name="Leftover_Reason_CreatedWithApp" xml:space="preserve"><value>Gemaakt toen de app werd geïnstalleerd</value></data>
+  <data name="Leftover_Reason_RareWord" xml:space="preserve"><value>Geen andere geïnstalleerde app heeft dit woord in de naam</value></data>
+  <data name="Leftover_Reason_CommonWords" xml:space="preserve"><value>Andere apps hebben deze woorden ook in de naam</value></data>
   <data name="Status_Certificates" xml:space="preserve"><value>Handtekeningen controleren…</value></data>
   <data name="Status_Updates" xml:space="preserve"><value>Windows-updates laden…</value></data>
   <data name="Op_CopyAdvanced" xml:space="preserve"><value>Geavanceerd…</value></data>

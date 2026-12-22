@@ -59,7 +59,12 @@ namespace VR.MassPackagePurger.Leftovers
                 }
             }
 
-            return CleanUp(found);
+            var unique = CleanUp(found);
+            var items = CleanUp([.. unique, .. EmptyFolders.Find(context, removed, unique)]);
+            InstallTimes.Rate(context, items);
+            MarkSaves(items);
+
+            return items;
         }
 
         public IReadOnlyList<Leftover> FindOrphans(IReadOnlyList<LeftoverApp> installed, OrphanLocations locations, IReadOnlyList<string> programFiles,
@@ -95,6 +100,24 @@ namespace VR.MassPackagePurger.Leftovers
             }
 
             return [.. unique.Values];
+        }
+
+        /// <summary>
+        /// Saves are gone with a folder around them as well.
+        /// </summary>
+        private static void MarkSaves(IReadOnlyList<Leftover> items)
+        {
+            foreach (var item in items)
+            {
+                var path = PathText.Trim(item.Location);
+
+                item.HoldsGameSaves |= item.App?.Places.Any(place => place.MayHoldSaves && (IsSameOrInside(path, place.Path) || IsSameOrInside(place.Path, path))) == true;
+            }
+        }
+
+        private static bool IsSameOrInside(string folder, string path)
+        {
+            return path.Equals(folder, StringComparison.OrdinalIgnoreCase) || path.StartsWith(folder + '\\', StringComparison.OrdinalIgnoreCase);
         }
 
         private static bool IsUntouchable(Leftover leftover)

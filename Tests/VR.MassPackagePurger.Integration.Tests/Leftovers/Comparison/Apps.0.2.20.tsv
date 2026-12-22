@@ -1,0 +1,143 @@
+0	Bad	Key/Mozilla
+0	VeryGood	Key/Mozilla/Firefox
+0	Questionable	Local/Mozilla
+0	VeryGood	Local/Mozilla/Firefox
+0	Questionable	Roaming/Mozilla
+0	VeryGood	Roaming/Mozilla/Firefox
+1	Bad	Key/Mozilla
+1	VeryGood	Key/Mozilla/Thunderbird
+1	Bad	Local/Mozilla
+1	Good	Local/Thunderbird
+1	Bad	Roaming/Mozilla
+1	Good	Roaming/Thunderbird
+2	Bad	Key/Mozilla
+2	Bad	Local/Mozilla
+2	Bad	Roaming/Mozilla
+3	VeryGood	Key/Florian Heidenreich/Mp3tag
+3	Good	Roaming/Mp3tag
+4	Good	Key/Notepad++
+4	Good	Roaming/Notepad++
+5	Bad	Key/GitHub
+5	Good	Roaming/GitHub Desktop
+6	Good	Local/GitHub CLI
+6	Good	Roaming/GitHub CLI
+7	Good	Key/Discord
+7	Good	Local/Discord
+7	Good	Roaming/discord
+8	Good	Roaming/BetterDiscord
+9	Questionable	Local/vortex-updater
+9	Good	Roaming/Vortex
+11	Good	Local/slack
+11	Good	Roaming/Slack
+12	Good	Roaming/obsidian
+13	Questionable	Local/signal-desktop-updater
+13	Good	Roaming/Signal
+14	Good	Local/Postman
+14	Good	Roaming/Postman
+15	Good	Local/Figma
+15	Good	Roaming/Figma
+16	Good	Roaming/Bitwarden
+17	Good	Roaming/balenaEtcher
+18	Good	Key/Spotify
+18	Good	Local/Spotify
+18	Good	Roaming/Spotify
+19	Good	Roaming/Telegram Desktop
+20	Good	Local/Playnite
+20	Good	Roaming/Playnite
+22	Good	Key/7-Zip
+23	Good	Key/WinRAR
+23	Good	Roaming/WinRAR
+24	Questionable	Key/FileZilla 3
+24	Good	Local/FileZilla
+24	Good	Roaming/FileZilla
+25	Bad	Roaming/KeePass
+26	Good	Key/KeePassXC
+26	Good	Local/KeePassXC
+26	Bad	Roaming/KeePass
+26	Good	Roaming/KeePassXC
+27	Good	Key/qBittorrent
+27	Good	Local/qBittorrent
+27	Good	Roaming/qBittorrent
+28	Good	Key/OBS Studio
+28	Good	Roaming/obs-studio
+29	Good	Local/Audacity
+29	Good	Roaming/audacity
+31	Good	Key/Inkscape
+31	Good	Roaming/inkscape
+32	Good	Key/Krita
+32	Good	Local/krita
+32	Good	Roaming/krita
+33	Good	Roaming/HandBrake
+34	Good	Local/Greenshot
+34	Good	Roaming/Greenshot
+35	Good	Roaming/ShareX
+36	Good	Roaming/IrfanView
+37	VeryGood	Key/voidtools/Everything
+37	Good	Local/Everything
+37	Good	Roaming/Everything
+38	Good	Key/TeamViewer
+38	Good	Local/TeamViewer
+38	Good	Roaming/TeamViewer
+39	Good	ProgramData/AnyDesk
+39	Good	Roaming/AnyDesk
+40	Good	Local/Wireshark
+40	Good	Roaming/Wireshark
+41	Good	Key/Martin Prikryl/WinSCP 2
+42	Good	Key/SimonTatham/PuTTY
+43	Questionable	Key/HWiNFO64
+44	Good	Key/Winamp
+44	Good	Roaming/Winamp
+45	Questionable	Roaming/foobar2000-v2
+46	Good	Roaming/Blender Foundation
+46	Good	Roaming/Blender Foundation/Blender
+47	Good	Roaming/Blender Foundation
+47	Good	Roaming/Blender Foundation/Blender
+48	Good	Key/Python
+48	Good	Key/Python/PythonCore
+49	Good	Key/Python
+49	Good	Key/Python/PythonCore
+50	Bad	Key/JetBrains
+50	Good	Key/JetBrains/Rider
+50	Bad	Local/JetBrains
+50	Bad	Roaming/JetBrains
+51	Bad	Key/JetBrains
+51	Bad	Local/JetBrains
+51	Good	Local/JetBrains/dotPeek
+51	Bad	Roaming/JetBrains
+51	Good	Roaming/JetBrains/dotPeek
+52	VeryGood	Key/JetBrains/IntelliJ IDEA
+53	Good	Key/GOG.com/Galaxy
+53	Good	Local/GOG.com/Galaxy
+53	Good	ProgramData/GOG.com/Galaxy
+53	Questionable	Roaming/GOG Galaxy Notifications Renderer
+54	Questionable	Key/Ubisoft/Launcher
+55	Bad	Key/Ubisoft
+56	Bad	Key/Ubisoft/Launcher
+59	Good	Local/NVIDIA Corporation/NVIDIA App
+59	Good	ProgramData/NVIDIA Corporation/NVIDIA App
+60	Good	Key/NVIDIA Corporation/PhysX
+61	Bad	Key/Adobe
+61	VeryGood	Key/Adobe/Photoshop
+61	Bad	Local/Adobe
+61	Bad	Roaming/Adobe
+61	Good	Roaming/Adobe/Adobe Photoshop 2025
+62	Bad	Key/Adobe
+62	Good	Key/Adobe/Lightroom
+62	Bad	Local/Adobe
+62	Good	Local/Adobe/Lightroom
+62	Bad	Roaming/Adobe
+62	Good	Roaming/Adobe/Lightroom
+63	Bad	Key/Adobe
+63	VeryGood	Key/Adobe/Acrobat Reader
+63	Bad	Local/Adobe
+63	Good	Local/Adobe/Acrobat
+63	Bad	Roaming/Adobe
+63	Good	Roaming/Adobe/Acrobat
+65	Questionable	Key/ONLYOFFICE
+65	Questionable	Local/ONLYOFFICE
+66	Good	Key/LibreOffice
+66	Good	Roaming/LibreOffice
+67	Good	Key/Rainmeter
+67	Good	Roaming/Rainmeter
+68	Good	Key/MSI/Afterburner
+70	Good	Roaming/BCUninstaller

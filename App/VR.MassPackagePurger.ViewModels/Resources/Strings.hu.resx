@@ -702,6 +702,30 @@
   <data name="Leftovers_Export" xml:space="preserve"><value>Maradványok exportálása</value></data>
   <data name="Leftovers_ExportFilter" xml:space="preserve"><value>Szövegfájl (*.txt)|*.txt</value></data>
   <data name="Leftovers_ExportFailed" xml:space="preserve"><value>A lista nem menthető: {0}</value></data>
+  <data name="Leftovers_CheckLikely" xml:space="preserve"><value>Minden kijelölése a valószínűtlen találatok kivételével</value></data>
+  <data name="Leftovers_CheckEverything" xml:space="preserve"><value>Minden kijelölése, a valószínűtlen találatoké is</value></data>
+  <data name="Leftovers_CheckEverything_Title" xml:space="preserve"><value>Kijelöl mindent?</value></data>
+  <data name="Leftovers_CheckEverything_Text" xml:space="preserve"><value>Valószínűtlen találatok: {0} / {1}. Más alkalmazásokhoz tartozhatnak, és az eltávolításuk miatt azok hibásan működhetnek.</value></data>
+  <data name="Leftovers_CheckEverything_Ok" xml:space="preserve"><value>Minden kijelölése</value></data>
+  <data name="Wizard_Remembering" xml:space="preserve"><value>Az alkalmazások adathelyeinek keresése…</value></data>
+  <data name="Leftovers_SaveListUpdate" xml:space="preserve"><value>A játékmentések listájának letöltése…</value></data>
+  <data name="Leftovers_SavesOf" xml:space="preserve"><value>{0}: játékmentések</value></data>
+  <data name="Leftovers_CheckEverything_Saves" xml:space="preserve"><value>Játékmentések: {0}. Az eltávolításukkal elvész az előrehaladása ezekben a játékokban.</value></data>
+  <data name="Set_SaveList" xml:space="preserve"><value>Játékmentések felismerése</value></data>
+  <data name="Set_SaveList_Desc" xml:space="preserve"><value>Körülbelül hetente letölt egy nyilvános listát arról, hol tárolják a játékok a mentéseiket (Ludusavi, PCGamingWiki). Erről a számítógépről semmit sem küld el.</value></data>
+  <data name="Leftover_Reason_NamedByApp" xml:space="preserve"><value>Ezt a helyet az alkalmazás saját fájljai nevezik meg</value></data>
+  <data name="Leftover_Reason_RecordedByInstaller" xml:space="preserve"><value>Az alkalmazás telepítője hozta létre</value></data>
+  <data name="Leftover_Reason_NamedByPrograms" xml:space="preserve"><value>Az alkalmazás programjaiban szereplő cégről és termékről elnevezve</value></data>
+  <data name="Leftover_Reason_NamedBySaveList" xml:space="preserve"><value>Szerepel a játékmentések listáján</value></data>
+  <data name="Leftover_Reason_ShortName" xml:space="preserve"><value>Rövid név: véletlen egyezés is lehet</value></data>
+  <data name="Leftover_Reason_BelongsToOther" xml:space="preserve"><value>Másik alkalmazáshoz tartozik</value></data>
+  <data name="Leftover_Reason_SharedWithOther" xml:space="preserve"><value>Másik telepített alkalmazás is használja</value></data>
+  <data name="Leftover_Reason_VersionFolder" xml:space="preserve"><value>Az eltávolított verzió mappája</value></data>
+  <data name="Leftover_Reason_InstallFolderName" xml:space="preserve"><value>A neve megegyezik az alkalmazás telepítési mappájáéval</value></data>
+  <data name="Leftover_Reason_OtherNumber" xml:space="preserve"><value>Más szám szerepel benne, mint az alkalmazáséban: folytatás vagy másik verzió lehet</value></data>
+  <data name="Leftover_Reason_CreatedWithApp" xml:space="preserve"><value>Az alkalmazás telepítésekor jött létre</value></data>
+  <data name="Leftover_Reason_RareWord" xml:space="preserve"><value>Egyetlen más telepített alkalmazás nevében sincs ez a szó</value></data>
+  <data name="Leftover_Reason_CommonWords" xml:space="preserve"><value>Más alkalmazások nevében is szerepelnek ezek a szavak</value></data>
   <data name="Status_Certificates" xml:space="preserve"><value>Aláírások ellenőrzése…</value></data>
   <data name="Status_Updates" xml:space="preserve"><value>Windows-frissítések betöltése…</value></data>
   <data name="Op_CopyAdvanced" xml:space="preserve"><value>Speciális…</value></data>

@@ -24,7 +24,12 @@ namespace VR.MassPackagePurger.Startup.Tasks
 
         public IReadOnlyList<StartupEntry> Read()
         {
-            return [.. this.tasks.GetRootTasks().SelectMany(task => ReadCommands(task).Select(command => new TaskEntry(this.tasks, task, command)))];
+            return [.. CreateEntries(this.tasks, this.tasks.GetRootTasks())];
+        }
+
+        public static IEnumerable<StartupEntry> CreateEntries(IScheduledTasks tasks, IReadOnlyList<ScheduledTask> found)
+        {
+            return found.SelectMany(task => ReadCommands(task).Select(command => new TaskEntry(tasks, task, command)));
         }
 
         private static List<ProgramCommand> ReadCommands(ScheduledTask task)

@@ -53,7 +53,7 @@ namespace VR.MassPackagePurger.Leftovers.Finders.Registry
                 var location = FolderPath.Normalize(app.InstallLocation);
 
                 foreach (var root in nodes)
-                    this.Find(context, app, location, root, 0, found);
+                    this.Find(context, app, location, root, [], found);
 
                 this.AddMirrored(app, found);
 
@@ -61,12 +61,19 @@ namespace VR.MassPackagePurger.Leftovers.Finders.Registry
             };
         }
 
-        private void Find(SearchContext context, LeftoverApp app, string? location, SoftwareKeyNode parent, int level,
+        private void Find(SearchContext context, LeftoverApp app, string? location, SoftwareKeyNode parent, IReadOnlyList<string> parentNames,
             Dictionary<string, RegistryKeyLeftover> found)
         {
+            var level = parentNames.Count;
+
             foreach (var key in parent.Children)
             {
-                var records = new List<ScoreRecord>(NameScorer.Score(app, key.Name, parent.Path, level));
+                IReadOnlyList<string> names = [.. parentNames, key.Name];
+                var records = new List<ScoreRecord>(NameScorer.Score(app, context.FolderNames.Find(app), key.Name, parent.Path, level));
+                var isOwnVersion = context.Owners.IsOwnVersion(app, key.Name, parentNames);
+
+                if (isOwnVersion)
+                    records.Add(Scores.VersionFolder);
 
                 if (key.Folders.Any(folder => FolderPath.IsInside(location, folder)))
                     records.Add(Scores.PointsToApp);
@@ -76,11 +83,19 @@ namespace VR.MassPackagePurger.Leftovers.Finders.Registry
                     var leftover = new RegistryKeyLeftover(key.Path, app, this.Category);
                     leftover.Score.Add(records);
                     NameScorer.LowerSimilarNames(app, context.Installed, [new(leftover, key.Name)]);
+
+                    // A key that points to the app's folder is the app's, whatever it is called
+                    if (!isOwnVersion && !records.Contains(Scores.PointsToApp))
+                        context.Owners.Rate(app, leftover, names);
+
+                    if (context.FindOtherWithPlace(app, key.Path) is { } other)
+                        leftover.Score.Add(Scores.SharedWithOther with { Detail = other.Name });
+
                     found[key.Path] = leftover;
                 }
 
                 if (level < DeepestLevel)
-                    this.Find(context, app, location, key, level + 1, found);
+                    this.Find(context, app, location, key, names, found);
             }
         }
 

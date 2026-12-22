@@ -702,6 +702,30 @@
   <data name="Leftovers_Export" xml:space="preserve"><value>تصدير البقايا</value></data>
   <data name="Leftovers_ExportFilter" xml:space="preserve"><value>ملف نصي (*.txt)|*.txt</value></data>
   <data name="Leftovers_ExportFailed" xml:space="preserve"><value>تعذر حفظ القائمة: {0}</value></data>
+  <data name="Leftovers_CheckLikely" xml:space="preserve"><value>تحديد الكل ما عدا النتائج غير المرجحة</value></data>
+  <data name="Leftovers_CheckEverything" xml:space="preserve"><value>تحديد الكل، بما في ذلك النتائج غير المرجحة</value></data>
+  <data name="Leftovers_CheckEverything_Title" xml:space="preserve"><value>تحديد الكل؟</value></data>
+  <data name="Leftovers_CheckEverything_Text" xml:space="preserve"><value>النتائج غير المرجحة: {0} من {1}. قد تخص تطبيقات أخرى، وقد تؤدي إزالتها إلى تعطل تلك التطبيقات.</value></data>
+  <data name="Leftovers_CheckEverything_Ok" xml:space="preserve"><value>تحديد الكل</value></data>
+  <data name="Wizard_Remembering" xml:space="preserve"><value>جارٍ البحث عن أماكن حفظ بيانات التطبيقات…</value></data>
+  <data name="Leftovers_SaveListUpdate" xml:space="preserve"><value>جارٍ جلب قائمة ملفات حفظ الألعاب…</value></data>
+  <data name="Leftovers_SavesOf" xml:space="preserve"><value>{0}: ملفات حفظ اللعبة</value></data>
+  <data name="Leftovers_CheckEverything_Saves" xml:space="preserve"><value>ملفات حفظ الألعاب: {0}. إزالتها تحذف تقدمك في هذه الألعاب.</value></data>
+  <data name="Set_SaveList" xml:space="preserve"><value>التعرف على ملفات حفظ الألعاب</value></data>
+  <data name="Set_SaveList_Desc" xml:space="preserve"><value>ينزّل مرة كل أسبوع تقريبًا قائمة عامة بأماكن حفظ تقدم الألعاب (Ludusavi، PCGamingWiki). لا يُرسل أي شيء عن هذا الكمبيوتر.</value></data>
+  <data name="Leftover_Reason_NamedByApp" xml:space="preserve"><value>ملفات التطبيق نفسه تذكر هذا المكان</value></data>
+  <data name="Leftover_Reason_RecordedByInstaller" xml:space="preserve"><value>أنشأه برنامج تثبيت التطبيق</value></data>
+  <data name="Leftover_Reason_NamedByPrograms" xml:space="preserve"><value>يحمل اسم الشركة والمنتج المذكورين في برامج التطبيق</value></data>
+  <data name="Leftover_Reason_NamedBySaveList" xml:space="preserve"><value>موجود في قائمة ملفات حفظ الألعاب</value></data>
+  <data name="Leftover_Reason_ShortName" xml:space="preserve"><value>اسم قصير: قد يكون مصادفة</value></data>
+  <data name="Leftover_Reason_BelongsToOther" xml:space="preserve"><value>يخص تطبيقًا آخر</value></data>
+  <data name="Leftover_Reason_SharedWithOther" xml:space="preserve"><value>يستخدمه أيضًا تطبيق آخر مثبت</value></data>
+  <data name="Leftover_Reason_VersionFolder" xml:space="preserve"><value>مجلد الإصدار الذي أزيل</value></data>
+  <data name="Leftover_Reason_InstallFolderName" xml:space="preserve"><value>يحمل اسم مجلد تثبيت التطبيق</value></data>
+  <data name="Leftover_Reason_OtherNumber" xml:space="preserve"><value>يحمل رقمًا مختلفًا عن التطبيق: قد يكون جزءًا تاليًا أو إصدارًا آخر</value></data>
+  <data name="Leftover_Reason_CreatedWithApp" xml:space="preserve"><value>أُنشئ عند تثبيت التطبيق</value></data>
+  <data name="Leftover_Reason_RareWord" xml:space="preserve"><value>لا يوجد تطبيق مثبت آخر في اسمه هذه الكلمة</value></data>
+  <data name="Leftover_Reason_CommonWords" xml:space="preserve"><value>توجد هذه الكلمات في أسماء تطبيقات أخرى أيضًا</value></data>
   <data name="Status_Certificates" xml:space="preserve"><value>جارٍ التحقق من التواقيع…</value></data>
   <data name="Status_Updates" xml:space="preserve"><value>جارٍ تحميل تحديثات Windows…</value></data>
   <data name="Op_CopyAdvanced" xml:space="preserve"><value>متقدم…</value></data>

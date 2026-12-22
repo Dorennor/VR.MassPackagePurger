@@ -28,7 +28,10 @@ namespace VR.MassPackagePurger.Cli
 
             var progress = new SyncProgress<CatalogProgress>(step => output.Detail(step.Message + " " + step.Detail));
             var found = await this.leftovers.FindAsync(targets, allApps, progress, CancellationToken.None);
-            var items = found.Items.Where(item => item.Confidence >= level).ToList();
+            var items = found.Items.Where(item => item.Confidence >= level && !item.IsGameSave).ToList();
+
+            foreach (var save in found.Items.Where(item => item.IsGameSave))
+                output.Line($"Game saves, kept: {save.Location}");
 
             foreach (var path in found.ProtectedSkipped)
                 output.Detail("Protected, skipped: " + path);

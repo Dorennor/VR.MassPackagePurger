@@ -702,6 +702,30 @@
   <data name="Leftovers_Export" xml:space="preserve"><value>Reste exportieren</value></data>
   <data name="Leftovers_ExportFilter" xml:space="preserve"><value>Textdatei (*.txt)|*.txt</value></data>
   <data name="Leftovers_ExportFailed" xml:space="preserve"><value>Die Liste konnte nicht gespeichert werden: {0}</value></data>
+  <data name="Leftovers_CheckLikely" xml:space="preserve"><value>Alles außer unwahrscheinlichen Treffern ankreuzen</value></data>
+  <data name="Leftovers_CheckEverything" xml:space="preserve"><value>Alles ankreuzen, auch unwahrscheinliche Treffer</value></data>
+  <data name="Leftovers_CheckEverything_Title" xml:space="preserve"><value>Alles ankreuzen?</value></data>
+  <data name="Leftovers_CheckEverything_Text" xml:space="preserve"><value>Unwahrscheinliche Treffer: {0} von {1}. Sie gehören möglicherweise zu anderen Apps, die nach dem Entfernen nicht mehr funktionieren könnten.</value></data>
+  <data name="Leftovers_CheckEverything_Ok" xml:space="preserve"><value>Alles ankreuzen</value></data>
+  <data name="Wizard_Remembering" xml:space="preserve"><value>Suche nach den Datenordnern der Apps…</value></data>
+  <data name="Leftovers_SaveListUpdate" xml:space="preserve"><value>Liste der Spielstände wird geladen…</value></data>
+  <data name="Leftovers_SavesOf" xml:space="preserve"><value>{0}: Spielstände</value></data>
+  <data name="Leftovers_CheckEverything_Saves" xml:space="preserve"><value>Spielstände: {0}. Beim Entfernen geht Ihr Fortschritt in diesen Spielen verloren.</value></data>
+  <data name="Set_SaveList" xml:space="preserve"><value>Spielstände erkennen</value></data>
+  <data name="Set_SaveList_Desc" xml:space="preserve"><value>Lädt etwa einmal pro Woche eine öffentliche Liste der Speicherorte von Spielständen herunter (Ludusavi, PCGamingWiki). Über diesen PC wird nichts gesendet.</value></data>
+  <data name="Leftover_Reason_NamedByApp" xml:space="preserve"><value>Die Dateien der App nennen diesen Ort</value></data>
+  <data name="Leftover_Reason_RecordedByInstaller" xml:space="preserve"><value>Vom Installationsprogramm der App angelegt</value></data>
+  <data name="Leftover_Reason_NamedByPrograms" xml:space="preserve"><value>Nach Firma und Produkt in den Programmen der App benannt</value></data>
+  <data name="Leftover_Reason_NamedBySaveList" xml:space="preserve"><value>Steht in der Liste der Spielstände</value></data>
+  <data name="Leftover_Reason_ShortName" xml:space="preserve"><value>Kurzer Name: kann Zufall sein</value></data>
+  <data name="Leftover_Reason_BelongsToOther" xml:space="preserve"><value>Gehört zu einer anderen App</value></data>
+  <data name="Leftover_Reason_SharedWithOther" xml:space="preserve"><value>Wird auch von einer anderen installierten App verwendet</value></data>
+  <data name="Leftover_Reason_VersionFolder" xml:space="preserve"><value>Ordner der entfernten Version</value></data>
+  <data name="Leftover_Reason_InstallFolderName" xml:space="preserve"><value>Heißt wie der Installationsordner der App</value></data>
+  <data name="Leftover_Reason_OtherNumber" xml:space="preserve"><value>Trägt eine andere Nummer als die App: vielleicht ein Nachfolger oder eine andere Version</value></data>
+  <data name="Leftover_Reason_CreatedWithApp" xml:space="preserve"><value>Entstand bei der Installation der App</value></data>
+  <data name="Leftover_Reason_RareWord" xml:space="preserve"><value>Keine andere installierte App hat dieses Wort im Namen</value></data>
+  <data name="Leftover_Reason_CommonWords" xml:space="preserve"><value>Auch andere Apps haben diese Wörter im Namen</value></data>
   <data name="Status_Certificates" xml:space="preserve"><value>Signaturen werden geprüft…</value></data>
   <data name="Status_Updates" xml:space="preserve"><value>Windows-Updates werden geladen…</value></data>
   <data name="Op_CopyAdvanced" xml:space="preserve"><value>Erweitert…</value></data>

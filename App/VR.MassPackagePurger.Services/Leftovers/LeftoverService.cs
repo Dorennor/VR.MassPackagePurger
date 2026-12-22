@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.ComponentModel;
 using System.Globalization;
 using System.Security;
@@ -5,14 +6,18 @@ using System.Text;
 
 using Microsoft.Extensions.Logging;
 
+using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Interfaces;
 using VR.MassPackagePurger.Interfaces.Leftovers;
 using VR.MassPackagePurger.Leftovers;
+using VR.MassPackagePurger.Leftovers.Places;
+using VR.MassPackagePurger.Leftovers.Saves;
 using VR.MassPackagePurger.Leftovers.Scoring;
 using VR.MassPackagePurger.Models.Apps;
 using VR.MassPackagePurger.Models.Leftovers;
 using VR.MassPackagePurger.Models.Settings;
 using VR.MassPackagePurger.Models.Storage;
+using VR.MassPackagePurger.Services.Apps;
 
 namespace VR.MassPackagePurger.Services.Leftovers
 {
@@ -21,7 +26,11 @@ namespace VR.MassPackagePurger.Services.Leftovers
     /// </summary>
     public class LeftoverService : ILeftoverService
     {
+        private readonly ConcurrentDictionary<AppEntry, AppTraces> remembered = [];
         private readonly ILeftoverSearch search;
+        private readonly IAppPlaces places;
+        private readonly ISaveList saveList;
+        private readonly ISaveListUpdater saveListUpdater;
         private readonly ILeftoverActions actions;
         private readonly IProtectedPaths protectedPaths;
         private readonly AppPaths appPaths;
@@ -30,11 +39,14 @@ namespace VR.MassPackagePurger.Services.Leftovers
         private readonly ITextProvider texts;
         private readonly ILogger<LeftoverService> logger;
 
-        public LeftoverService(ILeftoverSearch search, ILeftoverActions actions, IProtectedPaths protectedPaths, AppPaths appPaths, AppSettings settings,
-            TimeProvider timeProvider, ITextProvider texts, ILogger<LeftoverService> logger)
+        public LeftoverService(ILeftoverSearch search, IAppPlaces places, ISaveList saveList, ISaveListUpdater saveListUpdater, ILeftoverActions actions,
+            IProtectedPaths protectedPaths, AppPaths appPaths, AppSettings settings, TimeProvider timeProvider, ITextProvider texts, ILogger<LeftoverService> logger)
         {
             this.logger = logger;
             this.search = search;
+            this.places = places;
+            this.saveList = saveList;
+            this.saveListUpdater = saveListUpdater;
             this.actions = actions;
             this.texts = texts;
             this.protectedPaths = protectedPaths;
@@ -43,10 +55,30 @@ namespace VR.MassPackagePurger.Services.Leftovers
             this.timeProvider = timeProvider;
         }
 
+        public Task RememberAsync(IReadOnlyList<InstalledApp> targets)
+        {
+            return Task.Run(() =>
+            {
+                var programFiles = this.GetProgramFiles();
+
+                foreach (var entry in targets.Select(app => app.Entry))
+                    this.remembered[entry] = this.ReadTraces(entry, programFiles);
+            });
+        }
+
         public Task<LeftoverSearchResult> FindAsync(IReadOnlyList<InstalledApp> targets, IReadOnlyList<InstalledApp> allApps,
             IProgress<CatalogProgress>? progress, CancellationToken cancellationToken)
         {
-            return Task.Run(() => this.Find(targets, allApps, progress, cancellationToken), cancellationToken);
+            return Task.Run(async () =>
+            {
+                if (this.settings.Leftovers.UseSaveList)
+                {
+                    progress?.Report(new(this.texts.Get("Leftovers_SaveListUpdate"), null, 0, 0));
+                    await this.saveListUpdater.UpdateAsync(cancellationToken);
+                }
+
+                return this.Find(targets, allApps, progress, cancellationToken);
+            }, cancellationToken);
         }
 
         public Task<LeftoverSearchResult> FindOrphansAsync(IReadOnlyList<InstalledApp> allApps, OrphanLocations locations, CancellationToken cancellationToken)
@@ -104,7 +136,12 @@ namespace VR.MassPackagePurger.Services.Leftovers
                 if (record.Change > 0)
                     sign = "+";
 
-                builder.AppendLine(CultureInfo.InvariantCulture, $"{sign}{record.Change}  {this.texts.Get("Leftover_Reason_" + reason)}");
+                var text = this.texts.Get("Leftover_Reason_" + reason);
+
+                if (!string.IsNullOrEmpty(record.Detail))
+                    text += ": " + record.Detail;
+
+                builder.AppendLine(CultureInfo.InvariantCulture, $"{sign}{record.Change}  {text}");
             }
 
             return builder.ToString().TrimEnd();
@@ -129,19 +166,72 @@ namespace VR.MassPackagePurger.Services.Leftovers
         {
             var programFiles = this.GetProgramFiles();
             var targetEntries = targets.Select(app => app.Entry).ToHashSet();
-            var removed = targetEntries.Select(entry => LeftoverAppFactory.Create(entry, programFiles)).ToList();
+            var removed = this.AddSaves([.. targetEntries.Select(entry => KeyValuePair.Create(entry, this.CreateRemoved(entry, programFiles)))], programFiles);
 
             // Apps that are still installed: what they use gets a lower score. A second entry of a removed app is gone with it.
-            var remaining = allApps
+            var remaining = this.AddSaves([.. allApps
+                .AsParallel()
+                .AsOrdered()
                 .Select(app => app.Entry)
                 .Where(entry => !targetEntries.Contains(entry) && (string.IsNullOrEmpty(entry.RegistryPath) || entry.RegKeyStillExists()))
-                .Select(entry => LeftoverAppFactory.Create(entry, programFiles))
-                .ToList();
+                .Select(entry => KeyValuePair.Create(entry, this.CreateInstalled(entry, programFiles)))], programFiles);
 
             var found = this.search.Find(removed, remaining, programFiles,
                 step => progress?.Report(new(this.GetText(step.Category), step.AppName, step.Current, step.Total)), cancellationToken);
 
             return this.ToResult(found);
+        }
+
+        private IReadOnlyList<LeftoverApp> AddSaves(IReadOnlyList<KeyValuePair<AppEntry, LeftoverApp>> known, IReadOnlyList<string> programFiles)
+        {
+            if (!this.settings.Leftovers.UseSaveList)
+                return [.. known.Select(pair => pair.Value)];
+
+            var saves = this.saveList.FindPlaces(this.appPaths.SaveListPath, [.. known.Select(pair => pair.Value)]);
+            var apps = new List<LeftoverApp>();
+
+            foreach (var (entry, app) in known)
+            {
+                if (saves.TryGetValue(app, out var found))
+                    apps.Add(LeftoverAppFactory.Create(entry, programFiles, new([.. app.Places, .. found], app.Signer, app.InstalledAt)));
+                else
+                    apps.Add(app);
+            }
+
+            return apps;
+        }
+
+        /// <summary>
+        /// With what was read before the uninstall, or now when nothing ran: the app may still be there.
+        /// </summary>
+        private LeftoverApp CreateRemoved(AppEntry entry, IReadOnlyList<string> programFiles)
+        {
+            if (!this.remembered.TryRemove(entry, out var known))
+                known = this.ReadTraces(entry, programFiles);
+
+            return LeftoverAppFactory.Create(entry, programFiles, known);
+        }
+
+        private LeftoverApp CreateInstalled(AppEntry entry, IReadOnlyList<string> programFiles)
+        {
+            var app = LeftoverAppFactory.Create(entry, programFiles);
+
+            return LeftoverAppFactory.Create(entry, programFiles, new(this.places.ReadData(app), InstalledAt: GetCreationTime(app.InstallLocation)));
+        }
+
+        private AppTraces ReadTraces(AppEntry entry, IReadOnlyList<string> programFiles)
+        {
+            var app = LeftoverAppFactory.Create(entry, programFiles);
+
+            return new(this.places.Read(app), AppCertificates.ReadSigner(entry), GetCreationTime(app.InstallLocation));
+        }
+
+        private static DateTime? GetCreationTime(string? folder)
+        {
+            if (!Directory.Exists(folder))
+                return null;
+
+            return Directory.GetCreationTimeUtc(folder);
         }
 
         private string GetText(LeftoverCategory category)
@@ -168,10 +258,15 @@ namespace VR.MassPackagePurger.Services.Leftovers
 
                 var category = this.GetText(leftover.Category);
 
+                // Orphans belong to no app: they are grouped by where they were found.
+                var group = leftover.App?.Name ?? category;
+
+                if (leftover is { HoldsGameSaves: true, App: not null })
+                    group = string.Format(CultureInfo.CurrentCulture, this.texts.Get("Leftovers_SavesOf"), group);
+
                 items.Add(new(leftover)
                 {
-                    // Orphans belong to no app: they are grouped by where they were found.
-                    AppName = leftover.App?.Name ?? category,
+                    AppName = group,
                     Category = category,
                     Reasons = this.DescribeReasons(leftover.Score),
                 });

@@ -1,5 +1,6 @@
 using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Leftovers;
+using VR.MassPackagePurger.Leftovers.Places;
 using VR.MassPackagePurger.Native.Shell;
 using VR.MassPackagePurger.Services.Apps;
 
@@ -10,8 +11,10 @@ namespace VR.MassPackagePurger.Services.Leftovers
     /// </summary>
     public static class LeftoverAppFactory
     {
-        public static LeftoverApp Create(AppEntry entry, IReadOnlyList<string> programFiles)
+        public static LeftoverApp Create(AppEntry entry, IReadOnlyList<string> programFiles, AppTraces? traces = null)
         {
+            traces ??= AppTraces.None;
+
             var installer = GetInstaller(entry.UninstallerKind);
             string? steamAppId = null;
             string? storeAppId = null;
@@ -27,6 +30,9 @@ namespace VR.MassPackagePurger.Services.Leftovers
                 Name = entry.DisplayName,
                 ProductName = entry.DisplayNameTrimmed,
                 Publisher = entry.PublisherTrimmed,
+                Signer = traces.Signer,
+                InstalledAt = traces.InstalledAt,
+                Version = entry.DisplayVersion,
                 InstallLocation = GetOwnFolder(entry.InstallLocation, programFiles),
                 UninstallerLocation = GetOwnFolder(entry.UninstallerLocation, programFiles),
                 UninstallerFile = entry.UninstallerFullFilename,
@@ -36,6 +42,7 @@ namespace VR.MassPackagePurger.Services.Leftovers
                 SteamAppId = steamAppId,
                 StoreAppId = storeAppId,
                 Executables = [.. entry.GetSortedExecutables()],
+                Places = traces.Places,
                 StartupEntries = [.. entry.StartupEntries ?? []],
                 ExtraFolders = [.. entry.ExtraLeftoverFolders],
                 CleanupCommands = [.. entry.CleanupCommands],

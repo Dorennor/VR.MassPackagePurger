@@ -31,6 +31,34 @@ namespace VR.MassPackagePurger.Leftovers.Scoring
         public static readonly ScoreRecord PublisherStillUsed = new(-4, ScoreReason.PublisherStillUsed);
         public static readonly ScoreRecord FolderStillUsed = new(-7, ScoreReason.FolderStillUsed);
 
+        public static readonly ScoreRecord NamedByApp = new(7, ScoreReason.NamedByApp);
+        public static readonly ScoreRecord RecordedByInstaller = new(5, ScoreReason.RecordedByInstaller);
+        public static readonly ScoreRecord NamedByPrograms = new(4, ScoreReason.NamedByPrograms);
+
+        public static readonly ScoreRecord NamedBySaveList = new(5, ScoreReason.NamedBySaveList);
+
+        /// <summary>
+        /// On top of <see cref="ExactName"/>: a name of a few letters needs a second sign.
+        /// </summary>
+        public static readonly ScoreRecord ShortName = new(-3, ScoreReason.ShortName);
+
+        public static readonly ScoreRecord BelongsToOther = new(-6, ScoreReason.BelongsToOther);
+
+        /// <summary>
+        /// Another version of the app is still installed, or another app names the place too: never more than unlikely.
+        /// </summary>
+        public static readonly ScoreRecord SharedWithOther = new(-8, ScoreReason.SharedWithOther);
+        public static readonly ScoreRecord VersionFolder = new(6, ScoreReason.VersionFolder);
+        public static readonly ScoreRecord InstallFolderName = new(2, ScoreReason.InstallFolderName);
+
+        /// <summary>
+        /// "Hitman 3" for "Hitman 2": rather its sequel.
+        /// </summary>
+        public static readonly ScoreRecord OtherNumber = new(-3, ScoreReason.OtherNumber);
+        public static readonly ScoreRecord RareWord = new(1, ScoreReason.RareWord);
+        public static readonly ScoreRecord CreatedWithApp = new(1, ScoreReason.CreatedWithApp);
+        public static readonly ScoreRecord CommonWords = new(-1, ScoreReason.CommonWords);
+
         /// <summary>
         /// Kept out of the automatic choice: it may be the uninstaller's own cleanup at the next start.
         /// </summary>

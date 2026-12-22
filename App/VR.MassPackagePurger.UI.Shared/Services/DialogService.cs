@@ -11,11 +11,14 @@ namespace VR.MassPackagePurger.UI.Shared.Services
 {
     public class DialogService : IDialogService
     {
-        public bool Confirm(string title, string message, string okText, string details = "", bool dangerous = false)
+        public bool Confirm(string title, string message, string okText, string details = "", bool dangerous = false, bool cancelByDefault = false)
         {
             var window = Create(title, message);
             window.SetDetails(details);
             window.SetButtons(okText, true);
+
+            if (cancelByDefault)
+                window.SetCancelAsDefault();
 
             if (dangerous)
                 window.SetIcon(SymbolRegular.Warning24, "SystemFillColorCautionBrush");

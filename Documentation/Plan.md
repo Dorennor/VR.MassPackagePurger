@@ -77,29 +77,31 @@ Main window (WPF-UI FluentWindow, own solid "graphite" palette instead of Mica, 
       2. send `steam://uninstall/<appid>`; if the manifest is still there after N s and no Steam dialog appeared → resend once;
       3. wait for `appmanifest_<id>.acf` to disappear, with progress, timeout and Cancel;
       4. multiple Steam games → one by one, Steam started once.
-- [ ] App fingerprint collected **before** uninstall: registry (name, publisher, paths), exe version info (CompanyName, ProductName,
+- [x] App fingerprint collected **before** uninstall: registry (name, publisher, paths), exe version info (CompanyName, ProductName,
       FileDescription), Steam appid + publisher/developer, Unity `*_Data\app.info` (company/product → exact `LocalLow\<Company>\<Product>`),
       Unreal project name (`<Project>\Binaries` → `LocalAppData\<Project>\Saved`), Squirrel/Electron (`LocalAppData\<App>\Update.exe`).
-- [ ] Name normalization for matching: case, punctuation (`R.E.P.O.` → `repo`), spaces/CamelCase (`BulwarkStudios` ↔ `Bulwark Studios`);
+- [x] Name normalization for matching: case, punctuation (`R.E.P.O.` → `repo`), spaces/CamelCase (`BulwarkStudios` ↔ `Bulwark Studios`);
       short names (≤4) allowed only when confirmed by a second signal (publisher parent folder, app.info, Ludusavi).
-- [ ] **Ludusavi manifest** scanner: download/cached `manifest.yaml` (mtkennerly/ludusavi-manifest), refresh weekly; match by Steam id / title;
+- [x] **Ludusavi manifest** scanner: download/cached `manifest.yaml` (mtkennerly/ludusavi-manifest), refresh weekly; match by Steam id / title;
       paths go into the "Game saves / config" category.
-- [ ] Empty parent cleanup: after removing `LocalLow\BulwarkStudios\Ixion`, propose `BulwarkStudios` if it becomes empty.
+- [x] Empty parent cleanup: after removing `LocalLow\BulwarkStudios\Ixion`, propose `BulwarkStudios` if it becomes empty.
 - [ ] Install folder left empty after the uninstaller → propose it (BCU leaves these, upstream #162).
-- [ ] Extra registry/system scanners: scheduled tasks (#1047), services, firewall rules (exists), file associations, context-menu handlers.
+- [x] Extra registry/system scanners: scheduled tasks (#1047), services, firewall rules (exists), file associations, context-menu handlers.
 - [ ] Orphan scan (no uninstall): folders in AppData / LocalAppData / LocalLow / ProgramData / Documents\My Games that match no installed app —
       "Leftovers of removed apps" page, all items Questionable by default.
-- [ ] Leftover regression tests: fixture folder trees + fake app entries (R.E.P.O., Ixion, Discord, Blender versions, Vortex Fallout 4 case).
+- [x] Leftover regression tests: fixture folder trees + fake app entries (R.E.P.O., Ixion, Discord, Blender versions, Vortex Fallout 4 case).
 
 ## Stage 3b — evidence-based leftover analysis (user idea 2026-12-22; after the legacy work)
 Fuzzy names alone are the weak part of BCU: they become one signal of many. Order = value.
-- [ ] **Benchmark first.** CI machine: snapshot, install a real app (winget), start it, uninstall, snapshot → files and keys
+Built in 0.3.0 (Project_Context.md says how it decides); open is only what has no tick.
+- [x] **Benchmark**: fake folders of 71 real apps and 800 games, compared with 0.2.20 (`SearchComparisonTests`).
+- [ ] **Benchmark with real apps** (only by hand, only if the user agrees). CI machine: snapshot, install a real app (winget), start it, uninstall, snapshot → files and keys
       that are truly its leftovers, labelled automatically. Measure precision (nothing foreign offered) and recall per change.
-- [ ] **Facts before guesses.** What the installer recorded: MSI component tables, Inno `unins000.dat`, Steam / Unity / Unreal
+- [x] **Facts before guesses.** What the installer recorded: MSI component tables, Inno `unins000.dat`, Steam / Unity / Unreal
       metadata, Ludusavi, the app fingerprint of stage 3. A recorded path needs no scoring.
-- [ ] **Ownership instead of similarity.** Every candidate is compared with all apps, installed ones included, and goes to the
-      best owner; unclear between two → not offered. Solves the "X" / "X Two" class of errors as a whole.
-- [ ] **Weighted evidence** (probabilistic record linkage, Fellegi-Sunter): each signal adds log-odds: name similarity
+- [x] **Ownership instead of similarity.** Every candidate is compared with all apps, installed ones included, and goes to the
+      best owner; unclear between two → rated unlikely, never dropped (user 2026-12-22). Solves the "X" / "X Two" class of errors as a whole.
+- [x] **Weighted evidence** (hand-made weights) (probabilistic record linkage, Fellegi-Sunter): each signal adds log-odds: name similarity
       (n-grams, Jaro-Winkler), rare words count more than "Studio" or "Games" (IDF), publisher, signer of the files inside,
       paths mentioned in the registry / configs, file dates next to the install date. The review list shows the reasons.
 - [ ] **Weights learned from the benchmark**: logistic regression (ML.NET, offline), compared with hand-made weights; kept only

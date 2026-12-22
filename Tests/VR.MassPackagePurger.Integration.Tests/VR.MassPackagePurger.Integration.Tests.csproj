@@ -45,6 +45,11 @@
     <Compile Include="..\Shared\*.cs" LinkBase="Shared" />
   </ItemGroup>
 
+  <!--  Real apps and their places, and what the search of 0.2.20 made of them.  -->
+  <ItemGroup>
+    <None Update="Leftovers\Comparison\*.json;Leftovers\Comparison\*.tsv" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
   <ItemGroup>
     <Using Include="NUnit.Framework" />
   </ItemGroup>

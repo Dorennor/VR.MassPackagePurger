@@ -702,6 +702,30 @@
   <data name="Leftovers_Export" xml:space="preserve"><value>잔여 항목 내보내기</value></data>
   <data name="Leftovers_ExportFilter" xml:space="preserve"><value>텍스트 파일 (*.txt)|*.txt</value></data>
   <data name="Leftovers_ExportFailed" xml:space="preserve"><value>목록을 저장할 수 없습니다: {0}</value></data>
+  <data name="Leftovers_CheckLikely" xml:space="preserve"><value>가능성 낮은 항목을 제외하고 모두 선택</value></data>
+  <data name="Leftovers_CheckEverything" xml:space="preserve"><value>가능성 낮은 항목까지 모두 선택</value></data>
+  <data name="Leftovers_CheckEverything_Title" xml:space="preserve"><value>모두 선택할까요?</value></data>
+  <data name="Leftovers_CheckEverything_Text" xml:space="preserve"><value>가능성 낮은 항목: {1}개 중 {0}개. 다른 앱의 항목일 수 있으며, 제거하면 해당 앱이 작동하지 않을 수 있습니다.</value></data>
+  <data name="Leftovers_CheckEverything_Ok" xml:space="preserve"><value>모두 선택</value></data>
+  <data name="Wizard_Remembering" xml:space="preserve"><value>앱이 데이터를 저장하는 위치를 찾는 중…</value></data>
+  <data name="Leftovers_SaveListUpdate" xml:space="preserve"><value>게임 저장 데이터 목록을 받는 중…</value></data>
+  <data name="Leftovers_SavesOf" xml:space="preserve"><value>{0}: 게임 저장 데이터</value></data>
+  <data name="Leftovers_CheckEverything_Saves" xml:space="preserve"><value>게임 저장 데이터: {0}개. 제거하면 해당 게임의 진행 상황이 사라집니다.</value></data>
+  <data name="Set_SaveList" xml:space="preserve"><value>게임 저장 데이터 인식</value></data>
+  <data name="Set_SaveList_Desc" xml:space="preserve"><value>게임의 저장 위치를 모은 공개 목록(Ludusavi, PCGamingWiki)을 일주일에 한 번 정도 내려받습니다. 이 PC에 관한 정보는 전송되지 않습니다.</value></data>
+  <data name="Leftover_Reason_NamedByApp" xml:space="preserve"><value>앱 자체 파일에 이 위치가 적혀 있음</value></data>
+  <data name="Leftover_Reason_RecordedByInstaller" xml:space="preserve"><value>앱의 설치 프로그램이 만듦</value></data>
+  <data name="Leftover_Reason_NamedByPrograms" xml:space="preserve"><value>앱 프로그램에 적힌 회사와 제품의 이름임</value></data>
+  <data name="Leftover_Reason_NamedBySaveList" xml:space="preserve"><value>게임 저장 데이터 목록에 있음</value></data>
+  <data name="Leftover_Reason_ShortName" xml:space="preserve"><value>짧은 이름: 우연히 같을 수 있음</value></data>
+  <data name="Leftover_Reason_BelongsToOther" xml:space="preserve"><value>다른 앱의 항목임</value></data>
+  <data name="Leftover_Reason_SharedWithOther" xml:space="preserve"><value>설치된 다른 앱도 사용함</value></data>
+  <data name="Leftover_Reason_VersionFolder" xml:space="preserve"><value>제거한 버전의 폴더임</value></data>
+  <data name="Leftover_Reason_InstallFolderName" xml:space="preserve"><value>앱이 설치된 폴더와 이름이 같음</value></data>
+  <data name="Leftover_Reason_OtherNumber" xml:space="preserve"><value>앱과 번호가 다름: 후속작이나 다른 버전일 수 있음</value></data>
+  <data name="Leftover_Reason_CreatedWithApp" xml:space="preserve"><value>앱을 설치할 때 만들어짐</value></data>
+  <data name="Leftover_Reason_RareWord" xml:space="preserve"><value>이 단어가 이름에 들어간 다른 설치된 앱이 없음</value></data>
+  <data name="Leftover_Reason_CommonWords" xml:space="preserve"><value>다른 앱 이름에도 이 단어들이 들어 있음</value></data>
   <data name="Status_Certificates" xml:space="preserve"><value>서명을 확인하는 중…</value></data>
   <data name="Status_Updates" xml:space="preserve"><value>Windows 업데이트를 불러오는 중…</value></data>
   <data name="Op_CopyAdvanced" xml:space="preserve"><value>고급…</value></data>

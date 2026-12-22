@@ -21,6 +21,8 @@ Other components (licence texts: Licenses/Third-Party-Licences.txt, shipped next
   TaskScheduler - MIT, (c) David Hall
   FlaUI and Interop.UIAutomationClient - MIT, (c) Roemer and contributors
   Debloat-Windows-10 (some of the Windows tweaks) - Beer-ware, by W4RH4WK and contributors
+  Ludusavi Manifest (list of game save places, downloaded weekly; a sample of it is in the tests) - MIT, (c) Matthew T. Kennerly
+    and contributors, compiled mainly from PCGamingWiki, https://github.com/mtkennerly/ludusavi-manifest
   Sift4 (text distance) - algorithm by Siderite,
     https://siderite.blogspot.com/2014/11/super-fast-and-accurate-string-distance.html
   Microsoft troubleshooters (Resources\*.diagcab: "Program Install and Uninstall", shipped by BCU, and

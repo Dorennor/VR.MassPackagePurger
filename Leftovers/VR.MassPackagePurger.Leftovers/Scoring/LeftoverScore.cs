@@ -25,7 +25,8 @@ namespace VR.MassPackagePurger.Leftovers.Scoring
         {
             get
             {
-                if (this.records.Count == 0)
+                // However much else fits: another installed app says it is its own too
+                if (this.records.Count == 0 || this.records.Any(record => record.Reason == ScoreReason.SharedWithOther))
                     return LeftoverConfidence.Bad;
 
                 switch (this.Total)

@@ -20,8 +20,36 @@ namespace VR.MassPackagePurger.Startup.Tasks
         {
             using var service = new TaskService();
             var tasks = new List<ScheduledTask>();
+            this.ReadTasks(service.RootFolder, tasks);
 
-            foreach (var task in service.RootFolder.Tasks)
+            return tasks;
+        }
+
+        public IReadOnlyList<ScheduledTask> GetFolderTasks()
+        {
+            const string windowsFolder = "Microsoft";
+
+            using var service = new TaskService();
+            var tasks = new List<ScheduledTask>();
+            var folders = new Queue<TaskFolder>(service.RootFolder.SubFolders.Where(folder => !folder.Name.Equals(windowsFolder, StringComparison.OrdinalIgnoreCase)));
+
+            while (folders.TryDequeue(out var folder))
+            {
+                using (folder)
+                {
+                    this.ReadTasks(folder, tasks);
+
+                    foreach (var child in folder.SubFolders)
+                        folders.Enqueue(child);
+                }
+            }
+
+            return tasks;
+        }
+
+        private void ReadTasks(TaskFolder folder, List<ScheduledTask> tasks)
+        {
+            foreach (var task in folder.Tasks)
             {
                 using (task)
                 {
@@ -29,8 +57,6 @@ namespace VR.MassPackagePurger.Startup.Tasks
                         tasks.Add(read);
                 }
             }
-
-            return tasks;
         }
 
         public ScheduledTask? Find(string path)

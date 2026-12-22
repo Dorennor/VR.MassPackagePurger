@@ -19,6 +19,8 @@ namespace VR.MassPackagePurger.Leftovers.Search
         {
             this.Installed = installed;
             this.Folders = folders;
+            this.FolderNames = new(installed, folders);
+            this.Owners = new(installed, this.FolderNames);
             this.installLocations = [];
 
             foreach (var app in installed)
@@ -32,9 +34,22 @@ namespace VR.MassPackagePurger.Leftovers.Search
 
         public SearchFolders Folders { get; }
 
+        public InstallFolderNames FolderNames { get; }
+
+        public AppOwners Owners { get; }
+
         public IEnumerable<LeftoverApp> GetOthers(LeftoverApp app)
         {
             return this.Installed.Where(other => !ReferenceEquals(other, app));
+        }
+
+        /// <summary>
+        /// An installed app that says the folder or key is its own, or something in it.
+        /// </summary>
+        public LeftoverApp? FindOtherWithPlace(LeftoverApp app, string path)
+        {
+            return this.Installed.FirstOrDefault(other => !AppOwners.IsSame(app, other) && other.Places.Any(place =>
+                place.Path.Equals(path, StringComparison.OrdinalIgnoreCase) || place.Path.StartsWith(path + '\\', StringComparison.OrdinalIgnoreCase)));
         }
 
         /// <summary>

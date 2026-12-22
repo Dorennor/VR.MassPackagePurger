@@ -3,6 +3,8 @@ using Microsoft.Extensions.DependencyInjection;
 using VR.MassPackagePurger.Leftovers.Finders;
 using VR.MassPackagePurger.Leftovers.Finders.Registry;
 using VR.MassPackagePurger.Leftovers.Finders.Registry.Com;
+using VR.MassPackagePurger.Leftovers.Places;
+using VR.MassPackagePurger.Leftovers.Saves;
 
 namespace VR.MassPackagePurger.Leftovers
 {
@@ -36,11 +38,18 @@ namespace VR.MassPackagePurger.Leftovers
                 new ErrorReportFinder(ErrorReportFinder.DefaultFolders),
                 new SteamCacheFinder(),
                 new CleanupCommandFinder(),
+                new AppPlaceFinder(),
+                new ShellCommandFinder(ShellCommandFinder.DefaultRoots),
             ];
 
             foreach (var finder in finders)
                 services.AddSingleton(finder);
 
+            services.AddSingleton<ILeftoverFinder, StartupPathFinder>();
+            services.AddSingleton(new SavePathResolver(SavePathResolver.DefaultFolders));
+            services.AddSingleton<ISaveList, SaveList>();
+            services.AddSingleton(DataRoots.OfThisUser);
+            services.AddSingleton<IAppPlaces, AppPlaces>();
             services.AddSingleton<ILeftoverSearch, LeftoverSearch>();
 
             return services.AddSingleton<ILeftoverActions, LeftoverActions>();

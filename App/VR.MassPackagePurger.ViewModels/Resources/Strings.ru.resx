@@ -702,6 +702,30 @@
   <data name="Leftovers_Export" xml:space="preserve"><value>Экспорт остатков</value></data>
   <data name="Leftovers_ExportFilter" xml:space="preserve"><value>Текстовый файл (*.txt)|*.txt</value></data>
   <data name="Leftovers_ExportFailed" xml:space="preserve"><value>Не удалось сохранить список: {0}</value></data>
+  <data name="Leftovers_CheckLikely" xml:space="preserve"><value>Отметить всё, кроме маловероятных совпадений</value></data>
+  <data name="Leftovers_CheckEverything" xml:space="preserve"><value>Отметить всё, включая маловероятные совпадения</value></data>
+  <data name="Leftovers_CheckEverything_Title" xml:space="preserve"><value>Отметить всё?</value></data>
+  <data name="Leftovers_CheckEverything_Text" xml:space="preserve"><value>Маловероятные совпадения: {0} из {1}. Они могут принадлежать другим программам, и их удаление может нарушить работу этих программ.</value></data>
+  <data name="Leftovers_CheckEverything_Ok" xml:space="preserve"><value>Отметить всё</value></data>
+  <data name="Wizard_Remembering" xml:space="preserve"><value>Проверяем, где программы хранят данные…</value></data>
+  <data name="Leftovers_SaveListUpdate" xml:space="preserve"><value>Получаем список сохранений игр…</value></data>
+  <data name="Leftovers_SavesOf" xml:space="preserve"><value>{0}: сохранения игры</value></data>
+  <data name="Leftovers_CheckEverything_Saves" xml:space="preserve"><value>Сохранения игр: {0}. Их удаление уничтожит ваш прогресс в этих играх.</value></data>
+  <data name="Set_SaveList" xml:space="preserve"><value>Распознавать сохранения игр</value></data>
+  <data name="Set_SaveList_Desc" xml:space="preserve"><value>Примерно раз в неделю загружает общедоступный список мест, где игры хранят сохранения (Ludusavi, PCGamingWiki). Никакие данные об этом ПК не отправляются.</value></data>
+  <data name="Leftover_Reason_NamedByApp" xml:space="preserve"><value>Это место указано в файлах самой программы</value></data>
+  <data name="Leftover_Reason_RecordedByInstaller" xml:space="preserve"><value>Создано установщиком программы</value></data>
+  <data name="Leftover_Reason_NamedByPrograms" xml:space="preserve"><value>Названо по компании и продукту, указанным в файлах программы</value></data>
+  <data name="Leftover_Reason_NamedBySaveList" xml:space="preserve"><value>Есть в списке сохранений игр</value></data>
+  <data name="Leftover_Reason_ShortName" xml:space="preserve"><value>Короткое название: возможно совпадение</value></data>
+  <data name="Leftover_Reason_BelongsToOther" xml:space="preserve"><value>Принадлежит другой программе</value></data>
+  <data name="Leftover_Reason_SharedWithOther" xml:space="preserve"><value>Также используется другой установленной программой</value></data>
+  <data name="Leftover_Reason_VersionFolder" xml:space="preserve"><value>Папка удалённой версии</value></data>
+  <data name="Leftover_Reason_InstallFolderName" xml:space="preserve"><value>Названо так же, как папка установки программы</value></data>
+  <data name="Leftover_Reason_OtherNumber" xml:space="preserve"><value>Номер отличается от номера программы: возможно, это продолжение или другая версия</value></data>
+  <data name="Leftover_Reason_CreatedWithApp" xml:space="preserve"><value>Создано при установке программы</value></data>
+  <data name="Leftover_Reason_RareWord" xml:space="preserve"><value>Ни у одной другой установленной программы нет этого слова в названии</value></data>
+  <data name="Leftover_Reason_CommonWords" xml:space="preserve"><value>У других программ тоже есть эти слова в названии</value></data>
   <data name="Status_Certificates" xml:space="preserve"><value>Проверка подписей…</value></data>
   <data name="Status_Updates" xml:space="preserve"><value>Загрузка обновлений Windows…</value></data>
   <data name="Op_CopyAdvanced" xml:space="preserve"><value>Дополнительно…</value></data>

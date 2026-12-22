@@ -68,18 +68,7 @@ namespace VR.MassPackagePurger.Apps
         /// </summary>
         [XmlIgnore]
         [LocalisedName(typeof(Localisation), nameof(Localisation.PublisherTrimmed))]
-        public string PublisherTrimmed
-        {
-            get
-            {
-                if (string.IsNullOrEmpty(this.Publisher))
-                    return string.Empty;
-
-                var name = this.Publisher.Replace("(R)", string.Empty, StringComparison.Ordinal);
-
-                return NameText.WithoutEndings(name, CompanyEndings, StringComparison.CurrentCultureIgnoreCase);
-            }
-        }
+        public string PublisherTrimmed => ShortenCompany(this.Publisher);
 
         [XmlIgnore]
         [LocalisedName(typeof(Localisation), nameof(Localisation.QuietUninstallPossible))]
@@ -280,6 +269,19 @@ namespace VR.MassPackagePurger.Apps
                 return this.SortedExecutables;
 
             return this.SortedExecutables.OrderBy(file => file.Equals(this.UninstallerFullFilename, StringComparison.OrdinalIgnoreCase));
+        }
+
+        /// <summary>
+        /// Without "Inc.", "Ltd." and the like.
+        /// </summary>
+        public static string ShortenCompany(string? company)
+        {
+            if (string.IsNullOrEmpty(company))
+                return string.Empty;
+
+            var name = company.Replace("(R)", string.Empty, StringComparison.Ordinal);
+
+            return NameText.WithoutEndings(name, CompanyEndings, StringComparison.CurrentCultureIgnoreCase);
         }
 
         /// <summary>

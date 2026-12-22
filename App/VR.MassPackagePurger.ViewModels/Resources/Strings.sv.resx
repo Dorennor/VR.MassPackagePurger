@@ -702,6 +702,30 @@
   <data name="Leftovers_Export" xml:space="preserve"><value>Exportera rester</value></data>
   <data name="Leftovers_ExportFilter" xml:space="preserve"><value>Textfil (*.txt)|*.txt</value></data>
   <data name="Leftovers_ExportFailed" xml:space="preserve"><value>Listan kunde inte sparas: {0}</value></data>
+  <data name="Leftovers_CheckLikely" xml:space="preserve"><value>Markera allt utom osannolika träffar</value></data>
+  <data name="Leftovers_CheckEverything" xml:space="preserve"><value>Markera allt, även osannolika träffar</value></data>
+  <data name="Leftovers_CheckEverything_Title" xml:space="preserve"><value>Markera allt?</value></data>
+  <data name="Leftovers_CheckEverything_Text" xml:space="preserve"><value>Osannolika träffar: {0} av {1}. De kan höra till andra appar, som kan sluta fungera om de tas bort.</value></data>
+  <data name="Leftovers_CheckEverything_Ok" xml:space="preserve"><value>Markera allt</value></data>
+  <data name="Wizard_Remembering" xml:space="preserve"><value>Letar efter var apparna sparar sina data…</value></data>
+  <data name="Leftovers_SaveListUpdate" xml:space="preserve"><value>Hämtar listan över sparade spel…</value></data>
+  <data name="Leftovers_SavesOf" xml:space="preserve"><value>{0}: sparade spel</value></data>
+  <data name="Leftovers_CheckEverything_Saves" xml:space="preserve"><value>Sparade spel: {0}. Om du tar bort dem förlorar du dina framsteg i spelen.</value></data>
+  <data name="Set_SaveList" xml:space="preserve"><value>Känn igen sparade spel</value></data>
+  <data name="Set_SaveList_Desc" xml:space="preserve"><value>Hämtar ungefär en gång i veckan en offentlig lista över var spel sparar framsteg (Ludusavi, PCGamingWiki). Inget om den här datorn skickas.</value></data>
+  <data name="Leftover_Reason_NamedByApp" xml:space="preserve"><value>Appens egna filer anger den här platsen</value></data>
+  <data name="Leftover_Reason_RecordedByInstaller" xml:space="preserve"><value>Skapad av appens installationsprogram</value></data>
+  <data name="Leftover_Reason_NamedByPrograms" xml:space="preserve"><value>Uppkallad efter företaget och produkten i appens program</value></data>
+  <data name="Leftover_Reason_NamedBySaveList" xml:space="preserve"><value>Finns i listan över sparade spel</value></data>
+  <data name="Leftover_Reason_ShortName" xml:space="preserve"><value>Kort namn: kan vara en slump</value></data>
+  <data name="Leftover_Reason_BelongsToOther" xml:space="preserve"><value>Tillhör en annan app</value></data>
+  <data name="Leftover_Reason_SharedWithOther" xml:space="preserve"><value>Används även av en annan installerad app</value></data>
+  <data name="Leftover_Reason_VersionFolder" xml:space="preserve"><value>Den borttagna versionens mapp</value></data>
+  <data name="Leftover_Reason_InstallFolderName" xml:space="preserve"><value>Heter som appens installationsmapp</value></data>
+  <data name="Leftover_Reason_OtherNumber" xml:space="preserve"><value>Har ett annat nummer än appen: kan vara en uppföljare eller en annan version</value></data>
+  <data name="Leftover_Reason_CreatedWithApp" xml:space="preserve"><value>Skapades när appen installerades</value></data>
+  <data name="Leftover_Reason_RareWord" xml:space="preserve"><value>Ingen annan installerad app har det här ordet i namnet</value></data>
+  <data name="Leftover_Reason_CommonWords" xml:space="preserve"><value>Andra appar har också de här orden i namnet</value></data>
   <data name="Status_Certificates" xml:space="preserve"><value>Kontrollerar signaturer…</value></data>
   <data name="Status_Updates" xml:space="preserve"><value>Läser in Windows-uppdateringar…</value></data>
   <data name="Op_CopyAdvanced" xml:space="preserve"><value>Avancerat…</value></data>

@@ -625,6 +625,15 @@
                                 </StackPanel>
                             </DockPanel>
                         </Border>
+                        <Border Style="{StaticResource SettingCard}">
+                            <DockPanel>
+                                <ui:ToggleSwitch DockPanel.Dock="Right" IsChecked="{Binding Leftovers.UseSaveList}" />
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Style="{StaticResource SettingTitle}" Text="{helpers:Tr Set_SaveList}" />
+                                    <TextBlock Style="{StaticResource SettingDesc}" Text="{helpers:Tr Set_SaveList_Desc}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
                         <TextBlock Style="{StaticResource SettingGroup}" Text="{helpers:Tr Set_GroupBackup}" />
                         <Border Style="{StaticResource SettingCard}">
                             <StackPanel>

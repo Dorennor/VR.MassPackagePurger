@@ -702,6 +702,30 @@
   <data name="Leftovers_Export" xml:space="preserve"><value>Kalıntıları dışa aktar</value></data>
   <data name="Leftovers_ExportFilter" xml:space="preserve"><value>Metin dosyası (*.txt)|*.txt</value></data>
   <data name="Leftovers_ExportFailed" xml:space="preserve"><value>Liste kaydedilemedi: {0}</value></data>
+  <data name="Leftovers_CheckLikely" xml:space="preserve"><value>Düşük olasılıklı eşleşmeler dışında her şeyi işaretle</value></data>
+  <data name="Leftovers_CheckEverything" xml:space="preserve"><value>Düşük olasılıklı eşleşmeler dahil her şeyi işaretle</value></data>
+  <data name="Leftovers_CheckEverything_Title" xml:space="preserve"><value>Her şey işaretlensin mi?</value></data>
+  <data name="Leftovers_CheckEverything_Text" xml:space="preserve"><value>Düşük olasılıklı eşleşmeler: {0} / {1}. Bunlar başka uygulamalara ait olabilir ve kaldırılmaları o uygulamaları bozabilir.</value></data>
+  <data name="Leftovers_CheckEverything_Ok" xml:space="preserve"><value>Her şeyi işaretle</value></data>
+  <data name="Wizard_Remembering" xml:space="preserve"><value>Uygulamaların verilerini nerede tuttuğuna bakılıyor…</value></data>
+  <data name="Leftovers_SaveListUpdate" xml:space="preserve"><value>Oyun kayıtları listesi alınıyor…</value></data>
+  <data name="Leftovers_SavesOf" xml:space="preserve"><value>{0}: oyun kayıtları</value></data>
+  <data name="Leftovers_CheckEverything_Saves" xml:space="preserve"><value>Oyun kayıtları: {0}. Bunları kaldırırsanız bu oyunlardaki ilerlemeniz silinir.</value></data>
+  <data name="Set_SaveList" xml:space="preserve"><value>Oyun kayıtlarını tanı</value></data>
+  <data name="Set_SaveList_Desc" xml:space="preserve"><value>Oyunların kayıtlarını nerede tuttuğunu gösteren herkese açık bir listeyi (Ludusavi, PCGamingWiki) yaklaşık haftada bir indirir. Bu bilgisayarla ilgili hiçbir şey gönderilmez.</value></data>
+  <data name="Leftover_Reason_NamedByApp" xml:space="preserve"><value>Bu yeri uygulamanın kendi dosyaları belirtiyor</value></data>
+  <data name="Leftover_Reason_RecordedByInstaller" xml:space="preserve"><value>Uygulamanın yükleyicisi tarafından oluşturuldu</value></data>
+  <data name="Leftover_Reason_NamedByPrograms" xml:space="preserve"><value>Uygulamanın programlarında yazan şirket ve ürünün adını taşıyor</value></data>
+  <data name="Leftover_Reason_NamedBySaveList" xml:space="preserve"><value>Oyun kayıtları listesinde var</value></data>
+  <data name="Leftover_Reason_ShortName" xml:space="preserve"><value>Kısa ad: rastlantı olabilir</value></data>
+  <data name="Leftover_Reason_BelongsToOther" xml:space="preserve"><value>Başka bir uygulamaya ait</value></data>
+  <data name="Leftover_Reason_SharedWithOther" xml:space="preserve"><value>Yüklü başka bir uygulama da kullanıyor</value></data>
+  <data name="Leftover_Reason_VersionFolder" xml:space="preserve"><value>Kaldırılan sürümün klasörü</value></data>
+  <data name="Leftover_Reason_InstallFolderName" xml:space="preserve"><value>Uygulamanın yükleme klasörüyle aynı adı taşıyor</value></data>
+  <data name="Leftover_Reason_OtherNumber" xml:space="preserve"><value>Numarası uygulamanınkinden farklı: devam oyunu veya başka bir sürüm olabilir</value></data>
+  <data name="Leftover_Reason_CreatedWithApp" xml:space="preserve"><value>Uygulama yüklendiğinde oluşturuldu</value></data>
+  <data name="Leftover_Reason_RareWord" xml:space="preserve"><value>Yüklü başka hiçbir uygulamanın adında bu sözcük yok</value></data>
+  <data name="Leftover_Reason_CommonWords" xml:space="preserve"><value>Başka uygulamaların adında da bu sözcükler var</value></data>
   <data name="Status_Certificates" xml:space="preserve"><value>İmzalar denetleniyor…</value></data>
   <data name="Status_Updates" xml:space="preserve"><value>Windows güncelleştirmeleri yükleniyor…</value></data>
   <data name="Op_CopyAdvanced" xml:space="preserve"><value>Gelişmiş…</value></data>

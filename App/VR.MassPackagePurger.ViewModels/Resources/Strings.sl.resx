@@ -702,6 +702,30 @@
   <data name="Leftovers_Export" xml:space="preserve"><value>Izvozi ostanke</value></data>
   <data name="Leftovers_ExportFilter" xml:space="preserve"><value>Besedilna datoteka (*.txt)|*.txt</value></data>
   <data name="Leftovers_ExportFailed" xml:space="preserve"><value>Seznama ni bilo mogoče shraniti: {0}</value></data>
+  <data name="Leftovers_CheckLikely" xml:space="preserve"><value>Označi vse razen malo verjetnih zadetkov</value></data>
+  <data name="Leftovers_CheckEverything" xml:space="preserve"><value>Označi vse, tudi malo verjetne zadetke</value></data>
+  <data name="Leftovers_CheckEverything_Title" xml:space="preserve"><value>Označim vse?</value></data>
+  <data name="Leftovers_CheckEverything_Text" xml:space="preserve"><value>Malo verjetni zadetki: {0} od {1}. Morda pripadajo drugim programom in njihova odstranitev jih lahko pokvari.</value></data>
+  <data name="Leftovers_CheckEverything_Ok" xml:space="preserve"><value>Označi vse</value></data>
+  <data name="Wizard_Remembering" xml:space="preserve"><value>Iskanje mest, kjer programi hranijo podatke…</value></data>
+  <data name="Leftovers_SaveListUpdate" xml:space="preserve"><value>Pridobivanje seznama shranjenih iger…</value></data>
+  <data name="Leftovers_SavesOf" xml:space="preserve"><value>{0}: shranjene igre</value></data>
+  <data name="Leftovers_CheckEverything_Saves" xml:space="preserve"><value>Shranjene igre: {0}. Če jih odstranite, izgubite napredek v teh igrah.</value></data>
+  <data name="Set_SaveList" xml:space="preserve"><value>Prepoznaj shranjene igre</value></data>
+  <data name="Set_SaveList_Desc" xml:space="preserve"><value>Približno enkrat na teden prenese javni seznam mest, kjer igre hranijo napredek (Ludusavi, PCGamingWiki). O tem računalniku se ne pošlje nič.</value></data>
+  <data name="Leftover_Reason_NamedByApp" xml:space="preserve"><value>To mesto navajajo datoteke samega programa</value></data>
+  <data name="Leftover_Reason_RecordedByInstaller" xml:space="preserve"><value>Ustvaril namestitveni program</value></data>
+  <data name="Leftover_Reason_NamedByPrograms" xml:space="preserve"><value>Poimenovano po podjetju in izdelku, navedenih v programih aplikacije</value></data>
+  <data name="Leftover_Reason_NamedBySaveList" xml:space="preserve"><value>Je na seznamu shranjenih iger</value></data>
+  <data name="Leftover_Reason_ShortName" xml:space="preserve"><value>Kratko ime: lahko je naključje</value></data>
+  <data name="Leftover_Reason_BelongsToOther" xml:space="preserve"><value>Pripada drugemu programu</value></data>
+  <data name="Leftover_Reason_SharedWithOther" xml:space="preserve"><value>Uporablja ga tudi drug nameščen program</value></data>
+  <data name="Leftover_Reason_VersionFolder" xml:space="preserve"><value>Mapa odstranjene različice</value></data>
+  <data name="Leftover_Reason_InstallFolderName" xml:space="preserve"><value>Ima enako ime kot namestitvena mapa programa</value></data>
+  <data name="Leftover_Reason_OtherNumber" xml:space="preserve"><value>Ima drugačno številko kot program: morda je nadaljevanje ali druga različica</value></data>
+  <data name="Leftover_Reason_CreatedWithApp" xml:space="preserve"><value>Ustvarjeno ob namestitvi programa</value></data>
+  <data name="Leftover_Reason_RareWord" xml:space="preserve"><value>Noben drug nameščen program nima te besede v imenu</value></data>
+  <data name="Leftover_Reason_CommonWords" xml:space="preserve"><value>Te besede imajo v imenu tudi drugi programi</value></data>
   <data name="Status_Certificates" xml:space="preserve"><value>Preverjam podpise…</value></data>
   <data name="Status_Updates" xml:space="preserve"><value>Nalagam posodobitve sistema Windows…</value></data>
   <data name="Op_CopyAdvanced" xml:space="preserve"><value>Napredno…</value></data>

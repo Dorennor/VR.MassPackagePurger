@@ -20,7 +20,7 @@ namespace VR.MassPackagePurger.ViewModels.Leftovers
             this.Item = item;
 
             // Only items the search is sure enough about start checked (Settings: Leftovers); others need a look first.
-            this.isChecked = item.Confidence >= preselectFrom;
+            this.isChecked = item.Confidence >= preselectFrom && !item.IsGameSave;
         }
 
         public LeftoverItem Item { get; }
@@ -32,6 +32,8 @@ namespace VR.MassPackagePurger.ViewModels.Leftovers
         public string Category => this.Item.Category;
 
         public string Reasons => this.Item.Reasons;
+
+        public bool IsGameSave => this.Item.IsGameSave;
 
         public LeftoverConfidence Confidence => this.Item.Confidence;
 

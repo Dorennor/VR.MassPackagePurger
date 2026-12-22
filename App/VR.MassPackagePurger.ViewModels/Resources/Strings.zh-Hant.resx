@@ -702,6 +702,30 @@
   <data name="Leftovers_Export" xml:space="preserve"><value>匯出殘留項目</value></data>
   <data name="Leftovers_ExportFilter" xml:space="preserve"><value>文字檔 (*.txt)|*.txt</value></data>
   <data name="Leftovers_ExportFailed" xml:space="preserve"><value>無法儲存清單：{0}</value></data>
+  <data name="Leftovers_CheckLikely" xml:space="preserve"><value>勾選可能性低的相符項目以外的所有項目</value></data>
+  <data name="Leftovers_CheckEverything" xml:space="preserve"><value>勾選所有項目，包括可能性低的相符項目</value></data>
+  <data name="Leftovers_CheckEverything_Title" xml:space="preserve"><value>勾選所有項目？</value></data>
+  <data name="Leftovers_CheckEverything_Text" xml:space="preserve"><value>可能性低的相符項目：{0} / {1}。它們可能屬於其他應用程式，移除後可能導致這些應用程式無法正常運作。</value></data>
+  <data name="Leftovers_CheckEverything_Ok" xml:space="preserve"><value>全部勾選</value></data>
+  <data name="Wizard_Remembering" xml:space="preserve"><value>正在尋找應用程式儲存資料的位置…</value></data>
+  <data name="Leftovers_SaveListUpdate" xml:space="preserve"><value>正在取得遊戲存檔清單…</value></data>
+  <data name="Leftovers_SavesOf" xml:space="preserve"><value>{0}：遊戲存檔</value></data>
+  <data name="Leftovers_CheckEverything_Saves" xml:space="preserve"><value>遊戲存檔：{0} 項。移除後，這些遊戲的進度將會遺失。</value></data>
+  <data name="Set_SaveList" xml:space="preserve"><value>辨識遊戲存檔</value></data>
+  <data name="Set_SaveList_Desc" xml:space="preserve"><value>大約每週下載一次記錄遊戲存檔位置的公開清單（Ludusavi、PCGamingWiki）。不會傳送有關此電腦的任何資訊。</value></data>
+  <data name="Leftover_Reason_NamedByApp" xml:space="preserve"><value>應用程式自己的檔案指明了此位置</value></data>
+  <data name="Leftover_Reason_RecordedByInstaller" xml:space="preserve"><value>由應用程式的安裝程式建立</value></data>
+  <data name="Leftover_Reason_NamedByPrograms" xml:space="preserve"><value>以應用程式檔案中的公司和產品命名</value></data>
+  <data name="Leftover_Reason_NamedBySaveList" xml:space="preserve"><value>在遊戲存檔清單中</value></data>
+  <data name="Leftover_Reason_ShortName" xml:space="preserve"><value>名稱很短：可能只是巧合</value></data>
+  <data name="Leftover_Reason_BelongsToOther" xml:space="preserve"><value>屬於其他應用程式</value></data>
+  <data name="Leftover_Reason_SharedWithOther" xml:space="preserve"><value>另一個已安裝的應用程式也在使用</value></data>
+  <data name="Leftover_Reason_VersionFolder" xml:space="preserve"><value>已移除版本的資料夾</value></data>
+  <data name="Leftover_Reason_InstallFolderName" xml:space="preserve"><value>與應用程式的安裝資料夾同名</value></data>
+  <data name="Leftover_Reason_OtherNumber" xml:space="preserve"><value>編號與應用程式不同：可能是續作或其他版本</value></data>
+  <data name="Leftover_Reason_CreatedWithApp" xml:space="preserve"><value>在安裝應用程式時建立</value></data>
+  <data name="Leftover_Reason_RareWord" xml:space="preserve"><value>沒有其他已安裝應用程式的名稱包含此詞</value></data>
+  <data name="Leftover_Reason_CommonWords" xml:space="preserve"><value>其他應用程式的名稱也包含這些詞</value></data>
   <data name="Status_Certificates" xml:space="preserve"><value>正在檢查簽章…</value></data>
   <data name="Status_Updates" xml:space="preserve"><value>正在載入 Windows 更新…</value></data>
   <data name="Op_CopyAdvanced" xml:space="preserve"><value>進階…</value></data>

@@ -6,9 +6,16 @@ namespace VR.MassPackagePurger.Integration.Tests.Startup
     {
         public List<ScheduledTask> Tasks { get; } = [];
 
+        public List<ScheduledTask> FolderTasks { get; } = [];
+
         public IReadOnlyList<ScheduledTask> GetRootTasks()
         {
             return [.. this.Tasks];
+        }
+
+        public IReadOnlyList<ScheduledTask> GetFolderTasks()
+        {
+            return [.. this.FolderTasks];
         }
 
         public ScheduledTask? Find(string path)

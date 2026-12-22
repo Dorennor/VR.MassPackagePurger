@@ -10,6 +10,11 @@ namespace VR.MassPackagePurger.Startup.Tasks
         /// </summary>
         IReadOnlyList<ScheduledTask> GetRootTasks();
 
+        /// <summary>
+        /// Tasks in the folders below, without those of Windows ("\Microsoft").
+        /// </summary>
+        IReadOnlyList<ScheduledTask> GetFolderTasks();
+
         ScheduledTask? Find(string path);
 
         void SetEnabled(string path, bool enabled);

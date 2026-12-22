@@ -6,6 +6,11 @@ namespace VR.MassPackagePurger.Interfaces.Leftovers
 {
     public interface ILeftoverService
     {
+        /// <summary>
+        /// Reads where the apps keep their data from their own files. Call it before the uninstall, while they are still there.
+        /// </summary>
+        Task RememberAsync(IReadOnlyList<InstalledApp> targets);
+
         /// <param name="targets">Apps that were removed.</param>
         /// <param name="allApps">The whole app list from before the uninstall; folders still used by other apps score lower.</param>
         Task<LeftoverSearchResult> FindAsync(IReadOnlyList<InstalledApp> targets, IReadOnlyList<InstalledApp> allApps,

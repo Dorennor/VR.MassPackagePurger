@@ -702,6 +702,30 @@
   <data name="Leftovers_Export" xml:space="preserve"><value>Xuất phần còn sót</value></data>
   <data name="Leftovers_ExportFilter" xml:space="preserve"><value>Tệp văn bản (*.txt)|*.txt</value></data>
   <data name="Leftovers_ExportFailed" xml:space="preserve"><value>Không lưu được danh sách: {0}</value></data>
+  <data name="Leftovers_CheckLikely" xml:space="preserve"><value>Đánh dấu tất cả trừ các kết quả ít khả năng</value></data>
+  <data name="Leftovers_CheckEverything" xml:space="preserve"><value>Đánh dấu tất cả, kể cả các kết quả ít khả năng</value></data>
+  <data name="Leftovers_CheckEverything_Title" xml:space="preserve"><value>Đánh dấu tất cả?</value></data>
+  <data name="Leftovers_CheckEverything_Text" xml:space="preserve"><value>Kết quả ít khả năng: {0} trên {1}. Chúng có thể thuộc về ứng dụng khác, và việc xóa có thể làm hỏng các ứng dụng đó.</value></data>
+  <data name="Leftovers_CheckEverything_Ok" xml:space="preserve"><value>Đánh dấu tất cả</value></data>
+  <data name="Wizard_Remembering" xml:space="preserve"><value>Đang tìm nơi các ứng dụng lưu dữ liệu…</value></data>
+  <data name="Leftovers_SaveListUpdate" xml:space="preserve"><value>Đang tải danh sách tệp lưu trò chơi…</value></data>
+  <data name="Leftovers_SavesOf" xml:space="preserve"><value>{0}: tệp lưu trò chơi</value></data>
+  <data name="Leftovers_CheckEverything_Saves" xml:space="preserve"><value>Tệp lưu trò chơi: {0}. Nếu xóa, bạn sẽ mất tiến trình trong các trò chơi này.</value></data>
+  <data name="Set_SaveList" xml:space="preserve"><value>Nhận diện tệp lưu trò chơi</value></data>
+  <data name="Set_SaveList_Desc" xml:space="preserve"><value>Khoảng mỗi tuần một lần, tải danh sách công khai về nơi các trò chơi lưu tiến trình (Ludusavi, PCGamingWiki). Không gửi bất kỳ thông tin nào về PC này.</value></data>
+  <data name="Leftover_Reason_NamedByApp" xml:space="preserve"><value>Chính các tệp của ứng dụng nêu vị trí này</value></data>
+  <data name="Leftover_Reason_RecordedByInstaller" xml:space="preserve"><value>Do trình cài đặt của ứng dụng tạo ra</value></data>
+  <data name="Leftover_Reason_NamedByPrograms" xml:space="preserve"><value>Đặt theo tên công ty và sản phẩm ghi trong các chương trình của ứng dụng</value></data>
+  <data name="Leftover_Reason_NamedBySaveList" xml:space="preserve"><value>Có trong danh sách tệp lưu trò chơi</value></data>
+  <data name="Leftover_Reason_ShortName" xml:space="preserve"><value>Tên ngắn: có thể chỉ là trùng hợp</value></data>
+  <data name="Leftover_Reason_BelongsToOther" xml:space="preserve"><value>Thuộc về ứng dụng khác</value></data>
+  <data name="Leftover_Reason_SharedWithOther" xml:space="preserve"><value>Một ứng dụng khác đã cài cũng dùng mục này</value></data>
+  <data name="Leftover_Reason_VersionFolder" xml:space="preserve"><value>Thư mục của phiên bản đã gỡ</value></data>
+  <data name="Leftover_Reason_InstallFolderName" xml:space="preserve"><value>Trùng tên với thư mục cài đặt của ứng dụng</value></data>
+  <data name="Leftover_Reason_OtherNumber" xml:space="preserve"><value>Có số khác với ứng dụng: có thể là phần tiếp theo hoặc phiên bản khác</value></data>
+  <data name="Leftover_Reason_CreatedWithApp" xml:space="preserve"><value>Được tạo khi cài đặt ứng dụng</value></data>
+  <data name="Leftover_Reason_RareWord" xml:space="preserve"><value>Không ứng dụng đã cài nào khác có từ này trong tên</value></data>
+  <data name="Leftover_Reason_CommonWords" xml:space="preserve"><value>Các ứng dụng khác cũng có những từ này trong tên</value></data>
   <data name="Status_Certificates" xml:space="preserve"><value>Đang kiểm tra chữ ký…</value></data>
   <data name="Status_Updates" xml:space="preserve"><value>Đang tải bản cập nhật Windows…</value></data>
   <data name="Op_CopyAdvanced" xml:space="preserve"><value>Nâng cao…</value></data>

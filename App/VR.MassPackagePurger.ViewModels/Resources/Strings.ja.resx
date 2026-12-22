@@ -702,6 +702,30 @@
   <data name="Leftovers_Export" xml:space="preserve"><value>残留物をエクスポート</value></data>
   <data name="Leftovers_ExportFilter" xml:space="preserve"><value>テキスト ファイル (*.txt)|*.txt</value></data>
   <data name="Leftovers_ExportFailed" xml:space="preserve"><value>一覧を保存できませんでした: {0}</value></data>
+  <data name="Leftovers_CheckLikely" xml:space="preserve"><value>可能性の低い項目以外をすべてチェック</value></data>
+  <data name="Leftovers_CheckEverything" xml:space="preserve"><value>可能性の低い項目も含めてすべてチェック</value></data>
+  <data name="Leftovers_CheckEverything_Title" xml:space="preserve"><value>すべてチェックしますか?</value></data>
+  <data name="Leftovers_CheckEverything_Text" xml:space="preserve"><value>可能性の低い項目: {1} 件中 {0} 件。他のアプリのものである可能性があり、削除するとそのアプリが動作しなくなることがあります。</value></data>
+  <data name="Leftovers_CheckEverything_Ok" xml:space="preserve"><value>すべてチェック</value></data>
+  <data name="Wizard_Remembering" xml:space="preserve"><value>アプリのデータの保存場所を調べています…</value></data>
+  <data name="Leftovers_SaveListUpdate" xml:space="preserve"><value>ゲームのセーブデータの一覧を取得しています…</value></data>
+  <data name="Leftovers_SavesOf" xml:space="preserve"><value>{0}: セーブデータ</value></data>
+  <data name="Leftovers_CheckEverything_Saves" xml:space="preserve"><value>セーブデータ: {0} 件。削除すると、これらのゲームの進行状況が失われます。</value></data>
+  <data name="Set_SaveList" xml:space="preserve"><value>ゲームのセーブデータを認識する</value></data>
+  <data name="Set_SaveList_Desc" xml:space="preserve"><value>ゲームのセーブデータの保存場所をまとめた公開リスト (Ludusavi、PCGamingWiki) を週に 1 回程度ダウンロードします。この PC に関する情報は送信されません。</value></data>
+  <data name="Leftover_Reason_NamedByApp" xml:space="preserve"><value>アプリ自身のファイルがこの場所を示しています</value></data>
+  <data name="Leftover_Reason_RecordedByInstaller" xml:space="preserve"><value>アプリのインストーラーが作成しました</value></data>
+  <data name="Leftover_Reason_NamedByPrograms" xml:space="preserve"><value>アプリのプログラムに記載された会社名と製品名が付いています</value></data>
+  <data name="Leftover_Reason_NamedBySaveList" xml:space="preserve"><value>セーブデータの一覧に載っています</value></data>
+  <data name="Leftover_Reason_ShortName" xml:space="preserve"><value>短い名前: 偶然の一致かもしれません</value></data>
+  <data name="Leftover_Reason_BelongsToOther" xml:space="preserve"><value>別のアプリのものです</value></data>
+  <data name="Leftover_Reason_SharedWithOther" xml:space="preserve"><value>インストール済みの別のアプリも使用しています</value></data>
+  <data name="Leftover_Reason_VersionFolder" xml:space="preserve"><value>削除したバージョンのフォルダーです</value></data>
+  <data name="Leftover_Reason_InstallFolderName" xml:space="preserve"><value>アプリのインストール先フォルダーと同じ名前です</value></data>
+  <data name="Leftover_Reason_OtherNumber" xml:space="preserve"><value>アプリと番号が異なります: 続編か別のバージョンかもしれません</value></data>
+  <data name="Leftover_Reason_CreatedWithApp" xml:space="preserve"><value>アプリのインストール時に作成されました</value></data>
+  <data name="Leftover_Reason_RareWord" xml:space="preserve"><value>この単語を名前に含むアプリは他にインストールされていません</value></data>
+  <data name="Leftover_Reason_CommonWords" xml:space="preserve"><value>これらの単語は他のアプリの名前にも含まれています</value></data>
   <data name="Status_Certificates" xml:space="preserve"><value>署名を確認中…</value></data>
   <data name="Status_Updates" xml:space="preserve"><value>Windows 更新プログラムを読み込み中…</value></data>
   <data name="Op_CopyAdvanced" xml:space="preserve"><value>詳細設定…</value></data>

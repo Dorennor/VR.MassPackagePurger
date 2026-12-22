@@ -702,6 +702,30 @@
   <data name="Leftovers_Export" xml:space="preserve"><value>Exportovat zbytky</value></data>
   <data name="Leftovers_ExportFilter" xml:space="preserve"><value>Textový soubor (*.txt)|*.txt</value></data>
   <data name="Leftovers_ExportFailed" xml:space="preserve"><value>Seznam nelze uložit: {0}</value></data>
+  <data name="Leftovers_CheckLikely" xml:space="preserve"><value>Zaškrtnout vše kromě nepravděpodobných shod</value></data>
+  <data name="Leftovers_CheckEverything" xml:space="preserve"><value>Zaškrtnout vše včetně nepravděpodobných shod</value></data>
+  <data name="Leftovers_CheckEverything_Title" xml:space="preserve"><value>Zaškrtnout vše?</value></data>
+  <data name="Leftovers_CheckEverything_Text" xml:space="preserve"><value>Nepravděpodobné shody: {0} z {1}. Mohou patřit jiným aplikacím a jejich odstranění může tyto aplikace poškodit.</value></data>
+  <data name="Leftovers_CheckEverything_Ok" xml:space="preserve"><value>Zaškrtnout vše</value></data>
+  <data name="Wizard_Remembering" xml:space="preserve"><value>Zjišťuje se, kam aplikace ukládají data…</value></data>
+  <data name="Leftovers_SaveListUpdate" xml:space="preserve"><value>Stahuje se seznam uložených her…</value></data>
+  <data name="Leftovers_SavesOf" xml:space="preserve"><value>{0}: uložené hry</value></data>
+  <data name="Leftovers_CheckEverything_Saves" xml:space="preserve"><value>Uložené hry: {0}. Jejich odstraněním přijdete o postup v těchto hrách.</value></data>
+  <data name="Set_SaveList" xml:space="preserve"><value>Rozpoznávat uložené hry</value></data>
+  <data name="Set_SaveList_Desc" xml:space="preserve"><value>Přibližně jednou týdně stáhne veřejný seznam míst, kam hry ukládají postup (Ludusavi, PCGamingWiki). O tomto počítači se nic neodesílá.</value></data>
+  <data name="Leftover_Reason_NamedByApp" xml:space="preserve"><value>Toto místo uvádějí soubory samotné aplikace</value></data>
+  <data name="Leftover_Reason_RecordedByInstaller" xml:space="preserve"><value>Vytvořil instalátor aplikace</value></data>
+  <data name="Leftover_Reason_NamedByPrograms" xml:space="preserve"><value>Pojmenováno podle firmy a produktu uvedených v programech aplikace</value></data>
+  <data name="Leftover_Reason_NamedBySaveList" xml:space="preserve"><value>Je v seznamu uložených her</value></data>
+  <data name="Leftover_Reason_ShortName" xml:space="preserve"><value>Krátký název: může jít o náhodu</value></data>
+  <data name="Leftover_Reason_BelongsToOther" xml:space="preserve"><value>Patří jiné aplikaci</value></data>
+  <data name="Leftover_Reason_SharedWithOther" xml:space="preserve"><value>Používá také jiná nainstalovaná aplikace</value></data>
+  <data name="Leftover_Reason_VersionFolder" xml:space="preserve"><value>Složka odebrané verze</value></data>
+  <data name="Leftover_Reason_InstallFolderName" xml:space="preserve"><value>Jmenuje se stejně jako instalační složka aplikace</value></data>
+  <data name="Leftover_Reason_OtherNumber" xml:space="preserve"><value>Má jiné číslo než aplikace: může jít o pokračování nebo jinou verzi</value></data>
+  <data name="Leftover_Reason_CreatedWithApp" xml:space="preserve"><value>Vytvořeno při instalaci aplikace</value></data>
+  <data name="Leftover_Reason_RareWord" xml:space="preserve"><value>Žádná jiná nainstalovaná aplikace nemá toto slovo v názvu</value></data>
+  <data name="Leftover_Reason_CommonWords" xml:space="preserve"><value>Tato slova mají v názvu i jiné aplikace</value></data>
   <data name="Status_Certificates" xml:space="preserve"><value>Ověřuji podpisy…</value></data>
   <data name="Status_Updates" xml:space="preserve"><value>Načítám aktualizace Windows…</value></data>
   <data name="Op_CopyAdvanced" xml:space="preserve"><value>Pokročilé…</value></data>

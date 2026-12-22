@@ -283,6 +283,13 @@ namespace VR.MassPackagePurger.ViewModels.Uninstall
             if (options.PreventShutdown && !this.IsSimulation)
                 this.shutdownBlock = this.shutdownBlocker.Block(Loc.Get("Shutdown_Reason"));
 
+            if (this.settings.Leftovers.SearchAfter != AskMode.Never)
+            {
+                this.Step = UninstallStep.Preparing;
+                this.BusyText = Loc.Get("Wizard_Remembering");
+                await this.leftoverService.RememberAsync([.. this.Rows.Select(row => row.App)]);
+            }
+
             this.Step = UninstallStep.Uninstalling;
 
             this.session = this.runner.Start([.. this.Rows.Select(row => new UninstallRequest(row.App, row.WantQuiet))]);
@@ -330,12 +337,43 @@ namespace VR.MassPackagePurger.ViewModels.Uninstall
         }
 
         /// <summary>
-        /// Without the unlikely ones: they mostly belong to other apps, so each needs its own click.
+        /// Without the unlikely ones, which mostly belong to other apps, and without game saves.
         /// </summary>
         [RelayCommand]
-        private void CheckAllLeftovers()
+        private void CheckLikelyLeftovers()
         {
-            foreach (var row in this.LeftoversView.Cast<LeftoverRowViewModel>().Where(row => row.Confidence > LeftoverConfidence.Bad))
+            foreach (var row in this.LeftoversView.Cast<LeftoverRowViewModel>().Where(row => row.Confidence > LeftoverConfidence.Bad && !row.IsGameSave))
+                row.IsChecked = true;
+        }
+
+        /// <summary>
+        /// Also the unlikely ones, which are shown then: nothing is checked out of sight.
+        /// </summary>
+        [RelayCommand]
+        private void CheckEveryLeftover()
+        {
+            var unlikely = this.Leftovers.Count(row => row.Confidence == LeftoverConfidence.Bad);
+
+            var saves = this.Leftovers.Count(row => row.IsGameSave);
+            var warnings = new List<string>();
+
+            if (unlikely > 0)
+                warnings.Add(Loc.Format("Leftovers_CheckEverything_Text", unlikely, this.Leftovers.Count));
+
+            if (saves > 0)
+                warnings.Add(Loc.Format("Leftovers_CheckEverything_Saves", saves));
+
+            if (warnings.Count > 0)
+            {
+                var text = string.Join(Environment.NewLine + Environment.NewLine, warnings);
+
+                if (!this.dialogService.Confirm(Loc.Get("Leftovers_CheckEverything_Title"), text, Loc.Get("Leftovers_CheckEverything_Ok"), dangerous: true, cancelByDefault: true))
+                    return;
+
+                this.ShowUnlikely = true;
+            }
+
+            foreach (var row in this.Leftovers)
                 row.IsChecked = true;
         }
 

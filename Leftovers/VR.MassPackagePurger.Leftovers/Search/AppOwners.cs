@@ -1,0 +1,173 @@
+using VR.MassPackagePurger.Common.Paths;
+using VR.MassPackagePurger.Leftovers.Scoring;
+
+namespace VR.MassPackagePurger.Leftovers.Search
+{
+    /// <summary>
+    /// Whose a folder or key is, going by the names on the way to it: "Mozilla\Firefox\Installer" is Firefox's.
+    /// </summary>
+    internal sealed class AppOwners
+    {
+        /// <summary>
+        /// Shorter names say who the owner is only below a folder of the publisher.
+        /// </summary>
+        private const int MinimumLength = 5;
+
+        private const int MinimumWordLength = 4;
+
+        private readonly ILookup<string, LeftoverApp> byName;
+        private readonly ILookup<string, LeftoverApp> byPublisher;
+        private readonly ILookup<string, LeftoverApp> byWord;
+
+        private readonly InstallFolderNames folderNames;
+
+        public AppOwners(IReadOnlyList<LeftoverApp> installed, InstallFolderNames folderNames)
+        {
+            this.folderNames = folderNames;
+            this.byName = installed.SelectMany(this.GetNames).ToLookup(pair => pair.Key, pair => pair.Value);
+            this.byPublisher = installed.ToLookup(app => NameKey.Create(app.Publisher));
+            this.byWord = installed.SelectMany(app => NameKey.GetWords(app.ProductName).Select(word => KeyValuePair.Create(word, app)))
+                .ToLookup(pair => pair.Key, pair => pair.Value);
+        }
+
+        /// <summary>
+        /// Lowers the item when an installed app has a better claim to it, and weighs the words of a loose match.
+        /// </summary>
+        /// <param name="names">Names from below the place searched down to the item itself.</param>
+        public void Rate(LeftoverApp app, Leftover leftover, IReadOnlyList<string> names)
+        {
+            if (!this.RateOwner(app, leftover, names))
+                this.WeighWords(app, leftover, names[^1]);
+        }
+
+        /// <returns>True when the item has the app's own name.</returns>
+        public bool RateOwner(LeftoverApp app, Leftover leftover, IReadOnlyList<string> names)
+        {
+            var product = NameKey.Create(app.FullName);
+            var others = this.Find(names).Where(other => !IsSame(app, other)).ToList();
+            var isOwnName = NameMatcher.IsNameOf(app, names[^1]) || NameKey.AreEqual(app.ProductName, names[^1])
+                || NameKey.AreEqual(this.folderNames.Find(app), names[^1]);
+
+            if (others.Find(other => NameKey.Create(other.FullName) == product) is { } version)
+                leftover.Score.Add(Scores.SharedWithOther with { Detail = version.Name });
+            else if (others.Count > 0 && (!isOwnName || !NameKey.AreEqual(app.FullName, names[^1]) && NameKey.AreEqual(others[0].FullName, names[^1])))
+                leftover.Score.Add(Scores.BelongsToOther with { Detail = others[0].Name });
+
+            if (NameMatcher.IsPublisherName(app, names[^1]) && this.FindOfPublisher(app) is { } sibling)
+                leftover.Score.Add(Scores.PublisherStillUsed with { Detail = sibling.Name });
+
+            return isOwnName;
+        }
+
+        /// <summary>
+        /// Other installed apps with the same product name: versions next to each other.
+        /// </summary>
+        public IReadOnlyList<LeftoverApp> GetOtherVersions(LeftoverApp app)
+        {
+            return [.. this.byName[NameKey.Create(app.FullName)].Where(other => !IsSame(app, other)).Distinct()];
+        }
+
+        /// <summary>
+        /// "Blender\4.2" when another version of Blender stays: the folder or key of the removed version alone.
+        /// </summary>
+        /// <param name="name">Named after a version.</param>
+        public bool IsOwnVersion(LeftoverApp app, string name, IReadOnlyList<string> parentNames)
+        {
+            var number = name.TrimStart('v', 'V');
+
+            if (!NumberedName.IsVersion(number, app.Version) || !parentNames.Any(parent => NameKey.AreEqual(parent, app.ProductName)))
+                return false;
+
+            var others = this.GetOtherVersions(app);
+
+            return others.Count > 0 && !others.Any(other => NumberedName.IsVersion(number, other.Version));
+        }
+
+        private IEnumerable<LeftoverApp> Find(IReadOnlyList<string> names)
+        {
+            var keys = names.Select(NameKey.Create).ToList();
+
+            // The deepest name is the closest owner
+            for (var i = keys.Count - 1; i >= 0; i--)
+            {
+                foreach (var app in this.byName[keys[i]])
+                {
+                    var isFullName = keys[i].Length >= MinimumLength && keys[i] == NameKey.Create(app.FullName);
+
+                    if (isFullName || keys.Take(i).Contains(NameKey.Create(app.Publisher)))
+                        yield return app;
+                }
+            }
+        }
+
+        private LeftoverApp? FindOfPublisher(LeftoverApp app)
+        {
+            var publisher = NameKey.Create(app.Publisher);
+
+            if (publisher.Length == 0)
+                return null;
+
+            return this.byPublisher[publisher].FirstOrDefault(other => !IsSame(app, other));
+        }
+
+        /// <summary>
+        /// A word no other app has in its name says more than one that many have ("Studio", "Player").
+        /// </summary>
+        private void WeighWords(LeftoverApp app, Leftover leftover, string name)
+        {
+            var shared = NameKey.GetWords(app.ProductName).Intersect(NameKey.GetWords(name)).Where(word => word.Length >= MinimumWordLength).ToList();
+
+            if (shared.Count == 0)
+                return;
+
+            var product = NameKey.Create(app.ProductName);
+
+            if (shared.Any(word => this.byWord[word].All(other => NameKey.Create(other.ProductName) == product)))
+                leftover.Score.Add(Scores.RareWord);
+            else
+                leftover.Score.Add(Scores.CommonWords);
+        }
+
+        private IEnumerable<KeyValuePair<string, LeftoverApp>> GetNames(LeftoverApp app)
+        {
+            var product = NameKey.Create(app.FullName);
+
+            if (product.Length == 0)
+                yield break;
+
+            yield return new(product, app);
+
+            // "Mozilla Firefox" by Mozilla is "Firefox" in its publisher's folder
+            if (NameKey.WithoutPublisher(app) is { Length: > 0 } ownName)
+                yield return new(ownName, app);
+
+            if (this.folderNames.Find(app) is { } folder && NameKey.Create(folder) is { } folderKey && folderKey != product)
+                yield return new(folderKey, app);
+        }
+
+        private static bool IsPackageOf(LeftoverApp app, LeftoverApp package)
+        {
+            return NameKey.AreEqual(app.ProductName, package.ProductName);
+        }
+
+        /// <summary>
+        /// The same app listed twice, by another source for example.
+        /// </summary>
+        public static bool IsSame(LeftoverApp app, LeftoverApp other)
+        {
+            if (ReferenceEquals(app, other))
+                return true;
+
+            // A Store package next to the program is its Explorer extension; the data of real Store apps is kept apart by Windows
+            if (other.Installer == InstallerKind.StoreApp && app.Installer != InstallerKind.StoreApp && IsPackageOf(app, other))
+                return true;
+
+            var location = FolderPath.Normalize(app.InstallLocation);
+
+            if (location is not null && location.Equals(FolderPath.Normalize(other.InstallLocation), StringComparison.OrdinalIgnoreCase))
+                return true;
+
+            return string.IsNullOrEmpty(other.RegistryPath) && !string.IsNullOrEmpty(app.RegistryPath) && app.Name.Equals(other.Name, StringComparison.OrdinalIgnoreCase);
+        }
+    }
+}

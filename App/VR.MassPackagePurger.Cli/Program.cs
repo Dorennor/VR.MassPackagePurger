@@ -82,6 +82,7 @@ namespace VR.MassPackagePurger.Cli
             services.AddSingleton<IInstallDateResolver, InstallDateResolver>();
             services.AddSingleton<IAppCatalog, AppCatalog>();
             services.AddSingleton<IProtectedPaths, ProtectedPaths>();
+            services.AddSingleton<ISaveListUpdater, SaveListUpdater>();
             services.AddSingleton<ILeftoverService, LeftoverService>();
             services.AddSingleton<IUninstallRunner, UninstallRunner>();
             services.AddLists();

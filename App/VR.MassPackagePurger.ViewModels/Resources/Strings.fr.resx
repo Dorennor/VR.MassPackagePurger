@@ -702,6 +702,30 @@
   <data name="Leftovers_Export" xml:space="preserve"><value>Exporter les restes</value></data>
   <data name="Leftovers_ExportFilter" xml:space="preserve"><value>Fichier texte (*.txt)|*.txt</value></data>
   <data name="Leftovers_ExportFailed" xml:space="preserve"><value>La liste n'a pas pu être enregistrée : {0}</value></data>
+  <data name="Leftovers_CheckLikely" xml:space="preserve"><value>Tout cocher sauf les résultats peu probables</value></data>
+  <data name="Leftovers_CheckEverything" xml:space="preserve"><value>Tout cocher, y compris les résultats peu probables</value></data>
+  <data name="Leftovers_CheckEverything_Title" xml:space="preserve"><value>Tout cocher ?</value></data>
+  <data name="Leftovers_CheckEverything_Text" xml:space="preserve"><value>Résultats peu probables : {0} sur {1}. Ils peuvent appartenir à d’autres applis, et leur suppression pourrait empêcher celles-ci de fonctionner.</value></data>
+  <data name="Leftovers_CheckEverything_Ok" xml:space="preserve"><value>Tout cocher</value></data>
+  <data name="Wizard_Remembering" xml:space="preserve"><value>Recherche des emplacements de données des applis…</value></data>
+  <data name="Leftovers_SaveListUpdate" xml:space="preserve"><value>Téléchargement de la liste des sauvegardes de jeux…</value></data>
+  <data name="Leftovers_SavesOf" xml:space="preserve"><value>{0} : sauvegardes de jeu</value></data>
+  <data name="Leftovers_CheckEverything_Saves" xml:space="preserve"><value>Sauvegardes de jeux : {0}. Les supprimer efface votre progression dans ces jeux.</value></data>
+  <data name="Set_SaveList" xml:space="preserve"><value>Reconnaître les sauvegardes de jeux</value></data>
+  <data name="Set_SaveList_Desc" xml:space="preserve"><value>Télécharge environ une fois par semaine une liste publique des emplacements de sauvegarde des jeux (Ludusavi, PCGamingWiki). Aucune information sur ce PC n’est envoyée.</value></data>
+  <data name="Leftover_Reason_NamedByApp" xml:space="preserve"><value>Les fichiers de l’appli indiquent cet emplacement</value></data>
+  <data name="Leftover_Reason_RecordedByInstaller" xml:space="preserve"><value>Créé par le programme d’installation de l’appli</value></data>
+  <data name="Leftover_Reason_NamedByPrograms" xml:space="preserve"><value>Porte le nom de l’entreprise et du produit indiqués dans les programmes de l’appli</value></data>
+  <data name="Leftover_Reason_NamedBySaveList" xml:space="preserve"><value>Figure dans la liste des sauvegardes de jeux</value></data>
+  <data name="Leftover_Reason_ShortName" xml:space="preserve"><value>Nom court : peut être une coïncidence</value></data>
+  <data name="Leftover_Reason_BelongsToOther" xml:space="preserve"><value>Appartient à une autre appli</value></data>
+  <data name="Leftover_Reason_SharedWithOther" xml:space="preserve"><value>Aussi utilisé par une autre appli installée</value></data>
+  <data name="Leftover_Reason_VersionFolder" xml:space="preserve"><value>Dossier de la version supprimée</value></data>
+  <data name="Leftover_Reason_InstallFolderName" xml:space="preserve"><value>Porte le nom du dossier d’installation de l’appli</value></data>
+  <data name="Leftover_Reason_OtherNumber" xml:space="preserve"><value>Porte un autre numéro que l’appli : peut-être une suite ou une autre version</value></data>
+  <data name="Leftover_Reason_CreatedWithApp" xml:space="preserve"><value>Créé au moment de l’installation de l’appli</value></data>
+  <data name="Leftover_Reason_RareWord" xml:space="preserve"><value>Aucune autre appli installée n’a ce mot dans son nom</value></data>
+  <data name="Leftover_Reason_CommonWords" xml:space="preserve"><value>D’autres applis ont aussi ces mots dans leur nom</value></data>
   <data name="Status_Certificates" xml:space="preserve"><value>Vérification des signatures…</value></data>
   <data name="Status_Updates" xml:space="preserve"><value>Chargement des mises à jour Windows…</value></data>
   <data name="Op_CopyAdvanced" xml:space="preserve"><value>Avancé…</value></data>

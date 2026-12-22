@@ -29,7 +29,7 @@ namespace VR.MassPackagePurger.Leftovers.Scoring
         public static IReadOnlyList<ScoreRecord> Score(LeftoverApp app, string itemName, string? parentPath = null, int level = 0)
         {
             if (NameMatcher.GetDistance(app, itemName) is not { } distance)
-                return [];
+                return ScoreShortName(app, itemName, parentPath, level);
 
             var records = new List<ScoreRecord>();
 
@@ -39,6 +39,10 @@ namespace VR.MassPackagePurger.Leftovers.Scoring
                 records.Add(Scores.LooseName);
 
             records.Add(new(2 - level * 2));
+
+            // In its publisher's folder an app with a version may number the format of its settings: "Martin Prikryl\WinSCP 2"
+            if (NameMatcher.HasOtherNumber(app, itemName) && !(app.Version is not null && parentPath is not null && level > 0 && IsPublisherFolder(app, parentPath)))
+                records.Add(Scores.OtherNumber);
 
             if (NameMatcher.IsPublisherName(app, itemName))
                 records.Add(Scores.IsPublisherName);
@@ -53,6 +57,27 @@ namespace VR.MassPackagePurger.Leftovers.Scoring
                 records.Add(Scores.InKnownFolder);
 
             return records;
+        }
+
+        /// <summary>
+        /// The same, also for an item named like the folder the app was installed to.
+        /// </summary>
+        public static IReadOnlyList<ScoreRecord> Score(LeftoverApp app, string? installFolderName, string itemName, string parentPath, int level)
+        {
+            var records = Score(app, itemName, parentPath, level);
+
+            if (records.Contains(Scores.ExactName) || !NameKey.AreEqual(installFolderName, itemName))
+                return records;
+
+            var named = new List<ScoreRecord> { Scores.InstallFolderName, new(2 - level * 2) };
+
+            if (level > 0 && IsPublisherFolder(app, parentPath))
+                named.Add(Scores.PublisherFolder);
+
+            if (SystemFolders.IsKnown(parentPath))
+                named.Add(Scores.InKnownFolder);
+
+            return named;
         }
 
         /// <summary>
@@ -94,11 +119,27 @@ namespace VR.MassPackagePurger.Leftovers.Scoring
             }
         }
 
+        /// <summary>
+        /// Names too short for a comparison have to be the same: "R.E.P.O." and "Repo".
+        /// </summary>
+        private static IReadOnlyList<ScoreRecord> ScoreShortName(LeftoverApp app, string itemName, string? parentPath, int level)
+        {
+            if (!NameMatcher.IsSameName(app, itemName))
+                return [];
+
+            var depth = new ScoreRecord(2 - level * 2);
+
+            if (parentPath is not null && level > 0 && IsPublisherFolder(app, parentPath))
+                return [Scores.ExactName, depth, Scores.PublisherFolder];
+
+            return [Scores.ExactName, depth, Scores.ShortName];
+        }
+
         private static bool IsPublisherFolder(LeftoverApp app, string parentPath)
         {
             var parent = PathText.GetName(parentPath).Replace('_', ' ');
 
-            return parent.Length > 0 && app.Publisher.Contains(parent, StringComparison.OrdinalIgnoreCase);
+            return parent.Length > 0 && app.Publisher.Contains(parent, StringComparison.OrdinalIgnoreCase) || NameKey.AreEqual(app.Publisher, parent) || NameKey.AreEqual(app.Signer, parent);
         }
     }
 }

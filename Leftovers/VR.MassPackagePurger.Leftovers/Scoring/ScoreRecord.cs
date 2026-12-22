@@ -7,5 +7,6 @@
 namespace VR.MassPackagePurger.Leftovers.Scoring
 {
     /// <param name="Reason">Null when there is nothing to explain (depth of the folder).</param>
-    public sealed record ScoreRecord(int Change, ScoreReason? Reason = null);
+    /// <param name="Detail">What the reason names, such as another app.</param>
+    public sealed record ScoreRecord(int Change, ScoreReason? Reason = null, string? Detail = null);
 }
