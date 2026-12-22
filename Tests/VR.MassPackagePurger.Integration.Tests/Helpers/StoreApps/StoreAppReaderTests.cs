@@ -118,13 +118,28 @@ namespace VR.MassPackagePurger.Integration.Tests.Helpers.StoreApps
             });
         }
 
+        /// <summary>
+        /// Visual Studio Code: the package points to "appx" in the folder of the app, the logo is next to it.
+        /// </summary>
         [Test]
-        public void ScaledLogoIsFound()
+        public void LogoNextToTheExternalLocationIsFound()
+        {
+            var program = Directory.CreateDirectory(Path.Combine(this.root, "Program")).FullName;
+            var external = Directory.CreateDirectory(Path.Combine(program, "appx")).FullName;
+            this.AddPackage("Code", "Contoso Ltd", @"resources\Logo.png", effectivePath: external);
+            this.AddFile(program, @"resources\Logo.png");
+
+            Assert.That(this.ReadSingle().Logo, Is.EqualTo(Path.Combine(program, @"resources\Logo.png")));
+        }
+
+        [TestCase("Logo.scale-100.png")]
+        [TestCase("Logo.scale-200.png")]
+        public void ScaledLogoIsFound(string file)
         {
             var folder = this.AddPackage("Photo Studio", "Contoso Ltd", @"Assets\Logo.png");
-            this.AddFile(folder, @"Assets\Logo.scale-100.png");
+            this.AddFile(folder, @"Assets\" + file);
 
-            Assert.That(this.ReadSingle().Logo, Is.EqualTo(Path.Combine(folder, @"Assets\Logo.scale-100.png")));
+            Assert.That(this.ReadSingle().Logo, Is.EqualTo(Path.Combine(folder, "Assets", file)));
         }
 
         [Test]

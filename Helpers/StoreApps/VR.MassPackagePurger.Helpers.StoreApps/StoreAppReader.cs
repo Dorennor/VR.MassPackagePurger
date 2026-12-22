@@ -18,6 +18,8 @@ namespace VR.MassPackagePurger.Helpers.StoreApps
     {
         private const string ResourcePrefix = "ms-resource:";
 
+        private static readonly int[] LogoScales = [100, 125, 150, 200, 400];
+
         private readonly IPackageCatalog catalog;
 
         private readonly IResourceStrings resources;
@@ -84,8 +86,8 @@ namespace VR.MassPackagePurger.Helpers.StoreApps
         }
 
         /// <summary>
-        /// The logo file: the manifest path, else its scale-100 variant, else the en-us scale-100 one. A missing logo path
-        /// throws (BCU skipped such packages).
+        /// The logo file: the manifest path, else one of its scaled variants, in the package or in its en-us folder. A missing
+        /// logo path throws (BCU skipped such packages).
         /// </summary>
         private static string? FindLogo(string appDirectory, string? logoPath)
         {
@@ -94,18 +96,9 @@ namespace VR.MassPackagePurger.Helpers.StoreApps
             if (File.Exists(logo))
                 return logo;
 
-            logo = Path.Combine(appDirectory, Path.ChangeExtension(logo, "scale-100.png"));
+            string[] places = [logo, Path.Combine(appDirectory, "en-us", logoPath!)];
 
-            if (File.Exists(logo))
-                return logo;
-
-            var localized = Path.Combine(appDirectory, "en-us", logoPath!);
-            localized = Path.Combine(appDirectory, Path.ChangeExtension(localized, "scale-100.png"));
-
-            if (File.Exists(localized))
-                return localized;
-
-            return null;
+            return places.SelectMany(place => LogoScales.Select(scale => Path.ChangeExtension(place, $"scale-{scale}.png"))).FirstOrDefault(File.Exists);
         }
 
         private StoreApp? TryRead(StorePackage package, Action<Exception> onError)
@@ -142,6 +135,11 @@ namespace VR.MassPackagePurger.Helpers.StoreApps
                 {
                     displayName ??= this.ResolveName(externalPath, package.Name, displayNameValue);
                     logo ??= FindLogo(externalPath, logoValue);
+
+                    // Visual Studio Code registers a subfolder of the app, its logo path starts at the folder above
+                    if (logo is null && Path.GetDirectoryName(externalPath) is { } parent)
+                        logo = FindLogo(parent, logoValue);
+
                     publisher ??= this.ResolveName(externalPath, package.Name, publisherValue);
                 }
 

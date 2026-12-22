@@ -10,16 +10,37 @@ namespace VR.MassPackagePurger.Apps.Details.Icons
     {
         private const int ProgramsToTry = 2;
 
+        private readonly HelperPrograms helpers;
+
+        public ProgramIcon(HelperPrograms helpers)
+        {
+            this.helpers = helpers;
+        }
+
         public bool IsNeeded(AppEntry app)
         {
             return app.IconBitmap is null
                 && app.UninstallerKind != UninstallerType.SdbInst
-                && (app.SortedExecutables is not null || !string.IsNullOrEmpty(app.UninstallerFullFilename));
+                && (app.SortedExecutables is not null || this.HasOwnUninstaller(app));
         }
 
         public void Add(AppEntry app)
         {
-            AppIcon.Use(app, [.. (app.SortedExecutables ?? []).Take(ProgramsToTry), app.UninstallerFullFilename]);
+            var files = (app.SortedExecutables ?? []).Take(ProgramsToTry).ToList();
+
+            if (this.HasOwnUninstaller(app))
+                files.Add(app.UninstallerFullFilename!);
+
+            AppIcon.Use(app, files);
+        }
+
+        /// <summary>
+        /// Our helpers have the icon of this program, which says nothing about the app.
+        /// </summary>
+        private bool HasOwnUninstaller(AppEntry app)
+        {
+            return !string.IsNullOrEmpty(app.UninstallerFullFilename)
+                && !this.helpers.All.Contains(app.UninstallerFullFilename, StringComparer.OrdinalIgnoreCase);
         }
     }
 }

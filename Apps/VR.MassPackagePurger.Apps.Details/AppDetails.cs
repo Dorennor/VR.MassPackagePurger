@@ -46,7 +46,7 @@ namespace VR.MassPackagePurger.Apps.Details
                 .. this.reliable,
                 new ProgramProperties(),
                 new InstallSize(),
-                new ProgramIcon(),
+                new ProgramIcon(helpers),
                 new SteamCommands(options, helpers),
                 new UninstallerSearch(),
                 new UninstallerKind(),

@@ -71,6 +71,27 @@ namespace VR.MassPackagePurger.Integration.Tests.Apps.Details
         }
 
         /// <summary>
+        /// Store apps without a logo were shown with the icon of this program.
+        /// </summary>
+        [TestCase(true)]
+        [TestCase(false)]
+        public void OnlyTheUninstallerOfTheAppGivesItsIcon(bool isOurs)
+        {
+            var program = Path.Combine(this.root.FullName, "StoreAppHelper.exe");
+            File.Copy(Path.Combine(Environment.SystemDirectory, "notepad.exe"), program);
+            var helpers = new HelperPrograms(@"C:\Mpp");
+
+            if (isOurs)
+                helpers = new HelperPrograms(this.root.FullName.ToUpperInvariant());
+
+            var app = new AppEntry { RawDisplayName = "App", UninstallerKind = UninstallerType.StoreApp, UninstallString = $"\"{program}\" /uninstall \"App_1\"" };
+
+            new AppDetails(new AppScanOptions(), new ProgramFolders([]), helpers).AddAll(app);
+
+            Assert.That(app.GetIcon() is null, Is.EqualTo(isOurs));
+        }
+
+        /// <summary>
         /// All Steam games got the date of our helper, so all looked installed on the day of this program's last update.
         /// </summary>
         [Test]
