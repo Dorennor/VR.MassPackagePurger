@@ -8,6 +8,7 @@ using Klocman.Extensions;
 
 using Microsoft.Win32;
 
+using VR.MassPackagePurger.Common.Paths;
 using VR.MassPackagePurger.Leftovers.Scoring;
 using VR.MassPackagePurger.Leftovers.Search;
 

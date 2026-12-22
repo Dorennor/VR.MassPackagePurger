@@ -5,6 +5,8 @@ using System.IO;
 using UninstallTools;
 using UninstallTools.Uninstaller;
 
+using VR.MassPackagePurger.Apps;
+
 namespace VR.MassPackagePurger.Integration.Tests.Core
 {
     /// <summary>
@@ -34,7 +36,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
             // A path with spaces must exist (BCU asserts it in debug builds).
             var uninstaller = Path.Combine(Directory.CreateDirectory(Path.Combine(this.root, "Program Files", "App")).FullName, "unins000.exe");
             File.WriteAllText(uninstaller, "MZ");
-            var entry = new ApplicationUninstallerEntry
+            var entry = new AppEntry
             {
                 UninstallerKind = UninstallerType.InnoSetup,
                 UninstallString = $"\"{uninstaller}\"",
@@ -55,7 +57,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         [Test]
         public void LoudCommandWhenQuietIsNotAsked()
         {
-            var entry = new ApplicationUninstallerEntry
+            var entry = new AppEntry
             {
                 UninstallerKind = UninstallerType.Msiexec,
                 UninstallString = "MsiExec.exe /X{A5DFFAED-47E1-4864-9165-E3DC908646FA}",
@@ -77,7 +79,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         [TestCase("MsiExec.exe /I{A5DFFAED-47E1-4864-9165-E3DC908646FA} REMOVE=ALL", "/I{A5DFFAED-47E1-4864-9165-E3DC908646FA} REMOVE=ALL")]
         public void LoudMsiIsRemovedNotChanged(string command, string expectedArguments)
         {
-            var entry = new ApplicationUninstallerEntry { UninstallerKind = UninstallerType.Msiexec, UninstallString = command };
+            var entry = new AppEntry { UninstallerKind = UninstallerType.Msiexec, UninstallString = command };
 
             var start = UninstallManager.CreateUninstallStartInfo(entry, false);
 
@@ -87,7 +89,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         [Test]
         public void LoudCommandWhenThereIsNoQuietOne()
         {
-            var entry = new ApplicationUninstallerEntry { UninstallString = @"""C:\App\uninstall.exe"" /remove" };
+            var entry = new AppEntry { UninstallString = @"""C:\App\uninstall.exe"" /remove" };
 
             var start = UninstallManager.CreateUninstallStartInfo(entry, true);
 
@@ -100,7 +102,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         [TestCase(UninstallerType.PowerShell)]
         public void QuietCommandLineToolsStartMinimized(UninstallerType kind)
         {
-            var entry = new ApplicationUninstallerEntry
+            var entry = new AppEntry
             {
                 UninstallerKind = kind,
                 QuietUninstallString = @"""C:\Tools\helper.exe"" uninstall 123",
@@ -114,7 +116,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         [Test]
         public void UnparsableCommandRunsAsAWholeThroughTheShell()
         {
-            var entry = new ApplicationUninstallerEntry { UninstallString = @"""C:\App\unins000.exe /S" };
+            var entry = new AppEntry { UninstallString = @"""C:\App\unins000.exe /S" };
 
             var start = UninstallManager.CreateUninstallStartInfo(entry, false);
 
@@ -128,7 +130,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         [Test]
         public void NoCommandMeansNoWayToUninstall()
         {
-            var entry = new ApplicationUninstallerEntry { InstallLocation = @"C:\App" };
+            var entry = new AppEntry { InstallLocation = @"C:\App" };
 
             Assert.Throws<NoWayToUninstallException>(() => UninstallManager.CreateUninstallStartInfo(entry, true));
         }
@@ -138,7 +140,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         {
             var uninstaller = Path.Combine(this.root, "uninst.exe");
             File.WriteAllText(uninstaller, "MZ Nullsoft fake");
-            var entry = new ApplicationUninstallerEntry
+            var entry = new AppEntry
             {
                 RawDisplayName = "Some App",
                 UninstallerKind = UninstallerType.Nsis,

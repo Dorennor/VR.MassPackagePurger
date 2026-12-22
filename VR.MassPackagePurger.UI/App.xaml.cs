@@ -2,6 +2,7 @@ using System.Windows;
 
 using Microsoft.Extensions.DependencyInjection;
 
+using VR.MassPackagePurger.Apps.Scanning;
 using VR.MassPackagePurger.Common.Processes;
 using VR.MassPackagePurger.Interfaces;
 using VR.MassPackagePurger.Leftovers;
@@ -69,6 +70,7 @@ namespace VR.MassPackagePurger.UI
             services.AddSingleton<ICopyPatternDialogService, CopyPatternDialogService>();
             services.AddSingleton<ISetupDialogService, SetupDialogService>();
             services.AddLists();
+            services.AddAppScan();
             services.AddStartup();
             services.AddLeftovers();
             services.AddSingleton<IAppExporter, AppExporter>();
@@ -87,7 +89,7 @@ namespace VR.MassPackagePurger.UI
             services.AddSingleton<IFileTimes, FileTimes>();
             services.AddSingleton<IInstallDateResolver, InstallDateResolver>();
             services.AddSingleton<IProblemLog, ProblemLog>();
-            services.AddSingleton<IAppCatalog, BcuAppCatalog>();
+            services.AddSingleton<IAppCatalog, AppCatalog>();
             services.AddSingleton<IProtectedPaths, ProtectedPaths>();
             services.AddSingleton<ILeftoverService, LeftoverService>();
             services.AddSingleton<IUninstallRunner, BcuUninstallRunner>();

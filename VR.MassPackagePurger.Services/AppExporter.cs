@@ -2,9 +2,9 @@ using System.Globalization;
 using System.Text;
 using System.Text.Json;
 
-using UninstallTools;
-using UninstallTools.Factory;
 
+using VR.MassPackagePurger.Apps;
+using VR.MassPackagePurger.Apps.Export;
 using VR.MassPackagePurger.Interfaces;
 using VR.MassPackagePurger.Models;
 
@@ -30,7 +30,7 @@ namespace VR.MassPackagePurger.Services
                 return;
             }
 
-            ApplicationEntrySerializer.SerializeApplicationEntries(path, [.. apps.Select(app => app.Entry)]);
+            AppXmlExport.Save(path, [.. apps.Select(app => app.Entry)]);
         }
 
         public string Serialize(IReadOnlyList<InstalledApp> apps, bool json)
@@ -38,7 +38,7 @@ namespace VR.MassPackagePurger.Services
             if (json)
                 return JsonSerializer.Serialize(apps.Select(ToRecord), JsonOptions);
 
-            return ApplicationEntrySerializer.SerializeApplicationEntriesToXml(apps.Select(app => app.Entry));
+            return AppXmlExport.ToXml(apps.Select(app => app.Entry));
         }
 
         public IReadOnlyList<string> CreateBatchScript(IReadOnlyList<InstalledApp> apps)
@@ -53,7 +53,13 @@ namespace VR.MassPackagePurger.Services
 
         public IReadOnlyList<string> CreateStoreRemoveScript(IReadOnlyList<InstalledApp> apps)
         {
-            return StoreAppFactory.ToPowerShellRemoveCommands(apps.Select(app => app.Entry));
+            // The comment of a Store app is its package's full name
+            return
+            [
+                .. apps
+                    .Where(app => app.Entry.UninstallerKind == UninstallerType.StoreApp)
+                    .Select(app => $"Remove-AppxPackage -package {app.Entry.Comment} -confirm:$false"),
+            ];
         }
 
         public static string ToCsv(IReadOnlyList<InstalledApp> apps)
@@ -67,7 +73,7 @@ namespace VR.MassPackagePurger.Services
             return builder.ToString();
         }
 
-        private static string? GetBatchCommand(ApplicationUninstallerEntry entry)
+        private static string? GetBatchCommand(AppEntry entry)
         {
             if (entry.QuietUninstallPossible && !string.IsNullOrEmpty(entry.QuietUninstallString))
                 return entry.QuietUninstallString;

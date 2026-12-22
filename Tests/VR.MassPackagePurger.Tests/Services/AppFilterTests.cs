@@ -1,5 +1,6 @@
 using UninstallTools;
 
+using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Models;
 using VR.MassPackagePurger.Models.Enums;
 using VR.MassPackagePurger.Models.Settings;
@@ -122,7 +123,7 @@ namespace VR.MassPackagePurger.Tests.Services
             long? size = null,
             DateTime? installDate = null)
         {
-            return new(new ApplicationUninstallerEntry())
+            return new(new AppEntry())
             {
                 Name = "Discord",
                 Publisher = "Discord Inc.",

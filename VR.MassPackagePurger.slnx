@@ -1,4 +1,10 @@
 <Solution>
+  <Folder Name="/Apps/">
+    <Project Path="Apps/VR.MassPackagePurger.Apps/VR.MassPackagePurger.Apps.csproj" />
+    <Project Path="Apps/VR.MassPackagePurger.Apps.Details/VR.MassPackagePurger.Apps.Details.csproj" />
+    <Project Path="Apps/VR.MassPackagePurger.Apps.Scanning/VR.MassPackagePurger.Apps.Scanning.csproj" />
+    <Project Path="Apps/VR.MassPackagePurger.Apps.Sources/VR.MassPackagePurger.Apps.Sources.csproj" />
+  </Folder>
   <Folder Name="/Common/">
     <Project Path="Common/VR.MassPackagePurger.Common/VR.MassPackagePurger.Common.csproj" />
     <Project Path="Common/VR.MassPackagePurger.Native/VR.MassPackagePurger.Native.csproj" />

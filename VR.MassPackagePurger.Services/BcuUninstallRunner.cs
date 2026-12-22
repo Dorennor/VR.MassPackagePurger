@@ -1,3 +1,4 @@
+using UninstallTools;
 using UninstallTools.Uninstaller;
 
 using VR.MassPackagePurger.Common.Processes;
@@ -40,6 +41,7 @@ namespace VR.MassPackagePurger.Services
                 items.Add(new(app, new BulkUninstallEntry(entry, quiet, status)));
             }
 
+            UninstallToolsGlobalConfig.UseQuietUninstallDaemon = options.UseClickThroughDaemon;
             var configuration = new BulkUninstallConfiguration(options.IgnoreBcuProtection, requests.Any(request => request.Quiet), options.Simulate,
                 options.KillStuckQuiet, options.RetryFailedQuiet);
             var task = UninstallManager.CreateBulkUninstallTask([.. items.Select(item => item.Entry)], configuration, this.processes);

@@ -1,16 +1,18 @@
 using UninstallTools;
-using UninstallTools.Factory;
 
+using VR.MassPackagePurger.Apps.Details;
+using VR.MassPackagePurger.Apps.Scanning;
+using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Integration.Tests.Startup;
 using VR.MassPackagePurger.Startup;
 
-namespace VR.MassPackagePurger.Integration.Tests.Core
+namespace VR.MassPackagePurger.Integration.Tests.Apps.Scanning
 {
     /// <summary>
     /// "C:\\Apps\\Studio Two" starts with the text "C:\\Apps\\Studio" but is not inside it: BCU gave the neighbour's autostart
     /// entries to the wrong app.
     /// </summary>
-    public class NeighbourFoldersTests
+    public class StartupLinkerTests
     {
         private string root = string.Empty;
 
@@ -32,9 +34,9 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         {
             var studio = this.AddApp("Studio");
             var studioTwo = this.AddApp("Studio Two");
-            var entry = new FakeStartupEntry(Path.Combine(studioTwo.InstallLocation, "app.exe"), "Other");
+            var entry = new FakeStartupEntry(Path.Combine(studioTwo.InstallLocation!, "app.exe"), "Other");
 
-            ApplicationUninstallerFactory.AttachStartupEntries([studio, studioTwo], [entry]);
+            StartupLinker.Link([studio, studioTwo], [entry], new ProgramFolders([]));
 
             Assert.Multiple(() =>
             {
@@ -49,7 +51,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
             var studio = this.AddApp("Studio");
             var entry = new FakeStartupEntry(Path.Combine(this.root, "Studio Two", "app.exe"), "Other");
 
-            ApplicationUninstallerFactory.AttachStartupEntries([studio], [entry]);
+            StartupLinker.Link([studio], [entry], new ProgramFolders([]));
 
             Assert.That(studio.StartupEntries ?? [], Is.Empty);
         }
@@ -59,9 +61,9 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         {
             var studio = this.AddApp("Studio");
             var studioTwo = this.AddApp("Studio Two");
-            var entry = new FakeStartupEntry(Path.Combine(studioTwo.InstallLocation, "app.exe"), "Studio");
+            var entry = new FakeStartupEntry(Path.Combine(studioTwo.InstallLocation!, "app.exe"), "Studio");
 
-            ApplicationUninstallerFactory.AttachStartupEntries([studio, studioTwo], [entry]);
+            StartupLinker.Link([studio, studioTwo], [entry], new ProgramFolders([]));
 
             Assert.That(studio.StartupEntries ?? [], Is.Empty);
         }
@@ -72,16 +74,16 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
             var studio = this.AddApp("Studio");
             var entry = new FakeStartupEntry(Path.Combine(this.root, "Updater", "update.exe"), "Studio");
 
-            ApplicationUninstallerFactory.AttachStartupEntries([studio], [entry]);
+            StartupLinker.Link([studio], [entry], new ProgramFolders([]));
 
             Assert.That(studio.StartupEntries, Is.EquivalentTo((StartupEntry[])[entry]));
         }
 
-        private ApplicationUninstallerEntry AddApp(string name)
+        private AppEntry AddApp(string name)
         {
             var folder = Directory.CreateDirectory(Path.Combine(this.root, name)).FullName;
 
-            return new ApplicationUninstallerEntry { RawDisplayName = name, InstallLocation = folder };
+            return new AppEntry { RawDisplayName = name, InstallLocation = folder };
         }
     }
 }

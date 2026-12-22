@@ -8,8 +8,7 @@
 namespace VR.MassPackagePurger.Helpers.Oculus
 {
     /// <summary>
-    /// An installed Oculus app as OculusHelper.exe prints it. It prints these properties by name, in this order, and the
-    /// core parses them (OculusFactory): keep names and order.
+    /// An installed Oculus app as OculusHelper.exe prints it. The names and their order are part of that output.
     /// </summary>
     public sealed class OculusApp
     {

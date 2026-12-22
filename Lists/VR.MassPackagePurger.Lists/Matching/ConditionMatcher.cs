@@ -8,6 +8,7 @@ using System.Text.RegularExpressions;
 
 using UninstallTools;
 
+using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Models.Enums;
 using VR.MassPackagePurger.Models.Lists;
 
@@ -43,7 +44,7 @@ namespace VR.MassPackagePurger.Lists.Matching
         /// <summary>
         /// Null when nothing can be decided: the condition is off or empty, its pattern is invalid or the app has no such value.
         /// </summary>
-        public bool? Test(ApplicationUninstallerEntry app)
+        public bool? Test(AppEntry app)
         {
             if (!this.condition.Enabled || this.condition.Text.Length == 0)
                 return null;

@@ -1,4 +1,5 @@
 using System.Collections;
+using System.ComponentModel;
 using System.Globalization;
 using System.Reflection;
 using System.Security.Cryptography;
@@ -12,6 +13,7 @@ using Microsoft.Win32;
 
 using UninstallTools;
 
+using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Interfaces;
 using VR.MassPackagePurger.Models;
 using VR.MassPackagePurger.Models.Enums;
@@ -62,7 +64,7 @@ namespace VR.MassPackagePurger.Services
 
             foreach (var property in source.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance))
             {
-                if (property.GetIndexParameters().Length > 0)
+                if (property.GetIndexParameters().Length > 0 || property.GetCustomAttribute<BrowsableAttribute>() is { Browsable: false })
                     continue;
 
                 object? value;

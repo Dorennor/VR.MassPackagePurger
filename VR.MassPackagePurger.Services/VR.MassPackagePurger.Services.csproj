@@ -17,6 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Apps\VR.MassPackagePurger.Apps.Scanning\VR.MassPackagePurger.Apps.Scanning.csproj" />
     <ProjectReference Include="..\Common\VR.MassPackagePurger.Common\VR.MassPackagePurger.Common.csproj" />
     <ProjectReference Include="..\VR.MassPackagePurger.Interfaces\VR.MassPackagePurger.Interfaces.csproj" />
     <ProjectReference Include="..\VR.MassPackagePurger.Models\VR.MassPackagePurger.Models.csproj" />

@@ -4,10 +4,8 @@ using System.Reflection;
 using Klocman.IO;
 using Klocman.Tools;
 
-using UninstallTools;
-using UninstallTools.Factory;
-using UninstallTools.Factory.InfoAdders;
 
+using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Interfaces;
 using VR.MassPackagePurger.Models;
 using VR.MassPackagePurger.Models.Settings;
@@ -18,72 +16,64 @@ using VR.MassPackagePurger.Startup;
 namespace VR.MassPackagePurger.Services
 {
     /// <summary>
-    /// App list from the BCU core (<see cref="ApplicationUninstallerFactory"/>), mapped to <see cref="InstalledApp"/>.
+    /// What the app scan finds, as <see cref="InstalledApp"/>.
     /// </summary>
-    public class BcuAppCatalog : IAppCatalog
+    public class AppCatalog : IAppCatalog
     {
         private const string InstallDateValueName = "InstallDate";
 
-        // Directory and registry work is IO-bound: on NVMe more threads per drive than BCU's 2 pay off.
-        private const int MaxThreadsPerDrive = 8;
-
+        private readonly IAppScanner scanner;
+        private readonly IReadOnlyList<IAppSource> sources;
         private readonly IInstallDateResolver installDateResolver;
         private readonly AppPaths appPaths;
         private readonly AppSettings settings;
-        private readonly IReadOnlyList<IStartupSource> startupSources;
 
-        public BcuAppCatalog(IInstallDateResolver installDateResolver, AppPaths appPaths, AppSettings settings, IEnumerable<IStartupSource> startupSources)
+        public AppCatalog(IAppScanner scanner, IEnumerable<IAppSource> sources, IInstallDateResolver installDateResolver, AppPaths appPaths, AppSettings settings)
         {
-            this.startupSources = [.. startupSources];
-            this.settings = settings;
+            this.scanner = scanner;
+            this.sources = [.. sources];
             this.installDateResolver = installDateResolver;
             this.appPaths = appPaths;
+            this.settings = settings;
         }
 
         public Task<IReadOnlyList<InstalledApp>> LoadAsync(IProgress<CatalogProgress>? progress, CancellationToken cancellationToken)
         {
-            // The BCU factory is synchronous and slow (it starts helper processes), so it runs off the UI thread.
             return Task.Run(() => this.Load(progress, cancellationToken), cancellationToken);
+        }
+
+        /// <summary>
+        /// Slow, so on their own: the list is already there while they are read.
+        /// </summary>
+        public Task<IReadOnlyList<InstalledApp>> LoadWindowsUpdatesAsync(CancellationToken cancellationToken)
+        {
+            if (!this.settings.Scan.WindowsUpdates)
+                return Task.FromResult<IReadOnlyList<InstalledApp>>([]);
+
+            var source = this.sources.Single(candidate => candidate.Kind == AppSourceKind.WindowsUpdates);
+
+            return Task.Run<IReadOnlyList<InstalledApp>>(() => [.. source.Read().Select(this.Map)], cancellationToken);
+        }
+
+        public Task<FolderAppsResult> FindInFoldersAsync(IReadOnlyList<InstalledApp> allApps, IReadOnlyList<string> folders)
+        {
+            return Task.Run(() => this.FindInFolders(allApps, folders));
         }
 
         private IReadOnlyList<InstalledApp> Load(IProgress<CatalogProgress>? progress, CancellationToken cancellationToken)
         {
-            this.ConfigureCore();
-
-            // BCU reports each step's time through Trace ("[Performance] ..."); Logs\scan.log keeps the last scan.
+            // The scan writes its times and what it had to skip to Trace; Logs\scan.log keeps the last one
             Directory.CreateDirectory(this.appPaths.LogsDirectory);
             using var log = new TextWriterTraceListener(Path.Combine(this.appPaths.LogsDirectory, "scan.log"));
             Trace.Listeners.Add(log);
-            var stopwatch = Stopwatch.StartNew();
-            var lastStep = string.Empty;
+            var watch = Stopwatch.StartNew();
 
             try
             {
-                var entries = ApplicationUninstallerFactory.GetUninstallerEntries(report =>
-                {
-                    // BCU has no cancellation; an exception from the callback is how its own UI stops the scan.
-                    cancellationToken.ThrowIfCancellationRequested();
+                var entries = this.scanner.Scan(this.CreateOptions(), new ScanProgressRelay(progress), cancellationToken);
+                Trace.WriteLine($"[Timing] Scan: {watch.ElapsedMilliseconds} ms, {entries.Count} entries");
 
-                    if (report.Message is { } step && step != lastStep)
-                    {
-                        Trace.WriteLine($"[Timing] {stopwatch.ElapsedMilliseconds} ms: {step}");
-                        lastStep = step;
-                    }
-
-                    progress?.Report(new(report.Message ?? string.Empty, report.Inner?.Message, report.CurrentCount, report.TotalCount));
-                }, this.startupSources);
-
-                Trace.WriteLine($"[Timing] BCU scan: {stopwatch.ElapsedMilliseconds} ms, {entries.Count} entries");
-                stopwatch.Restart();
-
-                var apps = new List<InstalledApp>(entries.Count);
-
-                foreach (var entry in entries)
-                    apps.Add(this.Map(entry));
-
-                Trace.WriteLine($"[Timing] Mapping: {stopwatch.ElapsedMilliseconds} ms");
-
-                return apps;
+                return [.. entries.Select(this.Map)];
             }
             finally
             {
@@ -92,70 +82,65 @@ namespace VR.MassPackagePurger.Services
             }
         }
 
-        private void ConfigureCore()
+        private AppScanOptions CreateOptions()
         {
             var scan = this.settings.Scan;
-            UninstallToolsGlobalConfig.ScanRegistry = scan.Registry;
-            UninstallToolsGlobalConfig.ScanDrives = scan.Drives;
-            UninstallToolsGlobalConfig.ScanPreDefined = scan.PreDefined;
-            UninstallToolsGlobalConfig.ScanSteam = scan.Steam;
-            UninstallToolsGlobalConfig.ScanStoreApps = scan.StoreApps;
-            UninstallToolsGlobalConfig.ScanWinFeatures = scan.WindowsFeatures;
-            UninstallToolsGlobalConfig.ScanChocolatey = scan.Chocolatey;
-            UninstallToolsGlobalConfig.ScanScoop = scan.Scoop;
-            UninstallToolsGlobalConfig.ScanOculus = scan.Oculus;
-            UninstallToolsGlobalConfig.AutoDetectCustomProgramFiles = scan.AutoDetectProgramFolders;
-            UninstallToolsGlobalConfig.AutoDetectScanRemovable = scan.ScanRemovableDrives;
-            UninstallToolsGlobalConfig.CustomProgramFiles = [.. scan.CustomProgramFolders.Where(Directory.Exists)];
-
             var uninstall = this.settings.Uninstall;
-            UninstallToolsGlobalConfig.QuietAutomatization = uninstall.ClickThroughUninstallers;
-            UninstallToolsGlobalConfig.QuietAutomatizationKillStuck = uninstall.KillStuckClickThrough;
-            UninstallToolsGlobalConfig.UseQuietUninstallDaemon = uninstall.UseClickThroughDaemon;
 
-            // No cache: every scan reads the real state (a cached size or path can be stale after an update).
-            UninstallToolsGlobalConfig.EnableAppInfoCache = false;
-            SetMaxThreadsPerDrive();
-            // Windows updates: see LoadWindowsUpdatesAsync.
-            UninstallToolsGlobalConfig.ScanWinUpdates = false;
-        }
-
-        public Task<IReadOnlyList<InstalledApp>> LoadWindowsUpdatesAsync(CancellationToken cancellationToken)
-        {
-            if (!this.settings.Scan.WindowsUpdates)
-                return Task.FromResult<IReadOnlyList<InstalledApp>>([]);
-
-            return Task.Run<IReadOnlyList<InstalledApp>>(() =>
+            return new()
             {
-                this.ConfigureCore();
-
-                return [.. new WindowsUpdateFactory().GetUninstallerEntries(null).Select(this.Map)];
-            }, cancellationToken);
+                Registry = scan.Registry,
+                Folders = scan.Drives,
+                DetectProgramFolders = scan.AutoDetectProgramFolders,
+                RemovableDrives = scan.ScanRemovableDrives,
+                ProgramFolders = [.. scan.CustomProgramFolders.Where(Directory.Exists)],
+                Sources = [.. this.sources.Select(source => source.Kind).Where(this.IsEnabled)],
+                ClickThrough = uninstall.ClickThroughUninstallers,
+                EndStuck = uninstall.KillStuckClickThrough,
+            };
         }
 
         /// <summary>
-        /// BCU keeps this limit in an internal class, so it is set by reflection; if a BCU update renames it, its default stays.
+        /// Windows updates are read on their own: see <see cref="LoadWindowsUpdatesAsync"/>.
         /// </summary>
-        private static void SetMaxThreadsPerDrive()
+        private bool IsEnabled(AppSourceKind kind)
         {
-            var helpers = typeof(ApplicationUninstallerFactory).Assembly.GetType("UninstallTools.Factory.FactoryThreadedHelpers");
-            var field = helpers?.GetField("MaxThreadsPerDrive", BindingFlags.Public | BindingFlags.Static);
-            field?.SetValue(null, MaxThreadsPerDrive);
-        }
+            var scan = this.settings.Scan;
 
-        public Task<FolderAppsResult> FindInFoldersAsync(IReadOnlyList<InstalledApp> allApps, IReadOnlyList<string> folders)
-        {
-            return Task.Run(() => this.FindInFolders(allApps, folders));
+            switch (kind)
+            {
+                case AppSourceKind.Chocolatey:
+                    return scan.Chocolatey;
+
+                case AppSourceKind.Oculus:
+                    return scan.Oculus;
+
+                case AppSourceKind.Scoop:
+                    return scan.Scoop;
+
+                case AppSourceKind.Tweaks:
+                    return scan.PreDefined;
+
+                case AppSourceKind.Steam:
+                    return scan.Steam;
+
+                case AppSourceKind.StoreApps:
+                    return scan.StoreApps;
+
+                case AppSourceKind.WindowsFeatures:
+                    return scan.WindowsFeatures;
+
+                default:
+                    return false;
+            }
         }
 
         private FolderAppsResult FindInFolders(IReadOnlyList<InstalledApp> allApps, IReadOnlyList<string> folders)
         {
-            this.ConfigureCore();
-
+            var options = this.CreateOptions();
+            var known = allApps.Select(app => app.Entry).ToList();
             var apps = new List<InstalledApp>();
             var empty = new List<string>();
-            var existing = allApps.Select(app => app.Entry).Where(entry => !string.IsNullOrEmpty(entry.InstallLocation)).ToList();
-            var infoAdder = new InfoAdderManager();
 
             foreach (var folder in folders)
             {
@@ -168,26 +153,18 @@ namespace VR.MassPackagePurger.Services
                     continue;
                 }
 
-                var created = DirectoryFactory.TryCreateFromDirectory(new DirectoryInfo(folder), existing).ToList();
+                var found = this.scanner.ScanFolder(folder, known, options);
 
-                if (created.Count == 0)
-                {
+                if (found.Count == 0)
                     empty.Add(folder);
 
-                    continue;
-                }
-
-                foreach (var entry in created)
-                {
-                    infoAdder.AddMissingInformation(entry);
-                    apps.Add(this.Map(entry));
-                }
+                apps.AddRange(found.Select(this.Map));
             }
 
             return new(apps, empty);
         }
 
-        private InstalledApp Map(ApplicationUninstallerEntry entry)
+        private InstalledApp Map(AppEntry entry)
         {
             var (rawDate, keyWriteTime) = ReadInstallDateValues(entry.RegistryPath);
             var date = this.installDateResolver.Resolve(entry.InstallDate, rawDate, entry.UninstallerFullFilename, entry.InstallLocation,
@@ -234,7 +211,7 @@ namespace VR.MassPackagePurger.Services
             };
         }
 
-        private static List<AutostartInfo> GetAutostart(ApplicationUninstallerEntry entry)
+        private static List<AutostartInfo> GetAutostart(AppEntry entry)
         {
             if (entry.StartupEntries is not { } startups)
                 return [];

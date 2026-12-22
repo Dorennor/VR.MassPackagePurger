@@ -210,7 +210,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Helpers.Oculus
         [Test]
         public void PrintedPropertiesKeepTheirNamesAndOrder()
         {
-            // OculusHelper.exe prints these by reflection and the core's OculusFactory reads them by name.
+            // OculusHelper.exe prints these by reflection: a script may read them by name.
             var names = typeof(OculusApp).GetProperties(BindingFlags.Public | BindingFlags.Instance).Select(property => property.Name);
 
             Assert.That(names, Is.EqualTo((string[])["CanonicalName", "Version", "IsCore", "InstallLocation", "LaunchFile"]));

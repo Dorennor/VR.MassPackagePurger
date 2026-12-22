@@ -1,17 +1,19 @@
 using System;
 using System.IO;
 using System.Text;
-
 using UninstallTools;
-using UninstallTools.Factory.InfoAdders;
 
-namespace VR.MassPackagePurger.Integration.Tests.Core
+using VR.MassPackagePurger.Apps.Details.Install;
+using VR.MassPackagePurger.Apps.Details;
+using VR.MassPackagePurger.Apps;
+
+namespace VR.MassPackagePurger.Integration.Tests.Apps.Details
 {
     /// <summary>
-    /// How BCU decides the uninstaller kind (UninstallerTypeAdder.GetUninstallerType). Inno Setup and NSIS are detected
+    /// How the kind of an uninstaller is found out. Inno Setup and NSIS are detected
     /// from files, so those tests use fake uninstallers in a temp folder: nothing runs.
     /// </summary>
-    public class UninstallerTypeDetectionTests
+    public class UninstallerKindTests
     {
         private string root = string.Empty;
 
@@ -34,13 +36,13 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         [TestCase(@"C:\Installers\app.msi")]
         public void MsiCommands(string command)
         {
-            Assert.That(UninstallerTypeAdder.GetUninstallerType(command), Is.EqualTo(UninstallerType.Msiexec));
+            Assert.That(UninstallerKind.Detect(command), Is.EqualTo(UninstallerType.Msiexec));
         }
 
         [Test]
         public void SdbInst()
         {
-            var kind = UninstallerTypeAdder.GetUninstallerType(@"C:\Windows\system32\sdbinst.exe -u ""C:\Windows\AppPatch\Custom\app.sdb""");
+            var kind = UninstallerKind.Detect(@"C:\Windows\system32\sdbinst.exe -u ""C:\Windows\AppPatch\Custom\app.sdb""");
 
             Assert.That(kind, Is.EqualTo(UninstallerType.SdbInst));
         }
@@ -50,14 +52,14 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         {
             var command = @"""C:\Program Files (x86)\InstallShield Installation Information\{0A1B2C3D-0000-1111-2222-333344445555}\setup.exe"" -runfromtemp -removeonly";
 
-            Assert.That(UninstallerTypeAdder.GetUninstallerType(command), Is.EqualTo(UninstallerType.InstallShield));
+            Assert.That(UninstallerKind.Detect(command), Is.EqualTo(UninstallerType.InstallShield));
         }
 
         [TestCase(@"powershell.exe -ExecutionPolicy Bypass -File C:\App\uninstall.ps1")]
         [TestCase(@"C:\App\uninstall.ps1")]
         public void PowerShell(string command)
         {
-            Assert.That(UninstallerTypeAdder.GetUninstallerType(command), Is.EqualTo(UninstallerType.PowerShell));
+            Assert.That(UninstallerKind.Detect(command), Is.EqualTo(UninstallerType.PowerShell));
         }
 
         [Test]
@@ -66,7 +68,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
             var uninstaller = this.CreateFile("unins000.exe", "MZ fake Inno Setup uninstaller");
             this.CreateFile("unins000.dat", "log");
 
-            Assert.That(UninstallerTypeAdder.GetUninstallerType($"\"{uninstaller}\""), Is.EqualTo(UninstallerType.InnoSetup));
+            Assert.That(UninstallerKind.Detect($"\"{uninstaller}\""), Is.EqualTo(UninstallerType.InnoSetup));
         }
 
         [Test]
@@ -74,7 +76,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         {
             var uninstaller = this.CreateFile("unins001.exe", "MZ fake uninstaller");
 
-            Assert.That(UninstallerTypeAdder.GetUninstallerType($"\"{uninstaller}\""), Is.EqualTo(UninstallerType.Unknown));
+            Assert.That(UninstallerKind.Detect($"\"{uninstaller}\""), Is.EqualTo(UninstallerType.Unknown));
         }
 
         [Test]
@@ -82,7 +84,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         {
             var uninstaller = this.CreateFile("uninstall.exe", "MZ ... Nullsoft.NSIS.exehead ...");
 
-            Assert.That(UninstallerTypeAdder.GetUninstallerType($"\"{uninstaller}\" /S"), Is.EqualTo(UninstallerType.Nsis));
+            Assert.That(UninstallerKind.Detect($"\"{uninstaller}\" /S"), Is.EqualTo(UninstallerType.Nsis));
         }
 
         [Test]
@@ -94,7 +96,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
             var uninstaller = Path.Combine(this.root, "uninst.exe");
             File.WriteAllBytes(uninstaller, bytes);
 
-            Assert.That(UninstallerTypeAdder.GetUninstallerType($"\"{uninstaller}\""), Is.EqualTo(UninstallerType.Nsis));
+            Assert.That(UninstallerKind.Detect($"\"{uninstaller}\""), Is.EqualTo(UninstallerType.Nsis));
         }
 
         [Test]
@@ -102,15 +104,15 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         {
             var command = $"\"{Path.Combine(this.root, "gone.exe")}\" /S";
 
-            Assert.That(UninstallerTypeAdder.GetUninstallerType(command), Is.EqualTo(UninstallerType.Unknown));
+            Assert.That(UninstallerKind.Detect(command), Is.EqualTo(UninstallerType.Unknown));
         }
 
         [Test]
         public void NoUninstallerButAFolderMeansSimpleDelete()
         {
-            var entry = new ApplicationUninstallerEntry { InstallLocation = this.root };
+            var entry = new AppEntry { InstallLocation = this.root };
 
-            new UninstallerTypeAdder().AddMissingInformation(entry);
+            new AppDetails(new AppScanOptions(), new ProgramFolders([]), HelperPrograms.OfThisApp).AddAll(entry);
 
             Assert.That(entry.UninstallerKind, Is.EqualTo(UninstallerType.SimpleDelete));
         }
@@ -118,13 +120,13 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         [Test]
         public void KnownKindIsKept()
         {
-            var entry = new ApplicationUninstallerEntry
+            var entry = new AppEntry
             {
                 UninstallString = @"MsiExec.exe /X{A5DFFAED-47E1-4864-9165-E3DC908646FA}",
                 UninstallerKind = UninstallerType.Steam,
             };
 
-            new UninstallerTypeAdder().AddMissingInformation(entry);
+            new AppDetails(new AppScanOptions(), new ProgramFolders([]), HelperPrograms.OfThisApp).AddAll(entry);
 
             Assert.That(entry.UninstallerKind, Is.EqualTo(UninstallerType.Steam));
         }

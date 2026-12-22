@@ -1,5 +1,6 @@
 using UninstallTools;
 
+using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Models;
 using VR.MassPackagePurger.Models.Enums;
 using VR.MassPackagePurger.Services;
@@ -77,7 +78,7 @@ namespace VR.MassPackagePurger.Tests.Services
             UninstallerType kind = UninstallerType.Unknown,
             string comment = "")
         {
-            var entry = new ApplicationUninstallerEntry
+            var entry = new AppEntry
             {
                 DisplayName = name,
                 UninstallString = uninstall,

@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Globalization;
 using System.Reflection;
 using System.Text.RegularExpressions;
@@ -6,6 +7,7 @@ using Klocman.Localising;
 
 using UninstallTools;
 
+using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Models;
 
 namespace VR.MassPackagePurger.Services.Helpers
@@ -16,9 +18,9 @@ namespace VR.MassPackagePurger.Services.Helpers
     /// </summary>
     public static partial class CopyPattern
     {
-        private static readonly Dictionary<string, PropertyInfo> Properties = typeof(ApplicationUninstallerEntry)
+        private static readonly Dictionary<string, PropertyInfo> Properties = typeof(AppEntry)
             .GetProperties(BindingFlags.Instance | BindingFlags.Public)
-            .Where(property => property.GetIndexParameters().Length == 0)
+            .Where(property => property.GetIndexParameters().Length == 0 && property.GetCustomAttribute<BrowsableAttribute>() is not { Browsable: false })
             .ToDictionary(property => property.Name, StringComparer.OrdinalIgnoreCase);
 
         public static IReadOnlyList<CopyField> Fields { get; } = [.. Properties.Values
@@ -33,7 +35,7 @@ namespace VR.MassPackagePurger.Services.Helpers
         /// <summary>
         /// The pattern filled in for one app; <paramref name="unescape"/> turns \n, \t and the like into real characters.
         /// </summary>
-        public static string Apply(string pattern, ApplicationUninstallerEntry entry, bool unescape)
+        public static string Apply(string pattern, AppEntry entry, bool unescape)
         {
             if (unescape)
                 pattern = Regex.Unescape(pattern);

@@ -1,44 +1,28 @@
 using System;
 
-using UninstallTools;
-using UninstallTools.Factory.InfoAdders;
+using VR.MassPackagePurger.Apps.Details;
+using VR.MassPackagePurger.Apps;
 
-namespace VR.MassPackagePurger.Integration.Tests.Core
+namespace VR.MassPackagePurger.Integration.Tests.Apps.Details
 {
     /// <summary>
-    /// The quiet (and generated) uninstall commands BCU builds per installer type: the golden "this exact command would
+    /// The quiet (and generated) uninstall commands per installer type: the golden "this exact command would
     /// run" checks. Nothing runs here.
     /// </summary>
-    [NonParallelizable]
-    public class QuietUninstallStringTests
+    public class UninstallCommandTests
     {
         private static readonly Guid ProductCode = new("A5DFFAED-47E1-4864-9165-E3DC908646FA");
-
-        private bool quietAutomatization;
-
-        [SetUp]
-        public void RememberGlobalConfig()
-        {
-            this.quietAutomatization = UninstallToolsGlobalConfig.QuietAutomatization;
-        }
-
-        [TearDown]
-        public void RestoreGlobalConfig()
-        {
-            UninstallToolsGlobalConfig.QuietAutomatization = this.quietAutomatization;
-        }
 
         [Test]
         public void InnoSetupGetsVerySilentWithoutRestart()
         {
-            UninstallToolsGlobalConfig.QuietAutomatization = true;
-            var entry = new ApplicationUninstallerEntry
+            var entry = new AppEntry
             {
                 UninstallerKind = UninstallerType.InnoSetup,
                 UninstallString = @"""C:\Program Files\App\unins000.exe"" /LOG",
             };
 
-            new InnoSetupQuietUninstallStringGenerator().AddMissingInformation(entry);
+            AddDetails(entry, true);
 
             Assert.That(entry.QuietUninstallString,
                 Is.EqualTo(@"""C:\Program Files\App\unins000.exe"" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART"));
@@ -47,14 +31,13 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         [Test]
         public void InnoSetupStaysLoudWhenQuietAutomationIsOff()
         {
-            UninstallToolsGlobalConfig.QuietAutomatization = false;
-            var entry = new ApplicationUninstallerEntry
+            var entry = new AppEntry
             {
                 UninstallerKind = UninstallerType.InnoSetup,
                 UninstallString = @"""C:\Program Files\App\unins000.exe""",
             };
 
-            new InnoSetupQuietUninstallStringGenerator().AddMissingInformation(entry);
+            AddDetails(entry, false);
 
             Assert.That(entry.QuietUninstallString, Is.Null.Or.Empty);
         }
@@ -62,13 +45,13 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         [Test]
         public void MsiGetsBothCommandsFromTheProductCode()
         {
-            var entry = new ApplicationUninstallerEntry
+            var entry = new AppEntry
             {
                 UninstallerKind = UninstallerType.Msiexec,
                 BundleProviderKey = ProductCode,
             };
 
-            new MsiUninstallStringGenerator().AddMissingInformation(entry);
+            AddDetails(entry, true);
 
             Assert.Multiple(() =>
             {
@@ -81,7 +64,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         [Test]
         public void MsiKeepsTheCommandsTheRegistryGave()
         {
-            var entry = new ApplicationUninstallerEntry
+            var entry = new AppEntry
             {
                 UninstallerKind = UninstallerType.Msiexec,
                 BundleProviderKey = ProductCode,
@@ -89,7 +72,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
                 QuietUninstallString = "custom quiet",
             };
 
-            new MsiUninstallStringGenerator().AddMissingInformation(entry);
+            AddDetails(entry, true);
 
             Assert.Multiple(() =>
             {
@@ -101,12 +84,12 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         [Test]
         public void EdgeDeveloperBuildsGetForceUninstall()
         {
-            var entry = new ApplicationUninstallerEntry
+            var entry = new AppEntry
             {
                 UninstallString = @"""C:\Program Files (x86)\Microsoft\Edge Beta\Application\setup.exe"" --uninstall --msedge-beta --system-level",
             };
 
-            new PredefinedAppQuietUninstallStringGenerator().AddMissingInformation(entry);
+            AddDetails(entry, true);
 
             Assert.That(entry.QuietUninstallString,
                 Is.EqualTo(@"""C:\Program Files (x86)\Microsoft\Edge Beta\Application\setup.exe"" --force-uninstall --msedge-beta --system-level"));
@@ -115,11 +98,18 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         [Test]
         public void QuietOnlyEntriesGetItAsTheUninstallString()
         {
-            var entry = new ApplicationUninstallerEntry { QuietUninstallString = @"""C:\App\uninstall.exe"" /S" };
+            var entry = new AppEntry { QuietUninstallString = @"""C:\App\uninstall.exe"" /S" };
 
-            new QuietUninstallStringCopier().AddMissingInformation(entry);
+            AddDetails(entry, true);
 
             Assert.That(entry.UninstallString, Is.EqualTo(@"""C:\App\uninstall.exe"" /S"));
+        }
+
+        private static void AddDetails(AppEntry entry, bool clickThrough)
+        {
+            var options = new AppScanOptions { ClickThrough = clickThrough };
+
+            new AppDetails(options, new ProgramFolders([]), HelperPrograms.OfThisApp).AddReliable(entry);
         }
     }
 }

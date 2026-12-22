@@ -90,7 +90,7 @@ namespace VR.MassPackagePurger.Services
 
         public void InstallNetFx3()
         {
-            using var process = this.processes.Start(new ProcessStartInfo(DismTools.DismFullPath, "/Online /Enable-Feature /FeatureName:NetFx3 /All")
+            using var process = this.processes.Start(new ProcessStartInfo(Path.Combine(WindowsFolders.SystemDirectory, "Dism.exe"), "/Online /Enable-Feature /FeatureName:NetFx3 /All")
             {
                 UseShellExecute = true,
             });

@@ -7,6 +7,7 @@
 using System.Diagnostics;
 using System.Security;
 
+using VR.MassPackagePurger.Common.Paths;
 using VR.MassPackagePurger.Leftovers.Scoring;
 using VR.MassPackagePurger.Leftovers.Search;
 

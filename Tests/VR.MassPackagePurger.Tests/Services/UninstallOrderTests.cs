@@ -1,5 +1,6 @@
 using UninstallTools;
 
+using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Models;
 using VR.MassPackagePurger.Models.Enums;
 using VR.MassPackagePurger.Services.Helpers;
@@ -34,7 +35,7 @@ namespace VR.MassPackagePurger.Tests.Services
 
         private static InstalledApp CreateApp(string name, UninstallerType kind, bool quietCommand = false, bool isUpdate = false, long size = 0)
         {
-            var entry = new ApplicationUninstallerEntry
+            var entry = new AppEntry
             {
                 DisplayName = name,
                 UninstallString = @"C:\x\unins.exe",

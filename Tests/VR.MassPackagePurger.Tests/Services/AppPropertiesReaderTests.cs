@@ -1,3 +1,4 @@
+using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Services;
 
 namespace VR.MassPackagePurger.Tests.Services
@@ -31,7 +32,7 @@ namespace VR.MassPackagePurger.Tests.Services
         [Test]
         public void OverviewListsEntryProperties()
         {
-            var entry = new UninstallTools.ApplicationUninstallerEntry { DisplayName = "Demo app", Publisher = "Dorennor" };
+            var entry = new AppEntry { DisplayName = "Demo app", Publisher = "Dorennor" };
 
             var rows = AppPropertiesReader.FromProperties(entry);
 

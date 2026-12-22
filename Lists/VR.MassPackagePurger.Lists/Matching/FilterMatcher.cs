@@ -6,6 +6,7 @@
 
 using UninstallTools;
 
+using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Models.Lists;
 
 namespace VR.MassPackagePurger.Lists.Matching
@@ -27,7 +28,7 @@ namespace VR.MassPackagePurger.Lists.Matching
         /// <summary>
         /// Whether every condition that can be decided matches; null when none can.
         /// </summary>
-        public bool? Test(ApplicationUninstallerEntry app)
+        public bool? Test(AppEntry app)
         {
             if (!this.isEnabled)
                 return null;

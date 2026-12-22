@@ -1,5 +1,6 @@
 using UninstallTools;
 
+using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Models.Enums;
 
 namespace VR.MassPackagePurger.Models
@@ -9,12 +10,12 @@ namespace VR.MassPackagePurger.Models
     /// </summary>
     public class InstalledApp
     {
-        public InstalledApp(ApplicationUninstallerEntry entry)
+        public InstalledApp(AppEntry entry)
         {
             this.Entry = entry;
         }
 
-        public ApplicationUninstallerEntry Entry { get; }
+        public AppEntry Entry { get; }
 
         public required string Name { get; init; }
 

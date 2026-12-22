@@ -7,8 +7,7 @@
 namespace VR.MassPackagePurger.Helpers.StoreApps
 {
     /// <summary>
-    /// A Store app as StoreAppHelper.exe prints it. It prints these properties by name, in this order, and the core
-    /// parses them (StoreAppFactory): keep names and order.
+    /// A Store app as StoreAppHelper.exe prints it. The names and their order are part of that output.
     /// </summary>
     public sealed class StoreApp
     {

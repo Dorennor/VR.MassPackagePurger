@@ -3,8 +3,6 @@ using System.Globalization;
 using System.Security;
 using System.Text;
 
-using UninstallTools;
-
 using VR.MassPackagePurger.Interfaces;
 using VR.MassPackagePurger.Leftovers;
 using VR.MassPackagePurger.Leftovers.Scoring;
@@ -50,7 +48,7 @@ namespace VR.MassPackagePurger.Services
         {
             return Task.Run(() =>
             {
-                var programFiles = GetProgramFiles();
+                var programFiles = this.GetProgramFiles();
                 var installed = allApps.Select(app => LeftoverAppFactory.Create(app.Entry, programFiles)).ToList();
 
                 return this.ToResult(this.search.FindOrphans(installed, locations, programFiles, cancellationToken));
@@ -78,11 +76,11 @@ namespace VR.MassPackagePurger.Services
         }
 
         /// <summary>
-        /// The program folders the user added, as the app scan got them.
+        /// The program folders the user added.
         /// </summary>
-        private static IReadOnlyList<string> GetProgramFiles()
+        private IReadOnlyList<string> GetProgramFiles()
         {
-            return UninstallToolsGlobalConfig.CustomProgramFiles ?? [];
+            return [.. this.settings.Scan.CustomProgramFolders.Where(Directory.Exists)];
         }
 
         private string DescribeReasons(LeftoverScore score)
@@ -122,7 +120,7 @@ namespace VR.MassPackagePurger.Services
         private LeftoverSearchResult Find(IReadOnlyList<InstalledApp> targets, IReadOnlyList<InstalledApp> allApps,
             IProgress<CatalogProgress>? progress, CancellationToken cancellationToken)
         {
-            var programFiles = GetProgramFiles();
+            var programFiles = this.GetProgramFiles();
             var targetEntries = targets.Select(app => app.Entry).ToHashSet();
             var removed = targetEntries.Select(entry => LeftoverAppFactory.Create(entry, programFiles)).ToList();
 

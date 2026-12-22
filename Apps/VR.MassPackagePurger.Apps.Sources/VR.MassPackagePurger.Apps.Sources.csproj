@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Where apps come from: stores, package managers and Windows' own lists. One IAppSource each; the helper libraries are
+    called directly, their programs only do the removal.
+  -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.14" />
+    <PackageReference Include="System.Management" Version="10.0.0" />
+    <PackageReference Include="System.Drawing.Common" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="VR.MassPackagePurger.Integration.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VR.MassPackagePurger.Apps\VR.MassPackagePurger.Apps.csproj" />
+    <ProjectReference Include="..\VR.MassPackagePurger.Apps.Details\VR.MassPackagePurger.Apps.Details.csproj" />
+    <ProjectReference Include="..\..\Common\VR.MassPackagePurger.Common\VR.MassPackagePurger.Common.csproj" />
+    <ProjectReference Include="..\..\Common\VR.MassPackagePurger.Native\VR.MassPackagePurger.Native.csproj" />
+    <ProjectReference Include="..\..\Helpers\Oculus\VR.MassPackagePurger.Helpers.Oculus\VR.MassPackagePurger.Helpers.Oculus.csproj" />
+    <ProjectReference Include="..\..\Helpers\Script\VR.MassPackagePurger.Helpers.Script\VR.MassPackagePurger.Helpers.Script.csproj" />
+    <ProjectReference Include="..\..\Helpers\Steam\VR.MassPackagePurger.Helpers.Steam\VR.MassPackagePurger.Helpers.Steam.csproj" />
+    <ProjectReference Include="..\..\Helpers\StoreApps\VR.MassPackagePurger.Helpers.StoreApps\VR.MassPackagePurger.Helpers.StoreApps.csproj" />
+    <ProjectReference Include="..\..\Helpers\WindowsUpdate\VR.MassPackagePurger.Helpers.WindowsUpdate\VR.MassPackagePurger.Helpers.WindowsUpdate.csproj" />
+    <ProjectReference Include="..\..\VR.MassPackagePurger.Core.Tools\VR.MassPackagePurger.Core.Tools.csproj" />
+  </ItemGroup>
+
+</Project>

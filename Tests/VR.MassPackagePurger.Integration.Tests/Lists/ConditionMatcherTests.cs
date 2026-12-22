@@ -1,5 +1,6 @@
 using UninstallTools;
 
+using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Lists.Matching;
 using VR.MassPackagePurger.Models.Enums;
 using VR.MassPackagePurger.Models.Lists;
@@ -130,9 +131,9 @@ namespace VR.MassPackagePurger.Integration.Tests.Lists
             Assert.That(Test(condition), Is.Null);
         }
 
-        internal static ApplicationUninstallerEntry App(string name = "Contoso Photo Studio", string publisher = "Fabrikam")
+        internal static AppEntry App(string name = "Contoso Photo Studio", string publisher = "Fabrikam")
         {
-            return new ApplicationUninstallerEntry
+            return new AppEntry
             {
                 RawDisplayName = name,
                 Publisher = publisher,

@@ -4,6 +4,7 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
+using VR.MassPackagePurger.Common.Paths;
 using VR.MassPackagePurger.Native.Shell;
 
 namespace VR.MassPackagePurger.Leftovers.Search

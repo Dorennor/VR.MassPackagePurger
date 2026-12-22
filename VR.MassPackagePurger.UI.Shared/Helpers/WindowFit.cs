@@ -19,6 +19,22 @@ namespace VR.MassPackagePurger.UI.Shared.Helpers
         /// </summary>
         private const double Gap = 12;
 
+        /// <summary>
+        /// Opens the window at the right edge of its monitor, so windows in the middle of the screen stay visible.
+        /// </summary>
+        public static readonly DependencyProperty IsAtRightEdgeProperty = DependencyProperty.RegisterAttached(
+            "IsAtRightEdge", typeof(bool), typeof(WindowFit), new PropertyMetadata(false));
+
+        public static bool GetIsAtRightEdge(Window window)
+        {
+            return (bool)window.GetValue(IsAtRightEdgeProperty);
+        }
+
+        public static void SetIsAtRightEdge(Window window, bool value)
+        {
+            window.SetValue(IsAtRightEdgeProperty, value);
+        }
+
         public static void Register()
         {
             EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent, new RoutedEventHandler(OnWindowLoaded));
@@ -44,6 +60,9 @@ namespace VR.MassPackagePurger.UI.Shared.Helpers
             if (window.SizeToContent != SizeToContent.Manual)
                 window.MaxHeight = Math.Min(window.MaxHeight, maxHeight);
 
+            if (window.WindowState == WindowState.Minimized)
+                window.StateChanged += OnFirstRestored;
+
             if (window.WindowState != WindowState.Normal)
                 return;
 
@@ -66,8 +85,23 @@ namespace VR.MassPackagePurger.UI.Shared.Helpers
             if (height < oldHeight)
                 window.Top += (oldHeight - height) / 2;
 
+            if (GetIsAtRightEdge(window))
+                window.Left = work.Right;
+
             window.Left = Math.Clamp(window.Left, work.Left + Gap, Math.Max(work.Left + Gap, work.Right - width - Gap));
             window.Top = Math.Clamp(window.Top, work.Top + Gap, Math.Max(work.Top + Gap, work.Bottom - height - Gap));
+        }
+
+        /// <summary>
+        /// A window that starts minimized gets its place when it is opened.
+        /// </summary>
+        private static void OnFirstRestored(object? sender, EventArgs e)
+        {
+            if (sender is not Window window || window.WindowState == WindowState.Minimized)
+                return;
+
+            window.StateChanged -= OnFirstRestored;
+            Fit(window);
         }
 
         /// <summary>

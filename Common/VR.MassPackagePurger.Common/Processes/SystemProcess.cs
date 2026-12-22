@@ -3,6 +3,8 @@ using System.Diagnostics;
 
 using Klocman.Extensions;
 
+using VR.MassPackagePurger.Native.Processes;
+
 namespace VR.MassPackagePurger.Common.Processes
 {
     /// <summary>
@@ -11,11 +13,15 @@ namespace VR.MassPackagePurger.Common.Processes
     public class SystemProcess : IRunningProcess
     {
         private readonly Process process;
+
+        // Read at once: it can't be read any more after the process ended, and its children may still run then.
+        private readonly DateTime? startedAt;
         private bool isDisposed;
 
         public SystemProcess(Process process)
         {
             this.process = process;
+            this.startedAt = ProcessTree.GetStartTime(process);
         }
 
         public int Id => this.process.Id;
@@ -43,7 +49,10 @@ namespace VR.MassPackagePurger.Common.Processes
 
         public IReadOnlyList<IRunningProcess> GetChildren()
         {
-            return [.. this.process.GetChildProcesses().Select(child => new SystemProcess(child))];
+            if (this.startedAt is not { } start)
+                return [];
+
+            return [.. this.process.GetChildProcesses(start).Select(child => new SystemProcess(child))];
         }
 
         public void LowerPriority()

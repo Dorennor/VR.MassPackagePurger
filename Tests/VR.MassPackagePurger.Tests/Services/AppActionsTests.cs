@@ -1,5 +1,6 @@
 using UninstallTools;
 
+using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Models;
 using VR.MassPackagePurger.Models.Enums;
 using VR.MassPackagePurger.Services;
@@ -67,7 +68,7 @@ namespace VR.MassPackagePurger.Tests.Services
 
         private static InstalledApp CreateApp(string modifyPath = "", string productCode = "")
         {
-            return new InstalledApp(new ApplicationUninstallerEntry()) { Name = "App", ModifyPath = modifyPath, ProductCode = productCode };
+            return new InstalledApp(new AppEntry()) { Name = "App", ModifyPath = modifyPath, ProductCode = productCode };
         }
     }
 }

@@ -1,5 +1,4 @@
-using UninstallTools.Factory;
-
+using VR.MassPackagePurger.Apps.Matching;
 using VR.MassPackagePurger.Models;
 
 namespace VR.MassPackagePurger.Services.Helpers
@@ -21,7 +20,7 @@ namespace VR.MassPackagePurger.Services.Helpers
 
             return [.. allApps
                 .Where(app => !targetSet.Contains(app) && !app.IsSystemComponent && !app.IsProtected)
-                .Where(app => targets.Any(target => ApplicationEntryTools.AreEntriesRelated(app.Entry, target.Entry, MinimumScore)))
+                .Where(app => targets.Any(target => AppMatcher.GetScore(app.Entry, target.Entry) > MinimumScore))
                 .OrderBy(app => app.Name, StringComparer.CurrentCultureIgnoreCase)];
         }
     }

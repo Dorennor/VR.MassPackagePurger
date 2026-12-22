@@ -9,6 +9,7 @@ using Microsoft.Win32;
 using UninstallTools;
 using UninstallTools.Uninstaller;
 
+using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Tests.Shared;
 
 namespace VR.MassPackagePurger.Integration.Tests.Core
@@ -446,7 +447,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         private static BulkUninstallEntry CreateEntry(string name, UninstallerType kind = UninstallerType.InnoSetup, string command = @"C:\Apps\unins000.exe",
             string publisher = "", bool quiet = true, UninstallStatus status = UninstallStatus.Waiting)
         {
-            var entry = new ApplicationUninstallerEntry
+            var entry = new AppEntry
             {
                 RawDisplayName = name,
                 Publisher = publisher,

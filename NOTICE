@@ -16,7 +16,6 @@ Other components:
   WPF-UI - MIT, (c) lepo.co
   CommunityToolkit.Mvvm - MIT, (c) .NET Foundation
   Microsoft.Extensions.DependencyInjection - MIT, (c) .NET Foundation
-  es.exe (Everything command line) - MIT, (c) voidtools; bundled by BCU
   Microsoft troubleshooters (Resources\*.diagcab: "Program Install and Uninstall", shipped by BCU, and
   "Show or hide updates", wushowhide) - (c) Microsoft Corporation, signed by Microsoft, unmodified
   FlaUI - MIT, (c) FlaUI contributors

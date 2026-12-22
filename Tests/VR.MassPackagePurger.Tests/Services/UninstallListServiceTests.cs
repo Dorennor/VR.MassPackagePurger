@@ -1,5 +1,6 @@
 using UninstallTools;
 
+using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Lists;
 using VR.MassPackagePurger.Models;
 using VR.MassPackagePurger.Models.Enums;
@@ -137,7 +138,7 @@ namespace VR.MassPackagePurger.Tests.Services
 
         private static InstalledApp CreateApp(string name, string publisher, bool systemComponent = false)
         {
-            var entry = new ApplicationUninstallerEntry
+            var entry = new AppEntry
             {
                 DisplayName = name,
                 Publisher = publisher,

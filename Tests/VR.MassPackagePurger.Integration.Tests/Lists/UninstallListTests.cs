@@ -1,5 +1,6 @@
 using UninstallTools;
 
+using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Lists.Matching;
 using VR.MassPackagePurger.Lists.Storage;
 using VR.MassPackagePurger.Models.Enums;
@@ -208,7 +209,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Lists
             return new FilterMatcher(filter).Test(ConditionMatcherTests.App());
         }
 
-        private static bool IsSelected(UninstallListDocument list, ApplicationUninstallerEntry app)
+        private static bool IsSelected(UninstallListDocument list, AppEntry app)
         {
             return new ListMatcher(list).IsSelected(app);
         }

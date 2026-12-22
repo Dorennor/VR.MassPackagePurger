@@ -4,15 +4,15 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using Klocman.Tools;
-
-namespace VR.MassPackagePurger.Leftovers.Search
+namespace VR.MassPackagePurger.Common.Paths
 {
     /// <summary>
     /// Compares paths folder by folder: "C:\Apps\Studio Two" is not inside "C:\Apps\Studio".
     /// </summary>
-    internal static class FolderPath
+    public static class FolderPath
     {
+        private static readonly char[] Wrapping = [' ', '"', '\'', Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar];
+
         /// <summary>
         /// The full path without quotes and trailing separators; null when it is no full path, so it never matches.
         /// </summary>
@@ -21,7 +21,7 @@ namespace VR.MassPackagePurger.Leftovers.Search
             if (string.IsNullOrWhiteSpace(path))
                 return null;
 
-            var trimmed = PathTools.NormalizePath(path);
+            var trimmed = path.Trim(Wrapping);
 
             if (trimmed.EndsWith(Path.VolumeSeparatorChar))
                 trimmed += Path.DirectorySeparatorChar;

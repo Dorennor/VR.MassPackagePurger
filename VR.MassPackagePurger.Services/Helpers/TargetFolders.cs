@@ -1,6 +1,5 @@
 using Klocman.Tools;
 
-using UninstallTools;
 
 using VR.MassPackagePurger.Native.Shell;
 
@@ -27,7 +26,7 @@ namespace VR.MassPackagePurger.Services.Helpers
 
             var distinct = folders
                 .Select(folder => Path.TrimEndingDirectorySeparator(Path.GetFullPath(folder)))
-                .Where(folder => !UninstallToolsGlobalConfig.IsSystemDirectory(folder) && !UninstallToolsGlobalConfig.IsKnownFolder(folder))
+                .Where(folder => !SystemFolders.IsSystem(new(folder)) && !SystemFolders.IsKnown(folder))
                 .Distinct(StringComparer.OrdinalIgnoreCase)
                 .OrderBy(folder => folder.Length)
                 .ToList();

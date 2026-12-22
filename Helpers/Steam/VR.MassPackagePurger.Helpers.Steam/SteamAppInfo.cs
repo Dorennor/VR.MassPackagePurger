@@ -8,8 +8,7 @@
 namespace VR.MassPackagePurger.Helpers.Steam
 {
     /// <summary>
-    /// One installed Steam app. SteamHelper.exe prints these properties by name, in this order, and the core parses them
-    /// (SteamFactory): keep names and order.
+    /// One installed Steam app. SteamHelper.exe prints these properties by name, in this order: keep both.
     /// </summary>
     public sealed class SteamAppInfo
     {

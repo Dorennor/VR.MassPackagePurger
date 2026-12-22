@@ -11,6 +11,8 @@ using Klocman.Extensions;
 
 using Microsoft.Win32;
 
+using VR.MassPackagePurger.Common.Paths;
+
 namespace VR.MassPackagePurger.Leftovers.Search
 {
     /// <summary>

@@ -32,7 +32,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Native
 
             try
             {
-                Assert.That(ProcessTree.GetChildIds(Environment.ProcessId), Does.Contain(child.Id));
+                Assert.That(ProcessTree.GetChildIds(Environment.ProcessId, child.StartTime), Does.Contain(child.Id));
             }
             finally
             {
@@ -40,7 +40,28 @@ namespace VR.MassPackagePurger.Integration.Tests.Native
                 child.WaitForExit();
             }
 
-            Assert.That(ProcessTree.GetChildIds(Environment.ProcessId), Does.Not.Contain(child.Id));
+            Assert.That(ProcessTree.GetChildIds(Environment.ProcessId, DateTime.MinValue), Does.Not.Contain(child.Id));
+        }
+
+        /// <summary>
+        /// A new process can get the id of an ended one whose children still run: they are older than their "parent". The
+        /// NSIS helper once took such a stranger for the uninstaller.
+        /// </summary>
+        [Test]
+        public void OlderProcess_IsNoChild()
+        {
+            var start = new ProcessStartInfo("cmd.exe", "/c pause") { RedirectStandardInput = true, CreateNoWindow = true };
+            using var child = Process.Start(start)!;
+
+            try
+            {
+                Assert.That(ProcessTree.GetChildIds(Environment.ProcessId, child.StartTime.AddTicks(1)), Does.Not.Contain(child.Id));
+            }
+            finally
+            {
+                child.Kill();
+                child.WaitForExit();
+            }
         }
 
         [Test]

@@ -72,7 +72,7 @@ namespace WinUpdateHelper
         }
 
         /// <summary>
-        /// The key / value lines the core's WindowsUpdateFactory reads (names and order as in BCU).
+        /// The key / value lines the list command prints (names and order as in BCU).
         /// </summary>
         private static List<KeyValuePair<string, object>> ToOutput(InstalledUpdate update)
         {

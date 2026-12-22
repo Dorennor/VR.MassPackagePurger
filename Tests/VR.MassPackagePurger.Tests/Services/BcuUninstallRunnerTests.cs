@@ -1,5 +1,6 @@
 using UninstallTools;
 
+using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Models;
 using VR.MassPackagePurger.Models.Settings;
 using VR.MassPackagePurger.Services;
@@ -108,7 +109,7 @@ namespace VR.MassPackagePurger.Tests.Services
 
         private static InstalledApp CreateApp(string name, bool hasQuiet = true)
         {
-            var entry = new ApplicationUninstallerEntry
+            var entry = new AppEntry
             {
                 IsValid = true,
                 UninstallerKind = UninstallerType.InnoSetup,

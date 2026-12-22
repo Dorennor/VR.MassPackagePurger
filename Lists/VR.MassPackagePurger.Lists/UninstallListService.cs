@@ -1,5 +1,6 @@
 using UninstallTools;
 
+using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Interfaces;
 using VR.MassPackagePurger.Lists.Matching;
 using VR.MassPackagePurger.Lists.Storage;
@@ -84,7 +85,7 @@ namespace VR.MassPackagePurger.Lists
                     {
                         Text = name,
                         Comparison = SearchComparison.Equals,
-                        TargetId = nameof(ApplicationUninstallerEntry.DisplayName),
+                        TargetId = nameof(AppEntry.DisplayName),
                     },
                 ],
             };
@@ -94,36 +95,36 @@ namespace VR.MassPackagePurger.Lists
         {
             if (filters.HideMicrosoft)
             {
-                result.Filters.Add(Exclude("Published by Microsoft", "Microsoft", nameof(ApplicationUninstallerEntry.Publisher),
+                result.Filters.Add(Exclude("Published by Microsoft", "Microsoft", nameof(AppEntry.Publisher),
                     SearchComparison.Contains));
             }
 
             if (!filters.ShowProtected)
-                result.Filters.Add(ExcludeFlag("Protected apps", nameof(ApplicationUninstallerEntry.IsProtected), true));
+                result.Filters.Add(ExcludeFlag("Protected apps", nameof(AppEntry.IsProtected), true));
 
             if (!filters.ShowSystemComponents)
-                result.Filters.Add(ExcludeFlag("System components", nameof(ApplicationUninstallerEntry.SystemComponent), true));
+                result.Filters.Add(ExcludeFlag("System components", nameof(AppEntry.SystemComponent), true));
 
             if (!filters.ShowUpdates)
-                result.Filters.Add(ExcludeFlag("Updates", nameof(ApplicationUninstallerEntry.IsUpdate), true));
+                result.Filters.Add(ExcludeFlag("Updates", nameof(AppEntry.IsUpdate), true));
 
             if (!filters.ShowTweaks)
-                result.Filters.Add(ExcludeFlag("Tweaks", nameof(ApplicationUninstallerEntry.IsScriptTweak), true));
+                result.Filters.Add(ExcludeFlag("Tweaks", nameof(AppEntry.IsScriptTweak), true));
 
             if (!filters.ShowInvalid)
-                result.Filters.Add(ExcludeFlag("Missing uninstaller", nameof(ApplicationUninstallerEntry.IsValid), false));
+                result.Filters.Add(ExcludeFlag("Missing uninstaller", nameof(AppEntry.IsValid), false));
 
             foreach (var source in filters.HiddenSources)
             {
                 if (source == AppSource.Orphan)
                 {
-                    result.Filters.Add(ExcludeFlag("Orphaned apps", nameof(ApplicationUninstallerEntry.IsOrphaned), true));
+                    result.Filters.Add(ExcludeFlag("Orphaned apps", nameof(AppEntry.IsOrphaned), true));
                     continue;
                 }
 
                 if (GetUninstallerKind(source) is { } kind)
                 {
-                    result.Filters.Add(Exclude(source.ToString(), kind.ToString(), nameof(ApplicationUninstallerEntry.UninstallerKind),
+                    result.Filters.Add(Exclude(source.ToString(), kind.ToString(), nameof(AppEntry.UninstallerKind),
                         SearchComparison.Equals));
                 }
             }
@@ -167,32 +168,32 @@ namespace VR.MassPackagePurger.Lists
             switch (target)
             {
                 case SearchTarget.Name:
-                    return [nameof(ApplicationUninstallerEntry.DisplayName)];
+                    return [nameof(AppEntry.DisplayName)];
 
                 case SearchTarget.Publisher:
-                    return [nameof(ApplicationUninstallerEntry.Publisher)];
+                    return [nameof(AppEntry.Publisher)];
 
                 case SearchTarget.Version:
-                    return [nameof(ApplicationUninstallerEntry.DisplayVersion)];
+                    return [nameof(AppEntry.DisplayVersion)];
 
                 case SearchTarget.InstallLocation:
-                    return [nameof(ApplicationUninstallerEntry.InstallLocation)];
+                    return [nameof(AppEntry.InstallLocation)];
 
                 case SearchTarget.UninstallCommand:
-                    return [nameof(ApplicationUninstallerEntry.UninstallString), nameof(ApplicationUninstallerEntry.QuietUninstallString)];
+                    return [nameof(AppEntry.UninstallString), nameof(AppEntry.QuietUninstallString)];
 
                 case SearchTarget.RegistryKey:
-                    return [nameof(ApplicationUninstallerEntry.RegistryKeyName)];
+                    return [nameof(AppEntry.RegistryKeyName)];
 
                 case SearchTarget.ProductCode:
-                    return [nameof(ApplicationUninstallerEntry.BundleProviderKey)];
+                    return [nameof(AppEntry.BundleProviderKey)];
 
                 case SearchTarget.Default:
                     return
                     [
-                        nameof(ApplicationUninstallerEntry.DisplayName),
-                        nameof(ApplicationUninstallerEntry.Publisher),
-                        nameof(ApplicationUninstallerEntry.InstallLocation),
+                        nameof(AppEntry.DisplayName),
+                        nameof(AppEntry.Publisher),
+                        nameof(AppEntry.InstallLocation),
                     ];
 
                 default:
@@ -214,7 +215,7 @@ namespace VR.MassPackagePurger.Lists
                     {
                         Text = "!",
                         Comparison = SearchComparison.Equals,
-                        TargetId = nameof(ApplicationUninstallerEntry.IsOrphaned),
+                        TargetId = nameof(AppEntry.IsOrphaned),
                         Invert = true,
                     },
                 ],

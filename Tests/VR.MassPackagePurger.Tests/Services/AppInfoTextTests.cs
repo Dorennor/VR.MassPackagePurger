@@ -1,5 +1,6 @@
 using UninstallTools;
 
+using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Models;
 using VR.MassPackagePurger.Services.Helpers;
 
@@ -10,7 +11,7 @@ namespace VR.MassPackagePurger.Tests.Services
         [Test]
         public void LineHasBcuFieldOrder()
         {
-            var app = new InstalledApp(new ApplicationUninstallerEntry())
+            var app = new InstalledApp(new AppEntry())
             {
                 Name = "Demo",
                 Publisher = "Dorennor",
@@ -31,7 +32,7 @@ namespace VR.MassPackagePurger.Tests.Services
         [Test]
         public void DayOnlyDateHasNoTime()
         {
-            var app = new InstalledApp(new ApplicationUninstallerEntry()) { Name = "Demo", InstallDate = new DateTime(2026, 12, 17) };
+            var app = new InstalledApp(new AppEntry()) { Name = "Demo", InstallDate = new DateTime(2026, 12, 17) };
 
             Assert.That(AppInfoText.ToLine(app), Does.Contain("| 2026-12-17 |"));
         }

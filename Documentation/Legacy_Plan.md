@@ -231,9 +231,15 @@ the scan snapshot (phase 0) unchanged unless the change is meant to change it, a
     Left for later: the `Junk*` / `Confidence*` texts in the core's Localisation.resx are unused but kept until the languages are
     done; opening a key in Registry Editor still closes a running one; keys of products installed for all users
     (`Installer\UserData\S-1-5-18`) are not searched (as in BCU).
+  - [x] Apps (2026-12-22): `Apps/*` (`AddAppScan()`): `Apps` (model, matching, merging, export), `Apps.Sources` (one `IAppSource`
+    per store, plus registry and folders), `Apps.Details` (one `IAppDetail` per detail instead of InfoAdders found by reflection),
+    `Apps.Scanning` (`IAppScanner`; options, progress, cancellation instead of static settings and own threads). `Core/Factory` and
+    `es.exe` deleted; stores are read in-process. Compared read-only on the user's PC (670 entries): identical except the fixes
+    (BCU_Origin.md); 3.0 s instead of 3.8 s. Not tested on real installations: Chocolatey, Scoop, Oculus (none here; fakes only).
+    To do with phase 4: the list commands of the helper exes (`list`, `/query`, `l /i`) have no reader any more.
 - [ ] **4. Helpers.** Done 2026-12-22: Automatizer and UniversalUninstaller (`Helpers/FolderRemoval`) are libraries + WPF
   windows on `VR.MassPackagePurger.UI.Shared` (theme, prompts, window helpers of the app); ObjectListView deleted; the core
-  opens no windows any more. Left: the scan calls the helpers' logic in-process.
+  opens no windows any more, and the scan calls the helpers' logic in-process (0.2.9). Left: drop their list commands.
 - [ ] **5. No WinForms left.** `UseWindowsForms` off in every project; BcuCode.props and Core.Shared removed.
 - [ ] **6. Logging.** Microsoft.Extensions.Logging everywhere; LogWriter removed.
 - [ ] **7. Our own projects by theme.** Check Models / Interfaces / Services (and ViewModels folders): move each theme's

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The app scan: registry, folders and stores, joined into one list with all details.
+  -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.14" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="VR.MassPackagePurger.Integration.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VR.MassPackagePurger.Apps\VR.MassPackagePurger.Apps.csproj" />
+    <ProjectReference Include="..\VR.MassPackagePurger.Apps.Details\VR.MassPackagePurger.Apps.Details.csproj" />
+    <ProjectReference Include="..\VR.MassPackagePurger.Apps.Sources\VR.MassPackagePurger.Apps.Sources.csproj" />
+    <ProjectReference Include="..\..\Common\VR.MassPackagePurger.Common\VR.MassPackagePurger.Common.csproj" />
+    <ProjectReference Include="..\..\Common\VR.MassPackagePurger.Native\VR.MassPackagePurger.Native.csproj" />
+    <ProjectReference Include="..\..\Startup\VR.MassPackagePurger.Startup\VR.MassPackagePurger.Startup.csproj" />
+  </ItemGroup>
+
+</Project>

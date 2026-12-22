@@ -1,5 +1,6 @@
 using UninstallTools;
 
+using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Leftovers;
 using VR.MassPackagePurger.Native.Shell;
 
@@ -10,7 +11,7 @@ namespace VR.MassPackagePurger.Services.Helpers
     /// </summary>
     public static class LeftoverAppFactory
     {
-        public static LeftoverApp Create(ApplicationUninstallerEntry entry, IReadOnlyList<string> programFiles)
+        public static LeftoverApp Create(AppEntry entry, IReadOnlyList<string> programFiles)
         {
             var installer = GetInstaller(entry.UninstallerKind);
             string? steamAppId = null;

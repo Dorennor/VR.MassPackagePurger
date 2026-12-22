@@ -1,6 +1,8 @@
 using UninstallTools;
 using UninstallTools.Uninstaller;
 
+using VR.MassPackagePurger.Apps;
+
 namespace VR.MassPackagePurger.Integration.Tests.Core
 {
     /// <summary>
@@ -24,7 +26,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
             Assert.Multiple(() =>
             {
                 Assert.That(UninstallManager.GetMsiString(Guid.Empty, MsiUninstallModes.Uninstall), Is.Empty);
-                Assert.That(new ApplicationUninstallerEntry().UninstallUsingMsi(MsiUninstallModes.Uninstall, false), Is.EqualTo(-1));
+                Assert.That(new AppEntry().UninstallUsingMsi(MsiUninstallModes.Uninstall, false), Is.EqualTo(-1));
             });
         }
 
@@ -32,7 +34,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         public void SimulatedMsiUninstallStartsNothing()
         {
             // A product code that is not installed anywhere; with simulate on BCU only waits and reports success.
-            var entry = new ApplicationUninstallerEntry { BundleProviderKey = ProductCode };
+            var entry = new AppEntry { BundleProviderKey = ProductCode };
 
             Assert.That(entry.UninstallUsingMsi(MsiUninstallModes.QuietUninstall, true), Is.Zero);
         }
@@ -40,13 +42,13 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         [Test]
         public void ModifyWithoutPathDoesNothing()
         {
-            Assert.That(new ApplicationUninstallerEntry().Modify(false), Is.EqualTo(-1));
+            Assert.That(new AppEntry().Modify(false), Is.EqualTo(-1));
         }
 
         [Test]
         public void SimulatedModifyStartsNothing()
         {
-            var entry = new ApplicationUninstallerEntry { ModifyPath = @"""C:\NotThere\setup.exe"" /modify" };
+            var entry = new AppEntry { ModifyPath = @"""C:\NotThere\setup.exe"" /modify" };
 
             Assert.That(entry.Modify(true), Is.Zero);
         }

@@ -10,6 +10,7 @@ using Klocman.Localising;
 
 using UninstallTools;
 
+using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Models.Lists;
 
 namespace VR.MassPackagePurger.Lists.Matching
@@ -21,35 +22,35 @@ namespace VR.MassPackagePurger.Lists.Matching
     {
         private static readonly string[] Ids =
         [
-            nameof(ApplicationUninstallerEntry.DisplayName),
-            nameof(ApplicationUninstallerEntry.AboutUrl),
-            nameof(ApplicationUninstallerEntry.BundleProviderKey),
-            nameof(ApplicationUninstallerEntry.DisplayVersion),
-            nameof(ApplicationUninstallerEntry.InstallLocation),
-            nameof(ApplicationUninstallerEntry.InstallSource),
-            nameof(ApplicationUninstallerEntry.Is64Bit),
-            nameof(ApplicationUninstallerEntry.IsProtected),
-            nameof(ApplicationUninstallerEntry.IsOrphaned),
-            nameof(ApplicationUninstallerEntry.IsUpdate),
-            nameof(ApplicationUninstallerEntry.IsScriptTweak),
-            nameof(ApplicationUninstallerEntry.IsValid),
-            nameof(ApplicationUninstallerEntry.IsWebBrowser),
-            nameof(ApplicationUninstallerEntry.ModifyPath),
-            nameof(ApplicationUninstallerEntry.Publisher),
-            nameof(ApplicationUninstallerEntry.QuietUninstallString),
-            nameof(ApplicationUninstallerEntry.RegistryKeyName),
-            nameof(ApplicationUninstallerEntry.HasStartups),
-            nameof(ApplicationUninstallerEntry.SystemComponent),
-            nameof(ApplicationUninstallerEntry.UninstallerFullFilename),
-            nameof(ApplicationUninstallerEntry.UninstallerKind),
-            nameof(ApplicationUninstallerEntry.UninstallString),
+            nameof(AppEntry.DisplayName),
+            nameof(AppEntry.AboutUrl),
+            nameof(AppEntry.BundleProviderKey),
+            nameof(AppEntry.DisplayVersion),
+            nameof(AppEntry.InstallLocation),
+            nameof(AppEntry.InstallSource),
+            nameof(AppEntry.Is64Bit),
+            nameof(AppEntry.IsProtected),
+            nameof(AppEntry.IsOrphaned),
+            nameof(AppEntry.IsUpdate),
+            nameof(AppEntry.IsScriptTweak),
+            nameof(AppEntry.IsValid),
+            nameof(AppEntry.IsWebBrowser),
+            nameof(AppEntry.ModifyPath),
+            nameof(AppEntry.Publisher),
+            nameof(AppEntry.QuietUninstallString),
+            nameof(AppEntry.RegistryKeyName),
+            nameof(AppEntry.HasStartups),
+            nameof(AppEntry.SystemComponent),
+            nameof(AppEntry.UninstallerFullFilename),
+            nameof(AppEntry.UninstallerKind),
+            nameof(AppEntry.UninstallString),
         ];
 
         private readonly PropertyInfo property;
 
         private ListProperty(string id)
         {
-            this.property = typeof(ApplicationUninstallerEntry).GetProperty(id)!;
+            this.property = typeof(AppEntry).GetProperty(id)!;
         }
 
         public static IReadOnlyList<ListProperty> All { get; } = [.. Ids.Select(id => new ListProperty(id))];
@@ -69,7 +70,7 @@ namespace VR.MassPackagePurger.Lists.Matching
             return All.FirstOrDefault(property => property.Id.Equals(id, StringComparison.OrdinalIgnoreCase));
         }
 
-        public string? Read(ApplicationUninstallerEntry app)
+        public string? Read(AppEntry app)
         {
             return this.property.GetValue(app)?.ToString();
         }

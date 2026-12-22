@@ -1,6 +1,7 @@
 using UninstallTools;
 using UninstallTools.Uninstaller;
 
+using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Models.Enums;
 
 namespace VR.MassPackagePurger.Models

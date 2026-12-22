@@ -6,6 +6,7 @@
 
 using UninstallTools;
 
+using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Models.Lists;
 
 namespace VR.MassPackagePurger.Lists.Matching
@@ -27,7 +28,7 @@ namespace VR.MassPackagePurger.Lists.Matching
             this.excludes = Create(list, true);
         }
 
-        public bool IsSelected(ApplicationUninstallerEntry app)
+        public bool IsSelected(AppEntry app)
         {
             if (!this.isEnabled || this.excludes.Any(filter => filter.Test(app) == true))
                 return false;

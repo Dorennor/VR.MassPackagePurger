@@ -6,6 +6,7 @@
 
 using System.Text.RegularExpressions;
 
+using VR.MassPackagePurger.Common.Paths;
 using VR.MassPackagePurger.Leftovers.Scoring;
 using VR.MassPackagePurger.Leftovers.Search;
 using VR.MassPackagePurger.Native.Shell;

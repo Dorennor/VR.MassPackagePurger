@@ -14,9 +14,11 @@ using FlaUI.Core.Input;
 using FlaUI.Core.WindowsAPI;
 using FlaUI.UIA3;
 
+using Klocman.Extensions;
 using Klocman.Tools;
 
 using VR.MassPackagePurger.Interfaces;
+using VR.MassPackagePurger.Native.Processes;
 
 namespace VR.MassPackagePurger.Helpers.Automatizer
 {
@@ -84,7 +86,7 @@ namespace VR.MassPackagePurger.Helpers.Automatizer
                 // NSIS copies the uninstaller to the temp folder and runs it from there: this one ends, the copy goes on.
                 report(this.texts.Get("Automation_Unpacking"));
                 launcher.WaitForExit();
-                app = this.AttachToCopy(launcher.Id);
+                app = this.AttachToCopy(launcher);
             }
             catch (Exception ex)
             {
@@ -177,22 +179,47 @@ namespace VR.MassPackagePurger.Helpers.Automatizer
             return window.IsAvailable && window.IsEnabled;
         }
 
-        private Application AttachToCopy(int launcherId)
+        private Application AttachToCopy(Process launcher)
         {
-            var child = ProcessTools.GetChildProcesses(launcherId).FirstOrDefault();
-
-            if (child != 0)
-                return Application.Attach(child);
-
-            // The newest copy is most likely ours.
-            var copy = Process.GetProcesses()
-                .Where(process => IsNsisCopy(process.ProcessName))
-                .MaxBy(GetStartTime);
+            var copy = FindCopy(launcher);
 
             if (copy is null)
                 throw new IOException(this.texts.Get("Automation_ProcessNotFound"));
 
             return Application.Attach(copy);
+        }
+
+        /// <summary>
+        /// Only what started after the launcher can be its copy. Anything else is another program: its buttons would be
+        /// pressed, and it would be ended when the automation fails.
+        /// </summary>
+        internal static Process? FindCopy(Process launcher)
+        {
+            if (ProcessTree.GetStartTime(launcher) is not { } startedAt)
+                return null;
+
+            var children = launcher.GetChildProcesses(startedAt).ToList();
+            var child = children.FirstOrDefault(process => IsNsisCopy(GetName(process))) ?? children.FirstOrDefault();
+
+            if (child is not null)
+                return child;
+
+            // The newest copy is most likely ours.
+            return Process.GetProcesses()
+                .Where(process => IsNsisCopy(GetName(process)) && ProcessTree.GetStartTime(process) >= startedAt)
+                .MaxBy(ProcessTree.GetStartTime);
+        }
+
+        private static string GetName(Process process)
+        {
+            try
+            {
+                return process.ProcessName;
+            }
+            catch (InvalidOperationException)
+            {
+                return string.Empty;
+            }
         }
 
         /// <summary>
@@ -204,18 +231,6 @@ namespace VR.MassPackagePurger.Helpers.Automatizer
                 return true;
 
             return processName == "Un" || (processName.Length == 4 && processName.StartsWith("Un_", StringComparison.Ordinal));
-        }
-
-        private static DateTime GetStartTime(Process process)
-        {
-            try
-            {
-                return process.StartTime;
-            }
-            catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception)
-            {
-                return DateTime.MinValue;
-            }
         }
 
         private void RunWindow(Application app, Window window, HashSet<string> seenPopups, Action<string> report)
