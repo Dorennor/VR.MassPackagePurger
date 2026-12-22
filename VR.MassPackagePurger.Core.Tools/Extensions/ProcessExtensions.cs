@@ -91,27 +91,5 @@ namespace Klocman.Extensions
         {
             return Process.Start(startInfo);
         }
-
-        /// <summary>
-        ///     Start a new process using Process.Start,
-        ///     but don't return until this process and all of its child processes end.
-        /// </summary>
-        /// <returns>Exit code returned by the main process</returns>
-        public static int StartAndWait(this ProcessStartInfo startInfo)
-        {
-            var uninstaller = Process.Start(startInfo);
-            if (uninstaller == null) return -1;
-            uninstaller.WaitForExit();
-            while (true)
-            {
-                var children = uninstaller.GetChildProcesses();
-                var processes = children as IList<Process> ?? children.ToList();
-                if (processes.Any())
-                    processes.First().WaitForExit(1000);
-                else
-                    break;
-            }
-            return uninstaller.ExitCode;
-        }
     }
 }

@@ -189,16 +189,6 @@ namespace Klocman.Extensions
         }
 
         /// <summary>
-        ///     Same as inverted string.IsNullOrEmpty
-        /// </summary>
-        /// <param name="input"></param>
-        /// <returns></returns>
-        public static bool IsNotEmpty(this string input)
-        {
-            return !String.IsNullOrEmpty(input);
-        }
-
-        /// <summary>
         ///     Removes all non-word characters using Regex (^\w).
         /// </summary>
         /// <returns>Stripped string</returns>

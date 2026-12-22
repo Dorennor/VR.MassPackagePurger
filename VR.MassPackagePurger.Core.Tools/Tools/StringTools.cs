@@ -90,8 +90,6 @@ namespace Klocman.Tools
             return d[n, m];
         }
 
-        public static IEnumerable<char> InvalidPathChars => Path.GetInvalidPathChars();
-
         /// <summary>
         ///     Get a unique name based on the supplied baseName. If baseName is found in the otherItems enumerable it is postfixed
         ///     by a number.
