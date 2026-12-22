@@ -1,7 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
-    Modified in 2026 by Dorennor for Mass Package Purger (a fork): duplicate candidates scored in parallel; timing trace; a failure is reported (ErrorReports) instead of opening a message box; Windows is called through VR.MassPackagePurger.Native.
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): duplicate candidates scored in parallel; timing trace; a failure is reported (ErrorReports) instead of opening a message box; Windows is called through VR.MassPackagePurger.Native; startup entries read and matched by VR.MassPackagePurger.Startup.
 */
 
 using System;
@@ -16,10 +16,11 @@ using Klocman.Tools;
 
 using UninstallTools.Factory.InfoAdders;
 using UninstallTools.Properties;
-using UninstallTools.Startup;
 
 using VR.MassPackagePurger.Common.Errors;
 using VR.MassPackagePurger.Native.Installer;
+using VR.MassPackagePurger.Startup;
+using VR.MassPackagePurger.Startup.Matching;
 
 namespace UninstallTools.Factory
 {
@@ -27,7 +28,7 @@ namespace UninstallTools.Factory
     {
         private static readonly InfoAdderManager InfoAdder = new();
 
-        public static IList<ApplicationUninstallerEntry> GetUninstallerEntries(ListGenerationProgress.ListGenerationCallback callback)
+        public static IList<ApplicationUninstallerEntry> GetUninstallerEntries(ListGenerationProgress.ListGenerationCallback callback, IReadOnlyCollection<IStartupSource> startupSources)
         {
             const int totalStepCount = 8;
             var currentStep = 1;
@@ -168,18 +169,18 @@ namespace UninstallTools.Factory
                 var startupsProgress = new ListGenerationProgress(currentStep, totalStepCount, Localisation.Progress_Startup);
                 callback(startupsProgress);
                 var i = 0;
-                var startupEntries = new List<StartupEntryBase>();
-                foreach (var factory in StartupManager.Factories)
+                var startupEntries = new List<StartupEntry>();
+                foreach (var source in startupSources)
                 {
-                    startupsProgress.Inner = new ListGenerationProgress(i++, StartupManager.Factories.Count, factory.Key);
+                    startupsProgress.Inner = new ListGenerationProgress(i++, startupSources.Count, GetStartupKindName(source.Kind));
                     callback(startupsProgress);
                     try
                     {
-                        startupEntries.AddRange(factory.Value());
+                        startupEntries.AddRange(source.Read());
                     }
                     catch (Exception ex)
                     {
-                        ErrorReports.Report(factory.Key, ex);
+                        ErrorReports.Report(GetStartupKindName(source.Kind), ex);
                     }
                 }
 
@@ -301,11 +302,26 @@ namespace UninstallTools.Factory
         /// <summary>
         /// Attach startup entries to uninstaller entries that are automatically detected as related.
         /// </summary>
-        public static void AttachStartupEntries(IEnumerable<ApplicationUninstallerEntry> uninstallers, IEnumerable<StartupEntryBase> startupEntries)
+        internal static void AttachStartupEntries(IList<ApplicationUninstallerEntry> uninstallers, IReadOnlyList<StartupEntry> startupEntries)
         {
-            // Using DoForEach to avoid multiple enumerations
-            StartupManager.AssignStartupEntries(uninstallers
-                .DoForEach(x => { if (x != null) x.StartupEntries = null; }), startupEntries);
+            var owners = uninstallers
+                .Select(x => new StartupOwner(x.DisplayNameTrimmed, x.IsInstallLocationValid() ? x.InstallLocation : null, x.UninstallerLocation))
+                .ToList();
+            var matches = StartupMatcher.Match(owners, startupEntries);
+
+            for (var i = 0; i < uninstallers.Count; i++)
+                uninstallers[i].StartupEntries = matches[i].Count > 0 ? matches[i] : null;
+        }
+
+        private static string GetStartupKindName(StartupKind kind)
+        {
+            switch (kind)
+            {
+                case StartupKind.ScheduledTask: return Localisation.Startup_ShortName_Task;
+                case StartupKind.BrowserHelper: return Localisation.Startup_Shortname_BrowserHelper;
+                case StartupKind.Service: return Localisation.Startup_ShortName_Service;
+                default: return Localisation.StartupEntries;
+            }
         }
     }
 }

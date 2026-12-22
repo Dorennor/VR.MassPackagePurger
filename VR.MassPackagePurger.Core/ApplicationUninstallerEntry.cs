@@ -1,7 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
-    Modified in 2026 by Dorennor for Mass Package Purger (a fork): list attributes removed (VR.MassPackagePurger.Lists names the properties itself).
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): list attributes removed (VR.MassPackagePurger.Lists names the properties itself); startup entries from VR.MassPackagePurger.Startup.
 */
 
 using System;
@@ -23,7 +23,8 @@ using Microsoft.Win32;
 using UninstallTools.Factory;
 using UninstallTools.Factory.InfoAdders;
 using UninstallTools.Properties;
-using UninstallTools.Startup;
+
+using VR.MassPackagePurger.Startup;
 
 namespace UninstallTools
 {
@@ -261,10 +262,10 @@ namespace UninstallTools
 
         [XmlIgnore]
         [LocalisedName(typeof(Localisation), nameof(Localisation.StartupEntries))]
-        public IEnumerable<StartupEntryBase> StartupEntries { get; set; }
+        public IReadOnlyList<StartupEntry> StartupEntries { get; set; }
 
         [LocalisedName(typeof(Localisation), nameof(Localisation.HasStartupEntries))]
-        public bool HasStartups => StartupEntries != null && StartupEntries.Any();
+        public bool HasStartups => StartupEntries is { Count: > 0 };
 
         [LocalisedName(typeof(Localisation), nameof(Localisation.SystemComponent))]
         public bool SystemComponent { get; set; }

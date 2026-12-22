@@ -354,26 +354,6 @@ namespace Klocman.Tools
             }
         }
 
-        public static void RemoveRegistryValue(string fullRegistryPath, string valueName)
-        {
-            if (string.IsNullOrEmpty(fullRegistryPath))
-                throw new ArgumentException(Localisation.RegistryTools_RemoveRegistryKey_PathEmptyNull,
-                    nameof(fullRegistryPath));
-
-            if (string.IsNullOrEmpty(valueName))
-                throw new ArgumentException(Localisation.RegistryTools_RemoveRegistryKey_RemoveDefault,
-                    nameof(valueName));
-
-            if (fullRegistryPath.Count(x => x.Equals('\\')) < 2)
-                throw new ArgumentException(Localisation.RegistryTools_RemoveRegistryKey_PointsAtRoot,
-                    nameof(fullRegistryPath));
-
-            using (var key = OpenRegistryKey(fullRegistryPath, true))
-            {
-                key?.DeleteValue(valueName);
-            }
-        }
-
         private static void RunRegeditCommand(string command)
         {
             foreach (var process in Process.GetProcessesByName("regedit"))

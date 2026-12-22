@@ -1,6 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): startup entries from VR.MassPackagePurger.Startup.
 */
 
 using System.Collections.Generic;
@@ -24,7 +25,7 @@ namespace UninstallTools.Junk.Finders.Misc
             if (target.StartupEntries == null)
                 return Enumerable.Empty<IJunkResult>();
 
-            return target.StartupEntries.Where(x => x.StillExists())
+            return target.StartupEntries.Where(x => x.Exists())
                 .Select(x => (IJunkResult)new StartupJunkNode(x, target, this));
         }
     }

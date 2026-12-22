@@ -178,7 +178,7 @@ namespace UninstallTools.Factory.InfoAdders
             // If one of these is not null it will be merged by loop below. If both are not null they need special logic.
             if (baseEntry.StartupEntries != null && entryToMerge.StartupEntries != null)
             {
-                baseEntry.StartupEntries = baseEntry.StartupEntries.Concat(entryToMerge.StartupEntries);
+                baseEntry.StartupEntries = [.. baseEntry.StartupEntries, .. entryToMerge.StartupEntries];
             }
 
             void CopyPropertyIfBetter(CompiledPropertyInfo<ApplicationUninstallerEntry> property, bool alwaysCopy)

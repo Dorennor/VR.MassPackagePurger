@@ -10,6 +10,7 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\Common\VR.MassPackagePurger.Common\VR.MassPackagePurger.Common.csproj" />
+		<ProjectReference Include="..\Startup\VR.MassPackagePurger.Startup\VR.MassPackagePurger.Startup.csproj" />
 		<ProjectReference Include="..\VR.MassPackagePurger.Core.Tools\VR.MassPackagePurger.Core.Tools.csproj" />
 	</ItemGroup>
 
@@ -19,7 +20,6 @@
 	</ItemGroup>
 	<ItemGroup>
 		<PackageReference Include="System.Management" Version="10.0.0" />
-		<PackageReference Include="TaskScheduler" Version="2.12.2" />
 	</ItemGroup>
 	
 	<ItemGroup>

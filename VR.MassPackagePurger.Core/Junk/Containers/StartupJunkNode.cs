@@ -1,6 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): startup entries from VR.MassPackagePurger.Startup.
 */
 
 using System;
@@ -8,8 +9,10 @@ using System.IO;
 
 using UninstallTools.Junk.Confidence;
 using UninstallTools.Properties;
-using UninstallTools.Startup;
-using UninstallTools.Startup.Normal;
+
+using VR.MassPackagePurger.Common.Processes;
+using VR.MassPackagePurger.Startup;
+using VR.MassPackagePurger.Startup.RunEntries;
 
 namespace UninstallTools.Junk.Containers
 {
@@ -19,13 +22,13 @@ namespace UninstallTools.Junk.Containers
 
         public static readonly ConfidenceRecord ConfidenceStartupMatched = new(6, Localisation.Confidence_Startup_StartupMatched);
 
-        internal StartupEntryBase Entry { get; }
+        internal StartupEntry Entry { get; }
 
         public override void Backup(string backupDirectory)
         {
             var p = Path.Combine(CreateBackupDirectory(backupDirectory), "Startup");
             Directory.CreateDirectory(p);
-            Entry.CreateBackup(p);
+            Entry.Backup(p);
         }
 
         public override void Delete()
@@ -35,22 +38,27 @@ namespace UninstallTools.Junk.Containers
 
         public override void Open()
         {
-            StartupManager.OpenStartupEntryLocations(new[] { Entry });
+            new StartupDefinitions(new SystemProcessRunner()).Open([Entry]);
         }
 
         public override string GetDisplayName()
         {
-            return Entry.ToString();
+            switch (Entry.Kind)
+            {
+                case StartupKind.ScheduledTask: return Localisation.Startup_ShortName_Task + Entry.FullPath;
+                case StartupKind.Service: return Localisation.Startup_ShortName_Service + "\\" + Entry.EntryName;
+                default: return Entry.FullPath;
+            }
         }
 
-        public StartupJunkNode(StartupEntryBase entry, ApplicationUninstallerEntry application, IJunkCreator source)
+        public StartupJunkNode(StartupEntry entry, ApplicationUninstallerEntry application, IJunkCreator source)
             : base(application, source)
         {
             Entry = entry ?? throw new ArgumentNullException(nameof(entry));
 
             Confidence.Add(ConfidenceStartupMatched);
 
-            if (entry is StartupEntry normalStartupEntry && normalStartupEntry.IsRunOnce)
+            if (entry is RunEntry { IsRunOnce: true })
             {
                 // If the entry is RunOnce, give it some negative points to keep it out of automatic removal.
                 // It might be used to clean up after uninstall on next boot.
