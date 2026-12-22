@@ -2,7 +2,8 @@
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
     Modified in 2026 by Dorennor for Mass Package Purger (a fork): processes are started, listed and watched through
-    IProcessRunner / IRunningProcess, so tests can run it without starting anything.
+    IProcessRunner / IRunningProcess, so tests can run it without starting anything; a cancelled NSIS uninstall is recognised
+    by what is still installed.
 */
 
 using System;
@@ -298,7 +299,7 @@ namespace UninstallTools.Uninstaller
                 var processes = options.Owner.Processes;
                 var processSnapshot = processes.GetProcesses().Select(x => x.Id).ToArray();
 
-                using (var uninstaller = UninstallerEntry.RunUninstaller(processes, options.PreferQuiet, options.Simulate, _canRetry))
+                using (var uninstaller = UninstallerEntry.RunUninstaller(processes, options.PreferQuiet, options.Simulate))
                 {
                     // Can be null during simulation
                     if (uninstaller == null) return;
@@ -452,12 +453,16 @@ namespace UninstallTools.Uninstaller
                                         throw new Exception("0x80070032 - This app is part of Windows and cannot be uninstalled on a per-user basis.");
 
                                     default:
-                                        if (options.RetryFailedQuiet || (UninstallerEntry.UninstallerKind == UninstallerType.Nsis && !options.PreferQuiet))
+                                        if (options.RetryFailedQuiet)
                                             retry = true;
                                         throw new IOException(Localisation.UninstallError_UninstallerReturnedCode + exitVar);
                                 }
                             }
                         }
+
+                        var isLoud = !options.PreferQuiet || !UninstallerEntry.QuietUninstallPossible;
+                        if (_skipLevel == SkipCurrentLevel.None && isLoud && NsisIsStillInstalled())
+                            _skipLevel = SkipCurrentLevel.Skip;
                     }
                 }
             }
@@ -507,6 +512,17 @@ namespace UninstallTools.Uninstaller
                     Finished = true;
                 }
             }
+        }
+
+        /// <summary>
+        ///     NSIS uninstallers hand over to a copy of themselves and return 0 at once, also when the user then cancels.
+        ///     Both the registry entry and the uninstaller still being there means that nothing was uninstalled.
+        /// </summary>
+        private bool NsisIsStillInstalled()
+        {
+            return UninstallerEntry.UninstallerKind == UninstallerType.Nsis &&
+                   UninstallerEntry.IsRegistered && UninstallerEntry.RegKeyStillExists() &&
+                   File.Exists(UninstallerEntry.UninstallerFullFilename);
         }
 
         private static IEnumerable<string> SafeGetProcessNames(IEnumerable<IRunningProcess> processes)

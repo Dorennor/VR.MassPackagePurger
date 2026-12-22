@@ -3,7 +3,7 @@
     Apache License Version 2.0
     Modified in 2026 by Dorennor for Mass Package Purger (a fork): the uninstaller's start info is built by
     CreateUninstallStartInfo, so tests can check the exact command without starting anything; processes are started through
-    IProcessRunner.
+    IProcessRunner; NSIS uninstallers always run as they are (no temp copy, no safe mode).
 */
 
 using System;
@@ -72,16 +72,15 @@ namespace UninstallTools.Uninstaller
         /// <param name="processes">Starts the uninstaller.</param>
         /// <param name="silentIfAvailable">Choose quiet uninstaller if it's available.</param>
         /// <param name="simulate">If true, nothing will actually be uninstalled</param>
-        /// <param name="safeMode">Don't modify the uninstall command to try avoid problems. Use when normal run fails.</param>
         /// <exception cref="IOException">Uninstaller returned error code.</exception>
         /// <exception cref="NoWayToUninstallException">There are no usable ways of uninstalling this entry </exception>
         /// <exception cref="FormatException">Exception while decoding or attempting to run the uninstaller command. </exception>
-        public static IRunningProcess RunUninstaller(this ApplicationUninstallerEntry entry, IProcessRunner processes, bool silentIfAvailable, bool simulate, bool safeMode = false)
+        public static IRunningProcess RunUninstaller(this ApplicationUninstallerEntry entry, IProcessRunner processes, bool silentIfAvailable, bool simulate)
         {
             if (entry == null) throw new ArgumentNullException(nameof(entry));
             try
             {
-                var startInfo = CreateUninstallStartInfo(entry, silentIfAvailable, safeMode);
+                var startInfo = CreateUninstallStartInfo(entry, silentIfAvailable);
 
                 if (simulate)
                 {
@@ -109,10 +108,9 @@ namespace UninstallTools.Uninstaller
 
         /// <summary>
         ///     The process RunUninstaller starts for the entry: quiet if asked and available, else loud. Throws
-        ///     NoWayToUninstallException when there is no uninstall command. NSIS (loud, not safe mode): may copy the
-        ///     uninstaller to the temp folder (UpdateNsisStartInfo), also before a simulated run.
+        ///     NoWayToUninstallException when there is no uninstall command.
         /// </summary>
-        internal static ProcessStartInfo CreateUninstallStartInfo(ApplicationUninstallerEntry entry, bool silentIfAvailable, bool safeMode)
+        internal static ProcessStartInfo CreateUninstallStartInfo(ApplicationUninstallerEntry entry, bool silentIfAvailable)
         {
             ProcessStartInfo startInfo = null;
             string fallBack = null;
@@ -142,9 +140,6 @@ namespace UninstallTools.Uninstaller
                 {
                     startInfo = ProcessTools.SeparateArgsFromCommand(entry.UninstallString).ToProcessStartInfo();
                     Debug.Assert(!startInfo.FileName.Contains(' ') || File.Exists(startInfo.FileName));
-
-                    if (entry.UninstallerKind == UninstallerType.Nsis && !safeMode)
-                        UpdateNsisStartInfo(startInfo, entry.DisplayName);
                 }
                 catch (FormatException)
                 {
@@ -187,32 +182,6 @@ namespace UninstallTools.Uninstaller
                     return entry.QuietUninstallString.StartsWith("cmd ", StringComparison.OrdinalIgnoreCase) ||
                         entry.QuietUninstallString.Contains("cmd.exe", StringComparison.OrdinalIgnoreCase);
             }
-        }
-
-        /// <summary>
-        ///     Check if NSIS needs to be executed directly to get the return code. If yes, update the ProcessStartInfo
-        ///     http://nsis.sourceforge.net/Docs/AppendixD.html#errorlevels
-        /// </summary>
-        private static void UpdateNsisStartInfo(ProcessStartInfo startInfo, string entryName)
-        {
-            var dirName = Path.GetFileName(Path.GetDirectoryName(startInfo.FileName));
-            if (!string.IsNullOrEmpty(startInfo.Arguments) // Only works reliably if uninstaller doesn't use any Arguments already.
-                                                           // Filter out non-standard uninstallers that might pose problems
-                || !Path.GetFileNameWithoutExtension(startInfo.FileName).Contains("uninst", StringComparison.InvariantCultureIgnoreCase)
-                || (dirName != null && dirName.Equals("uninstall", StringComparison.InvariantCultureIgnoreCase)))
-                return;
-
-            var newName = PathTools.SanitizeFileName(entryName);
-            if (newName.Length > 8) newName = newName.Substring(0, 8);
-            newName += "_" + Path.GetFileName(startInfo.FileName);
-
-            var originalDirectory = Path.GetDirectoryName(startInfo.FileName)?.TrimEnd('\\');
-            Debug.Assert(originalDirectory != null);
-            startInfo.Arguments = "_?=" + originalDirectory;
-
-            var tempPath = Path.Combine(Path.GetTempPath(), newName);
-            File.Copy(startInfo.FileName, tempPath, true);
-            startInfo.FileName = tempPath;
         }
 
         /// <summary>
