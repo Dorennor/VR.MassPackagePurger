@@ -64,7 +64,8 @@
             <MenuItem
                 Command="{Binding UninstallTargetsCommand}"
                 Header="{shared:Tr Op_Uninstall}"
-                InputGestureText="Del">
+                InputGestureText="Del"
+                IsEnabled="{Binding HasTargets}">
                 <MenuItem.Icon>
                     <ui:SymbolIcon Symbol="Delete24" />
                 </MenuItem.Icon>
@@ -72,7 +73,8 @@
             <MenuItem
                 Command="{Binding UninstallTargetsQuietlyCommand}"
                 Header="{shared:Tr Op_UninstallQuietly}"
-                InputGestureText="Shift+Del">
+                InputGestureText="Shift+Del"
+                IsEnabled="{Binding HasTargets}">
                 <MenuItem.Icon>
                     <ui:SymbolIcon Symbol="DeleteLines20" />
                 </MenuItem.Icon>
@@ -86,7 +88,7 @@
                 </MenuItem.Icon>
             </MenuItem>
             <Separator />
-            <MenuItem Header="{shared:Tr Op_Copy}">
+            <MenuItem Header="{shared:Tr Op_Copy}" IsEnabled="{Binding HasTargets}">
                 <MenuItem.Icon>
                     <ui:SymbolIcon Symbol="Copy24" />
                 </MenuItem.Icon>
@@ -107,7 +109,7 @@
                 <Separator />
                 <MenuItem Command="{Binding CopyAdvancedCommand}" Header="{shared:Tr Op_CopyAdvanced}" />
             </MenuItem>
-            <MenuItem Header="{shared:Tr Op_OpenInExplorer}">
+            <MenuItem Header="{shared:Tr Op_OpenInExplorer}" IsEnabled="{Binding HasTargets}">
                 <MenuItem.Icon>
                     <ui:SymbolIcon Symbol="FolderOpen24" />
                 </MenuItem.Icon>
@@ -132,7 +134,7 @@
                     <ui:SymbolIcon Symbol="Globe24" />
                 </MenuItem.Icon>
             </MenuItem>
-            <MenuItem Header="{shared:Tr Op_SearchOnline}">
+            <MenuItem Header="{shared:Tr Op_SearchOnline}" IsEnabled="{Binding HasTargets}">
                 <MenuItem.Icon>
                     <ui:SymbolIcon Symbol="Search24" />
                 </MenuItem.Icon>
@@ -181,7 +183,10 @@
                 </MenuItem.ItemTemplate>
             </MenuItem>
             <Separator />
-            <MenuItem Command="{Binding ShowDetailsCommand}" Header="{shared:Tr Op_ShowDetails}">
+            <MenuItem
+                Command="{Binding ShowDetailsCommand}"
+                Header="{shared:Tr Op_ShowDetails}"
+                IsEnabled="{Binding HasTargets}">
                 <MenuItem.Icon>
                     <ui:SymbolIcon Symbol="PanelRight24" />
                 </MenuItem.Icon>
@@ -189,12 +194,16 @@
             <MenuItem
                 Command="{Binding ShowPropertiesCommand}"
                 Header="{shared:Tr Op_Properties}"
-                InputGestureText="Alt+Enter">
+                InputGestureText="Alt+Enter"
+                IsEnabled="{Binding HasTargets}">
                 <MenuItem.Icon>
                     <ui:SymbolIcon Symbol="TextBulletListSquare24" />
                 </MenuItem.Icon>
             </MenuItem>
-            <MenuItem Command="{Binding EditNoteCommand}" Header="{shared:Tr Op_Note}">
+            <MenuItem
+                Command="{Binding EditNoteCommand}"
+                Header="{shared:Tr Op_Note}"
+                IsEnabled="{Binding HasTargets}">
                 <MenuItem.Icon>
                     <ui:SymbolIcon Symbol="Note24" />
                 </MenuItem.Icon>
@@ -209,7 +218,8 @@
             <MenuItem
                 Command="{Binding UninstallManuallyCommand}"
                 Header="{shared:Tr Op_Manual}"
-                InputGestureText="Ctrl+Shift+Del">
+                InputGestureText="Ctrl+Shift+Del"
+                IsEnabled="{Binding HasTargets}">
                 <MenuItem.Icon>
                     <ui:SymbolIcon Symbol="Broom24" />
                 </MenuItem.Icon>
@@ -519,12 +529,12 @@
             </MenuItem>
             <MenuItem
                 Header="{shared:Tr Menu_BasicOps}"
-                IsEnabled="{Binding HasTargets}"
+                IsEnabled="{Binding IsReady}"
                 ItemsSource="{StaticResource BasicOperationItems}"
                 SubmenuOpened="OnOperationsMenuOpened" />
             <MenuItem
                 Header="{shared:Tr Menu_AdvancedOps}"
-                IsEnabled="{Binding HasTargets}"
+                IsEnabled="{Binding IsReady}"
                 ItemsSource="{StaticResource AdvancedOperationItems}"
                 SubmenuOpened="OnOperationsMenuOpened" />
             <MenuItem Header="{shared:Tr Menu_Tools}">

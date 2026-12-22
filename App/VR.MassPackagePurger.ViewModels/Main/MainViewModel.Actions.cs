@@ -161,7 +161,7 @@ namespace VR.MassPackagePurger.ViewModels.Main
         }
 
         /// <summary>
-        /// Cheap update of the menu bar's operation menus (enabled when anything is checked or selected) and of the
+        /// Cheap update of the operation menus' items (enabled when anything is checked or selected) and of the
         /// toolbar's Modify button (one target with a change command).
         /// </summary>
         private void RefreshTargetState()

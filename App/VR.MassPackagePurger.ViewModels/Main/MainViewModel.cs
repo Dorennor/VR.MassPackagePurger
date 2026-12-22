@@ -55,6 +55,7 @@ namespace VR.MassPackagePurger.ViewModels.Main
         private readonly ChoiceOption<DateFilter> customDateOption = new(DateFilter.Custom, Loc.Get("Custom"));
 
         [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(IsReady))]
         private bool isLoading;
 
         [ObservableProperty]
@@ -225,6 +226,11 @@ namespace VR.MassPackagePurger.ViewModels.Main
         public ICollectionView AppsView { get; }
 
         public bool HasChecked => this.CheckedCount > 0;
+
+        /// <summary>
+        /// The list is there. The operation menus open then, also without a target: their items show what needs one.
+        /// </summary>
+        public bool IsReady => !this.IsLoading;
 
         /// <summary>
         /// Only sources that have apps are shown in the filter pane.
