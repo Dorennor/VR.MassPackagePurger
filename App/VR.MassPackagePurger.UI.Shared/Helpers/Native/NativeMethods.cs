@@ -6,6 +6,9 @@ namespace VR.MassPackagePurger.UI.Shared.Helpers.Native
     {
         internal const uint MonitorDefaultToNearest = 2;
 
+        [LibraryImport("shell32.dll", StringMarshalling = StringMarshalling.Utf16)]
+        internal static partial int SetCurrentProcessExplicitAppUserModelID(string id);
+
         [LibraryImport("user32.dll")]
         internal static partial IntPtr MonitorFromWindow(IntPtr window, uint flags);
 

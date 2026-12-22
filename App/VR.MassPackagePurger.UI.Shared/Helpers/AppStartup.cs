@@ -7,6 +7,7 @@ using VR.MassPackagePurger.Logging;
 using VR.MassPackagePurger.Models.Settings;
 using VR.MassPackagePurger.Models.Storage;
 using VR.MassPackagePurger.Services.Settings;
+using VR.MassPackagePurger.UI.Shared.Helpers.Native;
 using VR.MassPackagePurger.UI.Shared.Services;
 using VR.MassPackagePurger.ViewModels;
 
@@ -18,10 +19,17 @@ namespace VR.MassPackagePurger.UI.Shared.Helpers
     public static class AppStartup
     {
         /// <summary>
+        /// The same for all our programs and their shortcuts (installer/MassPackagePurger.iss): the taskbar shows their windows as those of one app.
+        /// </summary>
+        public const string TaskbarId = "Dorennor.MassPackagePurger";
+
+        /// <summary>
         /// Errors nobody handled are shown in our dialog; windows fit the screen, have our background and read in the direction of the language.
         /// </summary>
         public static void Register(Application application)
         {
+            // Only before the first window opens; without it the windows are just not grouped
+            _ = NativeMethods.SetCurrentProcessExplicitAppUserModelID(TaskbarId);
             application.DispatcherUnhandledException += OnUnhandledException;
             WindowFit.Register();
             WindowDirection.Register();
