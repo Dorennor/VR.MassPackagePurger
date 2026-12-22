@@ -216,6 +216,53 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
             }
         }
 
+        // MsiExec returns 0 after a change or repair too: the "{product code}" key tells whether the product is gone.
+        [TestCase(false, true, true, UninstallStatus.Skipped)]
+        [TestCase(true, true, true, UninstallStatus.Failed)]
+        [TestCase(false, false, true, UninstallStatus.Completed)]
+        [TestCase(false, true, false, UninstallStatus.Completed)]
+        public void MsiWithItsProductKeyStillThereRemovedNothing(bool quiet, bool keyStays, bool isProductKey, UninstallStatus expected)
+        {
+            var code = Guid.NewGuid();
+            var keyName = code.ToString("B");
+
+            if (!isProductKey)
+                keyName = "App_" + keyName;
+
+            var keyPath = @"Software\VR.MassPackagePurger.Tests\" + keyName;
+            Registry.CurrentUser.CreateSubKey(keyPath).Dispose();
+
+            try
+            {
+                var runner = new FakeProcessRunner();
+                runner.OnStart = _ =>
+                {
+                    if (!keyStays)
+                        Registry.CurrentUser.DeleteSubKey(keyPath);
+
+                    return FakeProcess.Exited(0);
+                };
+                var entry = CreateEntry("App", UninstallerType.Msiexec);
+                entry.UninstallerEntry.IsRegistered = true;
+                entry.UninstallerEntry.BundleProviderKey = code;
+                entry.UninstallerEntry.RegistryKeyName = keyName;
+                entry.UninstallerEntry.RegistryPath = @"HKEY_CURRENT_USER\" + keyPath;
+
+                var configuration = Loud();
+
+                if (quiet)
+                    configuration = Quiet();
+
+                Run(runner, configuration, entry);
+
+                Assert.That(entry.CurrentStatus, Is.EqualTo(expected));
+            }
+            finally
+            {
+                Registry.CurrentUser.DeleteSubKeyTree(keyPath, false);
+            }
+        }
+
         [Test]
         public void FailedLoudNsisIsNotRepeatedWithoutTheRetrySetting()
         {

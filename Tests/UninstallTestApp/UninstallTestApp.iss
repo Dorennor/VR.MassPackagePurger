@@ -23,6 +23,3 @@ Source: "{#SourceDir}\MppTestApp.*"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{autoprograms}\{#Product}"; Filename: "{app}\MppTestApp.exe"
-
-[Run]
-Filename: "{app}\MppTestApp.exe"; Parameters: "--seed ""{#Product}"""; Flags: runhidden waituntilterminated

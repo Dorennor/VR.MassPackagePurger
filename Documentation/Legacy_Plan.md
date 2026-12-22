@@ -166,12 +166,15 @@ the scan snapshot (phase 0) unchanged unless the change is meant to change it, a
     phase 1), the scan's own tools (Scoop, Chocolatey, es.exe; phase 3), ProcessInspector, UI shell links. Not tested:
     the stall check (reads real performance counters) and the automatizer pipe.
   - [x] Real uninstalls on the laptop with our own test app (2026-12-22): `Tests/UninstallTestApp` +
-    `tools\TestUninstall.ps1` (quiet with leftovers, cancelled, loud). Found and fixed in BCU's leftover search: removing
-    "X" also offered the shortcut, autostart entry and registry key of an installed "X Two". Not covered: NSIS, MSI,
-    a stuck uninstaller. To check in phase 3: `ApplicationEntryTools` merges scan entries with the same text comparison.
+    `tools\TestUninstall.ps1` (Inno, NSIS, MSI; each quiet with leftovers, cancelled, loud). Found and fixed in BCU's leftover search: removing
+    "X" also offered the shortcut, autostart entry and registry key of an installed "X Two"; a loud MSI uninstall ran the
+    registered `/I` (change) command, which does nothing for packages without dialogs, counted as completed, and all files of
+    the still installed app were offered as leftovers. Open: a stuck uninstaller; MSI 3010 / 1641 (removed, restart needed)
+    counts as failed as in BCU; a cancelled Inno uninstall (code 1) is "failed", not "skipped". To check in phase 3: `ApplicationEntryTools` merges scan entries with the same text comparison.
   - [ ] Other seams of layer 2 (file system, registry) come with the themes that need them (phase 3).
   - [ ] CI: build + test workflow done, green since 2026-12-22 (`.github/workflows/build.yml`: Release build with warnings as errors, both test
-    projects); then the end-to-end workflow (layer 5) with our test installers.
+    projects); the end-to-end workflow (layer 5, `.github/workflows/uninstall.yml`: the same script with all three installers)
+    is written and starts with its first push. Later: folder-only app, scheduled task, service, a self-signed MSIX.
   - [x] Windows Update helper (2026-12-18): `Helpers/WindowsUpdate` library + `.Host` exe, WUA behind
     `IWindowsUpdateAgent`; `list` output byte-identical to before; 22 tests on a fake agent. Fixed on the way: the busy
     wait threw after 20 polls although the installer was free; an unknown HRESULT crashed the helper; the update id

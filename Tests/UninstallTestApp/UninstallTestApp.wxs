@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The MSI edition of the test app (WiX 3). Built by tools\TestUninstall.ps1 (candle -dProduct -dProductId -dSourceDir). -->
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="{$(var.ProductId)}" UpgradeCode="{$(var.ProductId)}" Name="$(var.Product)" Version="1.2.3" Language="1033" Manufacturer="MPP Test Publisher">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perMachine" Platform="x64" />
+    <MediaTemplate EmbedCab="yes" />
+    <SetProperty Id="ARPINSTALLLOCATION" Value="[INSTALLFOLDER]" After="CostFinalize" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramMenuFolder" />
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="PublisherFolder" Name="MPP Test Publisher">
+          <Directory Id="INSTALLFOLDER" Name="$(var.Product)" />
+        </Directory>
+      </Directory>
+    </Directory>
+
+    <Feature Id="Main">
+      <Component Id="App" Directory="INSTALLFOLDER" Guid="*" Win64="yes">
+        <File Id="Exe" Source="$(var.SourceDir)\MppTestApp.exe" KeyPath="yes">
+          <Shortcut Id="Menu" Directory="ProgramMenuFolder" Name="$(var.Product)" />
+        </File>
+      </Component>
+      <Component Id="Library" Directory="INSTALLFOLDER" Guid="*" Win64="yes">
+        <File Id="Dll" Source="$(var.SourceDir)\MppTestApp.dll" KeyPath="yes" />
+      </Component>
+      <Component Id="Config" Directory="INSTALLFOLDER" Guid="*" Win64="yes">
+        <File Id="RuntimeConfig" Source="$(var.SourceDir)\MppTestApp.runtimeconfig.json" KeyPath="yes" />
+      </Component>
+    </Feature>
+  </Product>
+</Wix>

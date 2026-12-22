@@ -71,6 +71,19 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
             });
         }
 
+        // Windows registers most MSI products with the "change" command.
+        [TestCase("MsiExec.exe /I{A5DFFAED-47E1-4864-9165-E3DC908646FA}", "/X{A5DFFAED-47E1-4864-9165-E3DC908646FA}")]
+        [TestCase("msiexec /i {A5DFFAED-47E1-4864-9165-E3DC908646FA}", "/X{A5DFFAED-47E1-4864-9165-E3DC908646FA}")]
+        [TestCase("MsiExec.exe /I{A5DFFAED-47E1-4864-9165-E3DC908646FA} REMOVE=ALL", "/I{A5DFFAED-47E1-4864-9165-E3DC908646FA} REMOVE=ALL")]
+        public void LoudMsiIsRemovedNotChanged(string command, string expectedArguments)
+        {
+            var entry = new ApplicationUninstallerEntry { UninstallerKind = UninstallerType.Msiexec, UninstallString = command };
+
+            var start = UninstallManager.CreateUninstallStartInfo(entry, false);
+
+            Assert.That(start.Arguments.Trim(), Is.EqualTo(expectedArguments));
+        }
+
         [Test]
         public void LoudCommandWhenThereIsNoQuietOne()
         {

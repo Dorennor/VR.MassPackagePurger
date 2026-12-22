@@ -19,11 +19,12 @@ fork of BCU + upstream PRs in a separate repo (following the author's docs/stand
 **Resume here (2026-12-22).** Legacy plan phase 0: all five simple helpers split into `Helpers/<Name>/` library +
 thin `.Host` exe with tests (Steam, Windows Update, Store apps, Oculus, Script); pure-logic tests of the core done
 (filters / uninstall lists, path and string tools, export, similar names, MSI / modify); process seam `IProcessRunner`
-(new `Common` project), whole uninstall tasks tested on fake processes. Tests: 339 integration + 180 unit, build +
-analyzers clean. Next (Legacy_Plan.md phase 0): the end-to-end workflow with our test
-installers, then phase 1. Steam uninstalls are tested at the end, together with the user.
+(new `Common` project), whole uninstall tasks tested on fake processes. Tests: 346 integration + 180 unit, build +
+analyzers clean. Next (Legacy_Plan.md phase 0): the first run of the end-to-end workflow
+(`uninstall.yml`, after a push), then phase 1. Steam uninstalls are tested at the end, together with the user.
 0.2.2: leftover search no longer offers things of an installed app with a longer name; real uninstall test
-`tools\TestUninstall.ps1` with our own Inno app.
+`tools\TestUninstall.ps1` with our own app (Inno, NSIS, MSI; portable compilers must be in PATH).
+0.2.3: loud MSI uninstalls really remove the app (`/X`), and an MSI that is still installed never counts as removed.
 0.2.1: an NSIS uninstall that removed nothing is no longer "completed"; quiet or loud is respected per app (Legacy_Plan.md). Automatizer and UniversalUninstaller wait for phase 4. Known: Script tweaks now really change
 settings (BCU opened keys read-only). The design brief
 for the UI designer friend is in Documentation/DesignBrief/.
