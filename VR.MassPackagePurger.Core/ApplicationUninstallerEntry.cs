@@ -1,7 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
-    Modified in 2026 by Dorennor for Mass Package Purger (a fork): list attributes removed (VR.MassPackagePurger.Lists names the properties itself); startup entries from VR.MassPackagePurger.Startup.
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): list attributes removed (VR.MassPackagePurger.Lists names the properties itself); startup entries from VR.MassPackagePurger.Startup; extra leftovers kept as folders and commands.
 */
 
 using System;
@@ -73,10 +73,16 @@ namespace UninstallTools
         private string _uninstallerFullFilename;
 
         /// <summary>
-        /// Junk specified during creation of the entry that would not be detected afterwards. It's added to the results during junk scan.
+        /// Folders the leftover search would not find on its own.
         /// </summary>
         [XmlIgnore]
-        internal readonly List<Junk.Containers.IJunkResult> AdditionalJunk = new();
+        public readonly List<string> ExtraLeftoverFolders = new();
+
+        /// <summary>
+        /// Commands to run after the uninstall, such as taking the package off Chocolatey's list.
+        /// </summary>
+        [XmlIgnore]
+        public readonly List<ProcessStartCommand> CleanupCommands = new();
 
         [LocalisedName(typeof(Localisation), nameof(Localisation.DisplayName))]
         public string DisplayName

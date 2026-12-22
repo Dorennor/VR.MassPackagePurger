@@ -1,5 +1,5 @@
 ﻿/*
-    Modified in 2026 by Dorennor for Mass Package Purger (a fork): Windows is called through VR.MassPackagePurger.Native.
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): Windows is called through VR.MassPackagePurger.Native, which also knows the system folders.
 */
 
 using System;
@@ -35,63 +35,11 @@ namespace UninstallTools
             UninstallerAutomatizerPath = Path.Combine(AssemblyLocation, @"UninstallerAutomatizer.exe");
             UninstallerAutomatizerExists = File.Exists(UninstallerAutomatizerPath);
 
-            QuestionableDirectoryNames = new[]
-            {
-                "install", "settings", "config", "configuration", "users", "data"
-            };
-
-            var allKnownFolders = WindowsFolders.GetAll().Attempt(Path.GetFullPath)
-                                      .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
-            _downloadsDir = WindowsFolders.Downloads;
-            if (!string.IsNullOrWhiteSpace(_downloadsDir))
-            {
-                _downloadsDir = Path.GetFullPath(_downloadsDir);
-                allKnownFolders.Add(_downloadsDir);
-            }
-            else _downloadsDir = null;
-            KnownFolderList = allKnownFolders;
-
-            DirectoryNameBlacklist = new[]
-            {
-                "Microsoft", "Microsoft Games", "Temp", "Programs", "Common", "Common Files", "Clients", "Downloads",
-                "Desktop", "Internet Explorer", "Windows", "Windows NT", "Windows Photo Viewer", "Windows Mail",
-                "Windows Defender", "Windows Media Player", "Uninstall Information", "Reference Assemblies",
-                "InstallShield Installation Information", "Installer", "winsxs", "WindowsApps", "DirectX", "DirectXRedist"
-            };
-
-            WindowsDirectory = WindowsFolders.WindowsDirectory;
-
             StockProgramFiles = new[]
             {
                 WindowsFolders.ProgramFiles,
                 WindowsFolders.ProgramFilesX86
             }.Distinct().ToList();
-
-            // JunkSearchDirs --------------
-            var localData = WindowsFolders.LocalAppData;
-            var paths = new List<string>
-            {
-                WindowsFolders.Programs,
-                WindowsFolders.CommonPrograms,
-                WindowsFolders.AppData,
-                WindowsFolders.CommonAppData,
-                localData
-                //Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments) danger?
-            };
-
-            var appDataParentDir = Path.GetDirectoryName(localData.TrimEnd('\\', '/', ' '));
-            if (!string.IsNullOrEmpty(appDataParentDir))
-            {
-                var lowDir = Path.Combine(appDataParentDir, "LocalLow");
-                if (Directory.Exists(lowDir))
-                    paths.Add(lowDir);
-            }
-
-            var vsPath = Path.Combine(localData, "VirtualStore");
-            if (Directory.Exists(vsPath))
-                paths.AddRange(Directory.GetDirectories(vsPath));
-
-            JunkSearchDirs = paths.Distinct().ToList();
 
             AppInfoCachePath = Path.Combine(AssemblyLocation, "InfoCache.xml");
 
@@ -154,25 +102,6 @@ namespace UninstallTools
         public static string[] CustomProgramFiles { get; set; }
 
         /// <summary>
-        ///     Directory names that should be ignored for safety.
-        /// </summary>
-        internal static IEnumerable<string> DirectoryNameBlacklist { get; }
-
-        internal static IEnumerable<string> KnownFolderList { get; }
-
-        internal static string WindowsDirectory { get; }
-
-        /// <summary>
-        ///     Directories that can contain program junk.
-        /// </summary>
-        internal static IEnumerable<string> JunkSearchDirs { get; }
-
-        /// <summary>
-        ///     Directory names that probably aren't top-level or contain applications.
-        /// </summary>
-        internal static IEnumerable<string> QuestionableDirectoryNames { get; }
-
-        /// <summary>
         ///     Automatize non-quiet uninstallers.
         /// </summary>
         public static bool QuietAutomatization { get; set; }
@@ -214,7 +143,6 @@ namespace UninstallTools
         }
 
         private static readonly string _pf64, _pf32;
-        private static readonly string _downloadsDir;
 
         /// <summary>
         ///     Get a list of directiories containing programs. Optionally user-defined directories are added.
@@ -266,19 +194,16 @@ namespace UninstallTools
             return MachineType.Unknown;
         }
 
-        public static bool IsKnownFolder(string itemParentPath) => KnownFolderList.Any(y => PathTools.PathsEqual(y, itemParentPath));
-
-        public static bool IsKnownFolder(DirectoryInfo dir) => KnownFolderList.Any(y => PathTools.PathsEqual(y, dir.FullName));
+        public static bool IsKnownFolder(string path) => SystemFolders.IsKnown(path);
+        public static bool IsKnownFolder(DirectoryInfo dir) => SystemFolders.IsKnown(dir.FullName);
 
         /// <summary>
         ///     Check if dir is a system directory and should be left alone.
         /// </summary>
         public static bool IsSystemDirectory(DirectoryInfo dir)
         {
-            return (dir.Attributes & FileAttributes.System) == FileAttributes.System
-                   || dir.FullName.StartsWith(WindowsDirectory, StringComparison.OrdinalIgnoreCase)
-                   || _downloadsDir != null && dir.FullName.StartsWith(_downloadsDir, StringComparison.OrdinalIgnoreCase)
-                   || DirectoryNameBlacklist.Any(y => y.Equals(dir.Name, StringComparison.InvariantCultureIgnoreCase));
+            // A missing folder has all attributes set and counts as a system one here
+            return (dir.Attributes & FileAttributes.System) == FileAttributes.System || SystemFolders.IsSystemPath(dir.FullName);
         }
 
         /// <summary>

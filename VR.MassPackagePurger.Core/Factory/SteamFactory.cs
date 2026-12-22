@@ -1,6 +1,7 @@
 /*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): leftovers are found by VR.MassPackagePurger.Leftovers.
 */
 
 using System;
@@ -12,14 +13,11 @@ using System.Security;
 
 using Klocman.IO;
 
-using UninstallTools.Junk;
-using UninstallTools.Junk.Confidence;
-using UninstallTools.Junk.Containers;
 using UninstallTools.Properties;
 
 namespace UninstallTools.Factory
 {
-    public class SteamFactory : IIndependantUninstallerFactory, IJunkCreator
+    public class SteamFactory : IIndependantUninstallerFactory
     {
         private static bool GetSteamInfo(out string steamLocation)
         {
@@ -99,56 +97,5 @@ namespace UninstallTools.Factory
         public string DisplayName => Localisation.Progress_AppStores_Steam;
 
         #endregion IIndependantUninstallerFactory
-
-        #region IJunkCreator
-
-        private static readonly string[] TempFolderNames = { "downloading", "shadercache", "temp" };
-
-        public void Setup(ICollection<ApplicationUninstallerEntry> allUninstallers)
-        {
-        }
-
-        public IEnumerable<IJunkResult> FindJunk(ApplicationUninstallerEntry target)
-        {
-            if (target.UninstallerKind != UninstallerType.Steam || string.IsNullOrEmpty(target.InstallLocation))
-                return Enumerable.Empty<IJunkResult>();
-
-            var results = new List<IJunkResult>();
-            try
-            {
-                // Look for this appID in steam library's temporary folders (game is inside "common" folder, temp folders are next to that)
-                var d = new DirectoryInfo(target.InstallLocation);
-                if (d.Exists && d.Parent?.Name == "common" && d.Parent.Parent != null)
-                {
-                    var libraryDir = d.Parent.Parent.FullName;
-                    Debug.Assert(target.RatingId.StartsWith("Steam App "));
-                    var appIdStr = target.RatingId.Substring("Steam App ".Length);
-                    foreach (var cacheFolderName in TempFolderNames)
-                    {
-                        var subpath = Path.Combine(libraryDir, cacheFolderName, appIdStr);
-                        if (Directory.Exists(subpath))
-                        {
-                            var junk = new FileSystemJunk(new DirectoryInfo(subpath), target, this);
-                            junk.Confidence.Add(ConfidenceRecords.ExplicitConnection);
-                            junk.Confidence.Add(4);
-                            results.Add(junk);
-                        }
-                    }
-                }
-                else
-                {
-                    Debug.Fail(target.InstallLocation + " does not point inside of a steam library's common folder");
-                }
-            }
-            catch (SystemException e)
-            {
-                Console.WriteLine(e);
-            }
-            return results;
-        }
-
-        public string CategoryName { get; } = Localisation.UninstallerType_Steam;
-
-        #endregion IJunkCreator
     }
 }

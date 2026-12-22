@@ -188,30 +188,6 @@ namespace Klocman.Tools
             return string.Empty;
         }
 
-        // Try to get the windows directory, returns null if failed
-        public static DirectoryInfo GetWindowsDirectory()
-        {
-            try
-            {
-                var windowsDirectory = Environment.GetEnvironmentVariable("SystemRoot");
-                if (windowsDirectory != null) return new DirectoryInfo(windowsDirectory);
-            }
-            catch
-            {
-                //Check other
-            }
-            try
-            {
-                var windowsDirectory = Environment.GetEnvironmentVariable("windir");
-                if (windowsDirectory != null) return new DirectoryInfo(windowsDirectory);
-            }
-            catch
-            {
-                //Messed up environment variables or security too high
-            }
-            return null;
-        }
-
         /// <summary>
         ///     Change path to normal case. Example: C:\PROGRAM FILES => C:\Program files
         /// </summary>

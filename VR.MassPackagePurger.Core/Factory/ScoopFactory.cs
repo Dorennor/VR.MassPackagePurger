@@ -1,5 +1,5 @@
 ﻿/*
-    Modified in 2026 by Dorennor for Mass Package Purger (a fork): Windows is called through VR.MassPackagePurger.Native.
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): Windows is called through VR.MassPackagePurger.Native; leftovers are found by VR.MassPackagePurger.Leftovers.
 */
 
 using System;
@@ -16,8 +16,6 @@ using Klocman.Tools;
 
 using UninstallTools.Factory.InfoAdders;
 using UninstallTools.Factory.Json;
-using UninstallTools.Junk.Confidence;
-using UninstallTools.Junk.Containers;
 using UninstallTools.Properties;
 
 using VR.MassPackagePurger.Native.Shell;
@@ -197,10 +195,7 @@ namespace UninstallTools.Factory
             };
 
             // Make sure the global directory gets removed as well
-            var junk = new FileSystemJunk(new DirectoryInfo(_scoopGlobalPath), scoopEntry, null);
-            junk.Confidence.Add(ConfidenceRecords.ExplicitConnection);
-            junk.Confidence.Add(4);
-            scoopEntry.AdditionalJunk.Add(junk);
+            scoopEntry.ExtraLeftoverFolders.Add(_scoopGlobalPath);
 
             scoopEntry.UninstallString = MakeScoopCommand("uninstall scoop").ToString();
             scoopEntry.UninstallerKind = UninstallerType.PowerShell;

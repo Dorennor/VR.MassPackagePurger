@@ -193,11 +193,6 @@ namespace Klocman.Tools
             "ZL9"
         };
 
-        public static SecurityIdentifier GetUserSid()
-        {
-            return WindowsIdentity.GetCurrent().User;
-        }
-
         /// <summary>
         /// Returns executable paths of all installed web browsers
         /// </summary>
@@ -278,28 +273,6 @@ namespace Klocman.Tools
                 return true;
 
             return false;
-        }
-
-        /// <exception cref="ArgumentNullException">The value of 'objectPath' cannot be null. </exception>
-        /// <exception cref="IOException">Failed to start explorer. </exception>
-        public static void OpenExplorerFocusedOnObject(string objectPath)
-        {
-            if (objectPath == null)
-            {
-                throw new ArgumentNullException(nameof(objectPath));
-            }
-            try
-            {
-                new ProcessStartInfo("explorer.exe", string.Format("/select,\"{0}\"", objectPath)).Start();
-            }
-            catch (ArgumentNullException)
-            {
-                throw;
-            }
-            catch (Exception e)
-            {
-                throw new IOException(e.Message, e);
-            }
         }
     }
 }

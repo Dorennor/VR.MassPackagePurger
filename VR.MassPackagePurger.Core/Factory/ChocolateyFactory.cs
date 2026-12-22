@@ -1,4 +1,8 @@
-﻿using System;
+﻿/*
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): leftovers are found by VR.MassPackagePurger.Leftovers.
+*/
+
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -117,10 +121,7 @@ namespace UninstallTools.Factory
 
                 // Prevent chocolatey from trying to run the original uninstaller (it's deleted by now), only remove the package
                 psc.Arguments += " -n --skipautouninstaller";
-                var junk = new Junk.Containers.RunProcessJunk(entry, null, psc, Localisation.ChocolateyFactory_UninstallInChocolateyJunkName);
-                junk.Confidence.Add(Junk.Confidence.ConfidenceRecords.ExplicitConnection);
-                junk.Confidence.Add(4);
-                entry.AdditionalJunk.Add(junk);
+                entry.CleanupCommands.Add(psc);
 
                 results.Add(entry);
                 begin = end;

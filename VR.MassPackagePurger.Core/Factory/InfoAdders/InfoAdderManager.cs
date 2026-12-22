@@ -1,7 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
-    Modified in 2026 by Dorennor for Mass Package Purger (a fork): time spent in each info adder traced.
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): time spent in each info adder traced; extra leftovers merged as folders and commands.
 */
 
 using System;
@@ -219,7 +219,8 @@ namespace UninstallTools.Factory.InfoAdders
                     CopyPropertyIfBetter(property, true);
             }
 
-            baseEntry.AdditionalJunk.AddRange(entryToMerge.AdditionalJunk);
+            baseEntry.ExtraLeftoverFolders.AddRange(entryToMerge.ExtraLeftoverFolders);
+            baseEntry.CleanupCommands.AddRange(entryToMerge.CleanupCommands);
         }
     }
 }

@@ -115,29 +115,6 @@ namespace Klocman.Tools
             return true;
         }
 
-        /// <summary>
-        /// Write specified unescaped values to a .reg file
-        /// </summary>
-        /// <param name="outputFileName">Filename with extension to save as</param>
-        /// <param name="containingKeyPath">Full, rooted registry path of the key containing the values</param>
-        /// <param name="values">Value names and their string values</param>
-        public static void ExportRegistryStringValues(string outputFileName, string containingKeyPath,
-            params KeyValuePair<string, string>[] values)
-        {
-            var builder = new StringBuilder();
-            builder.AppendLine(@"Windows Registry Editor Version 5.00");
-            foreach (var value in values)
-            {
-                builder.AppendLine();
-                builder.AppendFormat(@"[{0}]", containingKeyPath);
-                builder.AppendLine();
-                builder.AppendFormat("\"{0}\"=\"{1}\"", value.Key,
-                    (value.Value ?? string.Empty).Replace(@"\", @"\\").Replace("\"", "\\\""));
-                builder.AppendLine();
-            }
-            File.WriteAllText(outputFileName, builder.ToString());
-        }
-
         /// <exception cref="IOException">Registry export failed because of filesystem or permission error. </exception>
         public static void ExportRegistry(string outputFileName, string registryPath)
         {
