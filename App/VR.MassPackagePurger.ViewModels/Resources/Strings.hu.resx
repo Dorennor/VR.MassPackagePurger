@@ -858,4 +858,16 @@
   <data name="Leftover_Reason_RunOnce" xml:space="preserve"><value>Csak egyszer fut: lehet, hogy az eltávolító saját takarítása</value></data>
   <data name="Leftover_Reason_StoreApp" xml:space="preserve"><value>Az áruházi alkalmazások adatait a Windows kezeli</value></data>
   <data name="Leftovers_Removing" xml:space="preserve"><value>Maradványok eltávolítása…</value></data>
+  <data name="AppUpdate_Check" xml:space="preserve"><value>Frissítések keresése</value></data>
+  <data name="AppUpdate_Available" xml:space="preserve"><value>Elérhető a(z) {0} verzió</value></data>
+  <data name="AppUpdate_Question" xml:space="preserve"><value>Az Ön verziója: {0}. Az új letöltődik, a program bezárul, frissül, majd újraindul. A beállítások, a biztonsági mentések és a naplók megmaradnak.</value></data>
+  <data name="AppUpdate_QuestionPortable" xml:space="preserve"><value>Az Ön verziója: {0}. Ezt a példányt nem a telepítő telepítette, ezért nem tudja magát frissíteni. Megnyitja a letöltési oldalt?</value></data>
+  <data name="AppUpdate_Install" xml:space="preserve"><value>Frissítés</value></data>
+  <data name="AppUpdate_OpenPage" xml:space="preserve"><value>Oldal megnyitása</value></data>
+  <data name="AppUpdate_Downloading" xml:space="preserve"><value>{0}: {1}%</value></data>
+  <data name="AppUpdate_Ready" xml:space="preserve"><value>A(z) {0} verzió telepítése</value></data>
+  <data name="AppUpdate_None" xml:space="preserve"><value>A(z) {0} verzió a legújabb.</value></data>
+  <data name="AppUpdate_Failed" xml:space="preserve"><value>A frissítés nem sikerült. Próbálja meg később, vagy töltse le az új verziót a GitHubról.</value></data>
+  <data name="Set_CheckUpdates" xml:space="preserve"><value>Frissítések keresése indításkor</value></data>
+  <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>A legújabb verziót kérdezi le a GitHubról. A programjairól semmit sem küld, és kattintás nélkül semmit sem telepít.</value></data>
 </root>

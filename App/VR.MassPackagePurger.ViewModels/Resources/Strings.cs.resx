@@ -858,4 +858,16 @@
   <data name="Leftover_Reason_RunOnce" xml:space="preserve"><value>Spustí se jen jednou: může to být úklid samotného odinstalátoru</value></data>
   <data name="Leftover_Reason_StoreApp" xml:space="preserve"><value>Data aplikací ze Storu spravuje Windows</value></data>
   <data name="Leftovers_Removing" xml:space="preserve"><value>Odebírám zbytky…</value></data>
+  <data name="AppUpdate_Check" xml:space="preserve"><value>Zkontrolovat aktualizace</value></data>
+  <data name="AppUpdate_Available" xml:space="preserve"><value>Je k dispozici verze {0}</value></data>
+  <data name="AppUpdate_Question" xml:space="preserve"><value>Máte verzi {0}. Nová se stáhne, program se zavře, aktualizuje a znovu spustí. Nastavení, zálohy a protokoly zůstanou.</value></data>
+  <data name="AppUpdate_QuestionPortable" xml:space="preserve"><value>Máte verzi {0}. Tato kopie nebyla nainstalována instalátorem, proto se nemůže sama aktualizovat. Otevřít stránku ke stažení?</value></data>
+  <data name="AppUpdate_Install" xml:space="preserve"><value>Aktualizovat</value></data>
+  <data name="AppUpdate_OpenPage" xml:space="preserve"><value>Otevřít stránku</value></data>
+  <data name="AppUpdate_Downloading" xml:space="preserve"><value>{0}: {1}%</value></data>
+  <data name="AppUpdate_Ready" xml:space="preserve"><value>Nainstalovat verzi {0}</value></data>
+  <data name="AppUpdate_None" xml:space="preserve"><value>Verze {0} je nejnovější.</value></data>
+  <data name="AppUpdate_Failed" xml:space="preserve"><value>Aktualizace se nezdařila. Zkuste to později nebo si novou verzi stáhněte z GitHubu.</value></data>
+  <data name="Set_CheckUpdates" xml:space="preserve"><value>Kontrolovat aktualizace při spuštění</value></data>
+  <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>Zeptá se GitHubu na nejnovější verzi. O vašich programech se nic neodesílá a bez vašeho kliknutí se nic nenainstaluje.</value></data>
 </root>

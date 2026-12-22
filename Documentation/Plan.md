@@ -180,7 +180,7 @@ Order: UI + base first → then the test app (see "Uninstall test app") → only
       "Program Files" folders (BCU ProgramFilesOrphans), Uninstall by window / folder / file (crosshair target, BCU
       TargetWindow + "Uninstall from directory"), Troubleshoot uninstall problems (MS troubleshooter link), Start Disk Cleanup,
       Install .NET 3.5 feature, Create restore point now, Open "Programs and Features", Open System Restore.
-- [ ] Help: About (licences incl. BCU Apache-2.0), open logs folder, reset settings. (No update check / feedback / stats.)
+- [ ] Help: About (licences incl. BCU Apache-2.0), open logs folder, reset settings. (No feedback / stats. Update check: added in 0.4.0 at the user's request.)
 
 ### Windows / dialogs
 - [ ] Properties window (all entry fields, certificate, registry values, startup entries, executables found) — BCU PropertiesWindow.

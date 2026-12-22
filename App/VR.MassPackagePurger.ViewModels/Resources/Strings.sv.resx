@@ -858,4 +858,16 @@
   <data name="Leftover_Reason_RunOnce" xml:space="preserve"><value>Körs bara en gång: kan vara avinstallerarens egen rensning</value></data>
   <data name="Leftover_Reason_StoreApp" xml:space="preserve"><value>Data för Store-appar hanteras av Windows</value></data>
   <data name="Leftovers_Removing" xml:space="preserve"><value>Tar bort rester…</value></data>
+  <data name="AppUpdate_Check" xml:space="preserve"><value>Sök efter uppdateringar</value></data>
+  <data name="AppUpdate_Available" xml:space="preserve"><value>Version {0} är tillgänglig</value></data>
+  <data name="AppUpdate_Question" xml:space="preserve"><value>Du har version {0}. Den nya laddas ned, programmet stängs, uppdateras och startar igen. Inställningar, säkerhetskopior och loggar behålls.</value></data>
+  <data name="AppUpdate_QuestionPortable" xml:space="preserve"><value>Du har version {0}. Den här kopian installerades inte med installationsprogrammet och kan därför inte uppdatera sig själv. Öppna nedladdningssidan?</value></data>
+  <data name="AppUpdate_Install" xml:space="preserve"><value>Uppdatera</value></data>
+  <data name="AppUpdate_OpenPage" xml:space="preserve"><value>Öppna sidan</value></data>
+  <data name="AppUpdate_Downloading" xml:space="preserve"><value>{0}: {1}%</value></data>
+  <data name="AppUpdate_Ready" xml:space="preserve"><value>Installera version {0}</value></data>
+  <data name="AppUpdate_None" xml:space="preserve"><value>Version {0} är den senaste.</value></data>
+  <data name="AppUpdate_Failed" xml:space="preserve"><value>Uppdateringen misslyckades. Försök igen senare eller ladda ned den nya versionen från GitHub.</value></data>
+  <data name="Set_CheckUpdates" xml:space="preserve"><value>Sök efter uppdateringar vid start</value></data>
+  <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>Frågar GitHub efter den senaste versionen. Inget om dina program skickas och inget installeras utan ditt klick.</value></data>
 </root>

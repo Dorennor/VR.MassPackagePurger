@@ -858,4 +858,16 @@
   <data name="Leftover_Reason_RunOnce" xml:space="preserve"><value>Executado só uma vez: pode ser a limpeza do próprio desinstalador</value></data>
   <data name="Leftover_Reason_StoreApp" xml:space="preserve"><value>Os dados de aplicativos da Store são gerenciados pelo Windows</value></data>
   <data name="Leftovers_Removing" xml:space="preserve"><value>Removendo sobras…</value></data>
+  <data name="AppUpdate_Check" xml:space="preserve"><value>Verificar atualizações</value></data>
+  <data name="AppUpdate_Available" xml:space="preserve"><value>A versão {0} está disponível</value></data>
+  <data name="AppUpdate_Question" xml:space="preserve"><value>Você tem a versão {0}. A nova é baixada, o programa fecha, se atualiza e abre de novo. Configurações, backups e logs são mantidos.</value></data>
+  <data name="AppUpdate_QuestionPortable" xml:space="preserve"><value>Você tem a versão {0}. Esta cópia não foi instalada pelo instalador, por isso não pode se atualizar sozinha. Abrir a página de download?</value></data>
+  <data name="AppUpdate_Install" xml:space="preserve"><value>Atualizar</value></data>
+  <data name="AppUpdate_OpenPage" xml:space="preserve"><value>Abrir página</value></data>
+  <data name="AppUpdate_Downloading" xml:space="preserve"><value>{0}: {1}%</value></data>
+  <data name="AppUpdate_Ready" xml:space="preserve"><value>Instalar a versão {0}</value></data>
+  <data name="AppUpdate_None" xml:space="preserve"><value>A versão {0} é a mais recente.</value></data>
+  <data name="AppUpdate_Failed" xml:space="preserve"><value>A atualização não funcionou. Tente mais tarde ou baixe a nova versão do GitHub.</value></data>
+  <data name="Set_CheckUpdates" xml:space="preserve"><value>Verificar atualizações ao iniciar</value></data>
+  <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>Pergunta ao GitHub qual é a versão mais recente. Nada sobre seus programas é enviado e nada é instalado sem o seu clique.</value></data>
 </root>

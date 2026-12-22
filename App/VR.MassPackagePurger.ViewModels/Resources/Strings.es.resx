@@ -858,4 +858,16 @@
   <data name="Leftover_Reason_RunOnce" xml:space="preserve"><value>Se ejecuta solo una vez: puede ser la limpieza del propio desinstalador</value></data>
   <data name="Leftover_Reason_StoreApp" xml:space="preserve"><value>Windows gestiona los datos de las aplicaciones de la Store</value></data>
   <data name="Leftovers_Removing" xml:space="preserve"><value>Eliminando restos…</value></data>
+  <data name="AppUpdate_Check" xml:space="preserve"><value>Buscar actualizaciones</value></data>
+  <data name="AppUpdate_Available" xml:space="preserve"><value>La versión {0} está disponible</value></data>
+  <data name="AppUpdate_Question" xml:space="preserve"><value>Tiene la versión {0}. Se descarga la nueva, el programa se cierra, se actualiza y se inicia de nuevo. Se conservan la configuración, las copias de seguridad y los registros.</value></data>
+  <data name="AppUpdate_QuestionPortable" xml:space="preserve"><value>Tiene la versión {0}. Esta copia no se instaló con el instalador, así que no puede actualizarse sola. ¿Abrir la página de descarga?</value></data>
+  <data name="AppUpdate_Install" xml:space="preserve"><value>Actualizar</value></data>
+  <data name="AppUpdate_OpenPage" xml:space="preserve"><value>Abrir página</value></data>
+  <data name="AppUpdate_Downloading" xml:space="preserve"><value>{0}: {1}%</value></data>
+  <data name="AppUpdate_Ready" xml:space="preserve"><value>Instalar la versión {0}</value></data>
+  <data name="AppUpdate_None" xml:space="preserve"><value>La versión {0} es la más reciente.</value></data>
+  <data name="AppUpdate_Failed" xml:space="preserve"><value>La actualización no funcionó. Inténtelo más tarde o descargue la nueva versión de GitHub.</value></data>
+  <data name="Set_CheckUpdates" xml:space="preserve"><value>Buscar actualizaciones al iniciar</value></data>
+  <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>Pregunta a GitHub por la última versión. No se envía nada sobre sus programas y no se instala nada sin su clic.</value></data>
 </root>

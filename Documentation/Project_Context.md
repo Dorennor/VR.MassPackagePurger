@@ -16,11 +16,9 @@ fork of BCU + upstream PRs in a separate repo (following the author's docs/stand
 
 ## Current status and next steps (resume here)
 
-**Resume here (2026-12-22, 0.3.2).** No BCU project is left; the code is ours, by theme (README "Solution layout"). The smarter
-leftover analysis (Plan.md stage 3b) is built; the user tests it. Next, in this order:
-1. What the user's test of 0.3.0 shows; Steam uninstalls, tested together with the user.
-2. Settings: one value a new version can't read resets all of `Settings.json`; reset only that value and keep a copy of the old file.
-3. In-app updates.
+**Resume here (2026-12-22, 0.4.0).** No BCU project is left; the code is ours, by theme (README "Solution layout"). The smarter
+leftover analysis (Plan.md stage 3b), in-app updates and the value-by-value settings reading are built; the user tested uninstalls many
+times (2026-12-22). Left, only if the user wants it: learned weights for the leftover ratings.
 
 Leftover search, how it decides (0.3.0). Rule: nothing gets lost; a weak match is rated lower with its reason, never dropped. No word lists.
 - **The app's own word** (`Places/`, read before the uninstall): Unity `app.info`, Unreal project, Electron / Squirrel, Inno log, Windows
@@ -45,9 +43,18 @@ How it is tested: unit tests, tests with fakes, a scan compared with an older ve
 
 Installer: `installer\Build-Installer.ps1` publishes the app and builds `dist\MassPackagePurgerSetup-<version>.exe` (Inno Setup, .NET
 included). Settings.json, Backups and Logs stay on update and uninstall. First GitHub release: v0.2.16 (2026-12-22); releases only
-when the user asks. In-app updates are still to do.
+when the user asks.
+
+In-app updates (`Services/Updates`, `UpdateViewModel`): at start (setting, on by default) GitHub's `releases/latest` is asked; a newer one shows a
+button in the header. A click asks, downloads `MassPackagePurgerSetup-<version>.exe` to `Cache\Updates`, compares it with the SHA-256 GitHub gives
+(no checksum = refused), closes the app and runs the installer with `/SILENT /UPDATE=1 /DIR=<this folder>`, which starts the app again (`[Run]`,
+`IsUpdate`). Not while a dialog is open. A copy without `unins000.exe` only opens the release page. So every release needs the tag `v<version>`
+and an installer with exactly that name.
+
+`Settings.json`: a value that can't be read gets its default, the rest stays (`SettingsReader`); the file as it was is kept as `Settings.old.json`.
 
 Versions:
+- 0.4.0: updates from inside the app; one unreadable value no longer resets all settings.
 - 0.3.2: a publisher key left empty is offered like the folders; "No" in an Inno uninstaller counts as skipped and is not asked again. The orphan search rates a data folder with files as unlikely when an installed app keeps data in it or a folder inside has its name (`GOG Sp. z o.o\GOG GALAXY`); empty folders stay likely.
 - 0.3.1: the operation menus are off only while the list loads, no longer until an app is selected; their items show what needs a selection.
 - 0.3.0: smarter leftover search (above), more places (file types, context menus, tasks in folders, empty publisher folders), game saves as their own group, "Check likely" and "Check everything".

@@ -858,4 +858,16 @@
   <data name="Leftover_Reason_RunOnce" xml:space="preserve"><value>Zažene se samo enkrat: morda je to čiščenje samega odstranjevalca</value></data>
   <data name="Leftover_Reason_StoreApp" xml:space="preserve"><value>Podatke aplikacij iz trgovine upravlja Windows</value></data>
   <data name="Leftovers_Removing" xml:space="preserve"><value>Odstranjujem ostanke…</value></data>
+  <data name="AppUpdate_Check" xml:space="preserve"><value>Preveri posodobitve</value></data>
+  <data name="AppUpdate_Available" xml:space="preserve"><value>Na voljo je različica {0}</value></data>
+  <data name="AppUpdate_Question" xml:space="preserve"><value>Imate različico {0}. Nova se prenese, program se zapre, posodobi in znova zažene. Nastavitve, varnostne kopije in dnevniki ostanejo.</value></data>
+  <data name="AppUpdate_QuestionPortable" xml:space="preserve"><value>Imate različico {0}. Ta kopija ni bila nameščena z namestitvenim programom, zato se ne more posodobiti sama. Želite odpreti stran za prenos?</value></data>
+  <data name="AppUpdate_Install" xml:space="preserve"><value>Posodobi</value></data>
+  <data name="AppUpdate_OpenPage" xml:space="preserve"><value>Odpri stran</value></data>
+  <data name="AppUpdate_Downloading" xml:space="preserve"><value>{0}: {1}%</value></data>
+  <data name="AppUpdate_Ready" xml:space="preserve"><value>Namesti različico {0}</value></data>
+  <data name="AppUpdate_None" xml:space="preserve"><value>Različica {0} je najnovejša.</value></data>
+  <data name="AppUpdate_Failed" xml:space="preserve"><value>Posodobitev ni uspela. Poskusite pozneje ali prenesite novo različico z GitHuba.</value></data>
+  <data name="Set_CheckUpdates" xml:space="preserve"><value>Ob zagonu preveri posodobitve</value></data>
+  <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>GitHub vpraša po najnovejši različici. O vaših programih se ne pošlje nič in brez vašega klika se nič ne namesti.</value></data>
 </root>

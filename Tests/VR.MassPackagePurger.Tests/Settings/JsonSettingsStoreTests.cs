@@ -88,7 +88,94 @@ namespace VR.MassPackagePurger.Tests.Settings
 
             var settings = new JsonSettingsStore(paths).Load();
 
-            Assert.That(settings.Theme, Is.EqualTo(AppTheme.System));
+            Assert.Multiple(() =>
+            {
+                Assert.That(settings.Theme, Is.EqualTo(AppTheme.System));
+                Assert.That(File.ReadAllText(paths.OldSettingsFilePath), Is.EqualTo("{ not json"));
+            });
+        }
+
+        [TestCase("""{ "Theme": "Neon", """)]
+        [TestCase("""{ "Accent": 1.5, """)]
+        [TestCase("""{ "SetupDone": "maybe", """)]
+        [TestCase("""{ "Window": { "Width": "wide", "FilterPaneWidth": 300 }, """)]
+        [TestCase("""{ "Window": [], """)]
+        [TestCase("""{ "Interface": { "ShowTreemap": null, "DoubleClick": "Explode" }, """)]
+        [TestCase("""{ "Columns": [ { "Key": "Name" }, { "Key": "Size", "Width": "x" }, 7 ], """)]
+        [TestCase("""{ "Notes": { "HKLM\\App.x64 [1]": 5, "Good": "note" }, """)]
+        public void OneBadValueLosesOnlyItself(string start)
+        {
+            var paths = new AppPaths(this.directory);
+            Directory.CreateDirectory(this.directory);
+            var json = start + """ "Language": "Ukrainian", "ProtectedPaths": [ "D:\\Vortex" ], "Scan": { "Steam": false } }""";
+            File.WriteAllText(paths.SettingsFilePath, json);
+
+            var settings = new JsonSettingsStore(paths).Load();
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(settings.Language, Is.EqualTo(AppLanguage.Ukrainian));
+                Assert.That(settings.ProtectedPaths, Is.EqualTo((string[])[@"D:\Vortex"]));
+                Assert.That(settings.Scan.Steam, Is.False);
+                Assert.That(settings.Theme, Is.EqualTo(AppTheme.System));
+                Assert.That(File.ReadAllText(paths.OldSettingsFilePath), Is.EqualTo(json));
+            });
+        }
+
+        [Test]
+        public void NeighboursOfABadValueStay()
+        {
+            var paths = new AppPaths(this.directory);
+            Directory.CreateDirectory(this.directory);
+            File.WriteAllText(paths.SettingsFilePath, """
+                {
+                  "Window": { "Width": "wide", "FilterPaneWidth": 300 },
+                  "Columns": [ { "Key": "Name", "Width": 111 }, { "Key": "Size", "Width": "x", "IsVisible": false }, 7 ],
+                  "Notes": { "HKLM\\App.x64 [1]": 5, "Good": "note" },
+                  "Filters": { "HiddenSources": [ "Steam", "Gone" ] }
+                }
+                """);
+
+            var settings = new JsonSettingsStore(paths).Load();
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(settings.Window.Width, Is.Null);
+                Assert.That(settings.Window.FilterPaneWidth, Is.EqualTo(300));
+                Assert.That(settings.Columns.Select(column => (column.Key, column.Width, column.IsVisible)),
+                    Is.EqualTo(((string, double?, bool)[])[("Name", 111, true), ("Size", null, false)]));
+                Assert.That(settings.Notes, Is.EqualTo(new Dictionary<string, string> { ["Good"] = "note" }));
+                Assert.That(settings.Filters.HiddenSources, Is.EqualTo((AppSource[])[AppSource.Steam]));
+            });
+        }
+
+        [Test]
+        public void GoodFileIsNotCopied()
+        {
+            var paths = new AppPaths(this.directory);
+            var store = new JsonSettingsStore(paths);
+            store.Save(new AppSettings());
+            store.Load();
+            store.Save(new AppSettings());
+
+            Assert.That(File.Exists(paths.OldSettingsFilePath), Is.False);
+        }
+
+        [Test]
+        public void FileInUseIsKeptBeforeTheNextSave()
+        {
+            var paths = new AppPaths(this.directory);
+            Directory.CreateDirectory(this.directory);
+            const string json = """{ "Theme": "Dark" }""";
+            File.WriteAllText(paths.SettingsFilePath, json);
+            var store = new JsonSettingsStore(paths);
+
+            using (File.Open(paths.SettingsFilePath, FileMode.Open, FileAccess.Read, FileShare.None))
+                store.Load();
+
+            store.Save(new AppSettings());
+
+            Assert.That(File.ReadAllText(paths.OldSettingsFilePath), Is.EqualTo(json));
         }
     }
 }

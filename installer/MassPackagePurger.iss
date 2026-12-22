@@ -82,7 +82,15 @@ Name: "{autodesktop}\{#ShortName}"; Filename: "{app}\{#AppExe}"; WorkingDir: "{a
 [Run]
 Filename: "{app}\{#AppExe}"; WorkingDir: "{app}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: postinstall shellexec nowait skipifsilent
 
+; The app updates itself with /SILENT /UPDATE=1 and comes back afterwards.
+Filename: "{app}\{#AppExe}"; WorkingDir: "{app}"; Flags: nowait; Check: IsUpdate
+
 [Code]
+function IsUpdate: Boolean;
+begin
+  Result := ExpandConstant('{param:UPDATE|0}') = '1';
+end;
+
 function GetDefaultDir(Param: String): String;
 begin
   if DirExists('D:\Programs') then

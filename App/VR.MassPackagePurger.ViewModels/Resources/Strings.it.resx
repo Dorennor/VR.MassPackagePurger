@@ -858,4 +858,16 @@
   <data name="Leftover_Reason_RunOnce" xml:space="preserve"><value>Viene eseguita una sola volta: forse è la pulizia della disinstallazione stessa</value></data>
   <data name="Leftover_Reason_StoreApp" xml:space="preserve"><value>I dati delle app dello Store sono gestiti da Windows</value></data>
   <data name="Leftovers_Removing" xml:space="preserve"><value>Rimozione dei residui…</value></data>
+  <data name="AppUpdate_Check" xml:space="preserve"><value>Controlla aggiornamenti</value></data>
+  <data name="AppUpdate_Available" xml:space="preserve"><value>È disponibile la versione {0}</value></data>
+  <data name="AppUpdate_Question" xml:space="preserve"><value>Hai la versione {0}. La nuova viene scaricata, il programma si chiude, si aggiorna e si riavvia. Impostazioni, backup e registri restano.</value></data>
+  <data name="AppUpdate_QuestionPortable" xml:space="preserve"><value>Hai la versione {0}. Questa copia non è stata installata dal programma di installazione, quindi non può aggiornarsi da sola. Aprire la pagina di download?</value></data>
+  <data name="AppUpdate_Install" xml:space="preserve"><value>Aggiorna</value></data>
+  <data name="AppUpdate_OpenPage" xml:space="preserve"><value>Apri pagina</value></data>
+  <data name="AppUpdate_Downloading" xml:space="preserve"><value>{0}: {1}%</value></data>
+  <data name="AppUpdate_Ready" xml:space="preserve"><value>Installa la versione {0}</value></data>
+  <data name="AppUpdate_None" xml:space="preserve"><value>La versione {0} è la più recente.</value></data>
+  <data name="AppUpdate_Failed" xml:space="preserve"><value>L'aggiornamento non è riuscito. Riprova più tardi o scarica la nuova versione da GitHub.</value></data>
+  <data name="Set_CheckUpdates" xml:space="preserve"><value>Controlla aggiornamenti all'avvio</value></data>
+  <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>Chiede a GitHub l'ultima versione. Non viene inviato nulla sui tuoi programmi e nulla viene installato senza il tuo clic.</value></data>
 </root>

@@ -607,6 +607,11 @@
                         <ui:SymbolIcon Symbol="Wand24" />
                     </MenuItem.Icon>
                 </MenuItem>
+                <MenuItem Command="{Binding Updates.CheckCommand}" Header="{shared:Tr AppUpdate_Check}">
+                    <MenuItem.Icon>
+                        <ui:SymbolIcon Symbol="ArrowDownload24" />
+                    </MenuItem.Icon>
+                </MenuItem>
                 <MenuItem Command="{Binding OpenLogsFolderCommand}" Header="{shared:Tr Help_Logs}">
                     <MenuItem.Icon>
                         <ui:SymbolIcon Symbol="DocumentText24" />
@@ -779,6 +784,7 @@
                 <!--  Sources that failed during the scan; the rest of the list is complete.  -->
                 <Button
                     Margin="8,0,0,0"
+                    VerticalAlignment="Center"
                     Command="{Binding ShowProblemsCommand}"
                     Style="{StaticResource FlatButton}"
                     Visibility="{Binding HasProblems, Converter={StaticResource BoolToVisibility}}">
@@ -788,6 +794,22 @@
                             Foreground="{DynamicResource SystemFillColorCautionBrush}"
                             Symbol="Warning24" />
                         <TextBlock Text="{Binding ProblemsText, Mode=OneWay}" />
+                    </StackPanel>
+                </Button>
+                <!--  A newer version of this app: available, downloading, ready.  -->
+                <Button
+                    Margin="8,0,0,0"
+                    VerticalAlignment="Center"
+                    Command="{Binding Updates.UpdateCommand}"
+                    Style="{StaticResource FlatButton}"
+                    ToolTip="{Binding Updates.Text, Mode=OneWay}"
+                    Visibility="{Binding Updates.IsAvailable, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon
+                            Margin="0,0,6,0"
+                            Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                            Symbol="ArrowDownload24" />
+                        <TextBlock Text="{Binding Updates.Text, Mode=OneWay}" />
                     </StackPanel>
                 </Button>
             </StackPanel>

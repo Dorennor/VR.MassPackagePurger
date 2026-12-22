@@ -858,4 +858,16 @@
   <data name="Leftover_Reason_RunOnce" xml:space="preserve"><value>僅執行一次：可能是解除安裝程式本身的清理</value></data>
   <data name="Leftover_Reason_StoreApp" xml:space="preserve"><value>Store 應用程式的資料由 Windows 管理</value></data>
   <data name="Leftovers_Removing" xml:space="preserve"><value>正在移除殘留項目…</value></data>
+  <data name="AppUpdate_Check" xml:space="preserve"><value>檢查更新</value></data>
+  <data name="AppUpdate_Available" xml:space="preserve"><value>版本 {0} 可供使用</value></data>
+  <data name="AppUpdate_Question" xml:space="preserve"><value>目前版本為 {0}。將下載新版本，程式會關閉、更新並重新啟動。設定、備份和記錄都會保留。</value></data>
+  <data name="AppUpdate_QuestionPortable" xml:space="preserve"><value>目前版本為 {0}。此複本不是由安裝程式安裝的，因此無法自行更新。要開啟下載頁面嗎？</value></data>
+  <data name="AppUpdate_Install" xml:space="preserve"><value>更新</value></data>
+  <data name="AppUpdate_OpenPage" xml:space="preserve"><value>開啟頁面</value></data>
+  <data name="AppUpdate_Downloading" xml:space="preserve"><value>{0}: {1}%</value></data>
+  <data name="AppUpdate_Ready" xml:space="preserve"><value>安裝版本 {0}</value></data>
+  <data name="AppUpdate_None" xml:space="preserve"><value>版本 {0} 已是最新版本。</value></data>
+  <data name="AppUpdate_Failed" xml:space="preserve"><value>更新失敗。請稍後再試，或從 GitHub 下載新版本。</value></data>
+  <data name="Set_CheckUpdates" xml:space="preserve"><value>啟動時檢查更新</value></data>
+  <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>向 GitHub 查詢最新版本。不會傳送有關您的程式的任何資訊，未經您點擊不會安裝任何內容。</value></data>
 </root>

@@ -858,4 +858,16 @@
   <data name="Leftover_Reason_RunOnce" xml:space="preserve"><value>Запускается только раз: возможно, это очистка самого деинсталлятора</value></data>
   <data name="Leftover_Reason_StoreApp" xml:space="preserve"><value>Данными приложений Store управляет Windows</value></data>
   <data name="Leftovers_Removing" xml:space="preserve"><value>Удаление остатков…</value></data>
+  <data name="AppUpdate_Check" xml:space="preserve"><value>Проверить обновления</value></data>
+  <data name="AppUpdate_Available" xml:space="preserve"><value>Доступна версия {0}</value></data>
+  <data name="AppUpdate_Question" xml:space="preserve"><value>У вас версия {0}. Новая загрузится, программа закроется, обновится и запустится снова. Настройки, резервные копии и журналы сохранятся.</value></data>
+  <data name="AppUpdate_QuestionPortable" xml:space="preserve"><value>У вас версия {0}. Эта копия установлена не установщиком, поэтому не может обновиться сама. Открыть страницу загрузки?</value></data>
+  <data name="AppUpdate_Install" xml:space="preserve"><value>Обновить</value></data>
+  <data name="AppUpdate_OpenPage" xml:space="preserve"><value>Открыть страницу</value></data>
+  <data name="AppUpdate_Downloading" xml:space="preserve"><value>{0}: {1}%</value></data>
+  <data name="AppUpdate_Ready" xml:space="preserve"><value>Установить версию {0}</value></data>
+  <data name="AppUpdate_None" xml:space="preserve"><value>Версия {0} — самая новая.</value></data>
+  <data name="AppUpdate_Failed" xml:space="preserve"><value>Обновить не удалось. Попробуйте позже или загрузите новую версию с GitHub.</value></data>
+  <data name="Set_CheckUpdates" xml:space="preserve"><value>Проверять обновления при запуске</value></data>
+  <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>Запрашивает у GitHub последнюю версию. Сведения о ваших программах не отправляются, и без вашего щелчка ничего не устанавливается.</value></data>
 </root>

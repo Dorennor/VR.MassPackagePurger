@@ -20,6 +20,7 @@ using VR.MassPackagePurger.ViewModels.Leftovers;
 using VR.MassPackagePurger.ViewModels.Settings;
 using VR.MassPackagePurger.ViewModels.Startup;
 using VR.MassPackagePurger.ViewModels.Uninstall;
+using VR.MassPackagePurger.ViewModels.Updates;
 
 namespace VR.MassPackagePurger.ViewModels.Main
 {
@@ -177,7 +178,8 @@ namespace VR.MassPackagePurger.ViewModels.Main
             IOrphanScopeDialogService orphanScopeDialogService,
             IProblemLog problemLog,
             AppPaths appPaths,
-            TimeProvider timeProvider)
+            TimeProvider timeProvider,
+            UpdateViewModel updates)
         {
             this.appCatalog = appCatalog;
             this.settingsStore = settingsStore;
@@ -200,6 +202,7 @@ namespace VR.MassPackagePurger.ViewModels.Main
             this.problemLog.Changed += this.OnProblemsChanged;
             this.appPaths = appPaths;
             this.timeProvider = timeProvider;
+            this.Updates = updates;
 
             this.AppsView = CollectionViewSource.GetDefaultView(this.Apps);
             this.AppsView.Filter = this.FilterApp;
@@ -220,6 +223,8 @@ namespace VR.MassPackagePurger.ViewModels.Main
         public double SizeSliderMaximum => SizeScale.MaxPosition;
 
         public AppSettings Settings { get; }
+
+        public UpdateViewModel Updates { get; }
 
         public ObservableCollection<AppItemViewModel> Apps { get; } = [];
 

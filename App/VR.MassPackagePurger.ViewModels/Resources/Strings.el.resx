@@ -858,4 +858,16 @@
   <data name="Leftover_Reason_RunOnce" xml:space="preserve"><value>Εκτελείται μόνο μία φορά: ίσως είναι ο καθαρισμός του ίδιου του απεγκαταστάτη</value></data>
   <data name="Leftover_Reason_StoreApp" xml:space="preserve"><value>Τα δεδομένα εφαρμογών Store τα διαχειρίζονται τα Windows</value></data>
   <data name="Leftovers_Removing" xml:space="preserve"><value>Αφαίρεση υπολειμμάτων…</value></data>
+  <data name="AppUpdate_Check" xml:space="preserve"><value>Έλεγχος για ενημερώσεις</value></data>
+  <data name="AppUpdate_Available" xml:space="preserve"><value>Η έκδοση {0} είναι διαθέσιμη</value></data>
+  <data name="AppUpdate_Question" xml:space="preserve"><value>Έχετε την έκδοση {0}. Η νέα θα ληφθεί, το πρόγραμμα θα κλείσει, θα ενημερωθεί και θα ξεκινήσει ξανά. Οι ρυθμίσεις, τα αντίγραφα ασφαλείας και τα αρχεία καταγραφής διατηρούνται.</value></data>
+  <data name="AppUpdate_QuestionPortable" xml:space="preserve"><value>Έχετε την έκδοση {0}. Αυτό το αντίγραφο δεν εγκαταστάθηκε από το πρόγραμμα εγκατάστασης, γι' αυτό δεν μπορεί να ενημερωθεί μόνο του. Άνοιγμα της σελίδας λήψης;</value></data>
+  <data name="AppUpdate_Install" xml:space="preserve"><value>Ενημέρωση</value></data>
+  <data name="AppUpdate_OpenPage" xml:space="preserve"><value>Άνοιγμα σελίδας</value></data>
+  <data name="AppUpdate_Downloading" xml:space="preserve"><value>{0}: {1}%</value></data>
+  <data name="AppUpdate_Ready" xml:space="preserve"><value>Εγκατάσταση της έκδοσης {0}</value></data>
+  <data name="AppUpdate_None" xml:space="preserve"><value>Η έκδοση {0} είναι η πιο πρόσφατη.</value></data>
+  <data name="AppUpdate_Failed" xml:space="preserve"><value>Η ενημέρωση απέτυχε. Δοκιμάστε αργότερα ή κατεβάστε τη νέα έκδοση από το GitHub.</value></data>
+  <data name="Set_CheckUpdates" xml:space="preserve"><value>Έλεγχος για ενημερώσεις κατά την εκκίνηση</value></data>
+  <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>Ρωτά το GitHub για την πιο πρόσφατη έκδοση. Δεν αποστέλλεται τίποτα για τα προγράμματά σας και τίποτα δεν εγκαθίσταται χωρίς το κλικ σας.</value></data>
 </root>

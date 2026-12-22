@@ -5,6 +5,7 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Input;
+using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Threading;
@@ -60,6 +61,7 @@ namespace VR.MassPackagePurger.UI.Main
             this.viewModel.PropertyChanged += this.OnViewModelPropertyChanged;
             this.viewModel.RestartRequested += this.OnRestartRequested;
             this.viewModel.ExitRequested += (_, _) => this.Close();
+            this.viewModel.Updates.InstallRequested += this.OnInstallRequested;
         }
 
         public ICommand FocusSearchCommand { get; }
@@ -69,7 +71,9 @@ namespace VR.MassPackagePurger.UI.Main
             this.Loaded -= this.OnLoaded;
             this.ApplyTheme();
             this.viewModel.LoadStartupList(Environment.GetCommandLineArgs().Skip(1));
+            var updateCheck = this.viewModel.Updates.CheckAtStartAsync();
             await this.viewModel.ReloadCommand.ExecuteAsync(null);
+            await updateCheck;
         }
 
         private void OnAppGridSizeChanged(object sender, SizeChangedEventArgs e)
@@ -143,9 +147,26 @@ namespace VR.MassPackagePurger.UI.Main
         {
             this.Close();
 
-            if (this.IsVisible)
+            if (!this.IsVisible)
+                StartAgain();
+        }
+
+        /// <summary>
+        /// The installer replaces the files, so this window goes first. Not while a dialog is open: it may be uninstalling something.
+        /// </summary>
+        private void OnInstallRequested(object? sender, EventArgs e)
+        {
+            if (ComponentDispatcher.IsThreadModal)
                 return;
 
+            this.Close();
+
+            if (!this.IsVisible && !this.viewModel.Updates.TryInstall())
+                StartAgain();
+        }
+
+        private static void StartAgain()
+        {
             if (Environment.ProcessPath is { } path)
                 Process.Start(new ProcessStartInfo(path) { UseShellExecute = false });
         }

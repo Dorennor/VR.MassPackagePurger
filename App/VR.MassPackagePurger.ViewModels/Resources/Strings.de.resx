@@ -858,4 +858,16 @@
   <data name="Leftover_Reason_RunOnce" xml:space="preserve"><value>Läuft nur einmal: vielleicht das Aufräumen des Deinstallers selbst</value></data>
   <data name="Leftover_Reason_StoreApp" xml:space="preserve"><value>Daten von Store-Apps verwaltet Windows</value></data>
   <data name="Leftovers_Removing" xml:space="preserve"><value>Reste werden entfernt…</value></data>
+  <data name="AppUpdate_Check" xml:space="preserve"><value>Nach Updates suchen</value></data>
+  <data name="AppUpdate_Available" xml:space="preserve"><value>Version {0} ist verfügbar</value></data>
+  <data name="AppUpdate_Question" xml:space="preserve"><value>Sie haben Version {0}. Die neue wird heruntergeladen, das Programm schließt sich, aktualisiert sich und startet neu. Einstellungen, Sicherungen und Protokolle bleiben erhalten.</value></data>
+  <data name="AppUpdate_QuestionPortable" xml:space="preserve"><value>Sie haben Version {0}. Diese Kopie wurde nicht mit dem Setup installiert und kann sich daher nicht selbst aktualisieren. Download-Seite öffnen?</value></data>
+  <data name="AppUpdate_Install" xml:space="preserve"><value>Aktualisieren</value></data>
+  <data name="AppUpdate_OpenPage" xml:space="preserve"><value>Seite öffnen</value></data>
+  <data name="AppUpdate_Downloading" xml:space="preserve"><value>{0}: {1}%</value></data>
+  <data name="AppUpdate_Ready" xml:space="preserve"><value>Version {0} installieren</value></data>
+  <data name="AppUpdate_None" xml:space="preserve"><value>Version {0} ist die neueste.</value></data>
+  <data name="AppUpdate_Failed" xml:space="preserve"><value>Das Update hat nicht geklappt. Versuchen Sie es später noch einmal oder laden Sie die neue Version von GitHub herunter.</value></data>
+  <data name="Set_CheckUpdates" xml:space="preserve"><value>Beim Start nach Updates suchen</value></data>
+  <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>Fragt GitHub nach der neuesten Version. Über Ihre Programme wird nichts gesendet, und ohne Ihren Klick wird nichts installiert.</value></data>
 </root>

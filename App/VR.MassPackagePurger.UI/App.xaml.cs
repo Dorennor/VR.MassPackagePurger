@@ -11,6 +11,7 @@ using VR.MassPackagePurger.Interfaces.Leftovers;
 using VR.MassPackagePurger.Interfaces.Settings;
 using VR.MassPackagePurger.Interfaces.Startup;
 using VR.MassPackagePurger.Interfaces.Uninstall;
+using VR.MassPackagePurger.Interfaces.Updates;
 using VR.MassPackagePurger.Leftovers;
 using VR.MassPackagePurger.Lists;
 using VR.MassPackagePurger.Logging;
@@ -22,6 +23,7 @@ using VR.MassPackagePurger.Services.Leftovers;
 using VR.MassPackagePurger.Services.Settings;
 using VR.MassPackagePurger.Services.Startup;
 using VR.MassPackagePurger.Services.Uninstall;
+using VR.MassPackagePurger.Services.Updates;
 using VR.MassPackagePurger.Startup;
 using VR.MassPackagePurger.UI.Apps;
 using VR.MassPackagePurger.UI.Leftovers;
@@ -38,6 +40,7 @@ using VR.MassPackagePurger.ViewModels.Main;
 using VR.MassPackagePurger.ViewModels.Settings;
 using VR.MassPackagePurger.ViewModels.Startup;
 using VR.MassPackagePurger.ViewModels.Uninstall;
+using VR.MassPackagePurger.ViewModels.Updates;
 
 namespace VR.MassPackagePurger.UI
 {
@@ -125,6 +128,8 @@ namespace VR.MassPackagePurger.UI
             services.AddSingleton<ISettingsDialogService, SettingsDialogService>();
             services.AddTransient<SettingsViewModel>();
             services.AddTransient<UninstallViewModel>();
+            services.AddSingleton<IUpdateService, UpdateService>();
+            services.AddSingleton<UpdateViewModel>();
             services.AddSingleton<MainViewModel>();
             services.AddSingleton<MainWindow>();
         }

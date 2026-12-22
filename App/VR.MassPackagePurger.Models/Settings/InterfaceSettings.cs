@@ -15,6 +15,11 @@ namespace VR.MassPackagePurger.Models.Settings
         public bool AutoLoadDefaultList { get; set; }
 
         /// <summary>
+        /// Ask GitHub for a newer version at start. Installing one always takes a click.
+        /// </summary>
+        public bool CheckForUpdates { get; set; } = true;
+
+        /// <summary>
         /// BCU "Select using checkboxes": off hides the check boxes and operations work on the selected rows.
         /// </summary>
         public bool UseCheckboxes { get; set; } = true;

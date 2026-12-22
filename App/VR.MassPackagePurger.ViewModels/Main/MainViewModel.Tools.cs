@@ -24,12 +24,10 @@ namespace VR.MassPackagePurger.ViewModels.Main
         /// <summary>
         /// The Inno Setup uninstaller next to the exe; missing in a portable copy.
         /// </summary>
-        public bool CanUninstallThisApp => File.Exists(this.SelfUninstallerPath);
+        public bool CanUninstallThisApp => File.Exists(this.appPaths.SelfUninstallerPath);
 
         public static string AppVersion =>
             Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0] ?? "?";
-
-        private string SelfUninstallerPath => Path.Combine(this.appPaths.BaseDirectory, "unins000.exe");
 
         /// <summary>
         /// After a change the list is scanned again, so the Startup column never shows the old state.
@@ -154,7 +152,7 @@ namespace VR.MassPackagePurger.ViewModels.Main
             if (!this.dialogService.Confirm(Loc.Get("Help_UninstallSelf"), Loc.Get("Help_UninstallSelf_Question"), Loc.Get("Uninstall"), dangerous: true))
                 return;
 
-            Process.Start(new ProcessStartInfo(this.SelfUninstallerPath) { UseShellExecute = true });
+            Process.Start(new ProcessStartInfo(this.appPaths.SelfUninstallerPath) { UseShellExecute = true });
             this.ExitRequested?.Invoke(this, EventArgs.Empty);
         }
 
