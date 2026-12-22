@@ -9,7 +9,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
 {
     /// <summary>
     /// The exact process BCU's RunUninstaller would start for an entry (UninstallManager.CreateUninstallStartInfo):
-    /// quiet or loud, window style, NSIS special case. Nothing is started.
+    /// quiet or loud, window style. Nothing is started.
     /// </summary>
     public class UninstallStartInfoTests
     {
@@ -41,7 +41,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
                 QuietUninstallString = $"\"{uninstaller}\" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
             };
 
-            var start = UninstallManager.CreateUninstallStartInfo(entry, true, false);
+            var start = UninstallManager.CreateUninstallStartInfo(entry, true);
 
             Assert.Multiple(() =>
             {
@@ -62,7 +62,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
                 QuietUninstallString = "MsiExec.exe /qb /X{a5dffaed-47e1-4864-9165-e3dc908646fa} REBOOT=ReallySuppress /norestart",
             };
 
-            var start = UninstallManager.CreateUninstallStartInfo(entry, false, false);
+            var start = UninstallManager.CreateUninstallStartInfo(entry, false);
 
             Assert.Multiple(() =>
             {
@@ -76,7 +76,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         {
             var entry = new ApplicationUninstallerEntry { UninstallString = @"""C:\App\uninstall.exe"" /remove" };
 
-            var start = UninstallManager.CreateUninstallStartInfo(entry, true, false);
+            var start = UninstallManager.CreateUninstallStartInfo(entry, true);
 
             Assert.That(start.Arguments.Trim(), Is.EqualTo("/remove"));
         }
@@ -93,7 +93,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
                 QuietUninstallString = @"""C:\Tools\helper.exe"" uninstall 123",
             };
 
-            var start = UninstallManager.CreateUninstallStartInfo(entry, true, false);
+            var start = UninstallManager.CreateUninstallStartInfo(entry, true);
 
             Assert.That(start.WindowStyle, Is.EqualTo(ProcessWindowStyle.Minimized));
         }
@@ -103,7 +103,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         {
             var entry = new ApplicationUninstallerEntry { UninstallString = @"""C:\App\unins000.exe /S" };
 
-            var start = UninstallManager.CreateUninstallStartInfo(entry, false, false);
+            var start = UninstallManager.CreateUninstallStartInfo(entry, false);
 
             Assert.Multiple(() =>
             {
@@ -117,14 +117,13 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         {
             var entry = new ApplicationUninstallerEntry { InstallLocation = @"C:\App" };
 
-            Assert.Throws<NoWayToUninstallException>(() => UninstallManager.CreateUninstallStartInfo(entry, true, false));
+            Assert.Throws<NoWayToUninstallException>(() => UninstallManager.CreateUninstallStartInfo(entry, true));
         }
 
         [Test]
-        public void LoudNsisRunsFromATempCopyToGetItsExitCode()
+        public void LoudNsisRunsTheOriginalUnchanged()
         {
-            var folder = Directory.CreateDirectory(Path.Combine(this.root, "Some App")).FullName;
-            var uninstaller = Path.Combine(folder, "uninst.exe");
+            var uninstaller = Path.Combine(this.root, "uninst.exe");
             File.WriteAllText(uninstaller, "MZ Nullsoft fake");
             var entry = new ApplicationUninstallerEntry
             {
@@ -133,54 +132,13 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
                 UninstallString = $"\"{uninstaller}\"",
             };
 
-            var start = UninstallManager.CreateUninstallStartInfo(entry, false, false);
+            var start = UninstallManager.CreateUninstallStartInfo(entry, false);
 
-            try
+            Assert.Multiple(() =>
             {
-                Assert.Multiple(() =>
-                {
-                    Assert.That(Path.GetFileName(start.FileName), Is.EqualTo("Some App_uninst.exe"));
-                    Assert.That(Path.GetDirectoryName(start.FileName)?.TrimEnd('\\'), Is.EqualTo(Path.GetTempPath().TrimEnd('\\')));
-                    Assert.That(start.Arguments, Is.EqualTo("_?=" + folder));
-                    Assert.That(File.Exists(start.FileName), Is.True);
-                });
-            }
-            finally
-            {
-                File.Delete(start.FileName);
-            }
-        }
-
-        [Test]
-        public void NsisSafeModeRunsTheOriginal()
-        {
-            var uninstaller = Path.Combine(this.root, "uninst.exe");
-            File.WriteAllText(uninstaller, "MZ Nullsoft fake");
-            var entry = new ApplicationUninstallerEntry
-            {
-                UninstallerKind = UninstallerType.Nsis,
-                UninstallString = $"\"{uninstaller}\"",
-            };
-
-            var start = UninstallManager.CreateUninstallStartInfo(entry, false, true);
-
-            Assert.That(start.FileName, Is.EqualTo(uninstaller));
-        }
-
-        [Test]
-        public void NsisWithArgumentsIsLeftAlone()
-        {
-            var uninstaller = Path.Combine(this.root, "uninst.exe");
-            File.WriteAllText(uninstaller, "MZ Nullsoft fake");
-            var entry = new ApplicationUninstallerEntry
-            {
-                UninstallerKind = UninstallerType.Nsis,
-                UninstallString = $"\"{uninstaller}\" /allusers",
-            };
-
-            var start = UninstallManager.CreateUninstallStartInfo(entry, false, false);
-
-            Assert.That(start.FileName, Is.EqualTo(uninstaller));
+                Assert.That(start.FileName, Is.EqualTo(uninstaller));
+                Assert.That(start.Arguments.Trim(), Is.Empty);
+            });
         }
     }
 }

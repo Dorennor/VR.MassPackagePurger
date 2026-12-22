@@ -19,9 +19,9 @@ fork of BCU + upstream PRs in a separate repo (following the author's docs/stand
 **Resume here (2026-12-22).** Legacy plan phase 0: all five simple helpers split into `Helpers/<Name>/` library +
 thin `.Host` exe with tests (Steam, Windows Update, Store apps, Oculus, Script); pure-logic tests of the core done
 (filters / uninstall lists, path and string tools, export, similar names, MSI / modify); process seam `IProcessRunner`
-(new `Common` project), whole uninstall tasks tested on fake processes. Tests: 323 integration + 178 unit, build +
+(new `Common` project), whole uninstall tasks tested on fake processes. Tests: 326 integration + 178 unit, build +
 analyzers clean. Next (Legacy_Plan.md phase 0): CI build/test workflow (ask the user before enabling CI), then phase 1.
-Open question for the user: fix the swapped safe mode of the first try / retry (Legacy_Plan.md, "Found while testing"). Automatizer and UniversalUninstaller wait for phase 4. Known: Script tweaks now really change
+0.2.1: a cancelled loud NSIS uninstall is no longer "completed" (Legacy_Plan.md, "NSIS safe mode mix-up"). Automatizer and UniversalUninstaller wait for phase 4. Known: Script tweaks now really change
 settings (BCU opened keys read-only); Oculus removal still matches names by "contains" (pinned risk). The design brief
 for the UI designer friend is in Documentation/DesignBrief/.
 

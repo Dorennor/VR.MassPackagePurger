@@ -4,6 +4,8 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 
+using Microsoft.Win32;
+
 using UninstallTools;
 using UninstallTools.Uninstaller;
 
@@ -21,6 +23,15 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         private const string LoudCommand = @"C:\Apps\unins000.exe|";
 
         private static readonly TimeSpan Timeout = TimeSpan.FromSeconds(15);
+
+        [OneTimeTearDown]
+        public void DeleteEmptyTestKey()
+        {
+            using var parent = Registry.CurrentUser.OpenSubKey(@"Software\VR.MassPackagePurger.Tests");
+
+            if (parent is { SubKeyCount: 0, ValueCount: 0 })
+                Registry.CurrentUser.DeleteSubKey(@"Software\VR.MassPackagePurger.Tests", false);
+        }
 
         [Test]
         public void QuietRunStartsTheQuietCommandOnceWithLowPriority()
@@ -131,32 +142,66 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
             });
         }
 
-        /// <summary>
-        /// Pinned as BCU has it, probably a mistake there: "safe mode" (run the original command) is meant for the retry,
-        /// but the first try gets it, and the retry runs from the temp copy.
-        /// </summary>
-        [Test]
-        public void LoudNsisRunsTheOriginalFirstAndTheTempCopyOnRetry()
+        // NSIS returns 0 at once even when the user cancels in its window: what is left decides.
+        [TestCase(UninstallerType.Nsis, true, true, UninstallStatus.Skipped)]
+        [TestCase(UninstallerType.Nsis, true, false, UninstallStatus.Completed)]
+        [TestCase(UninstallerType.Nsis, false, true, UninstallStatus.Completed)]
+        [TestCase(UninstallerType.Nsis, false, false, UninstallStatus.Completed)]
+        [TestCase(UninstallerType.InnoSetup, true, true, UninstallStatus.Completed)]
+        public void LoudNsisWithEverythingStillInPlaceWasCancelled(UninstallerType kind, bool keyStays, bool fileStays, UninstallStatus expected)
         {
-            var folder = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), "MppBulk_" + Guid.NewGuid().ToString("N"))).FullName;
+            var id = Guid.NewGuid().ToString("N");
+            var keyPath = @"Software\VR.MassPackagePurger.Tests\" + id;
+            var folder = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), "MppBulk_" + id)).FullName;
             var uninstaller = Path.Combine(folder, "uninst.exe");
-            var name = Guid.NewGuid().ToString("N")[..8];
-            var copy = Path.Combine(Path.GetTempPath(), name + "_uninst.exe");
             File.WriteAllText(uninstaller, "MZ Nullsoft fake");
+            Registry.CurrentUser.CreateSubKey(keyPath).Dispose();
 
             try
             {
-                var runner = new FakeProcessRunner { OnStart = _ => FakeProcess.Exited(77) };
+                var runner = new FakeProcessRunner();
+                runner.OnStart = _ =>
+                {
+                    if (!keyStays)
+                        Registry.CurrentUser.DeleteSubKey(keyPath);
 
-                Run(runner, Loud(), CreateEntry(name, UninstallerType.Nsis, uninstaller));
+                    if (!fileStays)
+                        File.Delete(uninstaller);
 
-                Assert.That(runner.Commands, Is.EqualTo((string[])[uninstaller + "|", copy + "|_?=" + folder]));
+                    return FakeProcess.Exited(0);
+                };
+                var entry = CreateEntry("App", kind, uninstaller);
+                entry.UninstallerEntry.IsRegistered = true;
+                entry.UninstallerEntry.RegistryPath = @"HKEY_CURRENT_USER\" + keyPath;
+
+                Run(runner, Loud(), entry);
+
+                Assert.Multiple(() =>
+                {
+                    Assert.That(runner.Commands, Is.EqualTo((string[])[uninstaller + "|"]));
+                    Assert.That(entry.CurrentStatus, Is.EqualTo(expected));
+                });
             }
             finally
             {
-                File.Delete(copy);
+                Registry.CurrentUser.DeleteSubKey(keyPath, false);
                 Directory.Delete(folder, true);
             }
+        }
+
+        [Test]
+        public void FailedLoudNsisIsNotRepeatedWithoutTheRetrySetting()
+        {
+            var runner = new FakeProcessRunner { OnStart = _ => FakeProcess.Exited(77) };
+            var entry = CreateEntry("App", UninstallerType.Nsis);
+
+            Run(runner, Loud(), entry);
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(runner.Commands, Is.EqualTo((string[])[LoudCommand]));
+                Assert.That(entry.CurrentStatus, Is.EqualTo(UninstallStatus.Failed));
+            });
         }
 
         [Test]

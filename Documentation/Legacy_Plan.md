@@ -184,11 +184,12 @@ the scan snapshot (phase 0) unchanged unless the change is meant to change it, a
     `list` output byte-identical; 37 tests (every tweak on an in-memory registry, ids equal to BCU's formula, command
     line, the real adapter only under an own HKCU test key). Fixed: value tweaks opened their keys read-only and never
     worked in BCU. HKLM tweaks (This PC folders, store policies) still need admin rights, as before.
-  - Found while testing (behaviour pinned, not fixed): BulkUninstallEntry passes `_canRetry` as `safeMode`, so the first
-    try runs in safe mode and the retry does not, the reverse of what RunUninstaller documents. Effect: a loud NSIS
-    uninstaller runs directly first, and from the temp copy (the one with a reliable exit code) only on the retry.
-  - Found while testing (fix in phase 3, behaviour pinned until then): a loud NSIS uninstall copies the uninstaller to
-    %TEMP% even in a simulated (dry) run; the copy is never deleted.
+  - [x] NSIS safe mode mix-up (2026-12-22): since 2017 BCU ran a loud NSIS uninstaller directly first and from a temp copy
+    (`_?=`, meant to get the exit code) only on the retry, the reverse of what its commit 5e572609 intended. Not swapped
+    back: the copy is what broke some uninstallers (upstream #123), and exit codes 1 / 2 from it would pass as "cancelled"
+    without a fallback. Instead the copy is gone and the original always runs; if its registry entry and its exe are both
+    still there after exit code 0, it counts as skipped (cancelled), not completed. This also ends the temp files that were
+    never deleted. Quiet NSIS runs are not checked this way yet.
 - [ ] **1. Quick wins (no moves).**
   - Delete unused Core.Tools code (WinForms controls, dialogs, extensions nobody calls; verified by build).
   - System.Management → 10.x; FlaUI.Adapter.White out; Newtonsoft.Json → System.Text.Json.
