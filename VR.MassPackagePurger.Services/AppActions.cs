@@ -96,9 +96,15 @@ namespace VR.MassPackagePurger.Services
                 if (app.Entry.StartupEntries is not { } entries)
                     continue;
 
-                foreach (var entry in entries.Where(entry => !entry.Disabled))
+                foreach (var entry in entries.Where(entry => entry.Exists()))
                 {
-                    entry.Disabled = true;
+                    // It may have been switched since the scan
+                    entry.Refresh();
+
+                    if (!entry.IsEnabled)
+                        continue;
+
+                    entry.SetEnabled(false);
                     count++;
                 }
             }

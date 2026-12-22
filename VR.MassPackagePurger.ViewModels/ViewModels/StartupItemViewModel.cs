@@ -29,9 +29,18 @@ namespace VR.MassPackagePurger.ViewModels
 
         public string Publisher => this.Item.Publisher;
 
-        public string Location => this.Item.Location;
+        public string Location
+        {
+            get
+            {
+                if (this.Item.Location.Length > 0)
+                    return this.Item.Location;
 
-        public string LocationPath => this.Item.LocationPath;
+                return this.KindText;
+            }
+        }
+
+        public string LocationPath => this.Item.FullPath;
 
         public string Command => this.Item.Command;
 

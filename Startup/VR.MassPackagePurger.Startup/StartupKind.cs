@@ -1,7 +1,7 @@
-namespace VR.MassPackagePurger.Models.Enums
+namespace VR.MassPackagePurger.Startup
 {
     /// <summary>
-    /// Where an autostart entry lives (BCU startup manager filter).
+    /// Where an autostart entry lives.
     /// </summary>
     public enum StartupKind
     {

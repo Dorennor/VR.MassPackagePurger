@@ -1,5 +1,3 @@
-using System.Runtime.InteropServices;
-
 using VR.MassPackagePurger.Native.Shell;
 
 namespace VR.MassPackagePurger.Integration.Tests.Native
@@ -21,14 +19,18 @@ namespace VR.MassPackagePurger.Integration.Tests.Native
         }
 
         [Test]
-        public void Target_IsRead()
+        public void TargetAndArguments_AreRead()
         {
             var target = Path.Combine(this.folder, "програма.exe");
             File.WriteAllText(target, string.Empty);
             var link = Path.Combine(this.folder, "app.lnk");
-            CreateShortcut(link, target);
+            TestShortcut.Create(link, target, "-minimized \"два слова\"");
 
-            Assert.That(Shortcut.ResolveTarget(link), Is.EqualTo(target).IgnoreCase);
+            Assert.Multiple(() =>
+            {
+                Assert.That(Shortcut.ResolveTarget(link), Is.EqualTo(target).IgnoreCase);
+                Assert.That(Shortcut.ReadArguments(link), Is.EqualTo("-minimized \"два слова\""));
+            });
         }
 
         [Test]
@@ -40,24 +42,9 @@ namespace VR.MassPackagePurger.Integration.Tests.Native
             Assert.Multiple(() =>
             {
                 Assert.That(Shortcut.ResolveTarget(broken), Is.Empty);
+                Assert.That(Shortcut.ReadArguments(broken), Is.Empty);
                 Assert.That(Shortcut.ResolveTarget(Path.Combine(this.folder, "missing.lnk")), Is.Empty);
             });
-        }
-
-        private static void CreateShortcut(string path, string target)
-        {
-            dynamic shell = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell")!)!;
-
-            try
-            {
-                var link = shell.CreateShortcut(path);
-                link.TargetPath = target;
-                link.Save();
-            }
-            finally
-            {
-                Marshal.FinalReleaseComObject(shell);
-            }
         }
     }
 }

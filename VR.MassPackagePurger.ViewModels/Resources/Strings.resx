@@ -531,6 +531,7 @@
   <data name="StartupKind_BrowserHelper" xml:space="preserve"><value>Browser helper</value></data>
   <data name="Startup_DeleteTitle" xml:space="preserve"><value>Delete autostart entries</value></data>
   <data name="Startup_DeleteQuestion" xml:space="preserve"><value>Delete these entries for good? Disabling is usually enough; use Create backup first if unsure.</value></data>
+  <data name="Startup_AlreadyExists" xml:space="preserve"><value>“{0}” was not moved: the new place already has an entry with this name.</value></data>
   <data name="Startup_BackupTitle" xml:space="preserve"><value>Folder for the backup</value></data>
   <data name="Startup_ExportTitle" xml:space="preserve"><value>Export autostart entries</value></data>
   <data name="Startup_ExportFilter" xml:space="preserve"><value>Text file (*.txt)|*.txt</value></data>

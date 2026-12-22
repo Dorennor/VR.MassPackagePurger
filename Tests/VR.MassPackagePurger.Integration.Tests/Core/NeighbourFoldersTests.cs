@@ -1,6 +1,9 @@
 using UninstallTools;
+using UninstallTools.Factory;
 using UninstallTools.Junk.Finders;
-using UninstallTools.Startup;
+
+using VR.MassPackagePurger.Integration.Tests.Startup;
+using VR.MassPackagePurger.Startup;
 
 namespace VR.MassPackagePurger.Integration.Tests.Core
 {
@@ -32,12 +35,12 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
             var studioTwo = this.AddApp("Studio Two");
             var entry = new FakeStartupEntry(Path.Combine(studioTwo.InstallLocation, "app.exe"), "Other");
 
-            StartupManager.AssignStartupEntries([studio, studioTwo], [entry]);
+            ApplicationUninstallerFactory.AttachStartupEntries([studio, studioTwo], [entry]);
 
             Assert.Multiple(() =>
             {
                 Assert.That(studio.StartupEntries ?? [], Is.Empty);
-                Assert.That(studioTwo.StartupEntries, Is.EquivalentTo((StartupEntryBase[])[entry]));
+                Assert.That(studioTwo.StartupEntries, Is.EquivalentTo((StartupEntry[])[entry]));
             });
         }
 
@@ -47,7 +50,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
             var studio = this.AddApp("Studio");
             var entry = new FakeStartupEntry(Path.Combine(this.root, "Studio Two", "app.exe"), "Other");
 
-            StartupManager.AssignStartupEntries([studio], [entry]);
+            ApplicationUninstallerFactory.AttachStartupEntries([studio], [entry]);
 
             Assert.That(studio.StartupEntries ?? [], Is.Empty);
         }
@@ -59,7 +62,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
             var studioTwo = this.AddApp("Studio Two");
             var entry = new FakeStartupEntry(Path.Combine(studioTwo.InstallLocation, "app.exe"), "Studio");
 
-            StartupManager.AssignStartupEntries([studio, studioTwo], [entry]);
+            ApplicationUninstallerFactory.AttachStartupEntries([studio, studioTwo], [entry]);
 
             Assert.That(studio.StartupEntries ?? [], Is.Empty);
         }
@@ -70,9 +73,9 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
             var studio = this.AddApp("Studio");
             var entry = new FakeStartupEntry(Path.Combine(this.root, "Updater", "update.exe"), "Studio");
 
-            StartupManager.AssignStartupEntries([studio], [entry]);
+            ApplicationUninstallerFactory.AttachStartupEntries([studio], [entry]);
 
-            Assert.That(studio.StartupEntries, Is.EquivalentTo((StartupEntryBase[])[entry]));
+            Assert.That(studio.StartupEntries, Is.EquivalentTo((StartupEntry[])[entry]));
         }
 
         [TestCase(@"C:\Apps\Studio Two", false)]

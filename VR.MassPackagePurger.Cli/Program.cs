@@ -8,6 +8,7 @@ using VR.MassPackagePurger.Interfaces;
 using VR.MassPackagePurger.Models.Storage;
 using VR.MassPackagePurger.Lists;
 using VR.MassPackagePurger.Services;
+using VR.MassPackagePurger.Startup;
 
 namespace VR.MassPackagePurger.Cli
 {
@@ -69,6 +70,7 @@ namespace VR.MassPackagePurger.Cli
             services.AddSingleton<ILeftoverService, BcuLeftoverService>();
             services.AddSingleton<IUninstallRunner, BcuUninstallRunner>();
             services.AddLists();
+            services.AddStartup();
             services.AddSingleton<IAppExporter, AppExporter>();
             services.AddSingleton<IUninstallHooks, UninstallHooks>();
             services.AddSingleton<CliApp>();

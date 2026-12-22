@@ -7,6 +7,7 @@
   -->
   <PropertyGroup>
     <IsPackable>false</IsPackable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
 
   <ItemGroup>
@@ -25,6 +26,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\VR.MassPackagePurger.Core\VR.MassPackagePurger.Core.csproj" />
+    <ProjectReference Include="..\..\Startup\VR.MassPackagePurger.Startup\VR.MassPackagePurger.Startup.csproj" />
     <ProjectReference Include="..\..\Lists\VR.MassPackagePurger.Lists\VR.MassPackagePurger.Lists.csproj" />
     <ProjectReference Include="..\..\Helpers\Automatizer\VR.MassPackagePurger.Helpers.Automatizer\VR.MassPackagePurger.Helpers.Automatizer.csproj" />
     <ProjectReference Include="..\..\Helpers\FolderRemoval\VR.MassPackagePurger.Helpers.FolderRemoval\VR.MassPackagePurger.Helpers.FolderRemoval.csproj" />

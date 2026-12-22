@@ -7,7 +7,8 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
 using VR.MassPackagePurger.Interfaces;
-using VR.MassPackagePurger.Models.Enums;
+using VR.MassPackagePurger.Startup;
+using VR.MassPackagePurger.Startup.RunEntries;
 using VR.MassPackagePurger.ViewModels.Helpers;
 using VR.MassPackagePurger.ViewModels.Interfaces;
 using VR.MassPackagePurger.ViewModels.Models;
@@ -247,7 +248,7 @@ namespace VR.MassPackagePurger.ViewModels
         }
 
         /// <summary>
-        /// Runs one change and reports a failure for that entry; BCU's entries throw on access and missing items.
+        /// Runs one change and reports a failure for that entry; entries throw on access and missing items.
         /// </summary>
         private bool Run(Action action, string what)
         {
@@ -256,6 +257,12 @@ namespace VR.MassPackagePurger.ViewModels
                 action();
 
                 return true;
+            }
+            catch (StartupEntryExistsException)
+            {
+                this.dialogService.ShowError(Loc.Get("Startup_Error"), Loc.Format("Startup_AlreadyExists", what));
+
+                return false;
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException
                 or InvalidOperationException or ArgumentException or System.ComponentModel.Win32Exception

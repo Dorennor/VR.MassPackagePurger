@@ -217,6 +217,12 @@ the scan snapshot (phase 0) unchanged unless the change is meant to change it, a
   Uninstall. Each: move into its theme project, our namespaces + conventions, replace WinForms calls with interfaces
   (dialogs come from our UI), tests, BCU_Origin.md updated. `Common` takes the used Core.Tools / Core.Shared parts.
   - [x] Lists (2026-12-22): `Lists/VR.MassPackagePurger.Lists` (`AddLists()`), rewritten on our own list models; `Core/Lists` deleted.
+  - [x] Startup (2026-12-22): `Startup/VR.MassPackagePurger.Startup` (`AddStartup()`), one `IStartupSource` per kind; `Core/Startup` deleted.
+    Compared read-only on the user's PC: same entries and same apps, except the fixes (BCU_Origin.md). Switching, moving and
+    deleting tested on own keys and folders, tasks and services on fakes; not tested on real tasks, services and browser helpers.
+    Kept from BCU, to decide later: only tasks of the root folder are listed; a service switched on becomes Automatic even if
+    it was started on demand. For Leftovers: `RegistryTools.ExportRegistry` closes a Registry Editor the user has open
+    (`reg.exe export` would not).
 - [ ] **4. Helpers.** Done 2026-12-22: Automatizer and UniversalUninstaller (`Helpers/FolderRemoval`) are libraries + WPF
   windows on `VR.MassPackagePurger.UI.Shared` (theme, prompts, window helpers of the app); ObjectListView deleted; the core
   opens no windows any more. Left: the scan calls the helpers' logic in-process.
@@ -232,5 +238,9 @@ the scan snapshot (phase 0) unchanged unless the change is meant to change it, a
 **Only after all phases (user, 2026-12-22): all BCU languages** in our own interface, not only in the core's texts: BCU's
 translations reused where the text is the same (deleted ones are in git before 0.2.4), our own texts translated into every
 language, Ukrainian checked for completeness, a test that no language misses a key.
+
+**Also after all phases (user, 2026-12-22): documentation, README, licences and credits** brought up to date. Libraries and
+people whose code is completely gone are no longer mentioned (README, NOTICE, `Licenses`, About window, BCU_Origin.md). BCU stays
+credited: code rewritten from it is still based on it, and its Apache licence asks for the notice.
 
 After this: About window redesign, installers + releases + in-app updates, all BCU languages (see Project_Context).

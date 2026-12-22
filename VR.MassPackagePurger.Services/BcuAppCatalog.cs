@@ -13,6 +13,7 @@ using VR.MassPackagePurger.Models;
 using VR.MassPackagePurger.Models.Settings;
 using VR.MassPackagePurger.Models.Storage;
 using VR.MassPackagePurger.Services.Helpers;
+using VR.MassPackagePurger.Startup;
 
 namespace VR.MassPackagePurger.Services
 {
@@ -29,9 +30,11 @@ namespace VR.MassPackagePurger.Services
         private readonly IInstallDateResolver installDateResolver;
         private readonly AppPaths appPaths;
         private readonly AppSettings settings;
+        private readonly IReadOnlyList<IStartupSource> startupSources;
 
-        public BcuAppCatalog(IInstallDateResolver installDateResolver, AppPaths appPaths, AppSettings settings)
+        public BcuAppCatalog(IInstallDateResolver installDateResolver, AppPaths appPaths, AppSettings settings, IEnumerable<IStartupSource> startupSources)
         {
+            this.startupSources = [.. startupSources];
             this.settings = settings;
             this.installDateResolver = installDateResolver;
             this.appPaths = appPaths;
@@ -68,7 +71,7 @@ namespace VR.MassPackagePurger.Services
                     }
 
                     progress?.Report(new(report.Message ?? string.Empty, report.Inner?.Message, report.CurrentCount, report.TotalCount));
-                });
+                }, this.startupSources);
 
                 Trace.WriteLine($"[Timing] BCU scan: {stopwatch.ElapsedMilliseconds} ms, {entries.Count} entries");
                 stopwatch.Restart();
@@ -209,7 +212,7 @@ namespace VR.MassPackagePurger.Services
                 IsSystemComponent = entry.SystemComponent,
                 IsUpdate = entry.IsUpdate,
                 IsRegistered = entry.IsRegistered,
-                HasStartupEntries = entry.StartupEntries?.Any() == true,
+                HasStartupEntries = entry.HasStartups,
                 AboutUrl = entry.AboutUrl ?? string.Empty,
                 AboutUri = entry.GetAboutUri(),
                 TrimmedName = entry.DisplayNameTrimmed ?? string.Empty,
@@ -225,8 +228,8 @@ namespace VR.MassPackagePurger.Services
                 IsWebBrowser = entry.IsWebBrowser,
                 IsTweak = entry.IsScriptTweak,
                 Architecture = GetArchitecture(entry.Is64Bit),
-                StartupEntryCount = entry.StartupEntries?.Count() ?? 0,
-                EnabledStartupEntryCount = entry.StartupEntries?.Count(startup => !startup.Disabled) ?? 0,
+                StartupEntryCount = entry.StartupEntries?.Count ?? 0,
+                EnabledStartupEntryCount = entry.StartupEntries?.Count(startup => startup.IsEnabled) ?? 0,
                 Autostart = GetAutostart(entry),
             };
         }
@@ -236,8 +239,7 @@ namespace VR.MassPackagePurger.Services
             if (entry.StartupEntries is not { } startups)
                 return [];
 
-            return [.. startups.Select(startup => new AutostartInfo(startup.ProgramName ?? string.Empty, startup.ParentLongName ?? string.Empty,
-                startup.Command ?? string.Empty, !startup.Disabled))];
+            return [.. startups.Select(startup => new AutostartInfo(startup.Name, startup.Kind, startup.LocationPath, startup.Command, startup.IsEnabled))];
         }
 
         private static string GetArchitecture(MachineType type)

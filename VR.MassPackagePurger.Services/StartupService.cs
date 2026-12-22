@@ -1,28 +1,32 @@
 using Klocman.Tools;
 
-using UninstallTools.Startup;
-using UninstallTools.Startup.Normal;
-
+using VR.MassPackagePurger.Common.Errors;
 using VR.MassPackagePurger.Common.Processes;
 using VR.MassPackagePurger.Interfaces;
 using VR.MassPackagePurger.Models;
+using VR.MassPackagePurger.Startup;
+using VR.MassPackagePurger.Startup.RunEntries;
 
 namespace VR.MassPackagePurger.Services
 {
     public class StartupService : IStartupService
     {
         private readonly IProcessRunner processes;
+        private readonly IReadOnlyList<IStartupSource> sources;
+        private readonly IStartupDefinitions definitions;
 
-        public StartupService(IProcessRunner processes)
+        public StartupService(IProcessRunner processes, IEnumerable<IStartupSource> sources, IStartupDefinitions definitions)
         {
             this.processes = processes;
+            this.sources = [.. sources];
+            this.definitions = definitions;
         }
 
         public Task<IReadOnlyList<StartupItem>> LoadAsync()
         {
             return Task.Run<IReadOnlyList<StartupItem>>(() =>
             {
-                var items = StartupManager.GetAllStartupItems()
+                var items = this.sources.SelectMany(Read)
                     .Select(entry => new StartupItem(entry))
                     .OrderBy(item => item.Name, StringComparer.CurrentCultureIgnoreCase)
                     .ToList();
@@ -36,8 +40,7 @@ namespace VR.MassPackagePurger.Services
 
         public void SetEnabled(StartupItem item, bool enabled)
         {
-            item.Entry.Disabled = !enabled;
-            item.Refresh();
+            item.Entry.SetEnabled(enabled);
         }
 
         public void Delete(StartupItem item)
@@ -47,30 +50,24 @@ namespace VR.MassPackagePurger.Services
 
         public void SetAllUsers(StartupItem item, bool allUsers)
         {
-            if (item.Entry is StartupEntry entry)
-            {
-                entry.AllUsers = allUsers;
-                item.Refresh();
-            }
+            if (item.Entry is RunEntry entry)
+                entry.SetAllUsers(allUsers);
         }
 
         public void MoveToRegistry(StartupItem item)
         {
-            if (item.Entry is StartupEntry { IsRegKey: false } entry)
-            {
-                StartupEntryManager.MoveToRegistry(entry);
-                item.Refresh();
-            }
+            if (item.Entry is RunEntry entry)
+                entry.MoveToRegistry();
         }
 
         public void CreateBackup(StartupItem item, string folder)
         {
-            item.Entry.CreateBackup(folder);
+            item.Entry.Backup(folder);
         }
 
         public void OpenDefinitions(IReadOnlyList<StartupItem> items)
         {
-            StartupManager.OpenStartupEntryLocations(items.Select(item => item.Entry));
+            this.definitions.Open([.. items.Select(item => item.Entry)]);
         }
 
         public void RunCommand(StartupItem item)
@@ -78,6 +75,23 @@ namespace VR.MassPackagePurger.Services
             var start = ProcessTools.SeparateArgsFromCommand(item.Command).ToProcessStartInfo();
             start.UseShellExecute = true;
             using var process = this.processes.Start(start);
+        }
+
+        /// <summary>
+        /// One source that can't be read must not hide the others.
+        /// </summary>
+        private static IReadOnlyList<StartupEntry> Read(IStartupSource source)
+        {
+            try
+            {
+                return source.Read();
+            }
+            catch (Exception ex)
+            {
+                ErrorReports.Report(source.Kind.ToString(), ex);
+
+                return [];
+            }
         }
 
         private static System.Drawing.Icon? TryGetIcon(string? path)

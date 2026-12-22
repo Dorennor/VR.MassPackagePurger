@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Autostart entries: Run keys and Startup folders, scheduled tasks, services, browser helpers. Reads them, switches them on
+    and off, moves, backs up and deletes them, and finds the app each belongs to. Task Scheduler and WMI stay behind
+    IScheduledTasks and IServiceManager.
+  -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.14" />
+    <PackageReference Include="System.Management" Version="10.0.0" />
+    <PackageReference Include="TaskScheduler" Version="2.12.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="VR.MassPackagePurger.Integration.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Common\VR.MassPackagePurger.Common\VR.MassPackagePurger.Common.csproj" />
+    <ProjectReference Include="..\..\Common\VR.MassPackagePurger.Native\VR.MassPackagePurger.Native.csproj" />
+    <ProjectReference Include="..\..\VR.MassPackagePurger.Core.Tools\VR.MassPackagePurger.Core.Tools.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -3,7 +3,7 @@ using VR.MassPackagePurger.Models;
 namespace VR.MassPackagePurger.Interfaces
 {
     /// <summary>
-    /// The startup manager (BCU): every autostart entry of the system and the changes BCU offers on them.
+    /// The startup manager: every autostart entry of the system and the changes offered on them.
     /// Methods throw on failure (access denied, entry gone); the caller reports per entry.
     /// </summary>
     public interface IStartupService
@@ -22,12 +22,12 @@ namespace VR.MassPackagePurger.Interfaces
         void MoveToRegistry(StartupItem item);
 
         /// <summary>
-        /// BCU backup: a .reg file for registry entries, a copy of the link / task / service data otherwise.
+        /// A .reg file for registry entries and services, a copy of the link, or the task as XML.
         /// </summary>
         void CreateBackup(StartupItem item, string folder);
 
         /// <summary>
-        /// Opens where the entries are defined: regedit, the Startup folder, Task Scheduler.
+        /// Opens where the entries are defined: Registry Editor, the Startup folder, Task Scheduler, Services.
         /// </summary>
         void OpenDefinitions(IReadOnlyList<StartupItem> items);
 

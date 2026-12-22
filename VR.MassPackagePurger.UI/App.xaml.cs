@@ -8,6 +8,7 @@ using VR.MassPackagePurger.Models.Settings;
 using VR.MassPackagePurger.Models.Storage;
 using VR.MassPackagePurger.Lists;
 using VR.MassPackagePurger.Services;
+using VR.MassPackagePurger.Startup;
 using VR.MassPackagePurger.UI.Helpers;
 using VR.MassPackagePurger.UI.Services;
 using VR.MassPackagePurger.UI.Shared.Helpers;
@@ -67,6 +68,7 @@ namespace VR.MassPackagePurger.UI
             services.AddSingleton<ICopyPatternDialogService, CopyPatternDialogService>();
             services.AddSingleton<ISetupDialogService, SetupDialogService>();
             services.AddLists();
+            services.AddStartup();
             services.AddSingleton<IAppExporter, AppExporter>();
             services.AddSingleton<ISystemTools, SystemTools>();
             services.AddSingleton<IStartupService, StartupService>();

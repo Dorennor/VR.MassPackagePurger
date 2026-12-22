@@ -531,6 +531,7 @@
   <data name="StartupKind_BrowserHelper" xml:space="preserve"><value>Надбудова браузера</value></data>
   <data name="Startup_DeleteTitle" xml:space="preserve"><value>Видалити записи автозапуску</value></data>
   <data name="Startup_DeleteQuestion" xml:space="preserve"><value>Видалити ці записи назавжди? Зазвичай достатньо вимкнути; якщо не впевнені — спершу створіть резервну копію.</value></data>
+  <data name="Startup_AlreadyExists" xml:space="preserve"><value>«{0}» не перенесено: у новому місці вже є запис із такою назвою.</value></data>
   <data name="Startup_BackupTitle" xml:space="preserve"><value>Папка для резервної копії</value></data>
   <data name="Startup_ExportTitle" xml:space="preserve"><value>Експорт записів автозапуску</value></data>
   <data name="Startup_ExportFilter" xml:space="preserve"><value>Текстовий файл (*.txt)|*.txt</value></data>

@@ -1,3 +1,5 @@
+using VR.MassPackagePurger.Models;
+using VR.MassPackagePurger.Startup;
 using VR.MassPackagePurger.ViewModels.Helpers;
 using VR.MassPackagePurger.ViewModels.Models;
 
@@ -36,12 +38,20 @@ namespace VR.MassPackagePurger.ViewModels
             {
                 this.autostartItems ??=
                 [
-                    .. this.App.Autostart.Select(entry => new AutostartItem(entry.Name, entry.Location, entry.Command, entry.IsEnabled,
+                    .. this.App.Autostart.Select(entry => new AutostartItem(entry.Name, GetAutostartLocation(entry), entry.Command, entry.IsEnabled,
                         StateText(entry.IsEnabled))),
                 ];
 
                 return this.autostartItems;
             }
+        }
+
+        private static string GetAutostartLocation(AutostartInfo entry)
+        {
+            if (entry.Kind is StartupKind.ScheduledTask or StartupKind.Service)
+                return Loc.Get("StartupKind_" + entry.Kind);
+
+            return entry.Location;
         }
 
         /// <summary>

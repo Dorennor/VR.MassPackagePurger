@@ -35,6 +35,9 @@
   <Folder Name="/Lists/">
     <Project Path="Lists/VR.MassPackagePurger.Lists/VR.MassPackagePurger.Lists.csproj" />
   </Folder>
+  <Folder Name="/Startup/">
+    <Project Path="Startup/VR.MassPackagePurger.Startup/VR.MassPackagePurger.Startup.csproj" />
+  </Folder>
   <Folder Name="/Solution Items/">
     <File Path=".editorconfig" />
     <File Path="Directory.Build.props" />
