@@ -1,6 +1,8 @@
 /*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): processes are started and listed through IProcessRunner,
+    so tests can run a whole task without starting anything.
 */
 
 using System;
@@ -14,6 +16,8 @@ using System.Threading;
 
 using Klocman.Extensions;
 using Klocman.Localising;
+
+using VR.MassPackagePurger.Common.Processes;
 
 namespace UninstallTools.Uninstaller
 {
@@ -29,8 +33,9 @@ namespace UninstallTools.Uninstaller
         ///     The number of elements in <paramref name="taskList" /> is larger than
         ///     <see cref="F:System.Int32.MaxValue" />.
         /// </exception>
-        internal BulkUninstallTask(IReadOnlyList<BulkUninstallEntry> taskList, BulkUninstallConfiguration configuration)
+        internal BulkUninstallTask(IReadOnlyList<BulkUninstallEntry> taskList, BulkUninstallConfiguration configuration, IProcessRunner processes)
         {
+            Processes = processes ?? throw new ArgumentNullException(nameof(processes));
             Configuration = configuration ?? throw new ArgumentNullException(nameof(configuration));
 
             if (taskList == null) throw new ArgumentNullException(nameof(taskList));
@@ -49,6 +54,9 @@ namespace UninstallTools.Uninstaller
         }
 
         public bool Aborted { get; set; }
+
+        internal IProcessRunner Processes { get; }
+
         public BulkUninstallConfiguration Configuration { get; }
 
         public bool Finished
@@ -225,7 +233,7 @@ namespace UninstallTools.Uninstaller
             _quietUninstallDaemonProcess = null;
         }
 
-        private Process _quietUninstallDaemonProcess;
+        private IRunningProcess _quietUninstallDaemonProcess;
 
         private void StartAutomationDaemon()
         {
@@ -235,7 +243,7 @@ namespace UninstallTools.Uninstaller
             {
                 try
                 {
-                    _quietUninstallDaemonProcess = Process.Start(UninstallToolsGlobalConfig.UninstallerAutomatizerPath, "/d");
+                    _quietUninstallDaemonProcess = Processes.Start(new ProcessStartInfo(UninstallToolsGlobalConfig.UninstallerAutomatizerPath, "/d"));
 
                     try
                     {
@@ -279,7 +287,7 @@ namespace UninstallTools.Uninstaller
             }
         }
 
-        private static bool CheckForAdvancedCollisions(ApplicationUninstallerEntry target,
+        private bool CheckForAdvancedCollisions(ApplicationUninstallerEntry target,
             IEnumerable<ApplicationUninstallerEntry> running)
         {
             var entries = running.ToList();
@@ -296,8 +304,8 @@ namespace UninstallTools.Uninstaller
 
             if (target.UninstallerKind == UninstallerType.Msiexec)
             {
-                var processes = Process.GetProcessesByName("msiexec");
-                if (processes.Length > 1)
+                var processes = Processes.GetProcessesByName("msiexec");
+                if (processes.Count > 1)
                     return true;
             }
 

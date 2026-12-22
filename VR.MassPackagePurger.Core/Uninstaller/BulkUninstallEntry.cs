@@ -1,6 +1,8 @@
 /*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): processes are started, listed and watched through
+    IProcessRunner / IRunningProcess, so tests can run it without starting anything.
 */
 
 using System;
@@ -17,6 +19,8 @@ using Klocman.Tools;
 
 using UninstallTools.Factory;
 using UninstallTools.Properties;
+
+using VR.MassPackagePurger.Common.Processes;
 
 namespace UninstallTools.Uninstaller
 {
@@ -80,7 +84,7 @@ namespace UninstallTools.Uninstaller
 
         public ApplicationUninstallerEntry UninstallerEntry { get; }
 
-        private static void KillProcesses(IEnumerable<Process> processes)
+        private static void KillProcesses(IEnumerable<IRunningProcess> processes)
         {
             foreach (var process in processes)
             {
@@ -291,9 +295,10 @@ namespace UninstallTools.Uninstaller
             var retry = false;
             try
             {
-                var processSnapshot = Process.GetProcesses().Select(x => x.Id).ToArray();
+                var processes = options.Owner.Processes;
+                var processSnapshot = processes.GetProcesses().Select(x => x.Id).ToArray();
 
-                using (var uninstaller = UninstallerEntry.RunUninstaller(options.PreferQuiet, options.Simulate, _canRetry))
+                using (var uninstaller = UninstallerEntry.RunUninstaller(processes, options.PreferQuiet, options.Simulate, _canRetry))
                 {
                     // Can be null during simulation
                     if (uninstaller == null) return;
@@ -302,7 +307,7 @@ namespace UninstallTools.Uninstaller
                     {
                         try
                         {
-                            uninstaller.PriorityClass = ProcessPriorityClass.BelowNormal;
+                            uninstaller.LowerPriority();
                         }
                         catch
                         {
@@ -313,7 +318,7 @@ namespace UninstallTools.Uninstaller
                     var checkCounters = options.PreferQuiet && options.AutoKillStuckQuiet &&
                                         UninstallerEntry.QuietUninstallPossible;
 
-                    var watchedProcesses = new List<Process> { uninstaller };
+                    var watchedProcesses = new List<IRunningProcess> { uninstaller };
                     int[] previousWatchedProcessIds = { };
 
                     var idleCounter = 0;
@@ -324,12 +329,12 @@ namespace UninstallTools.Uninstaller
                             break;
 
                         foreach (var watchedProcess in watchedProcesses.ToList())
-                            watchedProcesses.AddRange(watchedProcess.GetChildProcesses());
+                            watchedProcesses.AddRange(watchedProcess.GetChildren());
 
                         if (UninstallerEntry.UninstallerKind == UninstallerType.Msiexec)
                         {
-                            foreach (var watchedProcess in Process.GetProcessesByName("msiexec"))
-                                watchedProcesses.AddRange(watchedProcess.GetChildProcesses());
+                            foreach (var watchedProcess in processes.GetProcessesByName("msiexec"))
+                                watchedProcesses.AddRange(watchedProcess.GetChildren());
                         }
 
                         watchedProcesses = CleanupDeadProcesses(watchedProcesses, processSnapshot).ToList();
@@ -341,7 +346,7 @@ namespace UninstallTools.Uninstaller
                             if (string.IsNullOrEmpty(UninstallerEntry.InstallLocation))
                                 break;
 
-                            FindAndAddProcessesToWatch(watchedProcesses, processSnapshot);
+                            FindAndAddProcessesToWatch(processes, watchedProcesses, processSnapshot);
 
                             if (watchedProcesses.Count == 0)
                                 break;
@@ -387,7 +392,7 @@ namespace UninstallTools.Uninstaller
                         if (_skipLevel == SkipCurrentLevel.Terminate)
                         {
                             if (UninstallerEntry.UninstallerKind == UninstallerType.Msiexec)
-                                watchedProcesses.AddRange(Process.GetProcessesByName("Msiexec"));
+                                watchedProcesses.AddRange(processes.GetProcessesByName("Msiexec"));
 
                             KillProcesses(watchedProcesses);
                             break;
@@ -504,13 +509,13 @@ namespace UninstallTools.Uninstaller
             }
         }
 
-        private static IEnumerable<string> SafeGetProcessNames(IEnumerable<Process> processes)
+        private static IEnumerable<string> SafeGetProcessNames(IEnumerable<IRunningProcess> processes)
         {
             return processes.Select(x =>
             {
                 try
                 {
-                    return x.ProcessName;
+                    return x.Name;
                 }
                 catch
                 {
@@ -520,17 +525,15 @@ namespace UninstallTools.Uninstaller
             }).Where(x => !string.IsNullOrEmpty(x));
         }
 
-        private static IEnumerable<int> SafeGetProcessIds(IEnumerable<Process> processes)
+        private static IEnumerable<int> SafeGetProcessIds(IEnumerable<IRunningProcess> processes)
         {
             return processes.Select(x =>
             {
                 try
                 {
-                    x.Refresh();
-                    if (x.MainWindowHandle == IntPtr.Zero)
+                    if (!x.HasWindow)
                         return -1;
 
-                    Debug.WriteLine("Process ID " + x.Id + " is running: " + !Process.GetProcessById(x.Id).HasExited);
                     return x.Id;
                 }
                 catch
@@ -541,16 +544,16 @@ namespace UninstallTools.Uninstaller
             }).Where(x => x >= 0);
         }
 
-        private void FindAndAddProcessesToWatch(ICollection<Process> watchedProcesses, int[] runningProcessIds)
+        private void FindAndAddProcessesToWatch(IProcessRunner processes, ICollection<IRunningProcess> watchedProcesses, int[] runningProcessIds)
         {
-            var candidates = Process.GetProcesses().Where(x => !runningProcessIds.Contains(x.Id));
+            var candidates = processes.GetProcesses().Where(x => !runningProcessIds.Contains(x.Id));
             foreach (var process in candidates)
             {
                 try
                 {
-                    if (process.MainModule!.FileName!.Contains(
+                    if (process.FilePath.Contains(
                             UninstallerEntry.InstallLocation, StringComparison.InvariantCultureIgnoreCase) ||
-                        process.GetCommandLine().Contains(
+                        process.CommandLine.Contains(
                             UninstallerEntry.InstallLocation, StringComparison.InvariantCultureIgnoreCase))
                     {
                         watchedProcesses.Add(process);
@@ -566,7 +569,7 @@ namespace UninstallTools.Uninstaller
         /// <summary>
         /// Remove duplicate, dead, and blacklisted processes
         /// </summary>
-        private static IEnumerable<Process> CleanupDeadProcesses(IEnumerable<Process> watchedProcesses, int[] runningProcessIds)
+        private static IEnumerable<IRunningProcess> CleanupDeadProcesses(IEnumerable<IRunningProcess> watchedProcesses, int[] runningProcessIds)
         {
             return watchedProcesses.DistinctBy(x => x.Id).Where(p =>
             {
@@ -575,7 +578,7 @@ namespace UninstallTools.Uninstaller
                     if (p.HasExited)
                         return false;
 
-                    var pName = p.ProcessName;
+                    var pName = p.Name;
                     if (NamesOfIgnoredProcesses.Any(n =>
                         pName.Equals(n, StringComparison.InvariantCultureIgnoreCase)))
                         return false;

@@ -2,7 +2,8 @@
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
     Modified in 2026 by Dorennor for Mass Package Purger (a fork): the uninstaller's start info is built by
-    CreateUninstallStartInfo, so tests can check the exact command without starting anything.
+    CreateUninstallStartInfo, so tests can check the exact command without starting anything; processes are started through
+    IProcessRunner.
 */
 
 using System;
@@ -15,6 +16,8 @@ using Klocman.Extensions;
 using Klocman.Tools;
 
 using UninstallTools.Factory;
+
+using VR.MassPackagePurger.Common.Processes;
 
 namespace UninstallTools.Uninstaller
 {
@@ -44,10 +47,11 @@ namespace UninstallTools.Uninstaller
         /// </summary>
         /// <param name="targets">Uninstallers to run.</param>
         /// <param name="configuration">How the uninstallers should be ran.</param>
+        /// <param name="processes">Starts and watches the uninstallers.</param>
         public static BulkUninstallTask CreateBulkUninstallTask(IReadOnlyList<BulkUninstallEntry> targets,
-            BulkUninstallConfiguration configuration)
+            BulkUninstallConfiguration configuration, IProcessRunner processes)
         {
-            return new BulkUninstallTask(targets, configuration);
+            return new BulkUninstallTask(targets, configuration, processes);
         }
 
         /// <summary>
@@ -56,22 +60,23 @@ namespace UninstallTools.Uninstaller
         /// <exception cref="IOException">Uninstaller returned error code.</exception>
         /// <exception cref="NoWayToUninstallException">There are no usable ways of uninstalling this entry </exception>
         /// <exception cref="FormatException">Exception while decoding or attempting to run the uninstaller command. </exception>
-        public static Process RunUninstaller(this ApplicationUninstallerEntry entry)
+        public static IRunningProcess RunUninstaller(this ApplicationUninstallerEntry entry, IProcessRunner processes)
         {
-            return RunUninstaller(entry, false, false);
+            return RunUninstaller(entry, processes, false, false);
         }
 
         /// <summary>
         ///     Start selected uninstaller type. If selected type is not available, fall back to the default.
         /// </summary>
         /// <param name="entry">Application to uninstall</param>
+        /// <param name="processes">Starts the uninstaller.</param>
         /// <param name="silentIfAvailable">Choose quiet uninstaller if it's available.</param>
         /// <param name="simulate">If true, nothing will actually be uninstalled</param>
         /// <param name="safeMode">Don't modify the uninstall command to try avoid problems. Use when normal run fails.</param>
         /// <exception cref="IOException">Uninstaller returned error code.</exception>
         /// <exception cref="NoWayToUninstallException">There are no usable ways of uninstalling this entry </exception>
         /// <exception cref="FormatException">Exception while decoding or attempting to run the uninstaller command. </exception>
-        public static Process RunUninstaller(this ApplicationUninstallerEntry entry, bool silentIfAvailable, bool simulate, bool safeMode = false)
+        public static IRunningProcess RunUninstaller(this ApplicationUninstallerEntry entry, IProcessRunner processes, bool silentIfAvailable, bool simulate, bool safeMode = false)
         {
             if (entry == null) throw new ArgumentNullException(nameof(entry));
             try
@@ -86,7 +91,7 @@ namespace UninstallTools.Uninstaller
                     return null;
                 }
 
-                return Process.Start(startInfo);
+                return processes.Start(startInfo);
             }
             catch (IOException)
             {
