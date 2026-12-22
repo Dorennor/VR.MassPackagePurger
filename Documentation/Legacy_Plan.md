@@ -1,6 +1,6 @@
 # Legacy plan: from the BCU code to our own
 
-Status: plan agreed with the user 2026-12-18; work starts with phase 0. Update the checkboxes as phases land.
+Status: **finished with 0.2.13 (2026-12-22)**; kept as a record of what was decided and why. Agreed with the user 2026-12-18.
 
 ## Rules (user, 2026-12-18)
 

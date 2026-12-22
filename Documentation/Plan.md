@@ -1,7 +1,8 @@
 # Mass Package Purger (ex VR.BulkUninstaller) — implementation plan
 
 > Historical plan written while the project was VR.BulkUninstaller; paths like `external/BCU` and `VR.BulkUninstaller.Core`
-> now are the `VR.MassPackagePurger.*` projects (see README "Solution layout").
+> now are the `VR.MassPackagePurger.*` projects (see README "Solution layout"). The BCU core was rewritten since (Legacy_Plan.md).
+> Still open from here: stage 3 (better leftover search).
 
 Working title. Status markers: [ ] todo, [~] in progress, [x] done.
 

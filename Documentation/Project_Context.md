@@ -1,6 +1,6 @@
 # Mass Package Purger — project context
 
-Own rework of Bulk Crap Uninstaller (БЦУ = BCU) on .NET 10 WPF + WPF-UI, built on BCU's own core.
+Own rework of Bulk Crap Uninstaller (БЦУ = BCU) on .NET 10 WPF + WPF-UI. It started on BCU's own core, which was rewritten step by step (Legacy_Plan.md, done 2026-12-22).
 Name (user 2026-12-18, thought up with a friend): **Mass Package Purger** — the full name everywhere (title, About,
 Help, README, NOTICE, restore point, BCU file notices); Dorennor only as the author (Authors, copyright, About). The
 abbreviation MPP only where BCUR was (console `MPP-console.exe`); projects, solution and folders `VR.MassPackagePurger.*`.
@@ -16,54 +16,42 @@ fork of BCU + upstream PRs in a separate repo (following the author's docs/stand
 
 ## Current status and next steps (resume here)
 
-**Resume here (2026-12-22).** Legacy plan phase 0: all five simple helpers split into `Helpers/<Name>/` library +
-thin `.Host` exe with tests (Steam, Windows Update, Store apps, Oculus, Script); pure-logic tests of the core done
-(filters / uninstall lists, path and string tools, export, similar names, MSI / modify); process seam `IProcessRunner`
-(new `Common` project), whole uninstall tasks tested on fake processes. Tests: 346 integration + 180 unit, build +
-analyzers clean. Next (Legacy_Plan.md phase 0): the first run of the end-to-end workflow
-(`uninstall.yml`, after a push), then phase 1. Steam uninstalls are tested at the end, together with the user.
-0.2.2: leftover search no longer offers things of an installed app with a longer name; real uninstall test
-`tools\TestUninstall.ps1` with our own app (Inno, NSIS, MSI; portable compilers must be in PATH).
-0.2.3: loud MSI uninstalls really remove the app (`/X`), and an MSI that is still installed never counts as removed.
-0.2.6: phase 3 started, uninstall lists are our own project (`Lists/VR.MassPackagePurger.Lists`).
-0.2.7: autostart entries are our own project (`Startup/VR.MassPackagePurger.Startup`).
-0.2.8: so is the leftover search (`Leftovers/VR.MassPackagePurger.Leftovers`).
-0.2.9: so is the app scan (`Apps/*`); the BCU core only runs uninstallers now.
-0.2.10: uninstalling too (`Uninstall/VR.MassPackagePurger.Uninstall`); the old `Core` project is gone, `Core.Tools` and `Core.Shared` are left.
-0.2.11: they are gone too, rewritten in `Common`; no BCU project and no Windows Forms are left. All phases of Legacy_Plan are done with 0.2.13.
-0.2.13: Legacy_Plan phase 7. Our own projects are in `App/`, sorted by theme inside (`Apps`, `Filtering`, `Uninstall`, `Leftovers`, `Startup`,
-`Lists`, `Settings`; `Main` for the main window); the namespace follows the folder. Also fixed: the install date of an app without one
-was read before its uninstaller was found, so it was always the folder's.
-0.2.12: one log, `Logs\MassPackagePurger.log`, for the app, the console and the helpers (over 2 MB it becomes `.old.log`).
-Also 0.2.9: the click-through helper could take another program for the uninstaller (a process id used again by Windows), hang
-and end that program; only processes younger than their parent count as children now (`ProcessTree`). Its window opens at the
-right edge (user, 2026-12-22: the uninstaller's own window in the middle must stay visible).
-0.2.5: Legacy_Plan phase 2. All Windows calls of the core live in `Common/VR.MassPackagePurger.Native` (CsWin32), ~25k old lines deleted;
-MPP-console accepts "y" piped from PowerShell with a byte order mark (this is what failed on GitHub after 0.2.4).
-0.2.4: no BCU windows left. The automation and folder-removal windows are ours (`Helpers/Automatizer`, `Helpers/FolderRemoval`,
-look shared through `VR.MassPackagePurger.UI.Shared`), core errors go to the status bar (`IProblemLog`) instead of message
-boxes, ObjectListView and all unused Core.Tools code deleted. Next: Legacy_Plan phase 3 and on, until there is no
-"Core (from BCU)" folder; all BCU languages for our interface only after that.
-0.2.1: an NSIS uninstall that removed nothing is no longer "completed"; quiet or loud is respected per app (Legacy_Plan.md). Known: Script tweaks now really change
-settings (BCU opened keys read-only). The design brief
-for the UI designer friend is in Documentation/DesignBrief/.
+**Resume here (2026-12-22, 0.2.14).** No BCU project is left; the code is ours, by theme (README "Solution layout"). Next, in this order:
+1. All languages BCU has, for our own interface: BCU's translations where the text is the same, our new texts translated, Ukrainian
+   complete. BCU's texts with their translations are kept in `Common/.../Properties/*.resx` and the other `Localisation*.resx`.
+2. Steam uninstalls, tested together with the user.
+3. Smarter leftover analysis (Plan.md stage 3).
 
+How it is tested: unit tests, tests with fakes, a scan compared with an older version (`tools/ScanSnapshot.ps1`), and
+`tools/TestUninstall.ps1`: real uninstalls of our own test app (Inno, NSIS, MSI; portable compilers must be in PATH), also on GitHub
+(`uninstall.yml`). Never tested for real: Windows Update and Oculus uninstalls.
 
-2026-12-17 restructure: solution `VR.MassPackagePurger.slnx`, projects split like Universal Backup Tool (see README "Solution
-layout"); the needed BCU projects are ordinary solution projects `VR.MassPackagePurger.Core*` / `.Helpers.*` /
-(BCU code inside unchanged in namespaces and style; see Documentation/BCU_Origin.md) and
-build with plain `dotnet build` (COM references replaced by late binding); everything else of BCU's source was removed. Scan after the restructure: same 671 apps incl. Steam, Store,
-Windows updates. Build + analyzers clean, 165 tests pass.
-Next for the BCU code (user, 2026-12-17): cover it with tests as far as possible, then refresh it step by step into our
-conventions until it is ours like the rest.
+Versions:
+- 0.2.14: documentation, credits and licences match what is really in the program; licence texts of the libraries are shipped.
+- 0.2.13: our own projects in `App/`, sorted by theme inside (`Main` for the main window); the namespace follows the folder. The install
+  date of an app without one comes from its uninstaller again (it was the folder's since 0.2.9).
+- 0.2.12: one log, `Logs\MassPackagePurger.log`, for the app, the console and the helpers (over 2 MB it becomes `.old.log`).
+- 0.2.11: shared tools rewritten in `Common`; no BCU project and no Windows Forms are left.
+- 0.2.10: uninstalling (`Uninstall`). 0.2.9: app scan (`Apps/*`). 0.2.8: leftovers. 0.2.7: autostart. 0.2.6: uninstall lists.
+- 0.2.9 also: the click-through helper could take another program for the uninstaller (a process id used again by Windows), hang and end
+  that program; only processes younger than their parent count as children now (`ProcessTree`). Its window opens at the right edge
+  (user, 2026-12-22: the uninstaller's own window in the middle must stay visible).
+- 0.2.5: all Windows calls in `Common/VR.MassPackagePurger.Native` (CsWin32); MPP-console accepts "y" piped from PowerShell with a byte
+  order mark.
+- 0.2.4: no BCU windows left; errors go to the status bar (`IProblemLog`) instead of message boxes.
+- 0.2.3: loud MSI uninstalls really remove the app (`/X`), and an MSI that is still installed never counts as removed.
+- 0.2.2: leftover search no longer offers things of an installed app with a longer name.
+- 0.2.1: an NSIS uninstall that removed nothing is no longer "completed"; quiet or loud is respected per app; Script tweaks really
+  change settings (BCU opened keys read-only).
+
+The design brief for the UI designer friend is in Documentation/DesignBrief/.
+
 UI smoothness (user, 2026-12-17; first pass 2026-12-18): the big stalls came from groups (on by default since 2026-12-18):
 WPF-UI's DataGrid template turns CanContentScroll off while grouping, which killed virtualization (a row for every
 app, 0.4-1.4 s per filter/sort/groups toggle). Fixed by setting ScrollViewer.CanContentScroll on AppGrid: now 20-70 ms.
 Second pass: column virtualization (20 of 27 columns are hidden, their cells were built anyway); star columns no longer
 squash all columns when many are shown (ColumnLayout.Fit: fixed stand-in widths + sideways scroll). Release build, all
 actions now <= 70 ms (advanced filtering ~60 ms: WPF-UI ComboBoxes of the list editor). Measure with UIA + WM_NULL polling.
-Legacy plan: Documentation/Legacy_Plan.md (2026-12-18: per piece a library, or keep + integrate, or rewrite; thematic
-projects; phases 0-7). The current focus.
 - Icon: good enough for now (user 2026-12-18), more work on it later.
 - UI restyling: another friend of the user works on the visuals. Keep the UI easy to restyle: colours/brushes, sizes and
   styles in resource dictionaries (no hard-coded colours in views), logic out of code-behind, views built from styled
@@ -73,10 +61,6 @@ projects; phases 0-7). The current focus.
   references); (b) installers + GitHub releases, and in-app updates like BCU has (look at how BCU does it, or our own):
   notice when a newer release is on GitHub, update the installed app in place and keep the settings — consider moving
   settings/lists/logs out of the exe folder (e.g. %AppData%\MassPackagePurger) so an update can't touch them.
-- Later (user 2026-12-18): all the languages BCU has, not only English + Ukrainian (take BCU's translations of the
-  same texts where they exist; our own new strings need translating).
-- Then: deep practical testing (real uninstalls with our own Inno test app), our own features/improvements (first the
-  ones already noted: Plan.md stage 3 scanners, Steam module, ...), then more.
 - Lost on 2026-12-17 by the restructure (my mistake): the user's dev Settings.json/Default.bcul/Logs that lived in the
   old bin folder. App data next to the exe in bin is fragile — never delete bin folders without saving them first.
 
@@ -89,11 +73,12 @@ scroll bar with arrow buttons instead.
 
 User rules for this project:
 - No caches that can show stale data — every scan shows the real installed state (BCU InfoCache stays off).
-- Changes to the original BCU code are separate commits touching only those projects, each changed file marked in its
-  header and listed in Documentation/BCU_Origin.md.
+- Files rewritten or changed from BCU keep the notice in their header; Documentation/BCU_Origin.md says what became of each part.
+- A library that is added or removed is added to or removed from NOTICE, README, About (both languages) and
+  Licenses/Third-Party-Licences.txt in the same commit.
 - Do not uninstall/delete anything on the user's PC while developing; the user tests real uninstalls.
 - Side by side with the installed original BCU 6.3 (D:\Programs\BCUninstaller): nothing shared (own names, own folder,
-  no associations; the core's temp registry export file is unique per call).
+  no associations).
 
 Scan speed (measured on the user's PC, 24 cores, ~660 entries; `Logs\MassPackagePurger.log` next to the exe has `[Timing]`
 lines per step and source): BCU scan ≈ 5.4 s (was ≈ 9.9 s) after the MSI lookup from Installer registry
@@ -119,14 +104,13 @@ dotnet test VR.MassPackagePurger.slnx
 - `Common/VR.MassPackagePurger.Logging` — the log. Services get `ILogger<T>` injected; static classes and data objects use `AppLog.For(typeof(X))`.
   A failed part of a scan or search goes to `LogSkippedPart`, which also shows it to the user.
 - `App/VR.MassPackagePurger.Models` → `Interfaces` → `Services` → `ViewModels` (WPF library: ICollectionView grouping, brushes,
-  WPF-UI symbols) → `UI` (WinExe "Mass Package Purger", self-contained win-x64, NOT single-file: the core finds its helper
+  WPF-UI symbols) → `UI` (WinExe "Mass Package Purger", self-contained win-x64, NOT single-file: the program finds its helper
   exes next to itself). The UI project references the helper exe projects so they are built and copied next to it,
   plus `App/VR.MassPackagePurger.Cli` (MPP-console.exe). Models reference `Apps` (InstalledApp wraps its AppEntry).
 - `Tests/VR.MassPackagePurger.Tests` — NUnit unit tests of our code; references Services, ViewModels and Cli.
 - `Tests/VR.MassPackagePurger.Integration.Tests` — NUnit tests pinning existing behaviour (theme projects, helper libraries) with
   temp-folder fixtures and fakes; no real uninstalls (user 2026-12-18: keep them in this separate project).
-- `Helpers/<name>/` — a helper split into a library (our conventions, testable) + a `.Host` exe (BCU file name); Steam
-  first (Legacy_Plan.md).
+- `Helpers/<name>/` — a helper split into a library (our conventions, testable) + a `.Host` exe (BCU file name).
 - Root Directory.Build.props holds TFM/version for all projects; `Helpers/Helper.props` those of the console helpers.
 - Release manifest = requireAdministrator.
 
@@ -163,20 +147,6 @@ No database — pure heuristics by name / publisher / paths.
   PublisherIsStillUsed -4, DirectoryStillUsed -7, IsStoreApp -10.
 - Weakness: it never knows what the installer actually created, so it guesses → misses folders with unrelated names, false hits on similar names.
 
-## Decisions / plan (proposed, not yet confirmed)
-
-- Do NOT rewrite the core. Use BCU core (`UninstallTools` + helpers) as an **unmodified** upstream (git submodule or fork), merge upstream periodically.
-- Our code in separate assemblies: WPF UI (WPF UI library) + own junk scanners (via `JunkCreatorBase`) + own rules.
-- C# conventions (27 rules) apply to OUR code only; vendored upstream code is excluded from analyzers and not reformatted (keeps merges clean).
-- Mandatory safety: .reg export + recycle bin/archive backup before removal; admin elevation.
-- Portable-friendly, lazy-friendly flows (see user preferences).
-
-### Phases
-1. Fork/submodule, build `UninstallTools`, minimal WPF window listing apps (verify core works without WinForms; check coupling to `UninstallToolsGlobalConfig`, `Localisation.resx`).
-2. MVP UI: list, search, filters, bulk uninstall (quiet where possible), leftovers window with confidence, backups.
-3. Better search: MSI component tables via Windows Installer API (exact files), Store package manifests, better name matching (abbreviations, no-space names, exe paths), own local rules DB ("app X also has folders Y, Z").
-4. Optional: install tracking (before/after snapshot or ETW, Revo-like).
-
 No public leftovers DB exists to plug in (Revo's is proprietary; winget manifests have no file lists).
 
 ## Problems with BCU the user has (to fix in our tool)
@@ -193,7 +163,7 @@ Full analysis with root causes and fixes: Analysis.md. Short list:
 8. Always reopens windowed regardless of how it was closed/minimized. Plus many minor QOL issues.
 9. Leftover algorithm should use all metadata (publisher, developer, …). Missed: `AppData\LocalLow\semiwork\Repo` (R.E.P.O.), `AppData\LocalLow\BulwarkStudios\Ixion` (Ixion). Revo does this better but is paid-with-renewals and has worse UI.
 
-## Code findings (BCU source, cloned 2026-12-15)
+## Code findings (BCU source, cloned 2026-12-15; about BCU, not about our code)
 
 - `ConfidenceGenerators.MatchStringToProductName`: names with length <= 4 are never matched (`lowestLength <= 4 → -1`) → `Repo` can never match. Only `_` is normalized; dots/spaces/CamelCase not ("R.E.P.O." ≠ "repo").
 - Company match: `Publisher.Contains(parentDirName)` → "Bulwark Studios" does not contain "BulwarkStudios". No publisher at all for Steam games (`SteamFactory` sets only DisplayName).

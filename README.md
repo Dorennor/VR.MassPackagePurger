@@ -1,8 +1,9 @@
 # Mass Package Purger
 
 By Dorennor. A personal rework of [Bulk Crap Uninstaller](https://github.com/Klocman/Bulk-Crap-Uninstaller) (BCU) by Marcin Szeniak:
-a new WPF interface (Fluent style, English and Ukrainian) on BCU's own scanning, uninstalling and leftover-search core.
-Without BCU none of this would exist — all credit for the core goes to its author and contributors.
+its scanning, uninstalling and leftover search, rewritten step by step in our own code, with a new WPF interface (Fluent style,
+English and Ukrainian). Without BCU none of this would exist: the ideas, the rules and much of the knowledge in it are the work
+of its author and contributors.
 
 > **Status: test rework for personal use.** It is not an official BCU release and not a finished product. Real
 > uninstalls are still being tested. If it turns out well, the plan is a proper fork of BCU and pull requests to the
@@ -37,16 +38,17 @@ Without BCU none of this would exist — all credit for the core goes to its aut
 | `App/VR.MassPackagePurger.Interfaces` | Service interfaces. |
 | `App/VR.MassPackagePurger.Services` | Services on the theme projects (catalogue, uninstall runner, leftovers, startup, settings store) and their helpers. |
 | `App/VR.MassPackagePurger.ViewModels` | View models, presentation models, UI service interfaces and the UI strings (`Resources/Strings*.resx`). |
+| `App/VR.MassPackagePurger.UI.Shared` | The look of every window: theme, icon, prompts. |
 | `App/VR.MassPackagePurger.UI` | WPF app `MassPackagePurger.exe`: windows, controls, WPF services, help pages, icon. |
 | `App/VR.MassPackagePurger.Cli` | `MPP-console.exe`. |
 | `Tests/VR.MassPackagePurger.Tests` | NUnit unit tests of our code. |
 | `Tests/VR.MassPackagePurger.Integration.Tests` | NUnit tests that pin existing behaviour (theme projects, helpers) with fixtures and fakes, no real uninstalls. |
 | `Helpers/` | Separate programs for Steam, Store apps, Windows Update, Oculus, Windows tweaks, automatic clicking and folder removal: each a library + a thin exe. |
-| `App/VR.MassPackagePurger.UI.Shared` | The look of every window: theme, icon, prompts. |
-| `Licenses/` | BCU licence and NOTICE. |
-| `Documentation/` | Project context, BCU feature checklist, origin of the BCU code ([BCU_Origin.md](Documentation/BCU_Origin.md)), plan, analysis. |
+| `Licenses/` | BCU's licence and NOTICE, and the licences of the libraries. |
+| `Documentation/` | Project context, BCU feature checklist, what became of the BCU code ([BCU_Origin.md](Documentation/BCU_Origin.md)), plan, analysis. |
 | `tools/IconGen` | Renders the app icon. |
 | `tools/ScanSnapshot.ps1` | Read-only scan snapshot before / after a refactoring step. |
+| `tools/TestUninstall.ps1` | Real uninstalls of our own test app (Inno Setup, NSIS, MSI). |
 
 ## Build
 
@@ -61,11 +63,15 @@ rights at start, like BCU. Output: `App\VR.MassPackagePurger.UI\bin\<configurati
 ## Credits and licences
 
 - **Mass Package Purger** (our code) — Apache License 2.0, the same licence as BCU: [LICENSE](LICENSE).
-- **Bulk Crap Uninstaller** (`VR.MassPackagePurger.Core.*` and the parts rewritten from it, see [BCU_Origin.md](Documentation/BCU_Origin.md)) — Apache License 2.0, © Marcin Szeniak.
-  Licence and NOTICE: `Licenses/`, shipped as `BCU-Licence.txt` / `BCU-NOTICE.txt`. Changed files are listed in
-  [Documentation/BCU_Origin.md](Documentation/BCU_Origin.md) and marked in their headers.
-- **es.exe** (Everything command line, bundled by BCU) — MIT, © voidtools.
+- **Bulk Crap Uninstaller** — Apache License 2.0, © Marcin Szeniak. The files rewritten or changed from it are marked in their
+  headers; [BCU_Origin.md](Documentation/BCU_Origin.md) says what became of each part. Its texts and translations are by its author
+  and contributors. Licence and NOTICE: `Licenses/`, shipped as `BCU-Licence.txt` / `BCU-NOTICE.txt`.
+- **.NET**, **Microsoft.Extensions** (DependencyInjection, Logging), **CsWin32** — MIT, © .NET Foundation, Microsoft and contributors.
+- **WPF-UI** — MIT, © Leszek Pomianowski and contributors. **CommunityToolkit.Mvvm** — MIT, © .NET Foundation and contributors.
+- **TaskScheduler** — MIT, © David Hall. **FlaUI** — MIT, © Roemer and contributors.
+- **Debloat-Windows-10** by W4RH4WK and contributors (Beer-ware) — some of the Windows tweaks.
+- **Sift4** by [Siderite](https://siderite.blogspot.com/2014/11/super-fast-and-accurate-string-distance.html) — how similar two names are.
 - **Microsoft troubleshooters** (`Resources\*.diagcab`: "Program Install and Uninstall", shipped by BCU; "Show or hide updates") — © Microsoft, unmodified.
-- **WPF-UI** — MIT, © lepo.co. **CommunityToolkit.Mvvm**, **Microsoft.Extensions.DependencyInjection** and **Logging** — MIT, © .NET Foundation.
 
+The licence texts of the libraries are in [Third-Party-Licences.txt](Licenses/Third-Party-Licences.txt), also shipped next to the program.
 See also [NOTICE](NOTICE).
