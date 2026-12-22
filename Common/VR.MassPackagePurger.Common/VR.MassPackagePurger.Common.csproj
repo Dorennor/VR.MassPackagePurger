@@ -2,10 +2,10 @@
 
   <!--
     Ports to the world outside the process and their Windows adapters, shared by the core and our services
-    (Documentation/Legacy_Plan.md, "Ports and adapters"). BCU's tools are used only inside the adapters.
+    (Documentation/Legacy_Plan.md, "Ports and adapters"). Also the small tools they share: paths, commands, registry keys, texts.
   -->
   <ItemGroup>
-    <ProjectReference Include="..\..\VR.MassPackagePurger.Core.Tools\VR.MassPackagePurger.Core.Tools.csproj" />
+    <ProjectReference Include="..\VR.MassPackagePurger.Native\VR.MassPackagePurger.Native.csproj" />
   </ItemGroup>
 
 </Project>

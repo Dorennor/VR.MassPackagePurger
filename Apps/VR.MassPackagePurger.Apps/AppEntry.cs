@@ -10,14 +10,14 @@ using System.Security;
 using System.Security.Cryptography.X509Certificates;
 using System.Xml.Serialization;
 
-using Klocman.Extensions;
-using Klocman.IO;
-using Klocman.Localising;
-using Klocman.Tools;
-
 using Microsoft.Win32;
 
 using VR.MassPackagePurger.Apps.Properties;
+using VR.MassPackagePurger.Common.Commands;
+using VR.MassPackagePurger.Common.Files;
+using VR.MassPackagePurger.Common.Localising;
+using VR.MassPackagePurger.Common.RegistryKeys;
+using VR.MassPackagePurger.Common.Text;
 using VR.MassPackagePurger.Startup;
 
 namespace VR.MassPackagePurger.Apps
@@ -61,7 +61,7 @@ namespace VR.MassPackagePurger.Apps
         /// </summary>
         [XmlIgnore]
         [LocalisedName(typeof(Localisation), nameof(Localisation.DisplayNameTrimmed))]
-        public string DisplayNameTrimmed => StringTools.StripStringFromVersionNumber(this.DisplayName);
+        public string DisplayNameTrimmed => NameText.WithoutVersion(this.DisplayName);
 
         /// <summary>
         /// Without "Inc", "Corporation" and the like.
@@ -75,8 +75,9 @@ namespace VR.MassPackagePurger.Apps
                 if (string.IsNullOrEmpty(this.Publisher))
                     return string.Empty;
 
-                return this.Publisher.Replace("(R)", string.Empty, StringComparison.Ordinal)
-                    .ExtendedTrimEndAny(CompanyEndings, StringComparison.CurrentCultureIgnoreCase);
+                var name = this.Publisher.Replace("(R)", string.Empty, StringComparison.Ordinal);
+
+                return NameText.WithoutEndings(name, CompanyEndings, StringComparison.CurrentCultureIgnoreCase);
             }
         }
 
@@ -251,7 +252,7 @@ namespace VR.MassPackagePurger.Apps
         /// </summary>
         [XmlIgnore]
         [Browsable(false)]
-        public List<ProcessStartCommand> CleanupCommands { get; } = [];
+        public List<ProgramCommand> CleanupCommands { get; } = [];
 
         internal string? RawDisplayName { get; set; }
 
@@ -328,7 +329,7 @@ namespace VR.MassPackagePurger.Apps
             if (this.RegistryPath is null)
                 return null;
 
-            return RegistryTools.OpenRegistryKey(this.RegistryPath);
+            return Common.RegistryKeys.RegistryPath.Open(this.RegistryPath);
         }
 
         public bool RegKeyStillExists()
@@ -386,7 +387,7 @@ namespace VR.MassPackagePurger.Apps
         {
             try
             {
-                path = ProcessTools.SeparateArgsFromCommand(path).FileName;
+                path = ProgramCommand.Parse(path).FileName;
 
                 if (isFolder && path.Contains('.') && !Directory.Exists(path))
                     return Path.GetDirectoryName(path);

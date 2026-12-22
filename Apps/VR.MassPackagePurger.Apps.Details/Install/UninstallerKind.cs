@@ -7,7 +7,7 @@
 using System.Diagnostics;
 using System.Text.RegularExpressions;
 
-using Klocman.Tools;
+using VR.MassPackagePurger.Common.Commands;
 
 namespace VR.MassPackagePurger.Apps.Details.Install
 {
@@ -50,7 +50,7 @@ namespace VR.MassPackagePurger.Apps.Details.Install
             if (Contains(command, "powershell.exe") || Contains(command, ".ps1"))
                 return UninstallerType.PowerShell;
 
-            if (ProcessStartCommand.TryParse(command, out var parsed) && Path.IsPathRooted(parsed.FileName) && File.Exists(parsed.FileName))
+            if (ProgramCommand.TryParse(command, out var parsed) && Path.IsPathRooted(parsed.FileName) && File.Exists(parsed.FileName))
                 return DetectByFile(parsed.FileName);
 
             return UninstallerType.Unknown;

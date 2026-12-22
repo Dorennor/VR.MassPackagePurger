@@ -4,9 +4,9 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using Klocman.Extensions;
 
 using VR.MassPackagePurger.Common.Paths;
+using VR.MassPackagePurger.Common.RegistryKeys;
 using VR.MassPackagePurger.Leftovers.Scoring;
 using VR.MassPackagePurger.Leftovers.Search;
 
@@ -54,7 +54,7 @@ namespace VR.MassPackagePurger.Leftovers.Finders.Registry
                 var path = $"{this.storeKey}\\{name}";
                 using var key = RegistryPath.TryOpen(path);
 
-                if (key?.GetStringSafe(null) is { Length: > 0 } program)
+                if (key?.GetText(null) is { Length: > 0 } program)
                     programs.Add(new(path, program));
             }
 

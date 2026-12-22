@@ -190,15 +190,6 @@ namespace VR.MassPackagePurger.Integration.Tests.Helpers.StoreApps
             Assert.That(this.Read().Select(app => app.DisplayName), Is.EqualTo((string[])["Photo Studio"]));
         }
 
-        [Test]
-        public void PrintedPropertiesKeepTheirNamesAndOrder()
-        {
-            // StoreAppHelper.exe prints these by reflection: a script may read them by name.
-            var names = typeof(StoreApp).GetProperties(BindingFlags.Public | BindingFlags.Instance).Select(property => property.Name);
-
-            Assert.That(names, Is.EqualTo((string[])["FullName", "DisplayName", "PublisherDisplayName", "Logo", "InstalledLocation", "IsProtected"]));
-        }
-
         private static string Manifest(string displayName, string publisher, string logo)
         {
             return "<?xml version=\"1.0\" encoding=\"utf-8\"?>"

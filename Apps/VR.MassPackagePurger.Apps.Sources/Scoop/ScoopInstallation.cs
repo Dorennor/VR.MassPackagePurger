@@ -4,7 +4,8 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using Klocman.Tools;
+
+using VR.MassPackagePurger.Common.Commands;
 
 namespace VR.MassPackagePurger.Apps.Sources.Scoop
 {
@@ -14,7 +15,7 @@ namespace VR.MassPackagePurger.Apps.Sources.Scoop
     /// <param name="PowerShell">powershell.exe</param>
     internal sealed record ScoopInstallation(string Folder, string GlobalFolder, string Script, string PowerShell)
     {
-        public ProcessStartCommand CreateCommand(string arguments)
+        public ProgramCommand CreateCommand(string arguments)
         {
             return new(this.PowerShell, $"-NoProfile -ex unrestricted \"{this.Script}\" {arguments}");
         }

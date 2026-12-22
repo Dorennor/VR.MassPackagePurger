@@ -6,7 +6,7 @@
 
 using System.Diagnostics;
 
-using Klocman.Tools;
+using VR.MassPackagePurger.Common.Text;
 
 namespace VR.MassPackagePurger.Apps.Details
 {
@@ -39,7 +39,7 @@ namespace VR.MassPackagePurger.Apps.Details
         /// </summary>
         private static string? GetName(FileVersionInfo info)
         {
-            var description = StringTools.StripStringFromVersionNumber(info.FileDescription?.Trim());
+            var description = NameText.WithoutVersion(info.FileDescription?.Trim());
             var product = info.ProductName?.Trim();
 
             if (string.IsNullOrEmpty(description) || product?.Length > description.Length)

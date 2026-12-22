@@ -4,8 +4,9 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using Klocman.Tools;
 
+using VR.MassPackagePurger.Common.Paths;
+using VR.MassPackagePurger.Common.Text;
 using VR.MassPackagePurger.Native.Shell;
 
 namespace VR.MassPackagePurger.Leftovers.Scoring
@@ -83,7 +84,7 @@ namespace VR.MassPackagePurger.Leftovers.Scoring
 
             var similar = items
                 .Where(item => item.Value.Contains(app.ProductName) || app.ProductName.Contains(item.Value))
-                .OrderBy(item => Sift4.SimplestDistance(item.Value, app.ProductName, WideOffset))
+                .OrderBy(item => TextDistance.Measure(item.Value, app.ProductName, WideOffset))
                 .ToList();
 
             foreach (var (item, name) in similar)
@@ -95,7 +96,7 @@ namespace VR.MassPackagePurger.Leftovers.Scoring
 
         private static bool IsPublisherFolder(LeftoverApp app, string parentPath)
         {
-            var parent = PathTools.GetName(parentPath).Replace('_', ' ');
+            var parent = PathText.GetName(parentPath).Replace('_', ' ');
 
             return parent.Length > 0 && app.Publisher.Contains(parent, StringComparison.OrdinalIgnoreCase);
         }

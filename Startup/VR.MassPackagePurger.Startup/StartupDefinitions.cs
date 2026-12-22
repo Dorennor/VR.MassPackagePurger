@@ -6,9 +6,8 @@
 
 using System.Diagnostics;
 
-using Klocman.Tools;
-
 using VR.MassPackagePurger.Common.Processes;
+using VR.MassPackagePurger.Common.RegistryKeys;
 using VR.MassPackagePurger.Startup.RunEntries;
 
 namespace VR.MassPackagePurger.Startup
@@ -35,7 +34,7 @@ namespace VR.MassPackagePurger.Startup
 
             // Registry Editor shows one key at a time
             if (entries.FirstOrDefault(IsInRegistry) is { } first)
-                RegistryTools.OpenRegKeyInRegedit(first.LocationPath);
+                RegistryEditor.Show(first.LocationPath);
         }
 
         private static bool IsInRegistry(StartupEntry entry)

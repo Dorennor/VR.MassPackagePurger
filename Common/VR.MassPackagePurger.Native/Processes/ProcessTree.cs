@@ -35,6 +35,28 @@ namespace VR.MassPackagePurger.Native.Processes
         }
 
         /// <summary>
+        /// Those of <see cref="GetChildIds"/> that still run.
+        /// </summary>
+        public static IReadOnlyList<Process> GetChildren(int processId, DateTime startedAt)
+        {
+            var children = new List<Process>();
+
+            foreach (var id in GetChildIds(processId, startedAt))
+            {
+                try
+                {
+                    children.Add(Process.GetProcessById(id));
+                }
+                catch (ArgumentException)
+                {
+                    // Ended by now.
+                }
+            }
+
+            return children;
+        }
+
+        /// <summary>
         /// Null when the process is gone or may not be read.
         /// </summary>
         public static DateTime? GetStartTime(Process process)

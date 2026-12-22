@@ -24,7 +24,6 @@
     <ProjectReference Include="..\..\Helpers\Steam\VR.MassPackagePurger.Helpers.Steam\VR.MassPackagePurger.Helpers.Steam.csproj" />
     <ProjectReference Include="..\..\Helpers\StoreApps\VR.MassPackagePurger.Helpers.StoreApps\VR.MassPackagePurger.Helpers.StoreApps.csproj" />
     <ProjectReference Include="..\..\Helpers\WindowsUpdate\VR.MassPackagePurger.Helpers.WindowsUpdate\VR.MassPackagePurger.Helpers.WindowsUpdate.csproj" />
-    <ProjectReference Include="..\..\VR.MassPackagePurger.Core.Tools\VR.MassPackagePurger.Core.Tools.csproj" />
   </ItemGroup>
 
 </Project>

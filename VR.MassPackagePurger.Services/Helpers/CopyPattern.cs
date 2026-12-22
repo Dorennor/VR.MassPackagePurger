@@ -3,9 +3,8 @@ using System.Globalization;
 using System.Reflection;
 using System.Text.RegularExpressions;
 
-using Klocman.Localising;
-
 using VR.MassPackagePurger.Apps;
+using VR.MassPackagePurger.Common.Localising;
 using VR.MassPackagePurger.Models;
 
 namespace VR.MassPackagePurger.Services.Helpers

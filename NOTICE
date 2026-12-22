@@ -2,12 +2,12 @@ Mass Package Purger
 A personal, unofficial rework of Bulk Crap Uninstaller: a new WPF interface on its core.
 Copyright 2026 Dorennor. Licensed under the Apache License, Version 2.0 (LICENSE), the same licence as BCU.
 
-This product includes Bulk Crap Uninstaller
+This product is based on Bulk Crap Uninstaller
   Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
   https://github.com/Klocman/Bulk-Crap-Uninstaller
   Licensed under the Apache License, Version 2.0 (Licenses/BCU-Licence.txt);
   its NOTICE is kept in Licenses/BCU-NOTICE.txt. Both are shipped next to the program as BCU-Licence.txt and BCU-NOTICE.txt.
-Files of the BCU source changed here carry a notice in their header; the list is in Documentation/BCU_Origin.md.
+Files changed or rewritten from the BCU source carry a notice in their header; the list is in Documentation/BCU_Origin.md.
 
 This is NOT an official release of Bulk Crap Uninstaller. Please do not report problems with Mass Package Purger to the
 Bulk Crap Uninstaller project.

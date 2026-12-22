@@ -7,11 +7,10 @@
 using System.Diagnostics;
 using System.Security;
 
-using Klocman.Extensions;
-
 using Microsoft.Win32;
 
 using VR.MassPackagePurger.Common.Paths;
+using VR.MassPackagePurger.Common.RegistryKeys;
 
 namespace VR.MassPackagePurger.Leftovers.Search
 {
@@ -89,18 +88,18 @@ namespace VR.MassPackagePurger.Leftovers.Search
             foreach (var name in key.GetValueNames())
             {
                 if (FolderValues.Contains(name))
-                    paths.Add(key.GetStringSafe(name));
+                    paths.Add(key.GetText(name));
                 else if (FileValues.Contains(name))
-                    paths.Add(GetFolder(key.GetStringSafe(name)));
+                    paths.Add(GetFolder(key.GetText(name)));
                 else if (FileOrFolderValues.Contains(name))
-                    paths.Add(GetFolderIfFile(key.GetStringSafe(name)));
+                    paths.Add(GetFolderIfFile(key.GetText(name)));
                 else
                     hasOther = true;
             }
 
             // The default value often holds the install folder
             if (hasOther)
-                paths.Add(key.GetStringSafe(null));
+                paths.Add(key.GetText(null));
 
             return [.. paths.Select(FolderPath.Normalize).OfType<string>().Distinct(StringComparer.OrdinalIgnoreCase)];
         }

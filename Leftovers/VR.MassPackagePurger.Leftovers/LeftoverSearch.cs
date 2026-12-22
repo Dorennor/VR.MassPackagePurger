@@ -6,10 +6,9 @@
 
 using System.Security;
 
-using Klocman.Tools;
-
 using VR.MassPackagePurger.Common.Errors;
 using VR.MassPackagePurger.Common.Paths;
+using VR.MassPackagePurger.Common.RegistryKeys;
 using VR.MassPackagePurger.Leftovers.Finders;
 using VR.MassPackagePurger.Leftovers.Orphans;
 using VR.MassPackagePurger.Leftovers.Search;
@@ -85,7 +84,7 @@ namespace VR.MassPackagePurger.Leftovers
 
             foreach (var leftover in found.Where(leftover => !IsUntouchable(leftover)))
             {
-                var key = (leftover.App, PathTools.NormalizePath(leftover.Location).ToUpperInvariant());
+                var key = (leftover.App, PathText.Trim(leftover.Location).ToUpperInvariant());
 
                 if (!unique.TryAdd(key, leftover))
                     unique[key].Score.Add(leftover.Score.Records);

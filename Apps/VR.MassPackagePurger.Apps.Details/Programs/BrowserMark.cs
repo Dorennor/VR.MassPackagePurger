@@ -4,14 +4,15 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using Klocman.Tools;
+
+using VR.MassPackagePurger.Common.Files;
 
 namespace VR.MassPackagePurger.Apps.Details.Programs
 {
     internal sealed class BrowserMark : IAppDetail
     {
         // One scan is quick, and the next one asks again
-        private readonly Lazy<string[]> browsers = new(() => WindowsTools.GetInstalledWebBrowsers());
+        private readonly Lazy<IReadOnlyList<string>> browsers = new(() => WebBrowsers.GetInstalled());
 
         public bool IsNeeded(AppEntry app)
         {

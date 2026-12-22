@@ -1,5 +1,5 @@
-using Klocman.Tools;
 
+using VR.MassPackagePurger.Common.Commands;
 using VR.MassPackagePurger.Integration.Tests.Startup;
 using VR.MassPackagePurger.Leftovers;
 using VR.MassPackagePurger.Leftovers.Scoring;
@@ -55,7 +55,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Leftovers
             {
                 Name = "Studio 7f3a",
                 ProductName = "Studio 7f3a",
-                CleanupCommands = [new ProcessStartCommand("choco.exe", "uninstall studio -n")],
+                CleanupCommands = [new ProgramCommand("choco.exe", "uninstall studio -n")],
             };
             var search = new LeftoverSearch([new VR.MassPackagePurger.Leftovers.Finders.CleanupCommandFinder()]);
 

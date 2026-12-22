@@ -6,9 +6,8 @@
 
 using System.Diagnostics;
 
-using Klocman.Tools;
-
 using VR.MassPackagePurger.Apps.Details;
+using VR.MassPackagePurger.Common.Commands;
 using VR.MassPackagePurger.Common.Paths;
 using VR.MassPackagePurger.Native.Shell;
 
@@ -160,7 +159,7 @@ namespace VR.MassPackagePurger.Apps.Sources.Folders
                 return null;
 
             // "C:\Apps\Studio\app.exe,0"
-            if (!File.Exists(icon) && ProcessStartCommand.TryParse(icon, out var command))
+            if (!File.Exists(icon) && ProgramCommand.TryParse(icon, out var command))
                 icon = command.FileName;
 
             return Path.GetDirectoryName(icon);

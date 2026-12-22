@@ -4,8 +4,9 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using Klocman.Tools;
 
+using VR.MassPackagePurger.Common.Commands;
+using VR.MassPackagePurger.Common.Paths;
 using VR.MassPackagePurger.Common.Processes;
 
 namespace VR.MassPackagePurger.Apps.Sources.Chocolatey
@@ -18,7 +19,7 @@ namespace VR.MassPackagePurger.Apps.Sources.Chocolatey
         private readonly Func<string?> findProgram;
 
         public ChocolateySource(IProcessOutput processes)
-            : this(processes, () => PathTools.GetFullPathOfExecutable("choco.exe"))
+            : this(processes, () => ProgramFinder.Find("choco.exe"))
         {
         }
 
@@ -58,7 +59,7 @@ namespace VR.MassPackagePurger.Apps.Sources.Chocolatey
                 Comment = package.Get("Summary", "Description", "Tags"),
                 AboutUrl = package.Get("Documentation", "Software Site", "Chocolatey Package Source"),
                 UninstallerKind = UninstallerType.Chocolatey,
-                UninstallString = new ProcessStartCommand(program, $"uninstall {package.Name} -y -r").ToString(),
+                UninstallString = new ProgramCommand(program, $"uninstall {package.Name} -y -r").ToString(),
             };
 
             if (package.Name.Equals("chocolatey", StringComparison.OrdinalIgnoreCase))

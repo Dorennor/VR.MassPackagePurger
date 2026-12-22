@@ -5,6 +5,7 @@
 */
 
 using VR.MassPackagePurger.Common.Paths;
+using VR.MassPackagePurger.Common.RegistryKeys;
 using VR.MassPackagePurger.Leftovers.Scoring;
 using VR.MassPackagePurger.Leftovers.Search;
 

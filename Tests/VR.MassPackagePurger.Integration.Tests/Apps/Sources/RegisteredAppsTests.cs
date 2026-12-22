@@ -1,10 +1,9 @@
-using Klocman.IO;
-using Klocman.Tools;
 
 using Microsoft.Win32;
 
 using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Apps.Sources.Registry;
+using VR.MassPackagePurger.Common.Files;
 
 namespace VR.MassPackagePurger.Integration.Tests.Apps.Sources
 {

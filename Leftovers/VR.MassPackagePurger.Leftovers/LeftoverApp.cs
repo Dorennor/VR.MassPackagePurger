@@ -1,5 +1,5 @@
-using Klocman.Tools;
 
+using VR.MassPackagePurger.Common.Commands;
 using VR.MassPackagePurger.Startup;
 
 namespace VR.MassPackagePurger.Leftovers
@@ -61,7 +61,7 @@ namespace VR.MassPackagePurger.Leftovers
         /// <summary>
         /// Commands that finish the removal, such as taking the app off a package manager's list.
         /// </summary>
-        public IReadOnlyList<ProcessStartCommand> CleanupCommands { get; init; } = [];
+        public IReadOnlyList<ProgramCommand> CleanupCommands { get; init; } = [];
 
         public override string ToString()
         {

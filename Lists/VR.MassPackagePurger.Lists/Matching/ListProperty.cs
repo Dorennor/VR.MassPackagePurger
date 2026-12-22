@@ -6,9 +6,8 @@
 
 using System.Reflection;
 
-using Klocman.Localising;
-
 using VR.MassPackagePurger.Apps;
+using VR.MassPackagePurger.Common.Localising;
 using VR.MassPackagePurger.Models.Lists;
 
 namespace VR.MassPackagePurger.Lists.Matching

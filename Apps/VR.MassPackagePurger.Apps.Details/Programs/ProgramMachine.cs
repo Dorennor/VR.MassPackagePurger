@@ -4,7 +4,8 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using Klocman.Tools;
+
+using VR.MassPackagePurger.Common.Files;
 
 namespace VR.MassPackagePurger.Apps.Details.Programs
 {
@@ -17,7 +18,7 @@ namespace VR.MassPackagePurger.Apps.Details.Programs
 
         public void Add(AppEntry app)
         {
-            app.Is64Bit = FilesystemTools.CheckExecutableMachineType(app.SortedExecutables![0]);
+            app.Is64Bit = ProgramFile.GetMachine(app.SortedExecutables![0]);
         }
     }
 }

@@ -4,11 +4,11 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using Klocman.Extensions;
 
 using Microsoft.Win32;
 
 using VR.MassPackagePurger.Common.Paths;
+using VR.MassPackagePurger.Common.RegistryKeys;
 using VR.MassPackagePurger.Leftovers.Scoring;
 using VR.MassPackagePurger.Leftovers.Search;
 
@@ -60,7 +60,7 @@ namespace VR.MassPackagePurger.Leftovers.Finders.Registry
 
             var values = new List<PathValue>();
 
-            foreach (var name in key.TryGetValueNames())
+            foreach (var name in key.GetValueNames())
             {
                 var path = this.GetPath(key, name);
 

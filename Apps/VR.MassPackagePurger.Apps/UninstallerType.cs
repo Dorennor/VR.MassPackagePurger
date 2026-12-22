@@ -4,9 +4,9 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using Klocman.Localising;
 
 using VR.MassPackagePurger.Apps.Properties;
+using VR.MassPackagePurger.Common.Localising;
 
 namespace VR.MassPackagePurger.Apps
 {

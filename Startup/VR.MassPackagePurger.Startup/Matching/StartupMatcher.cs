@@ -4,7 +4,8 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using Klocman.Tools;
+
+using VR.MassPackagePurger.Common.Paths;
 
 namespace VR.MassPackagePurger.Startup.Matching
 {
@@ -76,7 +77,7 @@ namespace VR.MassPackagePurger.Startup.Matching
             // The plain comparison first: it is fast and rules out nearly everything
             return !string.IsNullOrEmpty(location)
                 && entry.CommandFilePath?.StartsWith(location, StringComparison.OrdinalIgnoreCase) == true
-                && PathTools.SubPathIsInsideBasePath(location, entry.CommandFilePath, false, true);
+                && PathText.IsInside(location, entry.CommandFilePath);
         }
     }
 }

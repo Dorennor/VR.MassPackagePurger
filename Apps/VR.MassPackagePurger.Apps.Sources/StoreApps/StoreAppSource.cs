@@ -7,8 +7,7 @@
 using System.Diagnostics;
 using System.Drawing;
 
-using Klocman.Tools;
-
+using VR.MassPackagePurger.Common.Files;
 using VR.MassPackagePurger.Helpers.StoreApps;
 using VR.MassPackagePurger.Native.Shell;
 
@@ -75,7 +74,7 @@ namespace VR.MassPackagePurger.Apps.Sources.StoreApps
             try
             {
                 using var image = new Bitmap(logo);
-                app.IconBitmap = DrawingTools.IconFromImage(image);
+                app.IconBitmap = IconFile.FromImage(image);
                 app.DisplayIcon = logo;
             }
             catch (Exception ex)

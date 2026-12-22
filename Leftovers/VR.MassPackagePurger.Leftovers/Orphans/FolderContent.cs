@@ -1,4 +1,5 @@
-using Klocman.Tools;
+
+using VR.MassPackagePurger.Common.Files;
 
 namespace VR.MassPackagePurger.Leftovers.Orphans
 {
@@ -24,7 +25,7 @@ namespace VR.MassPackagePurger.Leftovers.Orphans
                 foreach (var file in folder.EnumerateFiles("*", options))
                 {
                     count++;
-                    executables |= WindowsTools.IsExectuable(file.Extension, false, true);
+                    executables |= ProgramFileTypes.Contains(file.Extension);
 
                     if (file.LastWriteTime > lastWrite)
                         lastWrite = file.LastWriteTime;

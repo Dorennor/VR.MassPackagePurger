@@ -6,7 +6,9 @@
 
 using System.Diagnostics;
 
-using Klocman.Tools;
+using VR.MassPackagePurger.Common.Commands;
+using VR.MassPackagePurger.Common.Paths;
+using VR.MassPackagePurger.Common.Text;
 
 namespace VR.MassPackagePurger.Startup
 {
@@ -42,7 +44,7 @@ namespace VR.MassPackagePurger.Startup
         /// </summary>
         public string LocationPath { get; protected set; }
 
-        public virtual string FullPath => PathTools.GenerousCombine(this.LocationPath, this.EntryName);
+        public virtual string FullPath => PathText.Combine(this.LocationPath, this.EntryName);
 
         public string Command { get; protected set; } = string.Empty;
 
@@ -91,12 +93,12 @@ namespace VR.MassPackagePurger.Startup
 
         protected static string GetBackupPath(string folder, string kind, string name, string extension)
         {
-            return Path.Combine(folder, PathTools.SanitizeFileName($"{kind} - {name}") + extension);
+            return Path.Combine(folder, PathText.ToFileName($"{kind} - {name}") + extension);
         }
 
         protected static string? FindCommandFile(string? command)
         {
-            if (!string.IsNullOrEmpty(command) && ProcessStartCommand.TryParse(command, out var parsed))
+            if (!string.IsNullOrEmpty(command) && ProgramCommand.TryParse(command, out var parsed))
                 return parsed.FileName;
 
             return null;
@@ -114,13 +116,13 @@ namespace VR.MassPackagePurger.Startup
             {
                 var info = FileVersionInfo.GetVersionInfo(this.CommandFilePath);
                 this.Company = info.CompanyName;
-                this.ProductName = StringTools.StripStringFromVersionNumber(info.FileDescription);
+                this.ProductName = NameText.WithoutVersion(info.FileDescription);
 
                 if (this.ProductName.Length == 0)
                     this.ProductName = info.ProductName;
 
                 if (string.IsNullOrEmpty(this.ProductName))
-                    this.ProductName = StringTools.StripStringFromVersionNumber(this.Name);
+                    this.ProductName = NameText.WithoutVersion(this.Name);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {

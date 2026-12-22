@@ -7,7 +7,7 @@
 using System.Xml;
 using System.Xml.Linq;
 
-using Klocman.Tools;
+using VR.MassPackagePurger.Common.Commands;
 
 namespace VR.MassPackagePurger.Startup.Tasks
 {
@@ -27,7 +27,7 @@ namespace VR.MassPackagePurger.Startup.Tasks
             return [.. this.tasks.GetRootTasks().SelectMany(task => ReadCommands(task).Select(command => new TaskEntry(this.tasks, task, command)))];
         }
 
-        private static List<ProcessStartCommand> ReadCommands(ScheduledTask task)
+        private static List<ProgramCommand> ReadCommands(ScheduledTask task)
         {
             XElement? root;
 
@@ -43,14 +43,14 @@ namespace VR.MassPackagePurger.Startup.Tasks
             if (root is null)
                 return [];
 
-            var commands = new List<ProcessStartCommand>();
+            var commands = new List<ProgramCommand>();
 
             foreach (var action in root.Elements(root.Name.Namespace + "Actions").Elements())
             {
                 var command = action.Element(root.Name.Namespace + "Command")?.Value;
 
                 if (!string.IsNullOrEmpty(command))
-                    commands.Add(new ProcessStartCommand(command, action.Element(root.Name.Namespace + "Arguments")?.Value ?? string.Empty));
+                    commands.Add(new ProgramCommand(command, action.Element(root.Name.Namespace + "Arguments")?.Value ?? string.Empty));
             }
 
             return commands;

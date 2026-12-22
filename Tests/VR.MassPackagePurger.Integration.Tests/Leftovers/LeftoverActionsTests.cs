@@ -1,7 +1,7 @@
-using Klocman.Tools;
 
 using Microsoft.Win32;
 
+using VR.MassPackagePurger.Common.Commands;
 using VR.MassPackagePurger.Common.Processes;
 using VR.MassPackagePurger.Leftovers;
 using VR.MassPackagePurger.Startup;
@@ -133,7 +133,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Leftovers
         public void CommandThatFailsIsAFailure()
         {
             var runner = new FakeProcessRunner();
-            var command = new CommandLeftover(new ProcessStartCommand("choco.exe", "uninstall studio -n"), App);
+            var command = new CommandLeftover(new ProgramCommand("choco.exe", "uninstall studio -n"), App);
             Create(runner).Remove(command);
             runner.OnStart = _ => FakeProcess.Exited(1);
 

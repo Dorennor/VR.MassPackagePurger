@@ -7,10 +7,8 @@
 using System.Diagnostics;
 using System.Text.RegularExpressions;
 
-using Klocman.Extensions;
-using Klocman.Tools;
-
 using VR.MassPackagePurger.Apps;
+using VR.MassPackagePurger.Common.Commands;
 
 namespace VR.MassPackagePurger.Uninstall
 {
@@ -38,7 +36,7 @@ namespace VR.MassPackagePurger.Uninstall
 
             try
             {
-                start = ProcessTools.SeparateArgsFromCommand(command).ToProcessStartInfo();
+                start = ProgramCommand.Parse(command).ToStartInfo();
             }
             catch (FormatException)
             {

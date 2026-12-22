@@ -35,7 +35,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Apps.Sources
                 Assert.That(game.UninstallerKind, Is.EqualTo(UninstallerType.Steam));
                 Assert.That(game.InstallLocation, Is.EqualTo(Path.Combine(library, "common", "team game")));
                 Assert.That(game.UninstallString, Does.EndWith("steam://uninstall/440"));
-                Assert.That(game.EstimatedSize.GetKbSize(), Is.EqualTo(4));
+                Assert.That(game.EstimatedSize.Kilobytes, Is.EqualTo(4));
             });
         }
 

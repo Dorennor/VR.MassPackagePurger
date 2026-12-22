@@ -1,11 +1,9 @@
 using System.Diagnostics;
 using System.Reflection;
 
-using Klocman.IO;
-using Klocman.Tools;
-
-
 using VR.MassPackagePurger.Apps;
+using VR.MassPackagePurger.Common.Files;
+using VR.MassPackagePurger.Common.RegistryKeys;
 using VR.MassPackagePurger.Interfaces;
 using VR.MassPackagePurger.Models;
 using VR.MassPackagePurger.Models.Settings;
@@ -250,7 +248,7 @@ namespace VR.MassPackagePurger.Services
             if (size == FileSize.Empty)
                 return null;
 
-            return size.GetKbSize() * 1024;
+            return size.Kilobytes * 1024;
         }
 
         /// <summary>
@@ -263,7 +261,7 @@ namespace VR.MassPackagePurger.Services
 
             try
             {
-                using var key = RegistryTools.OpenRegistryKey(registryPath, false, true);
+                using var key = RegistryPath.TryOpen(registryPath);
                 if (key is null)
                     return (null, null);
 

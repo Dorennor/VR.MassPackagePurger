@@ -4,7 +4,8 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using Klocman.Tools;
+
+using VR.MassPackagePurger.Common.Commands;
 
 namespace VR.MassPackagePurger.Apps
 {
@@ -33,7 +34,7 @@ namespace VR.MassPackagePurger.Apps
 
             try
             {
-                return ProcessTools.SeparateArgsFromCommand(command).FileName;
+                return ProgramCommand.Parse(command).FileName;
             }
             catch (Exception ex) when (ex is ArgumentException or FormatException)
             {

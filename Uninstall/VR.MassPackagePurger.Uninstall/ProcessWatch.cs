@@ -6,9 +6,8 @@
 
 using System.ComponentModel;
 
-using Klocman.Tools;
-
 using VR.MassPackagePurger.Apps;
+using VR.MassPackagePurger.Common.Files;
 using VR.MassPackagePurger.Common.Paths;
 using VR.MassPackagePurger.Common.Processes;
 
@@ -115,7 +114,7 @@ namespace VR.MassPackagePurger.Uninstall
 
         private static HashSet<string> GetIgnoredNames()
         {
-            var names = WindowsTools.GetInstalledWebBrowsers().Select(path => Path.GetFileNameWithoutExtension(path.Trim('"')));
+            var names = WebBrowsers.GetInstalled().Select(path => Path.GetFileNameWithoutExtension(path.Trim('"')));
 
             return new(names.Append("explorer").Where(name => name.Length > 0), StringComparer.OrdinalIgnoreCase);
         }

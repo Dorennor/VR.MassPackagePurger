@@ -6,10 +6,8 @@
 
 using System.Security;
 
-using Klocman.Extensions;
-using Klocman.Tools;
-
 using VR.MassPackagePurger.Common.Errors;
+using VR.MassPackagePurger.Common.RegistryKeys;
 
 namespace VR.MassPackagePurger.Startup.BrowserHelpers
 {
@@ -46,7 +44,7 @@ namespace VR.MassPackagePurger.Startup.BrowserHelpers
 
         private static List<BrowserHelperEntry> ReadKey(BrowserHelperLocation location, string path, bool isEnabled)
         {
-            using var key = RegistryTools.OpenRegistryKey(path);
+            using var key = RegistryPath.Open(path);
 
             if (key is null)
                 return [];
@@ -61,15 +59,15 @@ namespace VR.MassPackagePurger.Startup.BrowserHelpers
         {
             foreach (var classPath in location.ClassPaths)
             {
-                using var classKey = RegistryTools.OpenRegistryKey(Path.Combine(classPath, classId));
-                var name = classKey?.GetStringSafe(null);
+                using var classKey = RegistryPath.Open(Path.Combine(classPath, classId));
+                var name = classKey?.GetText(null);
 
                 if (classKey is null || string.IsNullOrEmpty(name))
                     continue;
 
                 using var server = classKey.OpenSubKey("InProcServer32") ?? classKey.OpenSubKey("InProcServer");
 
-                return new BrowserHelperEntry(location, classId, name, server?.GetStringSafe(null), isEnabled);
+                return new BrowserHelperEntry(location, classId, name, server?.GetText(null), isEnabled);
             }
 
             return null;

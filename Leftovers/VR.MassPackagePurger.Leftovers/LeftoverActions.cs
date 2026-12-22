@@ -6,12 +6,12 @@
 
 using System.Diagnostics;
 
-using Klocman.Tools;
-
 using Microsoft.VisualBasic.FileIO;
 
+using VR.MassPackagePurger.Common.Commands;
+using VR.MassPackagePurger.Common.Paths;
 using VR.MassPackagePurger.Common.Processes;
-using VR.MassPackagePurger.Common.Registry;
+using VR.MassPackagePurger.Common.RegistryKeys;
 using VR.MassPackagePurger.Leftovers.Search;
 using VR.MassPackagePurger.Native.Shell;
 using VR.MassPackagePurger.Startup;
@@ -75,7 +75,7 @@ namespace VR.MassPackagePurger.Leftovers
                     break;
 
                 case RegistryValueLeftover value:
-                    using (var valueKey = RegistryTools.OpenRegistryKey(value.KeyPath, true))
+                    using (var valueKey = RegistryPath.Open(value.KeyPath, true))
                         valueKey?.DeleteValue(value.ValueName, false);
 
                     break;
@@ -129,7 +129,7 @@ namespace VR.MassPackagePurger.Leftovers
 
         private static void BackupValue(RegistryValueLeftover value, string directory)
         {
-            using var key = RegistryTools.OpenRegistryKey(value.KeyPath, false);
+            using var key = RegistryPath.Open(value.KeyPath);
 
             if (key is null || !key.GetValueNames().Contains(value.ValueName, StringComparer.OrdinalIgnoreCase))
                 return;
@@ -155,7 +155,7 @@ namespace VR.MassPackagePurger.Leftovers
             if (path.Split('\\', StringSplitOptions.RemoveEmptyEntries).Length < FewestKeyParts)
                 throw new InvalidOperationException($"The key belongs to more than one app: {path}");
 
-            using var parent = RegistryTools.OpenRegistryKey(RegistryPath.GetParent(path), true);
+            using var parent = RegistryPath.Open(RegistryPath.GetParent(path), true);
             parent?.DeleteSubKeyTree(RegistryPath.GetName(path), false);
         }
 
@@ -164,19 +164,19 @@ namespace VR.MassPackagePurger.Leftovers
             if (!RegistryPath.Exists(path))
                 throw new IOException($"The key is gone or can't be read: {path}");
 
-            RegistryTools.OpenRegKeyInRegedit(path);
+            RegistryEditor.Show(path);
         }
 
         private static string GetAppFolder(Leftover leftover, string directory)
         {
             var name = leftover.App?.Name ?? leftover.Category.ToString();
 
-            return Directory.CreateDirectory(Path.Combine(directory, PathTools.SanitizeFileName(name).Trim())).FullName;
+            return Directory.CreateDirectory(Path.Combine(directory, PathText.ToFileName(name).Trim())).FullName;
         }
 
         private static string GetFreePath(string folder, string name)
         {
-            var fileName = PathTools.SanitizeFileName(name);
+            var fileName = PathText.ToFileName(name);
 
             if (fileName.Length > LongestFileName)
                 fileName = fileName[..LongestFileName];
@@ -205,9 +205,9 @@ namespace VR.MassPackagePurger.Leftovers
                 throw new IOException($"The key could not be backed up: {keyPath}");
         }
 
-        private void Run(ProcessStartCommand command)
+        private void Run(ProgramCommand command)
         {
-            var startInfo = command.ToProcessStartInfo();
+            var startInfo = command.ToStartInfo();
             startInfo.WindowStyle = ProcessWindowStyle.Minimized;
 
             using var process = this.processes.Start(startInfo);

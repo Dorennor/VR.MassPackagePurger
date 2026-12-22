@@ -4,9 +4,10 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using Klocman.Tools;
 
 using Microsoft.Win32;
+
+using VR.MassPackagePurger.Common.Files;
 
 namespace VR.MassPackagePurger.Apps.Sources.Registry
 {

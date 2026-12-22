@@ -1,5 +1,5 @@
-using Klocman.Tools;
 
+using VR.MassPackagePurger.Common.Commands;
 using VR.MassPackagePurger.Common.Errors;
 using VR.MassPackagePurger.Common.Processes;
 using VR.MassPackagePurger.Interfaces;
@@ -72,7 +72,7 @@ namespace VR.MassPackagePurger.Services
 
         public void RunCommand(StartupItem item)
         {
-            var start = ProcessTools.SeparateArgsFromCommand(item.Command).ToProcessStartInfo();
+            var start = ProgramCommand.Parse(item.Command).ToStartInfo();
             start.UseShellExecute = true;
             using var process = this.processes.Start(start);
         }

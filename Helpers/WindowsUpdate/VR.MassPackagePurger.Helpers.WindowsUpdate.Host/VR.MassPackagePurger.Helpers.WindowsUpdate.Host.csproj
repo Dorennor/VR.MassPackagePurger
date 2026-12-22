@@ -1,20 +1,16 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-	<!--  Modified in 2026 by Dorennor for Mass Package Purger (a fork): moved and renamed into the Mass Package Purger solution (Helpers\WindowsUpdate, the thin WinUpdateHelper.exe host over the VR.MassPackagePurger.Helpers.WindowsUpdate library), shared settings from BcuCode.props; COM references removed (late-bound instead), unused WinForms parts dropped.  -->
-	<PropertyGroup>
-		<OutputType>Exe</OutputType>
-		<RootNamespace>WinUpdateHelper</RootNamespace>
-		<AssemblyName>WinUpdateHelper</AssemblyName>
+<Project Sdk="Microsoft.NET.Sdk">
 
-		<AssemblyTitle>Utility for discovering and uninstalling Windows Updates</AssemblyTitle>
+  <Import Project="..\..\Helper.props" />
 
-		<ApplicationIcon>icon.ico</ApplicationIcon>
-		<StartupObject>WinUpdateHelper.Program</StartupObject>
-	</PropertyGroup>
+  <PropertyGroup>
+    <!--  The uninstall commands of the scan (and of exported lists) name this exe.  -->
+    <AssemblyName>WinUpdateHelper</AssemblyName>
+    <AssemblyTitle>Mass Package Purger: uninstalls Windows updates</AssemblyTitle>
+    <ApplicationIcon>icon.ico</ApplicationIcon>
+  </PropertyGroup>
 
-	<ItemGroup>
-		<ProjectReference Include="..\VR.MassPackagePurger.Helpers.WindowsUpdate\VR.MassPackagePurger.Helpers.WindowsUpdate.csproj" />
-		<ProjectReference Include="..\..\..\Common\VR.MassPackagePurger.Native\VR.MassPackagePurger.Native.csproj" />
-	</ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\VR.MassPackagePurger.Helpers.WindowsUpdate\VR.MassPackagePurger.Helpers.WindowsUpdate.csproj" />
+  </ItemGroup>
 
-	<Import Project="..\..\..\VR.MassPackagePurger.Core.Shared\BcuCode.props" />
 </Project>

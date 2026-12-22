@@ -8,13 +8,12 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Security;
 
-using Klocman.Extensions;
-using Klocman.IO;
-using Klocman.Tools;
-
 using Microsoft.Win32;
 
 using VR.MassPackagePurger.Apps.Details.Install;
+using VR.MassPackagePurger.Common.Files;
+using VR.MassPackagePurger.Common.RegistryKeys;
+using VR.MassPackagePurger.Common.Text;
 
 namespace VR.MassPackagePurger.Apps.Sources.Registry
 {
@@ -93,18 +92,18 @@ namespace VR.MassPackagePurger.Apps.Sources.Registry
             {
                 RegistryPath = key.Name,
                 RegistryKeyName = name,
-                Comment = key.GetStringSafe("Comment"),
-                RawDisplayName = key.GetStringSafe("DisplayName"),
-                DisplayVersion = VersionText.Clean(key.GetStringSafe("DisplayVersion")),
-                ParentKeyName = key.GetStringSafe("ParentKeyName"),
-                Publisher = key.GetStringSafe("Publisher"),
+                Comment = key.GetText("Comment"),
+                RawDisplayName = key.GetText("DisplayName"),
+                DisplayVersion = VersionText.Clean(key.GetText("DisplayVersion")),
+                ParentKeyName = key.GetText("ParentKeyName"),
+                Publisher = key.GetText("Publisher"),
                 UninstallString = GetCommand(key, "UninstallString") ?? quietCommand,
                 QuietUninstallString = quietCommand,
-                ModifyPath = key.GetStringSafe("ModifyPath"),
-                InstallLocation = key.GetStringSafe("InstallLocation"),
-                InstallSource = key.GetStringSafe("InstallSource"),
+                ModifyPath = key.GetText("ModifyPath"),
+                InstallLocation = key.GetText("InstallLocation"),
+                InstallSource = key.GetText("InstallSource"),
                 SystemComponent = IsSet(key, "SystemComponent"),
-                DisplayIcon = key.GetStringSafe("DisplayIcon"),
+                DisplayIcon = key.GetText("DisplayIcon"),
                 IsRegistered = true,
                 Is64Bit = machine,
             };
@@ -115,9 +114,9 @@ namespace VR.MassPackagePurger.Apps.Sources.Registry
 
             app.RawDisplayName ??= string.Empty;
             app.IsProtected = IsSet(key, "NoRemove");
-            app.InstallDate = ReadDate(key.GetStringSafe("InstallDate"));
+            app.InstallDate = ReadDate(key.GetText("InstallDate"));
             app.EstimatedSize = GetSize(key);
-            app.AboutUrl = AboutValues.Select(key.GetStringSafe).FirstOrDefault(url => url?.Contains('.') == true);
+            app.AboutUrl = AboutValues.Select(key.GetText).FirstOrDefault(url => url?.Contains('.') == true);
             app.IsUpdate = IsUpdate(key, app.ParentKeyName);
             app.BundleProviderKey = GetProduct(key, name, app.UninstallString);
             app.UninstallerKind = this.GetKind(key, name, app);
@@ -151,25 +150,25 @@ namespace VR.MassPackagePurger.Apps.Sources.Registry
         /// </summary>
         private static string? GetCommand(RegistryKey key, string name)
         {
-            if (key.GetStringSafe(name) is { } command)
+            if (key.GetText(name) is { } command)
                 return command;
 
             return key.GetValueNames()
                 .Where(value => value.StartsWith(name, StringComparison.OrdinalIgnoreCase))
-                .Select(key.GetStringSafe)
+                .Select(key.GetText)
                 .FirstOrDefault(value => !string.IsNullOrEmpty(value));
         }
 
         private static bool IsSet(RegistryKey key, string name)
         {
             // Some write it as text
-            return int.TryParse(key.GetStringSafe(name), NumberStyles.Integer, CultureInfo.InvariantCulture, out var value) && value != 0;
+            return int.TryParse(key.GetText(name), NumberStyles.Integer, CultureInfo.InvariantCulture, out var value) && value != 0;
         }
 
         private static FileSize GetSize(RegistryKey key)
         {
             // The number is unsigned, but .NET reads it signed; some write it as text
-            if (!long.TryParse(key.GetStringSafe("EstimatedSize"), NumberStyles.Integer, CultureInfo.InvariantCulture, out var size))
+            if (!long.TryParse(key.GetText("EstimatedSize"), NumberStyles.Integer, CultureInfo.InvariantCulture, out var size))
                 return FileSize.Empty;
 
             return FileSize.FromKilobytes(Math.Max(0, size));
@@ -190,19 +189,19 @@ namespace VR.MassPackagePurger.Apps.Sources.Registry
             if (!string.IsNullOrEmpty(parentName))
                 return true;
 
-            if (key.GetStringSafe("ReleaseType") is { } type
+            if (key.GetText("ReleaseType") is { } type
                 && (type.Contains("Update", StringComparison.OrdinalIgnoreCase) || type.Contains("Hotfix", StringComparison.OrdinalIgnoreCase)))
                 return true;
 
             // "KB4012345"
-            return key.GetStringSafe(null) is { Length: > 6 } text && text.StartsWith("KB", StringComparison.Ordinal) && char.IsNumber(text[2]) && char.IsNumber(text[^1]);
+            return key.GetText(null) is { Length: > 6 } text && text.StartsWith("KB", StringComparison.Ordinal) && char.IsNumber(text[2]) && char.IsNumber(text[^1]);
         }
 
         private static Guid GetProduct(RegistryKey key, string name, string? command)
         {
-            if (GuidTools.GuidTryParse(key.GetStringSafe("BundleProviderKey"), out var product)
-                || GuidTools.TryExtractGuid(name, out product)
-                || GuidTools.TryExtractGuid(command, out product))
+            if (Guid.TryParse(key.GetText("BundleProviderKey"), out var product)
+                || GuidText.TryFind(name, out product)
+                || GuidText.TryFind(command, out product))
                 return product;
 
             return Guid.Empty;

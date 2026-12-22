@@ -6,10 +6,8 @@
 
 using System.Security;
 
-using Klocman.Extensions;
-using Klocman.Tools;
-
 using VR.MassPackagePurger.Common.Errors;
+using VR.MassPackagePurger.Common.RegistryKeys;
 
 namespace VR.MassPackagePurger.Startup.RunEntries
 {
@@ -59,14 +57,14 @@ namespace VR.MassPackagePurger.Startup.RunEntries
         private List<RunEntry> ReadKey(RunLocation location)
         {
             var entries = new List<RunEntry>();
-            using var key = RegistryTools.OpenRegistryKey(location.Path);
+            using var key = RegistryPath.Open(location.Path);
 
             if (key is null)
                 return entries;
 
             foreach (var name in key.GetValueNames())
             {
-                var command = key.GetStringSafe(name);
+                var command = key.GetText(name);
 
                 if (!string.IsNullOrEmpty(command))
                     entries.Add(RunEntry.FromValue(location, name, command, this.locations));

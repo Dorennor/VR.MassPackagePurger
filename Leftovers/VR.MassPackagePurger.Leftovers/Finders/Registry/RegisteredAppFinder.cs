@@ -4,8 +4,8 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using Klocman.Extensions;
 
+using VR.MassPackagePurger.Common.RegistryKeys;
 using VR.MassPackagePurger.Leftovers.Scoring;
 using VR.MassPackagePurger.Leftovers.Search;
 
@@ -62,7 +62,7 @@ namespace VR.MassPackagePurger.Leftovers.Finders.Registry
 
             foreach (var name in key.GetValueNames())
             {
-                var target = key.GetStringSafe(name)?.Trim('\\', ' ', '"', '\'');
+                var target = key.GetText(name)?.Trim('\\', ' ', '"', '\'');
 
                 if (!string.IsNullOrEmpty(target))
                     values.Add(new(listKey, name, $"{root}\\{target}", GetPackageKey(name, $"{root}\\{target}")));

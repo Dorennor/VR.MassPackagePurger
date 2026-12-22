@@ -4,9 +4,10 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using Klocman.Extensions;
 
 using Microsoft.Win32;
+
+using VR.MassPackagePurger.Common.RegistryKeys;
 
 namespace VR.MassPackagePurger.Leftovers.Finders.Registry
 {
@@ -29,7 +30,7 @@ namespace VR.MassPackagePurger.Leftovers.Finders.Registry
 
         protected override string? GetPath(RegistryKey key, string valueName)
         {
-            var field = key.GetStringSafe(valueName)?.Split('|').FirstOrDefault(field => field.StartsWith(ProgramField, StringComparison.OrdinalIgnoreCase));
+            var field = key.GetText(valueName)?.Split('|').FirstOrDefault(field => field.StartsWith(ProgramField, StringComparison.OrdinalIgnoreCase));
 
             if (field is null)
                 return null;

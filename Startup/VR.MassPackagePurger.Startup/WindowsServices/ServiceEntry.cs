@@ -4,7 +4,8 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using Klocman.Tools;
+
+using VR.MassPackagePurger.Common.RegistryKeys;
 
 namespace VR.MassPackagePurger.Startup.WindowsServices
 {
@@ -71,7 +72,7 @@ namespace VR.MassPackagePurger.Startup.WindowsServices
 
         public override void Backup(string folder)
         {
-            if (!RegistryTools.ExportRegistry(GetBackupPath(folder, "Service", this.EntryName, ".reg"), [this.FullPath]))
+            if (!RegistryFile.Export(GetBackupPath(folder, "Service", this.EntryName, ".reg"), [this.FullPath]))
                 throw new IOException($"The service could not be saved: {this.FullPath}");
         }
     }

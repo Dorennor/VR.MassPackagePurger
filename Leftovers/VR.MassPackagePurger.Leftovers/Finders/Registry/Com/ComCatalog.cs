@@ -7,11 +7,10 @@
 using System.Diagnostics;
 using System.Security;
 
-using Klocman.Extensions;
-
 using Microsoft.Win32;
 
 using VR.MassPackagePurger.Common.Paths;
+using VR.MassPackagePurger.Common.RegistryKeys;
 using VR.MassPackagePurger.Leftovers.Search;
 using VR.MassPackagePurger.Native.Shell;
 
@@ -50,7 +49,7 @@ namespace VR.MassPackagePurger.Leftovers.Finders.Registry.Com
         {
             using var subKey = key.OpenSubKey(subKeyName);
 
-            return subKey?.GetStringSafe(null);
+            return subKey?.GetText(null);
         }
 
         private void ForEachKey(string parentPath, Action<string, RegistryKey> read)

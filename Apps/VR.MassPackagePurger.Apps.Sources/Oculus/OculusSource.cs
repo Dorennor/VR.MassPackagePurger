@@ -5,8 +5,7 @@
 */
 
 using System.Diagnostics;
-
-using Klocman.Extensions;
+using System.Globalization;
 
 using VR.MassPackagePurger.Apps.Details;
 using VR.MassPackagePurger.Helpers.Oculus;
@@ -58,7 +57,7 @@ namespace VR.MassPackagePurger.Apps.Sources.Oculus
                 app.InstallDate = Directory.GetCreationTime(app.InstallLocation);
 
             if (string.IsNullOrEmpty(app.RawDisplayName))
-                app.RawDisplayName = found.CanonicalName.Replace('-', ' ').ToTitleCase();
+                app.RawDisplayName = CultureInfo.InvariantCulture.TextInfo.ToTitleCase(found.CanonicalName.Replace('-', ' '));
 
             return app;
         }

@@ -4,7 +4,8 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using Klocman.Tools;
+
+using VR.MassPackagePurger.Common.Commands;
 
 namespace VR.MassPackagePurger.Apps.Details.Icons
 {
@@ -26,7 +27,7 @@ namespace VR.MassPackagePurger.Apps.Details.Icons
 
         private static string? GetFile(string registered)
         {
-            if (!File.Exists(registered) && ProcessStartCommand.TryParse(registered, out var command))
+            if (!File.Exists(registered) && ProgramCommand.TryParse(registered, out var command))
                 return command.FileName;
 
             return registered;

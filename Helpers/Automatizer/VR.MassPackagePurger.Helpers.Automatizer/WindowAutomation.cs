@@ -14,9 +14,7 @@ using FlaUI.Core.Input;
 using FlaUI.Core.WindowsAPI;
 using FlaUI.UIA3;
 
-using Klocman.Extensions;
-using Klocman.Tools;
-
+using VR.MassPackagePurger.Common.Commands;
 using VR.MassPackagePurger.Interfaces;
 using VR.MassPackagePurger.Native.Processes;
 
@@ -78,7 +76,7 @@ namespace VR.MassPackagePurger.Helpers.Automatizer
 
             try
             {
-                launcher = Process.Start(ProcessTools.SeparateArgsFromCommand(command).ToProcessStartInfo());
+                launcher = Process.Start(ProgramCommand.Parse(command).ToStartInfo());
 
                 if (launcher is null)
                     throw new IOException(this.texts.Get("Automation_NotStarted"));
@@ -134,7 +132,7 @@ namespace VR.MassPackagePurger.Helpers.Automatizer
             }
             catch (Exception ex)
             {
-                var process = ProcessTools.GetProcessByIdSafe(app.ProcessId);
+                var process = TryGetProcess(app.ProcessId);
 
                 // Its last window disappears while it is being read: that is the normal end, unless the user stopped it.
                 if (ex is not OperationCanceledException && (app.HasExited || process is null || process.HasExited))
@@ -198,7 +196,7 @@ namespace VR.MassPackagePurger.Helpers.Automatizer
             if (ProcessTree.GetStartTime(launcher) is not { } startedAt)
                 return null;
 
-            var children = launcher.GetChildProcesses(startedAt).ToList();
+            var children = ProcessTree.GetChildren(launcher.Id, startedAt);
             var child = children.FirstOrDefault(process => IsNsisCopy(GetName(process))) ?? children.FirstOrDefault();
 
             if (child is not null)
@@ -208,6 +206,18 @@ namespace VR.MassPackagePurger.Helpers.Automatizer
             return Process.GetProcesses()
                 .Where(process => IsNsisCopy(GetName(process)) && ProcessTree.GetStartTime(process) >= startedAt)
                 .MaxBy(ProcessTree.GetStartTime);
+        }
+
+        private static Process? TryGetProcess(int id)
+        {
+            try
+            {
+                return Process.GetProcessById(id);
+            }
+            catch (ArgumentException)
+            {
+                return null;
+            }
         }
 
         private static string GetName(Process process)

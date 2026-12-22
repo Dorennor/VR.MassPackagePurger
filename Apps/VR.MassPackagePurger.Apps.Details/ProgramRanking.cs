@@ -4,7 +4,8 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using Klocman.Tools;
+
+using VR.MassPackagePurger.Common.Text;
 
 namespace VR.MassPackagePurger.Apps.Details
 {
@@ -15,7 +16,7 @@ namespace VR.MassPackagePurger.Apps.Details
         /// </summary>
         public static IEnumerable<FileInfo> Sort(IEnumerable<FileInfo> programs, string appName)
         {
-            return programs.OrderBy(file => Sift4.SimplestDistance(file.Name, appName, 3) + GetPenalty(file.Name, appName));
+            return programs.OrderBy(file => TextDistance.Measure(file.Name, appName, 3) + GetPenalty(file.Name, appName));
         }
 
         private static int GetPenalty(string fileName, string appName)

@@ -2,8 +2,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
 
-using Klocman.Tools;
-
+using VR.MassPackagePurger.Common.Commands;
 using VR.MassPackagePurger.Common.Processes;
 using VR.MassPackagePurger.Interfaces;
 using VR.MassPackagePurger.Native.Machine;
@@ -72,7 +71,7 @@ namespace VR.MassPackagePurger.Services
                 {
                     try
                     {
-                        var command = ProcessTools.SeparateArgsFromCommand(line);
+                        var command = ProgramCommand.Parse(line);
                         using var process = this.processes.Start(new ProcessStartInfo(command.FileName, command.Arguments ?? string.Empty)
                         {
                             UseShellExecute = true,

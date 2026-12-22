@@ -1,8 +1,8 @@
 using System.Diagnostics;
 
-using Klocman.Tools;
-
+using VR.MassPackagePurger.Common.Commands;
 using VR.MassPackagePurger.Common.Processes;
+using VR.MassPackagePurger.Common.RegistryKeys;
 using VR.MassPackagePurger.Interfaces;
 using VR.MassPackagePurger.Models;
 using VR.MassPackagePurger.Models.Enums;
@@ -23,7 +23,7 @@ namespace VR.MassPackagePurger.Services
             if (string.IsNullOrEmpty(app.ModifyPath))
                 throw new InvalidOperationException("The app has no modify command.");
 
-            var command = ProcessTools.SeparateArgsFromCommand(app.ModifyPath);
+            var command = ProgramCommand.Parse(app.ModifyPath);
             using var process = this.processes.Start(new ProcessStartInfo(command.FileName, command.Arguments ?? string.Empty)
             {
                 UseShellExecute = true,
@@ -64,7 +64,11 @@ namespace VR.MassPackagePurger.Services
             if (!app.IsRegistered || name.Length == 0 || name.IndexOfAny(Path.GetInvalidPathChars()) >= 0)
                 return false;
 
-            using var key = RegistryTools.OpenRegistryKey(app.RegistryPath, true);
+            using var key = RegistryPath.Open(app.RegistryPath, true);
+
+            if (key is null)
+                return false;
+
             key.SetValue("DisplayName", name);
 
             return true;
@@ -75,7 +79,7 @@ namespace VR.MassPackagePurger.Services
             if (!app.IsRegistered || string.IsNullOrEmpty(app.RegistryPath))
                 return;
 
-            RegistryTools.RemoveRegistryKey(app.RegistryPath);
+            RegistryPath.Delete(app.RegistryPath);
         }
 
         public bool ExportRegistry(string fileName, IEnumerable<InstalledApp> apps)
@@ -87,7 +91,7 @@ namespace VR.MassPackagePurger.Services
             if (paths.Count == 0)
                 return false;
 
-            return RegistryTools.ExportRegistry(fileName, paths);
+            return RegistryFile.Export(fileName, paths);
         }
 
         public int DisableAutostart(IEnumerable<InstalledApp> apps)

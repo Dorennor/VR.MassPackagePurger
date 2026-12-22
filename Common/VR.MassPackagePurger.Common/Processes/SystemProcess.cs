@@ -1,14 +1,12 @@
 using System.ComponentModel;
 using System.Diagnostics;
 
-using Klocman.Extensions;
-
 using VR.MassPackagePurger.Native.Processes;
 
 namespace VR.MassPackagePurger.Common.Processes
 {
     /// <summary>
-    /// <see cref="Process"/> behind <see cref="IRunningProcess"/>; children and command line come from BCU's WMI helpers.
+    /// <see cref="Process"/> behind <see cref="IRunningProcess"/>.
     /// </summary>
     public class SystemProcess : IRunningProcess
     {
@@ -45,14 +43,14 @@ namespace VR.MassPackagePurger.Common.Processes
 
         public string FilePath => this.process.MainModule?.FileName ?? throw new Win32Exception("The process has no readable main module.");
 
-        public string CommandLine => this.process.GetCommandLine();
+        public string CommandLine => $"{this.FilePath} {ProcessCommandLine.Read(this.process.Id)}".TrimEnd();
 
         public IReadOnlyList<IRunningProcess> GetChildren()
         {
             if (this.startedAt is not { } start)
                 return [];
 
-            return [.. this.process.GetChildProcesses(start).Select(child => new SystemProcess(child))];
+            return [.. ProcessTree.GetChildren(this.process.Id, start).Select(child => new SystemProcess(child))];
         }
 
         public ProcessUsage? GetUsage()

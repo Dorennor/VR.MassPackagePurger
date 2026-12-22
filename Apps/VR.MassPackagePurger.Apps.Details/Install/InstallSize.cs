@@ -6,8 +6,7 @@
 
 using System.IO.Enumeration;
 
-using Klocman.IO;
-
+using VR.MassPackagePurger.Common.Files;
 using VR.MassPackagePurger.Native.Shell;
 
 namespace VR.MassPackagePurger.Apps.Details.Install

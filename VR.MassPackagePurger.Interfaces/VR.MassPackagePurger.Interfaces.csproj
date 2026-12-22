@@ -1,14 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <UseWindowsForms>true</UseWindowsForms>
-  </PropertyGroup>
-
-  <ItemGroup>
-    <Using Remove="System.Windows.Forms" />
-    <Using Remove="System.Drawing" />
-  </ItemGroup>
-
   <ItemGroup>
     <ProjectReference Include="..\VR.MassPackagePurger.Models\VR.MassPackagePurger.Models.csproj" />
   </ItemGroup>

@@ -4,9 +4,9 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using Klocman.Extensions;
 
 using VR.MassPackagePurger.Common.Paths;
+using VR.MassPackagePurger.Common.RegistryKeys;
 using VR.MassPackagePurger.Leftovers.Scoring;
 using VR.MassPackagePurger.Leftovers.Search;
 
@@ -54,7 +54,7 @@ namespace VR.MassPackagePurger.Leftovers.Finders.Registry
             foreach (var name in log?.GetSubKeyNames() ?? [])
             {
                 using var source = RegistryPath.TryOpen($"{this.logKey}\\{name}");
-                var files = source?.GetStringSafe("EventMessageFile")?.Split(';').Select(FolderPath.Normalize).OfType<string>().ToList();
+                var files = source?.GetText("EventMessageFile")?.Split(';').Select(FolderPath.Normalize).OfType<string>().ToList();
 
                 if (files is { Count: > 0 })
                     sources.Add(new(name, files));

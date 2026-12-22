@@ -9,7 +9,9 @@
     <Project Path="Common/VR.MassPackagePurger.Common/VR.MassPackagePurger.Common.csproj" />
     <Project Path="Common/VR.MassPackagePurger.Native/VR.MassPackagePurger.Native.csproj" />
   </Folder>
-  <Folder Name="/Helpers/" />
+  <Folder Name="/Helpers/">
+    <File Path="Helpers/Helper.props" />
+  </Folder>
   <Folder Name="/Helpers/Automatizer/">
     <Project Path="Helpers/Automatizer/VR.MassPackagePurger.Helpers.Automatizer/VR.MassPackagePurger.Helpers.Automatizer.csproj" />
     <Project Path="Helpers/Automatizer/VR.MassPackagePurger.Helpers.Automatizer.Host/VR.MassPackagePurger.Helpers.Automatizer.Host.csproj" />
@@ -68,10 +70,6 @@
   <Folder Name="/Solution Items/Licenses/">
     <File Path="Licenses/BCU-Licence.txt" />
     <File Path="Licenses/BCU-NOTICE.txt" />
-  </Folder>
-  <Folder Name="/Core (from BCU)/">
-    <Project Path="VR.MassPackagePurger.Core.Tools/VR.MassPackagePurger.Core.Tools.csproj" />
-    <Project Path="VR.MassPackagePurger.Core.Shared/VR.MassPackagePurger.Core.Shared.shproj" />
   </Folder>
   <Project Path="VR.MassPackagePurger.Models/VR.MassPackagePurger.Models.csproj" />
   <Project Path="VR.MassPackagePurger.Interfaces/VR.MassPackagePurger.Interfaces.csproj" />

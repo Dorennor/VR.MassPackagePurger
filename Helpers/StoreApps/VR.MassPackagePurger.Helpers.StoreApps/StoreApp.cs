@@ -7,7 +7,7 @@
 namespace VR.MassPackagePurger.Helpers.StoreApps
 {
     /// <summary>
-    /// A Store app as StoreAppHelper.exe prints it. The names and their order are part of that output.
+    /// A Store app, from its package and manifest.
     /// </summary>
     public sealed class StoreApp
     {

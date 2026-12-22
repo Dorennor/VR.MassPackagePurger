@@ -1,17 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!--  Data shapes. Some wrap types of the theme projects (InstalledApp keeps its AppEntry), so the core is referenced here.  -->
-  <PropertyGroup>
-    <!--  The BCU core is built against the Windows Desktop framework (it has a few WinForms helpers).  -->
-    <UseWindowsForms>true</UseWindowsForms>
-  </PropertyGroup>
-
-  <!--  WinForms implicit usings would clash with WPF names in consumers; we don't use WinForms here.  -->
-  <ItemGroup>
-    <Using Remove="System.Windows.Forms" />
-    <Using Remove="System.Drawing" />
-  </ItemGroup>
-
+  <!--  Data shapes. Some wrap types of the theme projects (InstalledApp keeps its AppEntry).  -->
   <ItemGroup>
     <InternalsVisibleTo Include="VR.MassPackagePurger.Tests" />
   </ItemGroup>

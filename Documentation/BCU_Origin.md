@@ -8,12 +8,12 @@ Base: upstream commit `30da609384c98ba6e35c6530129541ea4ff3970a` (v6.3).
 
 ## Where it lives in our solution
 
-The BCU projects we use are ordinary projects of `VR.MassPackagePurger.slnx` (solution folder "Core (from BCU)"):
+No original BCU project is left (since 0.2.11): what we use was rewritten in our own projects. Those that started as one of BCU's:
 
 | Our project | Original | Output | Role |
 | --- | --- | --- | --- |
-| `VR.MassPackagePurger.Core.Tools` | `KlocTools` | `VR.MassPackagePurger.Core.Tools.dll` | BCU's general helpers (registry, files, processes); unused members deleted. Its Windows calls (`Klocman.Native`, `MsiTools`, `SysRestore`) were rewritten in `Common/VR.MassPackagePurger.Native`. |
-| `VR.MassPackagePurger.Core.Shared` | `HelperTools` (+ `GlobalAssemblyInfo.cs`, `app.manifest`) | compiled into each project | Logging, console output; `BcuCode.props` = shared settings of these projects. |
+| `Common/VR.MassPackagePurger.Common`, `.Native` | `KlocTools`, `HelperTools` | `VR.MassPackagePurger.Common.dll`, `.Native.dll` | General helpers: commands, paths, registry keys, texts, file details; the texts (`Properties/Localisation*`, `CommonStrings*`) are still BCU's with its translations. |
+| `Apps/*`, `Startup`, `Leftovers`, `Lists`, `Uninstall` | `UninstallTools` | one dll each | See the table of changes below. |
 | `Helpers/Oculus/VR.MassPackagePurger.Helpers.Oculus` + `.Host` | `OculusHelper` | `VR.MassPackagePurger.Helpers.Oculus.dll` + `OculusHelper.exe` | Oculus apps. Logic in the library (our conventions, testable through `IOculusEnvironment`), the exe is only its command line. |
 | `Helpers/Script/VR.MassPackagePurger.Helpers.Script` + `.Host` | `ScriptHelper` | `VR.MassPackagePurger.Helpers.Script.dll` + `ScriptHelper.exe` | Built-in Windows tweaks shown as removable entries. Logic in the library (our conventions, testable through `ITweakRegistry`), the exe is only its command line. |
 | `Helpers/Steam/VR.MassPackagePurger.Helpers.Steam` + `.Host` | `SteamHelper` | `VR.MassPackagePurger.Helpers.Steam.dll` + `SteamHelper.exe` | Steam games. Logic in the library (our conventions, testable through `ISteamEnvironment`), the exe is only its command line. |
@@ -23,12 +23,7 @@ The BCU projects we use are ordinary projects of `VR.MassPackagePurger.slnx` (so
 | `Helpers/FolderRemoval/VR.MassPackagePurger.Helpers.FolderRemoval` + `.Host` | `UniversalUninstaller` | `VR.MassPackagePurger.Helpers.FolderRemoval.dll` + `UniversalUninstaller.exe` | Deletes the folder of an app without an uninstaller. The exe is our own WPF window. |
 | `VR.MassPackagePurger.UI/Resources/MicrosoftProgram_Install_and_Uninstall.meta.diagcab` | `BulkCrapUninstaller/Resources/...` | `Resources\...` | Microsoft "Program Install and Uninstall" troubleshooter (Tools menu), as in BCU. |
 
-The helper exes keep their original file names: the core starts them by name from its own folder, which is the app's
-output folder. Inside, the code keeps BCU's namespaces (`UninstallTools`, `Klocman`, ...) and style, so it can still
-be compared with upstream; our conventions and analyzers are off for it (`.editorconfig` section, `BcuCode.props`).
-
-Plan (user, 2026-12-17): cover this code with tests as far as possible, then refresh it step by step (our conventions,
-namespaces, nullable) until it is ours like the rest of the solution.
+The helper exes keep their original file names: the uninstall commands of the scan, also those in exported lists, name them.
 
 ## Left out (not used by Mass Package Purger)
 
@@ -40,15 +35,13 @@ the WinForms editors in `UninstallTools/Controls` and `UninstallTools/Dialogs`, 
 
 | File | Change |
 | --- | --- |
-| All project files | Moved and renamed into our solution; shared settings from `BcuCode.props` (.NET 10, self-contained win-x64 helpers). |
 | `UniversalUninstaller/*` | Rewritten as the `VR.MassPackagePurger.Helpers.FolderRemoval` library and a WPF window; same command line and return codes. Fixes: junctions and symbolic links are deleted without what they point to (BCU emptied their targets); unticking a folder keeps its content (BCU still deleted it); a locked file no longer stops the rest; drives, Windows, Program Files, profile and protected folders are refused. |
 | `UninstallerAutomatizer/*` | Split into the `VR.MassPackagePurger.Helpers.Automatizer` library and a WPF window; same command line, pipe and return codes; FlaUI without its White adapter; the button words of all language files in `ButtonWords.cs`. Fixes: an uninstaller the automation gives up on is moved back on screen; the daemon ends when the program that started it is gone; the copies of NSIS 3 (`Un.exe`) are recognised. |
-| `KlocTools/*` | Everything nobody calls is deleted (all windows and controls, about 60 files). |
+| `KlocTools/*` | Rewritten in `Common/VR.MassPackagePurger.Common` (`ProgramCommand`, `PathText`, `RegistryPath`, `NameText`, `TextDistance`, `FileSize`, ...); what nobody called is gone. Same results on 165,000 texts of a real registry, except: a GUID behind another bracket (`C:\Program Files (x86)\...\{...}`) is found; file types are compared whole (`.pls` is no `.ls`); the machine type comes from the PE header; moving a registry key keeps values with variables (`%ProgramFiles%`) as they are; registry exports use `reg.exe`, and Registry Editor opens in a window of its own, so an open one is never closed. |
 | `UninstallTools`: `Factory/{ApplicationUninstallerFactory,FactoryTools}.cs`, `Uninstaller/NoWayToUninstallException.cs` | No message boxes: a survived failure goes to `ErrorReports` (`VR.MassPackagePurger.Common`) and is shown in the status bar or on the console's error output. |
 | `WinUpdateHelper/*` | Windows Update Agent API late-bound instead of the WUApiLib COM reference; then split into the `VR.MassPackagePurger.Helpers.WindowsUpdate` library (`WindowsUpdateManager`, `WindowsUpdateAgent` COM adapter behind `IWindowsUpdateAgent`, `WindowsUpdateCommandLine`, `WindowsUpdateErrors`) and a thin `Program.cs`. Same commands and output; the update id must be a GUID, the busy wait times out only while still busy, an unknown HRESULT is described instead of crashing; two installed revisions of one update stay apart. |
 | `UninstallTools/Lists/*` | Rewritten in `Lists/VR.MassPackagePurger.Lists` (same file format and matching rules, tested against BCU's); a list switched off selects nothing. |
 | `KlocTools/IO/MsiTools.cs`, `IO/SysRestore.cs`, `Native/*`, `UninstallTools/KnownFolders.cs` | Rewritten in `Common/VR.MassPackagePurger.Native` (typed classes over CsWin32); callers in `UninstallTools` changed to it. |
-| `KlocTools/Tools/RegistryTools.cs` | A unique temp file for each registry export (no clash with a running BCU). |
 | `OculusHelper/*` | Split into the `VR.MassPackagePurger.Helpers.Oculus` library (`OculusManager`, `OculusEnvironment` adapter for registry / WMI volumes / client / service behind `IOculusEnvironment`) and a thin `Program.cs`. Manifests with System.Text.Json instead of Newtonsoft.Json. Fixes: a broken manifest no longer fails the whole list; a nested match no longer stops a removal halfway; a library listed by volume id and drive letter is listed once; removing an app keeps the files of another installed app whose name contains its name; access denied during a removal is an error, not success. |
 | `ScriptHelper/*` | Split into the `VR.MassPackagePurger.Helpers.Script` library (`BuiltInTweaks`, `TweakManager`, `ScriptCommandLine`, `TweakRegistry` adapter behind `ITweakRegistry`) and a thin `Program.cs`; fixed ids instead of computing them (same values, pinned by a test), unused `SystemIcon` and the commented-out OneDrive tweak dropped. Fix: keys are opened writable, BCU opened them read-only so every value tweak (Easy Access, subscribed content, wallpaper quality, mouse acceleration) failed. |
 | `SteamHelper/*` | Split into the `VR.MassPackagePurger.Helpers.Steam` library (`SteamInstallation` without singleton, `SteamApps` reader, `SteamUninstaller`, `SteamCommandLine` parser, `SteamCommandSplitter`; registry, Steam processes and the shell behind `ISteamEnvironment`) and a thin `Program.cs`; same commands, output and return codes. |
@@ -58,7 +51,7 @@ the WinForms editors in `UninstallTools/Controls` and `UninstallTools/Dialogs`, 
 | `KlocTools/Extensions/ProcessExtensions.cs`, `Tools/ProcessTools.cs` | Child processes must be younger than their parent: ids are used again by Windows, and a stranger could be clicked or ended. |
 | `UninstallTools/Uninstaller/*`, `UninstallToolsGlobalConfig.cs` | Rewritten in `Uninstall/VR.MassPackagePurger.Uninstall`. Processes behind `IProcessRunner`; NSIS uninstallers run as they are; quiet or loud per app; MSI products registered with "change" are really removed; an app that is still installed never counts as removed. Fixes: MSI codes 3010 / 1641 (restart needed) are a success; "stop after current" waits for the current one; an app skipped and then run again is waited for; a paused app that is skipped never starts; stuck uninstallers are recognised by their own processor time and traffic, not by program name; `C:\Apps\Studio Two` is not part of `C:\Apps\Studio`; a running Windows update blocks an MSI uninstall, not only the other way round. |
 | `UninstallTools/Junk/*` | Rewritten in `Leftovers/VR.MassPackagePurger.Leftovers`: one finder per place behind `ILeftoverFinder`, score values unchanged, items are data and `LeftoverActions` backs up, removes and opens them; folders and keys are read once per search, not once per app. Paths are compared by folder, not by text. Fixes: COM classes are found although their file is gone (BCU skipped missing files, so it found none after an uninstall); apps registered with a shared folder (a drive, Program Files, the Windows folder) no longer own everything in it, such as Windows' firewall rules; folders that hold a known folder and Downloads are never offered; values in another app's folder score low; registry values of every kind are backed up (BCU skipped all but text), a key without a backup is not removed, and the open Registry Editor is not closed for it; a cleanup command that fails is reported; key names with `/` are handled; Store apps' registrations are matched; one unreadable folder or key no longer ends the search of its neighbours. |
-| `HelperTools` shared project | Also carries `GlobalAssemblyInfo.cs`; `BcuCode.props` replaces BCU's `Directory.Build.props`; internals visible to our integration test project. |
+| `HelperTools` shared project, the `Program.cs` of the console helpers | Rewritten as `HelperProgram` / `HelperCommand` in `Common/VR.MassPackagePurger.Common`: one command line for all (`uninstall [/silent] id`, older spellings still work). Their list commands are gone (the scan reads the stores itself); errors go to `Logs`. |
 
 (File paths in the left column are the original BCU paths; in our solution they sit under the projects above.)
 

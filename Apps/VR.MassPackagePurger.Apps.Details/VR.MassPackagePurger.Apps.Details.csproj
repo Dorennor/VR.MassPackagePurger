@@ -16,7 +16,6 @@
     <ProjectReference Include="..\VR.MassPackagePurger.Apps\VR.MassPackagePurger.Apps.csproj" />
     <ProjectReference Include="..\..\Common\VR.MassPackagePurger.Common\VR.MassPackagePurger.Common.csproj" />
     <ProjectReference Include="..\..\Common\VR.MassPackagePurger.Native\VR.MassPackagePurger.Native.csproj" />
-    <ProjectReference Include="..\..\VR.MassPackagePurger.Core.Tools\VR.MassPackagePurger.Core.Tools.csproj" />
   </ItemGroup>
 
 </Project>

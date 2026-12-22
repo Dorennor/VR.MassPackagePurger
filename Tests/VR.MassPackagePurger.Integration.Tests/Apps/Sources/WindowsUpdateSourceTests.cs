@@ -25,7 +25,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Apps.Sources
                 Assert.That(app.IsProtected, Is.True);
                 Assert.That(app.InstallDate, Is.EqualTo(installed));
                 Assert.That(app.BundleProviderKey, Is.EqualTo(id));
-                Assert.That(app.EstimatedSize.GetKbSize(), Is.EqualTo(2));
+                Assert.That(app.EstimatedSize.Kilobytes, Is.EqualTo(2));
                 Assert.That(app.UninstallString, Is.EqualTo($"\"C:\\Mpp\\WinUpdateHelper.exe\" uninstall {id}"));
             });
         }

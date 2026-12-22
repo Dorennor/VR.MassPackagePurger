@@ -6,8 +6,7 @@
 
 using System.Globalization;
 
-using Klocman.IO;
-
+using VR.MassPackagePurger.Common.Files;
 using VR.MassPackagePurger.Helpers.WindowsUpdate;
 
 namespace VR.MassPackagePurger.Apps.Sources.WindowsUpdates

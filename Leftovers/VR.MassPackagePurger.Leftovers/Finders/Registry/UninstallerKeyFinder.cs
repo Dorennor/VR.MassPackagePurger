@@ -6,6 +6,7 @@
 
 using System.Security.Principal;
 
+using VR.MassPackagePurger.Common.RegistryKeys;
 using VR.MassPackagePurger.Leftovers.Scoring;
 using VR.MassPackagePurger.Leftovers.Search;
 using VR.MassPackagePurger.Native.Installer;

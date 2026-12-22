@@ -1,19 +1,15 @@
 <Project Sdk="Microsoft.NET.Sdk">
-	<!--  Modified in 2026 by Dorennor for Mass Package Purger (a fork): moved and renamed into the Mass Package Purger solution (Helpers\Script, the thin ScriptHelper.exe host over the VR.MassPackagePurger.Helpers.Script library), shared settings from BcuCode.props.  -->
-	<PropertyGroup>
-		<OutputType>Exe</OutputType>
-		<RootNamespace>ScriptHelper</RootNamespace>
-		<AssemblyName>ScriptHelper</AssemblyName>
 
-		<AssemblyTitle>Provides various registry tweaks and scripts to BCU</AssemblyTitle>
+  <Import Project="..\..\Helper.props" />
 
-		<StartupObject>ScriptHelper.Program</StartupObject>
-	</PropertyGroup>
+  <PropertyGroup>
+    <!--  The uninstall commands of the scan (and of exported lists) name this exe.  -->
+    <AssemblyName>ScriptHelper</AssemblyName>
+    <AssemblyTitle>Mass Package Purger: turns Windows tweaks off</AssemblyTitle>
+  </PropertyGroup>
 
-	<ItemGroup>
-		<ProjectReference Include="..\VR.MassPackagePurger.Helpers.Script\VR.MassPackagePurger.Helpers.Script.csproj" />
-		<ProjectReference Include="..\..\..\Common\VR.MassPackagePurger.Native\VR.MassPackagePurger.Native.csproj" />
-	</ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\VR.MassPackagePurger.Helpers.Script\VR.MassPackagePurger.Helpers.Script.csproj" />
+  </ItemGroup>
 
-	<Import Project="..\..\..\VR.MassPackagePurger.Core.Shared\BcuCode.props" />
 </Project>

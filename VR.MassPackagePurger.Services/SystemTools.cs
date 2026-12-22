@@ -1,8 +1,6 @@
 using System.ComponentModel;
 using System.Diagnostics;
 
-using Klocman.IO;
-
 using Microsoft.Win32;
 
 using VR.MassPackagePurger.Common.Processes;

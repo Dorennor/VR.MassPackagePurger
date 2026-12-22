@@ -111,19 +111,6 @@ namespace VR.MassPackagePurger.Integration.Tests.Helpers.Steam
             });
         }
 
-        [Test]
-        public void PrintedPropertiesKeepTheirNamesAndOrder()
-        {
-            // SteamHelper.exe prints these by reflection: a script may read them by name.
-            var names = typeof(SteamAppInfo).GetProperties(BindingFlags.Public | BindingFlags.Instance).Select(property => property.Name);
-
-            Assert.That(names, Is.EqualTo((string[])
-            [
-                "AppId", "Name", "SizeOnDisk", "UninstallString", "ManifestPath", "InstallDirectory", "DownloadDirectory",
-                "WorkshopManifestPath", "WorkshopDirectory",
-            ]));
-        }
-
         private SteamInstallation Installation()
         {
             return new SteamInstallation(this.steam.SteamDirectory);

@@ -30,7 +30,7 @@ analyzers clean. Next (Legacy_Plan.md phase 0): the first run of the end-to-end 
 0.2.8: so is the leftover search (`Leftovers/VR.MassPackagePurger.Leftovers`).
 0.2.9: so is the app scan (`Apps/*`); the BCU core only runs uninstallers now.
 0.2.10: uninstalling too (`Uninstall/VR.MassPackagePurger.Uninstall`); the old `Core` project is gone, `Core.Tools` and `Core.Shared` are left.
-Next: Legacy_Plan phases 4-7.
+0.2.11: they are gone too, rewritten in `Common`; no BCU project and no Windows Forms are left. Next: Legacy_Plan phases 6-7.
 Also 0.2.9: the click-through helper could take another program for the uninstaller (a process id used again by Windows), hang
 and end that program; only processes younger than their parent count as children now (`ProcessTree`). Its window opens at the
 right edge (user, 2026-12-22: the uninstaller's own window in the middle must stay visible).
@@ -109,22 +109,19 @@ dotnet build VR.MassPackagePurger.slnx -p:EnforceCodeStyleInBuild=true
 dotnet test VR.MassPackagePurger.slnx
 ```
 
-- BCU code: `VR.MassPackagePurger.Core` (UninstallTools), `.Core.Tools` (KlocTools), `.Core.Shared` (HelperTools shared
-  project + `BcuCode.props`: their settings, imported last in each of their csproj; analyzers off), `.Helpers.*` (exes
-  keep BCU file names: the core starts them by name); base upstream 30da6093 (v6.3).
-  `.editorconfig` has a section turning our rules off for them. See Documentation/BCU_Origin.md.
-- `Common/VR.MassPackagePurger.Common` — ports to the outside world with their Windows adapters (processes so far), used by
-  Core and Services. New code starts processes through `IProcessRunner`, never `Process.Start`.
+- Code rewritten from BCU (base upstream 30da6093, v6.3) says so in its header; see Documentation/BCU_Origin.md.
+- `Common/VR.MassPackagePurger.Common` — ports to the outside world with their Windows adapters (processes) and the
+  small shared tools (commands, paths, registry keys, texts), used by all. New code starts processes through `IProcessRunner`, never `Process.Start`.
 - `VR.MassPackagePurger.Models` → `Interfaces` → `Services` → `ViewModels` (WPF library: ICollectionView grouping, brushes,
   WPF-UI symbols) → `UI` (WinExe "Mass Package Purger", self-contained win-x64, NOT single-file: the core finds its helper
   exes next to itself). The UI project references the BCU helper exe projects so they are built and copied next to it,
-  plus `VR.MassPackagePurger.Cli` (MPP-console.exe). Models reference VR.MassPackagePurger.Core (InstalledApp wraps BCU's entry).
+  plus `VR.MassPackagePurger.Cli` (MPP-console.exe). Models reference `Apps` (InstalledApp wraps its AppEntry).
 - `Tests/VR.MassPackagePurger.Tests` — NUnit unit tests of our code; references Services, ViewModels and Cli.
 - `Tests/VR.MassPackagePurger.Integration.Tests` — NUnit tests pinning existing behaviour (BCU core, helper libraries) with
   temp-folder fixtures and fakes; no real uninstalls (user 2026-12-18: keep them in this separate project).
 - `Helpers/<name>/` — a helper split into a library (our conventions, testable) + a `.Host` exe (BCU file name); Steam
   first (Legacy_Plan.md).
-- Root Directory.Build.props holds TFM/version for all projects; BcuCode.props adds the BCU-code settings.
+- Root Directory.Build.props holds TFM/version for all projects; `Helpers/Helper.props` those of the console helpers.
 - Release manifest = requireAdministrator.
 
 

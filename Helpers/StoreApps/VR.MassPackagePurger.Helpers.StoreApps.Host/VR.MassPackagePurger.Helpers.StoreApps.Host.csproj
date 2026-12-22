@@ -1,20 +1,16 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-	<!--  Modified in 2026 by Dorennor for Mass Package Purger (a fork): moved and renamed into the Mass Package Purger solution (Helpers\StoreApps, the thin StoreAppHelper.exe host over the VR.MassPackagePurger.Helpers.StoreApps library), shared settings from BcuCode.props.  -->
-	<PropertyGroup>
-		<OutputType>Exe</OutputType>
-		<RootNamespace>StoreAppHelper</RootNamespace>
-		<AssemblyName>StoreAppHelper</AssemblyName>
+<Project Sdk="Microsoft.NET.Sdk">
 
-		<AssemblyTitle>Utility for discovering and uninstalling Windows Store apps (including pre-installed apps)</AssemblyTitle>
+  <Import Project="..\..\Helper.props" />
 
-		<ApplicationIcon>icon.ico</ApplicationIcon>
-		<StartupObject>StoreAppHelper.Program</StartupObject>
-	</PropertyGroup>
+  <PropertyGroup>
+    <!--  The uninstall commands of the scan (and of exported lists) name this exe.  -->
+    <AssemblyName>StoreAppHelper</AssemblyName>
+    <AssemblyTitle>Mass Package Purger: uninstalls Store apps</AssemblyTitle>
+    <ApplicationIcon>icon.ico</ApplicationIcon>
+  </PropertyGroup>
 
-	<ItemGroup>
-		<ProjectReference Include="..\VR.MassPackagePurger.Helpers.StoreApps\VR.MassPackagePurger.Helpers.StoreApps.csproj" />
-		<ProjectReference Include="..\..\..\Common\VR.MassPackagePurger.Native\VR.MassPackagePurger.Native.csproj" />
-	</ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\VR.MassPackagePurger.Helpers.StoreApps\VR.MassPackagePurger.Helpers.StoreApps.csproj" />
+  </ItemGroup>
 
-	<Import Project="..\..\..\VR.MassPackagePurger.Core.Shared\BcuCode.props" />
 </Project>

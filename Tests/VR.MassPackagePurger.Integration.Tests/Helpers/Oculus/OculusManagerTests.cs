@@ -207,15 +207,6 @@ namespace VR.MassPackagePurger.Integration.Tests.Helpers.Oculus
             });
         }
 
-        [Test]
-        public void PrintedPropertiesKeepTheirNamesAndOrder()
-        {
-            // OculusHelper.exe prints these by reflection: a script may read them by name.
-            var names = typeof(OculusApp).GetProperties(BindingFlags.Public | BindingFlags.Instance).Select(property => property.Name);
-
-            Assert.That(names, Is.EqualTo((string[])["CanonicalName", "Version", "IsCore", "InstallLocation", "LaunchFile"]));
-        }
-
         private string AddApp(string name, string json, bool withFolder = true)
         {
             File.WriteAllText(Path.Combine(this.library, "Manifests", name + ".json"), json);

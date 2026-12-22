@@ -1,20 +1,16 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-	<!--  Modified in 2026 by Dorennor for Mass Package Purger (a fork): moved and renamed into the Mass Package Purger solution (Helpers\Steam, the thin SteamHelper.exe host over the VR.MassPackagePurger.Helpers.Steam library), shared settings from BcuCode.props.  -->
-	<PropertyGroup>
-		<OutputType>Exe</OutputType>
-		<RootNamespace>SteamHelper</RootNamespace>
-		<AssemblyName>SteamHelper</AssemblyName>
+<Project Sdk="Microsoft.NET.Sdk">
 
-		<AssemblyTitle>Utility for discovering and uninstalling games and apps installed through Steam</AssemblyTitle>
+  <Import Project="..\..\Helper.props" />
 
-		<ApplicationIcon>steam.ico</ApplicationIcon>
-		<StartupObject>SteamHelper.Program</StartupObject>
-	</PropertyGroup>
+  <PropertyGroup>
+    <!--  The uninstall commands of the scan (and of exported lists) name this exe.  -->
+    <AssemblyName>SteamHelper</AssemblyName>
+    <AssemblyTitle>Mass Package Purger: uninstalls Steam games</AssemblyTitle>
+    <ApplicationIcon>steam.ico</ApplicationIcon>
+  </PropertyGroup>
 
-	<ItemGroup>
-		<ProjectReference Include="..\VR.MassPackagePurger.Helpers.Steam\VR.MassPackagePurger.Helpers.Steam.csproj" />
-		<ProjectReference Include="..\..\..\Common\VR.MassPackagePurger.Native\VR.MassPackagePurger.Native.csproj" />
-	</ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\VR.MassPackagePurger.Helpers.Steam\VR.MassPackagePurger.Helpers.Steam.csproj" />
+  </ItemGroup>
 
-	<Import Project="..\..\..\VR.MassPackagePurger.Core.Shared\BcuCode.props" />
 </Project>

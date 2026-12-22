@@ -4,7 +4,8 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using Klocman.Tools;
+
+using VR.MassPackagePurger.Common.Commands;
 
 namespace VR.MassPackagePurger.Startup.Tasks
 {
@@ -16,13 +17,13 @@ namespace VR.MassPackagePurger.Startup.Tasks
         private readonly IScheduledTasks tasks;
         private readonly string taskPath;
 
-        public TaskEntry(IScheduledTasks tasks, ScheduledTask task, ProcessStartCommand command)
+        public TaskEntry(IScheduledTasks tasks, ScheduledTask task, ProgramCommand command)
             : base(task.Name, task.Name, string.Empty, Path.GetDirectoryName(task.Path) ?? @"\")
         {
             this.tasks = tasks;
             this.taskPath = task.Path;
             this.IsEnabled = task.IsEnabled;
-            this.Command = command.ToCommandLine();
+            this.Command = command.ToString();
             this.CommandFilePath = Environment.ExpandEnvironmentVariables(command.FileName);
             this.ReadProgramFile();
         }

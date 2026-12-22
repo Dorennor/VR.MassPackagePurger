@@ -4,8 +4,6 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using Klocman.Extensions;
-
 namespace VR.MassPackagePurger.Apps.Details
 {
     /// <summary>
@@ -33,7 +31,7 @@ namespace VR.MassPackagePurger.Apps.Details
 
         public static bool IsBinaryFolderName(string name)
         {
-            return name.StartsWithAny(BinaryFolderNames, StringComparison.OrdinalIgnoreCase);
+            return BinaryFolderNames.Any(start => name.StartsWith(start, StringComparison.OrdinalIgnoreCase));
         }
 
         public static ProgramFolder Scan(DirectoryInfo folder)

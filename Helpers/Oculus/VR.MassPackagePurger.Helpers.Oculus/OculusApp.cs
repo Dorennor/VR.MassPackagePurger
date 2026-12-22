@@ -8,7 +8,7 @@
 namespace VR.MassPackagePurger.Helpers.Oculus
 {
     /// <summary>
-    /// An installed Oculus app as OculusHelper.exe prints it. The names and their order are part of that output.
+    /// An installed Oculus app, from its manifest.
     /// </summary>
     public sealed class OculusApp
     {

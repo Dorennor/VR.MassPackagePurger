@@ -1,4 +1,5 @@
-using Klocman.Extensions;
+using System.Globalization;
+
 
 using Microsoft.Win32;
 
@@ -28,12 +29,11 @@ namespace VR.MassPackagePurger.Integration.Tests.Helpers.Script
         [Test]
         public void IdsAreTheOnesBcuComputedFromTheNames()
         {
-            // BCU built the id as "Tweak-" + name.ToPascalCase().RemoveSpecialCharacters(); ratings and saved uninstall
-            // commands use it.
+            // Ratings and saved uninstall commands use the id: the name without spaces and special characters.
             Assert.Multiple(() =>
             {
                 foreach (var tweak in BuiltInTweaks.Create())
-                    Assert.That(tweak.Id, Is.EqualTo("Tweak-" + tweak.DisplayName.ToPascalCase().RemoveSpecialCharacters()), tweak.DisplayName);
+                    Assert.That(tweak.Id, Is.EqualTo("Tweak-" + ToId(tweak.DisplayName)), tweak.DisplayName);
             });
         }
 
@@ -214,6 +214,13 @@ namespace VR.MassPackagePurger.Integration.Tests.Helpers.Script
         private static Tweak Find(string id)
         {
             return BuiltInTweaks.Create().Single(tweak => tweak.Id == id);
+        }
+
+        private static string ToId(string name)
+        {
+            var words = CultureInfo.GetCultureInfo("en-US").TextInfo.ToTitleCase(name).Split(' ');
+
+            return string.Concat(string.Concat(words).Where(character => char.IsLetterOrDigit(character) || character == '_'));
         }
     }
 }

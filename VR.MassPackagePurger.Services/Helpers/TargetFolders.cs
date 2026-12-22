@@ -1,6 +1,6 @@
-using Klocman.Tools;
 
 
+using VR.MassPackagePurger.Common.Commands;
 using VR.MassPackagePurger.Native.Shell;
 
 namespace VR.MassPackagePurger.Services.Helpers
@@ -81,7 +81,7 @@ namespace VR.MassPackagePurger.Services.Helpers
             // A command line with arguments ("C:\App\app.exe" -x).
             try
             {
-                var file = ProcessTools.SeparateArgsFromCommand(current).FileName;
+                var file = ProgramCommand.Parse(current).FileName;
 
                 if (Directory.Exists(file))
                     return file;

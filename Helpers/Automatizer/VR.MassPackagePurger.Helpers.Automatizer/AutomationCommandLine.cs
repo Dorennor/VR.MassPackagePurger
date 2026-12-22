@@ -4,8 +4,8 @@
     Modified in 2026 by Dorennor for Mass Package Purger (a fork): the command line apart from the automation.
 */
 
-using Klocman.Tools;
 
+using VR.MassPackagePurger.Common.Commands;
 using VR.MassPackagePurger.Interfaces;
 
 namespace VR.MassPackagePurger.Helpers.Automatizer
@@ -60,7 +60,7 @@ namespace VR.MassPackagePurger.Helpers.Automatizer
 
         private static bool TargetExists(string target)
         {
-            return ProcessStartCommand.TryParse(target, out var command) && File.Exists(command.FileName);
+            return ProgramCommand.TryParse(target, out var command) && File.Exists(command.FileName);
         }
     }
 }

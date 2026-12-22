@@ -4,7 +4,8 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using Klocman.Tools;
+
+using VR.MassPackagePurger.Common.Text;
 
 namespace VR.MassPackagePurger.Leftovers.Scoring
 {
@@ -35,7 +36,7 @@ namespace VR.MassPackagePurger.Leftovers.Scoring
             if (shorter < MinimumLength)
                 return null;
 
-            var distance = Sift4.SimplestDistance(product, name, 1);
+            var distance = TextDistance.Measure(product, name, 1);
 
             if (distance <= 1)
                 return distance;
@@ -50,7 +51,7 @@ namespace VR.MassPackagePurger.Leftovers.Scoring
                 if (ownName.Length < MinimumLength)
                     return null;
 
-                var ownDistance = Sift4.SimplestDistance(ownName, name, 1);
+                var ownDistance = TextDistance.Measure(ownName, name, 1);
 
                 if (ownDistance <= 1)
                     return ownDistance;

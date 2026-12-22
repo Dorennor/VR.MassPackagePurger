@@ -7,9 +7,9 @@
 using System.Diagnostics;
 using System.Security;
 
-using Klocman.Tools;
-
 using Microsoft.Win32;
+
+using VR.MassPackagePurger.Common.RegistryKeys;
 
 namespace VR.MassPackagePurger.Startup.RunEntries
 {
@@ -27,7 +27,7 @@ namespace VR.MassPackagePurger.Startup.RunEntries
         {
             try
             {
-                using var key = RegistryTools.OpenRegistryKey(location.ApprovalPath);
+                using var key = RegistryPath.Open(location.ApprovalPath);
 
                 return key?.GetValue(entryName) is not byte[] { Length: > 0 } state || state[0] % 2 == 0;
             }
@@ -47,13 +47,13 @@ namespace VR.MassPackagePurger.Startup.RunEntries
             if (enabled)
                 state[0] = On;
 
-            using var key = RegistryTools.CreateSubKeyRecursively(location.ApprovalPath);
+            using var key = RegistryPath.Create(location.ApprovalPath);
             key.SetValue(entryName, state, RegistryValueKind.Binary);
         }
 
         public static void Clear(RunLocation location, string entryName)
         {
-            using var key = RegistryTools.OpenRegistryKey(location.ApprovalPath, true);
+            using var key = RegistryPath.Open(location.ApprovalPath, true);
             key?.DeleteValue(entryName, false);
         }
     }

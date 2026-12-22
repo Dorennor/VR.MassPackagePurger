@@ -5,54 +5,19 @@ using VR.MassPackagePurger.Helpers.Script;
 namespace VR.MassPackagePurger.Integration.Tests.Helpers.Script
 {
     /// <summary>
-    /// Listing and turning off tweaks through the manager, with test tweaks on an in-memory registry.
+    /// Turning off tweaks through the manager, with test tweaks on an in-memory registry.
     /// </summary>
     public class TweakManagerTests
     {
-        private const string HelperPath = @"C:\Mpp\ScriptHelper.exe";
-
         private FakeTweakRegistry registry = null!;
 
         private List<string> removed = null!;
-
-        private List<Exception> errors = null!;
 
         [SetUp]
         public void CreateRegistry()
         {
             this.registry = new FakeTweakRegistry();
             this.removed = [];
-            this.errors = [];
-        }
-
-        [Test]
-        public void ListsOnlyTweaksThatAreOnWithTheFieldsInOrder()
-        {
-            var listed = this.Manager(this.Tweak("Tweak-On", true), this.Tweak("Tweak-Off", false)).ListPresent(HelperPath, this.errors.Add);
-
-            Assert.That(listed, Has.Count.EqualTo(1));
-            Assert.That(listed[0], Is.EqualTo((KeyValuePair<string, string>[])
-            [
-                new("DisplayName", "Name of Tweak-On"),
-                new("Publisher", "Contoso"),
-                new("RatingId", "Tweak-On"),
-                new("UninstallString", "\"C:\\Mpp\\ScriptHelper.exe\" uninstall Tweak-On"),
-                new("QuietUninstallString", "\"C:\\Mpp\\ScriptHelper.exe\" uninstall Tweak-On"),
-            ]));
-        }
-
-        [Test]
-        public void FailingCheckIsReportedAndLeftOut()
-        {
-            var broken = new Tweak("Tweak-Broken", "Broken", "Contoso", _ => throw new InvalidCastException(), (_, _) => { });
-
-            var listed = this.Manager(broken, this.Tweak("Tweak-On", true)).ListPresent(HelperPath, this.errors.Add);
-
-            Assert.Multiple(() =>
-            {
-                Assert.That(listed.Select(fields => fields[2].Value), Is.EqualTo((string[])["Tweak-On"]));
-                Assert.That(this.errors, Has.Count.EqualTo(1));
-            });
         }
 
         [Test]
@@ -82,13 +47,9 @@ namespace VR.MassPackagePurger.Integration.Tests.Helpers.Script
         public void BuiltInListOnAnEmptyRegistry()
         {
             // Nothing exists: only Easy Access counts as on (its flags differ from the "off" values when missing).
-            var listed = new TweakManager(this.registry, TextWriter.Null, BuiltInTweaks.Create()).ListPresent(HelperPath, this.errors.Add);
+            var present = BuiltInTweaks.Create().Where(tweak => tweak.IsPresent(this.registry)).Select(tweak => tweak.Id);
 
-            Assert.Multiple(() =>
-            {
-                Assert.That(listed.Select(fields => fields[2].Value), Is.EqualTo((string[])["Tweak-EasyAccessKeyboardShortcuts"]));
-                Assert.That(this.errors, Is.Empty);
-            });
+            Assert.That(present, Is.EqualTo((string[])["Tweak-EasyAccessKeyboardShortcuts"]));
         }
 
         [Test]

@@ -7,9 +7,8 @@
 using System.Diagnostics;
 using System.Text.Json;
 
-using Klocman.Tools;
-
 using VR.MassPackagePurger.Apps.Sources.Scoop.Json;
+using VR.MassPackagePurger.Common.Paths;
 using VR.MassPackagePurger.Native.Shell;
 
 namespace VR.MassPackagePurger.Apps.Sources.Scoop
@@ -36,7 +35,7 @@ namespace VR.MassPackagePurger.Apps.Sources.Scoop
             if (!File.Exists(script))
                 return null;
 
-            var powerShell = PathTools.GetFullPathOfExecutable("powershell.exe") ?? throw new FileNotFoundException("Scoop is installed, but PowerShell was not found.");
+            var powerShell = ProgramFinder.Find("powershell.exe") ?? throw new FileNotFoundException("Scoop is installed, but PowerShell was not found.");
 
             return new(folder, globalFolder, script, powerShell);
         }
@@ -46,7 +45,7 @@ namespace VR.MassPackagePurger.Apps.Sources.Scoop
             foreach (var command in new[] { "scoop.cmd", "scoop.ps1" })
             {
                 // <folder>\shims\scoop.cmd
-                var folder = Path.GetDirectoryName(Path.GetDirectoryName(PathTools.GetFullPathOfExecutable(command)));
+                var folder = Path.GetDirectoryName(Path.GetDirectoryName(ProgramFinder.Find(command)));
 
                 if (!string.IsNullOrEmpty(folder) && File.Exists(Path.Combine(folder, ScriptInFolder)))
                     return folder;

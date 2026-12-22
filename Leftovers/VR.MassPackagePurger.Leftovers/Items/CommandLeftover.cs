@@ -4,7 +4,8 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using Klocman.Tools;
+
+using VR.MassPackagePurger.Common.Commands;
 
 namespace VR.MassPackagePurger.Leftovers
 {
@@ -13,13 +14,13 @@ namespace VR.MassPackagePurger.Leftovers
     /// </summary>
     public sealed class CommandLeftover : Leftover
     {
-        public CommandLeftover(ProcessStartCommand command, LeftoverApp? app)
+        public CommandLeftover(ProgramCommand command, LeftoverApp? app)
             : base(app, LeftoverCategory.CleanupCommand)
         {
             this.Command = command;
         }
 
-        public ProcessStartCommand Command { get; }
+        public ProgramCommand Command { get; }
 
         public override LeftoverKind Kind => LeftoverKind.Command;
 

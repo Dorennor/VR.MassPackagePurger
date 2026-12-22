@@ -4,7 +4,10 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using Klocman.Tools;
+
+using VR.MassPackagePurger.Common.Files;
+using VR.MassPackagePurger.Common.Paths;
+using VR.MassPackagePurger.Common.Text;
 
 namespace VR.MassPackagePurger.Apps.Matching
 {
@@ -42,10 +45,10 @@ namespace VR.MassPackagePurger.Apps.Matching
 
         private static bool HaveSamePlace(AppEntry known, AppEntry other)
         {
-            if (PathTools.PathsEqual(known.InstallLocation, other.InstallLocation))
+            if (PathText.AreEqual(known.InstallLocation, other.InstallLocation))
                 return true;
 
-            if (!string.IsNullOrEmpty(known.UninstallString) && PathTools.PathsEqual(known.UninstallString, other.UninstallString))
+            if (!string.IsNullOrEmpty(known.UninstallString) && PathText.AreEqual(known.UninstallString, other.UninstallString))
                 return true;
 
             // A folder found on the drive belongs to the app whose uninstaller lies in it
@@ -144,7 +147,7 @@ namespace VR.MassPackagePurger.Apps.Matching
 
         private static bool AreSimilar(string known, string other)
         {
-            var changes = Sift4.SimplestDistance(known, other, 3);
+            var changes = TextDistance.Measure(known, other, 3);
 
             return changes == 0 || changes < known.Length / 6;
         }

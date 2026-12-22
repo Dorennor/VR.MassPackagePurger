@@ -5,13 +5,11 @@ using System.Reflection;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 
-using Klocman.Extensions;
-using Klocman.IO;
-using Klocman.Localising;
-
 using Microsoft.Win32;
 
 using VR.MassPackagePurger.Apps;
+using VR.MassPackagePurger.Common.Files;
+using VR.MassPackagePurger.Common.Localising;
 using VR.MassPackagePurger.Interfaces;
 using VR.MassPackagePurger.Models;
 using VR.MassPackagePurger.Models.Enums;
@@ -139,7 +137,7 @@ namespace VR.MassPackagePurger.Services
                 return PropertyPageResult.Missing(PropertyPageProblem.UninstallerMissing, path);
             }
 
-            return PropertyPageResult.Of(FromProperties(AdvancedFileInfo.FromPath(path)));
+            return PropertyPageResult.Of(FromProperties(new FileProperties(path)));
         }
 
         private static PropertyPageResult ReadRegistry(InstalledApp app)

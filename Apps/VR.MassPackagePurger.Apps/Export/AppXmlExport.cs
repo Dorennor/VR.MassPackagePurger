@@ -9,7 +9,7 @@ using System.Reflection;
 using System.Text;
 using System.Xml.Serialization;
 
-using Klocman.Tools;
+using VR.MassPackagePurger.Common.Text;
 
 namespace VR.MassPackagePurger.Apps.Export
 {
@@ -47,8 +47,10 @@ namespace VR.MassPackagePurger.Apps.Export
 
             foreach (var property in Texts)
             {
-                var value = property.GetValue(copy) as string;
-                var valid = SerializationTools.SanitizeInvalidXmlCharacters(value);
+                if (property.GetValue(copy) is not string value)
+                    continue;
+
+                var valid = CleanText.ForXml(value);
 
                 if (!string.Equals(value, valid, StringComparison.Ordinal))
                     property.SetValue(copy, valid);

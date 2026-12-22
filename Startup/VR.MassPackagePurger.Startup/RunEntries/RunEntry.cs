@@ -6,12 +6,12 @@
 
 using System.Security;
 
-using Klocman.Extensions;
-using Klocman.Tools;
-
 using Microsoft.Win32;
 
-using VR.MassPackagePurger.Common.Registry;
+using VR.MassPackagePurger.Common.Commands;
+using VR.MassPackagePurger.Common.Paths;
+using VR.MassPackagePurger.Common.RegistryKeys;
+using VR.MassPackagePurger.Common.Text;
 using VR.MassPackagePurger.Native.Shell;
 
 namespace VR.MassPackagePurger.Startup.RunEntries
@@ -62,7 +62,7 @@ namespace VR.MassPackagePurger.Startup.RunEntries
             if (target.Length > 0)
             {
                 // Quoted and with its arguments, so it can be run or moved to the registry as it is
-                entry.Command = new ProcessStartCommand(target, Shortcut.ReadArguments(entry.FullPath)).ToCommandLine();
+                entry.Command = new ProgramCommand(target, Shortcut.ReadArguments(entry.FullPath)).ToString();
                 entry.CommandFilePath = target;
             }
 
@@ -132,7 +132,7 @@ namespace VR.MassPackagePurger.Startup.RunEntries
                 return;
             }
 
-            using var key = RegistryTools.OpenRegistryKey(this.LocationPath)
+            using var key = RegistryPath.Open(this.LocationPath)
                 ?? throw new IOException($"The registry key is gone: {this.LocationPath}");
 
             RegistryValueFile.Write(GetBackupPath(folder, BackupName, this.Name, ".reg"), key, this.EntryName);
@@ -156,9 +156,9 @@ namespace VR.MassPackagePurger.Startup.RunEntries
             if (location.IsFolder)
                 return File.Exists(Path.Combine(location.Path, entryName));
 
-            using var key = RegistryTools.OpenRegistryKey(location.Path);
+            using var key = RegistryPath.Open(location.Path);
 
-            return !string.IsNullOrEmpty(key?.GetStringSafe(entryName));
+            return !string.IsNullOrEmpty(key?.GetText(entryName));
         }
 
         private void ReadProgram()
@@ -170,7 +170,7 @@ namespace VR.MassPackagePurger.Startup.RunEntries
                 this.Name = this.ProductName ?? this.Command;
 
             if (string.IsNullOrEmpty(this.ProductName))
-                this.ProductName = StringTools.StripStringFromVersionNumber(this.Name);
+                this.ProductName = NameText.WithoutVersion(this.Name);
         }
 
         /// <summary>
@@ -179,7 +179,7 @@ namespace VR.MassPackagePurger.Startup.RunEntries
         private void MoveTo(RunLocation target, string targetName)
         {
             if (Exists(target, targetName))
-                throw new StartupEntryExistsException(PathTools.GenerousCombine(target.Path, targetName));
+                throw new StartupEntryExistsException(PathText.Combine(target.Path, targetName));
 
             this.Refresh();
             StartupApproval.Set(target, targetName, this.IsEnabled);
@@ -217,13 +217,13 @@ namespace VR.MassPackagePurger.Startup.RunEntries
 
             if (!this.IsLink)
             {
-                using var source = RegistryTools.OpenRegistryKey(this.LocationPath);
+                using var source = RegistryPath.Open(this.LocationPath);
                 value = source?.GetValue(this.EntryName, null, RegistryValueOptions.DoNotExpandEnvironmentNames)
                     ?? throw new IOException($"The entry is gone: {this.FullPath}");
                 kind = source.GetValueKind(this.EntryName);
             }
 
-            using var key = RegistryTools.CreateSubKeyRecursively(target.Path);
+            using var key = RegistryPath.Create(target.Path);
             key.SetValue(targetName, value, kind);
         }
 
@@ -235,7 +235,7 @@ namespace VR.MassPackagePurger.Startup.RunEntries
             }
             else
             {
-                using var key = RegistryTools.OpenRegistryKey(location.Path, true);
+                using var key = RegistryPath.Open(location.Path, true);
                 key?.DeleteValue(entryName, false);
             }
 

@@ -1,0 +1,16 @@
+<Project>
+  <!--
+    The helper programs without a window (Helpers\*\*.Host): a thin exe over the library next to it. They run from the app's
+    folder and share its runtime files, with the app's rights (administrator).
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <ApplicationManifest>$(MSBuildThisFileDirectory)..\VR.MassPackagePurger.UI\app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(MSBuildThisFileDirectory)..\Common\VR.MassPackagePurger.Common\VR.MassPackagePurger.Common.csproj" />
+  </ItemGroup>
+</Project>

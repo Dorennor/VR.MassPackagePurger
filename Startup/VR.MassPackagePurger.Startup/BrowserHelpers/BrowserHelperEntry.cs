@@ -6,7 +6,7 @@
 
 using System.Security;
 
-using Klocman.Tools;
+using VR.MassPackagePurger.Common.RegistryKeys;
 
 namespace VR.MassPackagePurger.Startup.BrowserHelpers
 {
@@ -41,11 +41,11 @@ namespace VR.MassPackagePurger.Startup.BrowserHelpers
             if (this.IsEnabled == enabled)
                 return;
 
-            using (var source = RegistryTools.OpenRegistryKey(this.GetKeyPath(this.IsEnabled), true)
+            using (var source = RegistryPath.Open(this.GetKeyPath(this.IsEnabled), true)
                 ?? throw new IOException($"The entry is gone: {this.FullPath}"))
-            using (var target = RegistryTools.CreateSubKeyRecursively(this.GetKeyPath(enabled)))
+            using (var target = RegistryPath.Create(this.GetKeyPath(enabled)))
             {
-                source.MoveSubKey(this.EntryName, target, this.EntryName);
+                source.MoveSubKey(this.EntryName, target);
             }
 
             this.IsEnabled = enabled;
@@ -53,7 +53,7 @@ namespace VR.MassPackagePurger.Startup.BrowserHelpers
 
         public override void Delete()
         {
-            using var key = RegistryTools.OpenRegistryKey(this.GetKeyPath(this.IsEnabled), true);
+            using var key = RegistryPath.Open(this.GetKeyPath(this.IsEnabled), true);
             key?.DeleteSubKeyTree(this.EntryName, false);
         }
 
@@ -73,7 +73,7 @@ namespace VR.MassPackagePurger.Startup.BrowserHelpers
         {
             var path = Path.Combine(this.GetKeyPath(this.IsEnabled), this.EntryName);
 
-            if (!RegistryTools.ExportRegistry(GetBackupPath(folder, "Browser helper", this.Name, ".reg"), [path]))
+            if (!RegistryFile.Export(GetBackupPath(folder, "Browser helper", this.Name, ".reg"), [path]))
                 throw new IOException($"The entry could not be saved: {path}");
         }
 
@@ -87,7 +87,7 @@ namespace VR.MassPackagePurger.Startup.BrowserHelpers
 
         private bool IsIn(string path)
         {
-            using var key = RegistryTools.OpenRegistryKey(Path.Combine(path, this.EntryName));
+            using var key = RegistryPath.Open(Path.Combine(path, this.EntryName));
 
             return key is not null;
         }
