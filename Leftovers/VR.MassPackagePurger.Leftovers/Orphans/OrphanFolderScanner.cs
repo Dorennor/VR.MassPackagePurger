@@ -1,5 +1,6 @@
 using VR.MassPackagePurger.Common.Paths;
 using VR.MassPackagePurger.Leftovers.Scoring;
+using VR.MassPackagePurger.Leftovers.Search;
 using VR.MassPackagePurger.Native.Shell;
 
 namespace VR.MassPackagePurger.Leftovers.Orphans
@@ -30,16 +31,19 @@ namespace VR.MassPackagePurger.Leftovers.Orphans
         };
 
         private readonly CancellationToken cancellationToken;
+        private readonly SearchContext context;
         private AppNameIndex names = new([]);
         private List<string> installLocations = [];
 
-        public OrphanFolderScanner(CancellationToken cancellationToken)
+        public OrphanFolderScanner(SearchContext context, CancellationToken cancellationToken)
         {
+            this.context = context;
             this.cancellationToken = cancellationToken;
         }
 
-        public IReadOnlyList<Leftover> Find(IReadOnlyList<LeftoverApp> installed, OrphanLocations locations)
+        public IReadOnlyList<Leftover> Find(OrphanLocations locations)
         {
+            var installed = this.context.Installed;
             this.names = new(installed.SelectMany(app => new[] { app.ProductName, app.Publisher, app.Name }));
             this.installLocations = [.. installed
                 .SelectMany(app => new[] { app.InstallLocation, app.UninstallerLocation })
@@ -75,7 +79,7 @@ namespace VR.MassPackagePurger.Leftovers.Orphans
                 this.ScanFolder(results, category, root, false);
         }
 
-        private void ScanFolder(List<Leftover> results, LeftoverCategory category, string root, bool saves)
+        internal void ScanFolder(List<Leftover> results, LeftoverCategory category, string root, bool saves)
         {
             if (!Directory.Exists(root))
                 return;
@@ -115,6 +119,9 @@ namespace VR.MassPackagePurger.Leftovers.Orphans
                 if (DateTime.Now - content.LastWrite < RecentlyChanged)
                     leftover.Score.Add(new ScoreRecord(-3, ScoreReason.ChangedRecently));
 
+                if (this.FindOwner(folder) is { } owner)
+                    leftover.Score.Add(Scores.BelongsToOther with { Detail = owner.Name });
+
                 leftover.HoldsGameSaves = saves;
 
                 // Saves are precious and their folder names rarely match the game: at most "unsure", never checked.
@@ -125,6 +132,17 @@ namespace VR.MassPackagePurger.Leftovers.Orphans
 
                 results.Add(leftover);
             }
+        }
+
+        /// <summary>
+        /// An installed app that says it keeps its data in the folder, or that a folder inside is named after: "GOG Sp. z o.o\GOG GALAXY".
+        /// </summary>
+        private LeftoverApp? FindOwner(DirectoryInfo folder)
+        {
+            if (this.context.FindWithPlace(folder.FullName) is { } app)
+                return app;
+
+            return SafeDirectories(folder).Select(child => this.context.Owners.FindOwner([folder.Name, child.Name])).FirstOrDefault(owner => owner is not null);
         }
 
         private bool IsSkipped(DirectoryInfo folder)

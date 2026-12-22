@@ -48,8 +48,20 @@ namespace VR.MassPackagePurger.Leftovers.Search
         /// </summary>
         public LeftoverApp? FindOtherWithPlace(LeftoverApp app, string path)
         {
-            return this.Installed.FirstOrDefault(other => !AppOwners.IsSame(app, other) && other.Places.Any(place =>
-                place.Path.Equals(path, StringComparison.OrdinalIgnoreCase) || place.Path.StartsWith(path + '\\', StringComparison.OrdinalIgnoreCase)));
+            return this.Installed.FirstOrDefault(other => !AppOwners.IsSame(app, other) && HasPlaceIn(other, path));
+        }
+
+        /// <summary>
+        /// The same for a folder of no known app.
+        /// </summary>
+        public LeftoverApp? FindWithPlace(string path)
+        {
+            return this.Installed.FirstOrDefault(app => HasPlaceIn(app, path));
+        }
+
+        private static bool HasPlaceIn(LeftoverApp app, string path)
+        {
+            return app.Places.Any(place => place.Path.Equals(path, StringComparison.OrdinalIgnoreCase) || place.Path.StartsWith(path + '\\', StringComparison.OrdinalIgnoreCase));
         }
 
         /// <summary>

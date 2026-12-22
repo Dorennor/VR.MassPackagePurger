@@ -86,7 +86,7 @@ namespace VR.MassPackagePurger.Services.Leftovers
             return Task.Run(() =>
             {
                 var programFiles = this.GetProgramFiles();
-                var installed = allApps.Select(app => LeftoverAppFactory.Create(app.Entry, programFiles)).ToList();
+                var installed = this.CreateInstalled(allApps.Select(app => app.Entry), programFiles);
 
                 return this.ToResult(this.search.FindOrphans(installed, locations, programFiles, cancellationToken));
             }, cancellationToken);
@@ -169,12 +169,8 @@ namespace VR.MassPackagePurger.Services.Leftovers
             var removed = this.AddSaves([.. targetEntries.Select(entry => KeyValuePair.Create(entry, this.CreateRemoved(entry, programFiles)))], programFiles);
 
             // Apps that are still installed: what they use gets a lower score. A second entry of a removed app is gone with it.
-            var remaining = this.AddSaves([.. allApps
-                .AsParallel()
-                .AsOrdered()
-                .Select(app => app.Entry)
-                .Where(entry => !targetEntries.Contains(entry) && (string.IsNullOrEmpty(entry.RegistryPath) || entry.RegKeyStillExists()))
-                .Select(entry => KeyValuePair.Create(entry, this.CreateInstalled(entry, programFiles)))], programFiles);
+            var remaining = this.CreateInstalled(allApps.Select(app => app.Entry)
+                .Where(entry => !targetEntries.Contains(entry) && (string.IsNullOrEmpty(entry.RegistryPath) || entry.RegKeyStillExists())), programFiles);
 
             var found = this.search.Find(removed, remaining, programFiles,
                 step => progress?.Report(new(this.GetText(step.Category), step.AppName, step.Current, step.Total)), cancellationToken);
@@ -210,6 +206,17 @@ namespace VR.MassPackagePurger.Services.Leftovers
                 known = this.ReadTraces(entry, programFiles);
 
             return LeftoverAppFactory.Create(entry, programFiles, known);
+        }
+
+        /// <summary>
+        /// With the places they name, so that these are not taken for leftovers.
+        /// </summary>
+        private IReadOnlyList<LeftoverApp> CreateInstalled(IEnumerable<AppEntry> entries, IReadOnlyList<string> programFiles)
+        {
+            return this.AddSaves([.. entries
+                .AsParallel()
+                .AsOrdered()
+                .Select(entry => KeyValuePair.Create(entry, this.CreateInstalled(entry, programFiles)))], programFiles);
         }
 
         private LeftoverApp CreateInstalled(AppEntry entry, IReadOnlyList<string> programFiles)

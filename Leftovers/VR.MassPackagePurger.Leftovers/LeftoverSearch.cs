@@ -80,7 +80,7 @@ namespace VR.MassPackagePurger.Leftovers
                 found.AddRange(new ProgramFolderScanner(new(registered, SearchFolders.OfThisPc(programFiles)), cancellationToken).Find());
             }
 
-            found.AddRange(new OrphanFolderScanner(cancellationToken).Find(installed, locations));
+            found.AddRange(new OrphanFolderScanner(new(installed, SearchFolders.OfThisPc(programFiles)), cancellationToken).Find(locations));
 
             return CleanUp(found);
         }

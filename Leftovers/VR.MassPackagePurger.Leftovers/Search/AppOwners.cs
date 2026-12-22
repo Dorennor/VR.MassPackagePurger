@@ -60,6 +60,14 @@ namespace VR.MassPackagePurger.Leftovers.Search
         }
 
         /// <summary>
+        /// The installed app a data folder belongs to by the names on the way to it. Store apps are left out: Windows keeps their data apart.
+        /// </summary>
+        public LeftoverApp? FindOwner(IReadOnlyList<string> names)
+        {
+            return this.Find(names).FirstOrDefault(app => app.Installer != InstallerKind.StoreApp);
+        }
+
+        /// <summary>
         /// Other installed apps with the same product name: versions next to each other.
         /// </summary>
         public IReadOnlyList<LeftoverApp> GetOtherVersions(LeftoverApp app)
