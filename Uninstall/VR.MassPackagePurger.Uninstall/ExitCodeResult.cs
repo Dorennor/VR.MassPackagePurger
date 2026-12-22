@@ -9,6 +9,7 @@ namespace VR.MassPackagePurger.Uninstall
         /// The command itself can't work, so a second try is useless.
         /// </summary>
         BadCommand,
+
         Failed,
     }
 }

@@ -2,16 +2,16 @@
     x:Class="VR.MassPackagePurger.UI.Main.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:shared="clr-namespace:VR.MassPackagePurger.UI.Shared.Helpers;assembly=VR.MassPackagePurger.UI.Shared"
-    xmlns:uiApps="clr-namespace:VR.MassPackagePurger.UI.Apps"
-    xmlns:uiFiltering="clr-namespace:VR.MassPackagePurger.UI.Filtering"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:helpers="clr-namespace:VR.MassPackagePurger.UI.Helpers"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:modelsFiltering="clr-namespace:VR.MassPackagePurger.Models.Filtering;assembly=VR.MassPackagePurger.Models"
     xmlns:modelsSettings="clr-namespace:VR.MassPackagePurger.Models.Settings;assembly=VR.MassPackagePurger.Models"
     xmlns:modelsUninstall="clr-namespace:VR.MassPackagePurger.Models.Uninstall;assembly=VR.MassPackagePurger.Models"
-    xmlns:helpers="clr-namespace:VR.MassPackagePurger.UI.Helpers"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:shared="clr-namespace:VR.MassPackagePurger.UI.Shared.Helpers;assembly=VR.MassPackagePurger.UI.Shared"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:uiApps="clr-namespace:VR.MassPackagePurger.UI.Apps"
+    xmlns:uiFiltering="clr-namespace:VR.MassPackagePurger.UI.Filtering"
     xmlns:vmApps="clr-namespace:VR.MassPackagePurger.ViewModels.Apps;assembly=VR.MassPackagePurger.ViewModels"
     xmlns:vmLists="clr-namespace:VR.MassPackagePurger.ViewModels.Lists;assembly=VR.MassPackagePurger.ViewModels"
     xmlns:vmMain="clr-namespace:VR.MassPackagePurger.ViewModels.Main;assembly=VR.MassPackagePurger.ViewModels"
@@ -730,7 +730,11 @@
                 </StackPanel>
                 <Rectangle Style="{StaticResource StatDivider}" />
                 <StackPanel Margin="28,0">
-                    <TextBlock HorizontalAlignment="Left" FlowDirection="LeftToRight" Style="{StaticResource StatValue}" Text="{Binding ShownSizeText}" />
+                    <TextBlock
+                        HorizontalAlignment="Left"
+                        FlowDirection="LeftToRight"
+                        Style="{StaticResource StatValue}"
+                        Text="{Binding ShownSizeText}" />
                     <TextBlock Style="{StaticResource StatLabel}" Text="{shared:Tr Stat_DiskSpace}" />
                 </StackPanel>
                 <Rectangle Style="{StaticResource StatDivider}" />
@@ -1601,10 +1605,10 @@
                             HeadersVisibility="Column"
                             ItemsSource="{Binding AppsView}"
                             RowHeight="42"
+                            ScrollViewer.CanContentScroll="True"
                             SelectedItem="{Binding SelectedApp}"
                             SelectionMode="Extended"
                             SelectionUnit="FullRow"
-                            ScrollViewer.CanContentScroll="True"
                             VirtualizingPanel.IsVirtualizing="True"
                             VirtualizingPanel.IsVirtualizingWhenGrouping="True"
                             VirtualizingPanel.ScrollUnit="Pixel"
@@ -1799,8 +1803,8 @@
                                                 </Grid>
                                                 <TextBlock
                                                     HorizontalAlignment="Left"
-                                                    FlowDirection="LeftToRight"
                                                     VerticalAlignment="Center"
+                                                    FlowDirection="LeftToRight"
                                                     FontWeight="SemiBold"
                                                     Text="{Binding Name}"
                                                     TextTrimming="CharacterEllipsis">
@@ -1833,16 +1837,16 @@
                                 </DataGridTemplateColumn>
                                 <DataGridTextColumn
                                     Width="*"
-                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     helpers:ColumnLayout.Key="Publisher"
+                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     Binding="{Binding Publisher, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
                                     Header="{shared:Tr Col_Publisher}"
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="100"
-                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     helpers:ColumnLayout.Key="Version"
+                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     Binding="{Binding Version, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
                                     Header="{shared:Tr Col_Version}"
@@ -1850,8 +1854,8 @@
                                 <DataGridTextColumn
                                     Width="130"
                                     MinWidth="125"
-                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     helpers:ColumnLayout.Key="Installed"
+                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     Binding="{Binding InstallDateText, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
                                     Header="{shared:Tr Col_Installed}"
@@ -1859,14 +1863,17 @@
                                     SortMemberPath="InstallDate" />
                                 <DataGridTemplateColumn
                                     Width="120"
-                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     helpers:ColumnLayout.Key="Size"
+                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     Header="{shared:Tr Col_Size}"
                                     SortMemberPath="SizeBytes">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate DataType="{x:Type vmApps:AppItemViewModel}">
                                             <StackPanel Margin="0,0,10,0" VerticalAlignment="Center">
-                                                <TextBlock HorizontalAlignment="Left" FlowDirection="LeftToRight" Text="{Binding SizeText}" />
+                                                <TextBlock
+                                                    HorizontalAlignment="Left"
+                                                    FlowDirection="LeftToRight"
+                                                    Text="{Binding SizeText}" />
                                                 <!--  Relative size bar (square-root scale).  -->
                                                 <Grid Height="3" Margin="0,4,0,0">
                                                     <Border Background="{DynamicResource SurfaceBorderBrush}" CornerRadius="1.5" />
@@ -1888,8 +1895,8 @@
                                 </DataGridTemplateColumn>
                                 <DataGridTemplateColumn
                                     Width="165"
-                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     helpers:ColumnLayout.Key="Source"
+                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     Header="{shared:Tr Col_Source}"
                                     SortMemberPath="SourceName">
                                     <DataGridTemplateColumn.CellTemplate>
@@ -1910,8 +1917,8 @@
                                 </DataGridTemplateColumn>
                                 <DataGridTextColumn
                                     Width="260"
-                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     helpers:ColumnLayout.Key="InstallFolder"
+                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     Binding="{Binding InstallLocation, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
                                     Header="{shared:Tr Col_InstallFolder}"
@@ -1939,56 +1946,56 @@
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="110"
-                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     helpers:ColumnLayout.Key="UninstallerKind"
+                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     Binding="{Binding UninstallerKind, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
                                     Header="{shared:Tr Col_UninstallerKind}"
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="70"
-                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     helpers:ColumnLayout.Key="Architecture"
+                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     Binding="{Binding Architecture, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
                                     Header="{shared:Tr Col_Architecture}"
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="80"
-                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     helpers:ColumnLayout.Key="Startup"
+                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     Binding="{Binding StartupText, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
                                     Header="{shared:Tr Col_Startup}"
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="200"
-                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     helpers:ColumnLayout.Key="Certificate"
+                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     Binding="{Binding CertificateText, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
                                     Header="{shared:Tr Col_Certificate}"
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="90"
-                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     helpers:ColumnLayout.Key="Integrity"
+                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     Binding="{Binding IntegrityText, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
                                     Header="{shared:Tr Col_Integrity}"
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="90"
-                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     helpers:ColumnLayout.Key="SystemComponent"
+                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     Binding="{Binding SystemComponentText, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
                                     Header="{shared:Tr Col_SystemComponent}"
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="80"
-                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     helpers:ColumnLayout.Key="Protected"
+                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     Binding="{Binding ProtectedText, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
                                     Header="{shared:Tr Col_Protected}"
@@ -2002,24 +2009,24 @@
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="200"
-                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     helpers:ColumnLayout.Key="AboutUrl"
+                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     Binding="{Binding AboutUrl, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
                                     Header="{shared:Tr Col_AboutUrl}"
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="220"
-                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     helpers:ColumnLayout.Key="InstallSource"
+                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     Binding="{Binding InstallSource, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
                                     Header="{shared:Tr Col_InstallSource}"
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="220"
-                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     helpers:ColumnLayout.Key="UninstallerLocation"
+                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     Binding="{Binding UninstallerLocation, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
                                     Header="{shared:Tr Col_UninstallerLocation}"
@@ -2047,16 +2054,16 @@
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="150"
-                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     helpers:ColumnLayout.Key="DateSource"
+                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     Binding="{Binding InstallDateSourceText, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
                                     Header="{shared:Tr Col_DateSource}"
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="200"
-                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     helpers:ColumnLayout.Key="Note"
+                                    uiFiltering:ColumnFilter.IsEnabled="True"
                                     Binding="{Binding Note, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
                                     Header="{shared:Tr Col_Note}"

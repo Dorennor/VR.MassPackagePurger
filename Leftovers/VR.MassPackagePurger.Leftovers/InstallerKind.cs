@@ -13,6 +13,7 @@ namespace VR.MassPackagePurger.Leftovers
         /// Inno Setup or NSIS: the uninstaller is a single file.
         /// </summary>
         SingleFile,
+
         Steam,
         StoreApp,
     }

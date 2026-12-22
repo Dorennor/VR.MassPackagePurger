@@ -1,5 +1,3 @@
-using System.Reflection;
-
 using VR.MassPackagePurger.Helpers.StoreApps;
 
 namespace VR.MassPackagePurger.Integration.Tests.Helpers.StoreApps

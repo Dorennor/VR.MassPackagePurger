@@ -1,6 +1,4 @@
-using System;
 using System.Diagnostics;
-using System.IO;
 
 using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Uninstall;

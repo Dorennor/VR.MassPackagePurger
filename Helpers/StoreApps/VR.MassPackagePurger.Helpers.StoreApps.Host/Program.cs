@@ -1,5 +1,4 @@
 using VR.MassPackagePurger.Common.Helpers;
-using VR.MassPackagePurger.Helpers.StoreApps;
 
 namespace VR.MassPackagePurger.Helpers.StoreApps.Host
 {

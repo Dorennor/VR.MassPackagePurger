@@ -4,7 +4,6 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-
 using VR.MassPackagePurger.Common.RegistryKeys;
 using VR.MassPackagePurger.Leftovers.Scoring;
 using VR.MassPackagePurger.Leftovers.Search;

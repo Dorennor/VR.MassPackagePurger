@@ -3,7 +3,6 @@ using VR.MassPackagePurger.Interfaces.Leftovers;
 using VR.MassPackagePurger.Interfaces.Uninstall;
 using VR.MassPackagePurger.Leftovers;
 using VR.MassPackagePurger.Leftovers.Scoring;
-using VR.MassPackagePurger.Models.Leftovers;
 using VR.MassPackagePurger.Models.Settings;
 using VR.MassPackagePurger.ViewModels;
 using VR.MassPackagePurger.ViewModels.Apps;

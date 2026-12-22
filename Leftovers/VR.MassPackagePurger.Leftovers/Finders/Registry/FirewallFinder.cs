@@ -4,7 +4,6 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-
 using Microsoft.Win32;
 
 using VR.MassPackagePurger.Common.RegistryKeys;

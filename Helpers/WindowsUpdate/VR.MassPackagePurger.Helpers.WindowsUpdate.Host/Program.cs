@@ -1,7 +1,6 @@
 using System.Runtime.InteropServices;
 
 using VR.MassPackagePurger.Common.Helpers;
-using VR.MassPackagePurger.Helpers.WindowsUpdate;
 
 namespace VR.MassPackagePurger.Helpers.WindowsUpdate.Host
 {

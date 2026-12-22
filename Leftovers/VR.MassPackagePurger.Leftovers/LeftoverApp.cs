@@ -1,4 +1,3 @@
-
 using VR.MassPackagePurger.Common.Commands;
 using VR.MassPackagePurger.Leftovers.Places;
 using VR.MassPackagePurger.Leftovers.Scoring;

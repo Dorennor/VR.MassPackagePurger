@@ -1,15 +1,7 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Threading;
-
+using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Win32;
 
-using Microsoft.Extensions.Logging.Abstractions;
-
 using VR.MassPackagePurger.Apps;
-using VR.MassPackagePurger.Common.Processes;
 using VR.MassPackagePurger.Tests.Shared;
 using VR.MassPackagePurger.Uninstall;
 

@@ -41,6 +41,7 @@ namespace VR.MassPackagePurger.Uninstall
             /// Its uninstaller goes on alone.
             /// </summary>
             Leave,
+
             Kill,
         }
 

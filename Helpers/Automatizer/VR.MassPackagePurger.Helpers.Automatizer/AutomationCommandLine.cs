@@ -4,7 +4,6 @@
     Modified in 2026 by Dorennor for Mass Package Purger (a fork): the command line apart from the automation.
 */
 
-
 using VR.MassPackagePurger.Common.Commands;
 using VR.MassPackagePurger.Interfaces;
 

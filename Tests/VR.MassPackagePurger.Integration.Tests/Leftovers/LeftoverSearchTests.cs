@@ -1,4 +1,3 @@
-
 using Microsoft.Extensions.Logging.Abstractions;
 
 using VR.MassPackagePurger.Common.Commands;

@@ -16,7 +16,6 @@ using VR.MassPackagePurger.Apps.Properties;
 using VR.MassPackagePurger.Common.Commands;
 using VR.MassPackagePurger.Common.Files;
 using VR.MassPackagePurger.Common.Localising;
-using VR.MassPackagePurger.Common.RegistryKeys;
 using VR.MassPackagePurger.Common.Text;
 using VR.MassPackagePurger.Startup;
 

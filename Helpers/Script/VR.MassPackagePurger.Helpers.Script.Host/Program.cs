@@ -1,5 +1,4 @@
 using VR.MassPackagePurger.Common.Helpers;
-using VR.MassPackagePurger.Helpers.Script;
 
 namespace VR.MassPackagePurger.Helpers.Script.Host
 {

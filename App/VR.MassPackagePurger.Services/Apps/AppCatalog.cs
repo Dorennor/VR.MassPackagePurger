@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using System.Reflection;
 
 using Microsoft.Extensions.Logging;
 
@@ -9,7 +8,6 @@ using VR.MassPackagePurger.Common.RegistryKeys;
 using VR.MassPackagePurger.Interfaces.Apps;
 using VR.MassPackagePurger.Models.Apps;
 using VR.MassPackagePurger.Models.Settings;
-using VR.MassPackagePurger.Startup;
 
 namespace VR.MassPackagePurger.Services.Apps
 {

@@ -1,6 +1,5 @@
 using System.Globalization;
 
-
 using Microsoft.Win32;
 
 using VR.MassPackagePurger.Helpers.Script;

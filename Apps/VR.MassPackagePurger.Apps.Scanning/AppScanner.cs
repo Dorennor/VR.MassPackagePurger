@@ -5,7 +5,6 @@
 */
 
 using System.Diagnostics;
-using System.Globalization;
 
 using Microsoft.Extensions.Logging;
 

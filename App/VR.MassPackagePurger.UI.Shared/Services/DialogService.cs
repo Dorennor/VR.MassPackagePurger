@@ -2,10 +2,10 @@ using System.Windows;
 
 using Microsoft.Win32;
 
-using Wpf.Ui.Controls;
-
 using VR.MassPackagePurger.UI.Shared.Views;
 using VR.MassPackagePurger.ViewModels;
+
+using Wpf.Ui.Controls;
 
 namespace VR.MassPackagePurger.UI.Shared.Services
 {

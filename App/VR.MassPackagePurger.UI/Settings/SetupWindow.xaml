@@ -57,7 +57,10 @@
             ShowMinimize="False">
             <ui:TitleBar.Icon>
                 <!--  Source set by ThemedAppIcon (light / dark variant).  -->
-                <ui:ImageIcon x:Name="TitleBarIcon" Width="16" Height="16" />
+                <ui:ImageIcon
+                    x:Name="TitleBarIcon"
+                    Width="16"
+                    Height="16" />
             </ui:TitleBar.Icon>
         </ui:TitleBar>
 

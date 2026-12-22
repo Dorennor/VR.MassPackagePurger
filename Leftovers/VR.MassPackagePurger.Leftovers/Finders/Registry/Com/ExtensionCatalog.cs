@@ -7,7 +7,6 @@
 using Microsoft.Win32;
 
 using VR.MassPackagePurger.Common.RegistryKeys;
-using VR.MassPackagePurger.Leftovers.Search;
 
 namespace VR.MassPackagePurger.Leftovers.Finders.Registry.Com
 {

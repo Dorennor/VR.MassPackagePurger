@@ -16,6 +16,7 @@ namespace VR.MassPackagePurger.Common.Files
     {
         [LocalisedName(typeof(CommonStrings), nameof(CommonStrings.Unknown))]
         Unknown,
+
         X86,
         X64,
         Ia64,

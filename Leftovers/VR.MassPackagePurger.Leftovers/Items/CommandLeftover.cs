@@ -4,7 +4,6 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-
 using VR.MassPackagePurger.Common.Commands;
 
 namespace VR.MassPackagePurger.Leftovers

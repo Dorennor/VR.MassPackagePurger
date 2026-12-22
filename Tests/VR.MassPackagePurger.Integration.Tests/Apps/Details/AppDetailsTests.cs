@@ -1,4 +1,3 @@
-
 using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Apps.Details;
 using VR.MassPackagePurger.Common.Files;

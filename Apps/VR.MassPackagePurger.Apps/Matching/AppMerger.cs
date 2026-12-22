@@ -25,6 +25,7 @@ namespace VR.MassPackagePurger.Apps.Matching
 
         // How to uninstall moves as a whole: a command of one source with the kind of the other would run wrongly
         private static readonly PropertyInfo[] UninstallProperties = [.. Properties.Where(IsAboutUninstalling)];
+
         private static readonly PropertyInfo[] OtherProperties = [.. Properties.Except(UninstallProperties)];
 
         /// <summary>

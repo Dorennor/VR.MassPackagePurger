@@ -1,7 +1,6 @@
 using System.Globalization;
 
 using VR.MassPackagePurger.Common.Helpers;
-using VR.MassPackagePurger.Helpers.Steam;
 
 namespace VR.MassPackagePurger.Helpers.Steam.Host
 {

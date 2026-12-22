@@ -1,7 +1,5 @@
-using System;
-
-using VR.MassPackagePurger.Apps.Details;
 using VR.MassPackagePurger.Apps;
+using VR.MassPackagePurger.Apps.Details;
 
 namespace VR.MassPackagePurger.Integration.Tests.Apps.Details
 {

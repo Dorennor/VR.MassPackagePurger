@@ -7,10 +7,12 @@ using VR.MassPackagePurger.Leftovers.Finders.Registry;
 using VR.MassPackagePurger.Leftovers.Search;
 
 #if !OLD_SEARCH
+
 using Microsoft.Extensions.Logging.Abstractions;
 
 using VR.MassPackagePurger.Leftovers.Places;
 using VR.MassPackagePurger.Leftovers.Saves;
+
 #endif
 
 namespace VR.MassPackagePurger.Integration.Tests.Leftovers.Comparison
@@ -113,6 +115,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Leftovers.Comparison
         }
 
 #if !OLD_SEARCH
+
         private static List<LeftoverApp> AddSaves(LeftoverTestPlace place, IReadOnlyList<KnownApp> known, List<LeftoverApp> apps)
         {
             var file = place.AddFile("GameSaves.yaml");
@@ -169,6 +172,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Leftovers.Comparison
             if (app.Updater is not null)
                 File.WriteAllText(place.AddFile($@"{folder}\resources\app-update.yml"), $"provider: generic\nupdaterCacheDirName: {app.Updater}\n");
         }
+
 #endif
 
         private static string GetPath(LeftoverTestPlace place, string location)

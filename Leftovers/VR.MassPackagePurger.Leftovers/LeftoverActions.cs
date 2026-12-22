@@ -12,7 +12,6 @@ using VR.MassPackagePurger.Common.Commands;
 using VR.MassPackagePurger.Common.Paths;
 using VR.MassPackagePurger.Common.Processes;
 using VR.MassPackagePurger.Common.RegistryKeys;
-using VR.MassPackagePurger.Leftovers.Search;
 using VR.MassPackagePurger.Native.Shell;
 using VR.MassPackagePurger.Startup;
 

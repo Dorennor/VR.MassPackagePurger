@@ -1,5 +1,3 @@
-using System.Reflection;
-
 using VR.MassPackagePurger.Helpers.Oculus;
 
 namespace VR.MassPackagePurger.Integration.Tests.Helpers.Oculus

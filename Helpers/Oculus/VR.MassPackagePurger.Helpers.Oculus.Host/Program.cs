@@ -1,5 +1,4 @@
 using VR.MassPackagePurger.Common.Helpers;
-using VR.MassPackagePurger.Helpers.Oculus;
 
 namespace VR.MassPackagePurger.Helpers.Oculus.Host
 {

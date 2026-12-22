@@ -1,4 +1,3 @@
-
 using VR.MassPackagePurger.Common.Files;
 
 namespace VR.MassPackagePurger.Leftovers.Orphans

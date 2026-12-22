@@ -125,20 +125,26 @@ namespace VR.MassPackagePurger.ViewModels.Main
                 case DoubleClickAction.ToggleCheck:
                     row.IsChecked = !row.IsChecked;
                     break;
+
                 case DoubleClickAction.Uninstall:
                     await this.RunUninstallAsync([row], this.PreferQuietUninstall);
                     break;
+
                 case DoubleClickAction.OpenInstallFolder:
                     this.shellService.OpenFolder(row.InstallLocation);
                     break;
+
                 case DoubleClickAction.ShowDetails:
                     this.ShowDetailsFor(row);
                     break;
+
                 case DoubleClickAction.OpenProperties:
                     this.propertiesDialogService.Show([row]);
                     break;
+
                 case DoubleClickAction.DoNothing:
                     break;
+
                 default:
                     throw new InvalidEnumArgumentException(nameof(this.Settings.Interface.DoubleClick), (int)this.Settings.Interface.DoubleClick, typeof(DoubleClickAction));
             }

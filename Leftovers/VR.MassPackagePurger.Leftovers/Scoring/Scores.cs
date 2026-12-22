@@ -48,6 +48,7 @@ namespace VR.MassPackagePurger.Leftovers.Scoring
         /// Another version of the app is still installed, or another app names the place too: never more than unlikely.
         /// </summary>
         public static readonly ScoreRecord SharedWithOther = new(-8, ScoreReason.SharedWithOther);
+
         public static readonly ScoreRecord VersionFolder = new(6, ScoreReason.VersionFolder);
         public static readonly ScoreRecord InstallFolderName = new(2, ScoreReason.InstallFolderName);
 
@@ -55,6 +56,7 @@ namespace VR.MassPackagePurger.Leftovers.Scoring
         /// "Hitman 3" for "Hitman 2": rather its sequel.
         /// </summary>
         public static readonly ScoreRecord OtherNumber = new(-3, ScoreReason.OtherNumber);
+
         public static readonly ScoreRecord RareWord = new(1, ScoreReason.RareWord);
         public static readonly ScoreRecord CreatedWithApp = new(1, ScoreReason.CreatedWithApp);
         public static readonly ScoreRecord CommonWords = new(-1, ScoreReason.CommonWords);
@@ -63,6 +65,7 @@ namespace VR.MassPackagePurger.Leftovers.Scoring
         /// Kept out of the automatic choice: it may be the uninstaller's own cleanup at the next start.
         /// </summary>
         public static readonly ScoreRecord RunOnce = new(-5, ScoreReason.RunOnce);
+
         public static readonly ScoreRecord StoreApp = new(-10, ScoreReason.StoreApp);
 
         /// <summary>

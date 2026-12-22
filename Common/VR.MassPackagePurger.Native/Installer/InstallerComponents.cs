@@ -11,11 +11,11 @@ using System.Security;
 using Microsoft.Extensions.Logging;
 using Microsoft.Win32;
 
+using VR.MassPackagePurger.Logging;
+
 using Windows.Win32;
 using Windows.Win32.Foundation;
 using Windows.Win32.System.ApplicationInstallationAndServicing;
-
-using VR.MassPackagePurger.Logging;
 
 namespace VR.MassPackagePurger.Native.Installer
 {

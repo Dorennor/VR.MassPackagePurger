@@ -107,6 +107,7 @@ namespace VR.MassPackagePurger.UI.Main
                     // Rows arrived (first scan, filters): check the columns once the grid has laid them out.
                     this.Dispatcher.BeginInvoke(DispatcherPriority.ContextIdle, () => ColumnLayout.Fit(this.AppGrid));
                     break;
+
                 case nameof(MainViewModel.SelectedTheme):
                 case nameof(MainViewModel.SelectedAccent):
                     this.ApplyTheme();

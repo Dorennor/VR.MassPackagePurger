@@ -4,7 +4,6 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-
 using VR.MassPackagePurger.Common.RegistryKeys;
 
 namespace VR.MassPackagePurger.Startup.WindowsServices

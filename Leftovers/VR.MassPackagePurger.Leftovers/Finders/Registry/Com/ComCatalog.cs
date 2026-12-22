@@ -11,7 +11,6 @@ using Microsoft.Win32;
 
 using VR.MassPackagePurger.Common.Paths;
 using VR.MassPackagePurger.Common.RegistryKeys;
-using VR.MassPackagePurger.Leftovers.Search;
 using VR.MassPackagePurger.Logging;
 using VR.MassPackagePurger.Native.Shell;
 

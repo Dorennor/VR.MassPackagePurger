@@ -14,6 +14,7 @@ namespace VR.MassPackagePurger.Common.Processes
 
         // Read at once: it can't be read any more after the process ended, and its children may still run then.
         private readonly DateTime? startedAt;
+
         private bool isDisposed;
 
         public SystemProcess(Process process)

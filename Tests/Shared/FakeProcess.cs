@@ -1,7 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Threading;
-
 using VR.MassPackagePurger.Common.Processes;
 
 namespace VR.MassPackagePurger.Tests.Shared

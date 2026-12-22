@@ -1,6 +1,5 @@
-using Microsoft.Win32;
-
 using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Win32;
 
 using VR.MassPackagePurger.Startup.RunEntries;
 

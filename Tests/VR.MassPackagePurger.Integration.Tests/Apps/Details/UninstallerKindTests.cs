@@ -1,10 +1,8 @@
-using System;
-using System.IO;
 using System.Text;
 
-using VR.MassPackagePurger.Apps.Details.Install;
-using VR.MassPackagePurger.Apps.Details;
 using VR.MassPackagePurger.Apps;
+using VR.MassPackagePurger.Apps.Details;
+using VR.MassPackagePurger.Apps.Details.Install;
 
 namespace VR.MassPackagePurger.Integration.Tests.Apps.Details
 {

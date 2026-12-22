@@ -1,73 +1,515 @@
 [
-  {"name": "Mozilla Firefox", "publisher": "Mozilla", "version": "149.0", "folder": "Mozilla Firefox", "places": ["Roaming/Mozilla/Firefox", "Local/Mozilla/Firefox", "Key/Mozilla/Firefox"]},
-  {"name": "Mozilla Thunderbird", "publisher": "Mozilla", "version": "140.0", "folder": "Mozilla Thunderbird", "places": ["Roaming/Thunderbird", "Local/Thunderbird", "Key/Mozilla/Thunderbird"]},
-  {"name": "Mozilla Maintenance Service", "publisher": "Mozilla", "version": "149.0", "folder": "Mozilla Maintenance Service", "places": ["ProgramData/Mozilla-1de4eec8-1241-4177-a864-e594e8d1fb38", "Key/Mozilla/MaintenanceService"]},
-  {"name": "Mp3tag", "publisher": "Florian Heidenreich", "version": "3.37.2", "folder": "Mp3tag", "places": ["Roaming/Mp3tag", "Key/Florian Heidenreich/Mp3tag"]},
-  {"name": "Notepad++", "publisher": "Notepad++ Team", "version": "8.8.1", "folder": "Notepad++", "places": ["Roaming/Notepad++", "Key/Notepad++"]},
-  {"name": "GitHub Desktop", "publisher": "GitHub", "version": "3.5.4", "folder": "GitHubDesktop", "places": ["Roaming/GitHub Desktop", "Local/GitHubDesktop"], "electron": "GitHub Desktop"},
-  {"name": "GitHub CLI", "publisher": "GitHub", "version": "2.83.0", "folder": "GitHub CLI", "places": ["Roaming/GitHub CLI", "Local/GitHub CLI", "Key/GitHub/CLI"]},
-  {"name": "Discord", "publisher": "Discord", "version": "1.0.9", "folder": "Discord", "places": ["Roaming/discord", "Local/Discord", "Key/Discord"], "electron": "discord"},
-  {"name": "BetterDiscord", "publisher": "BetterDiscord", "version": "1.12", "folder": "BetterDiscord", "places": ["Roaming/BetterDiscord"]},
-  {"name": "Vortex", "publisher": "Black Tree Gaming", "version": "1.14", "folder": "Vortex", "places": ["Roaming/Vortex", "Local/vortex-updater"], "electron": "Vortex", "updater": "vortex-updater"},
-  {"name": "Visual Studio Code", "publisher": "Microsoft", "version": "1.110", "folder": "Microsoft VS Code", "places": ["Roaming/Code"], "electron": "Code"},
-  {"name": "Slack", "publisher": "Slack Technologies", "version": "4.47", "folder": "slack", "places": ["Roaming/Slack", "Local/slack"], "electron": "Slack"},
-  {"name": "Obsidian", "publisher": "Obsidian", "version": "1.9", "folder": "Obsidian", "places": ["Roaming/obsidian", "Local/obsidian-updater"], "electron": "obsidian", "updater": "obsidian-updater"},
-  {"name": "Signal", "publisher": "Signal Messenger", "version": "7.80", "folder": "signal-desktop", "places": ["Roaming/Signal", "Local/signal-desktop-updater"], "electron": "Signal", "updater": "signal-desktop-updater"},
-  {"name": "Postman", "publisher": "Postman", "version": "11.70", "folder": "Postman", "places": ["Roaming/Postman", "Local/Postman"], "electron": "Postman"},
-  {"name": "Figma", "publisher": "Figma", "version": "125", "folder": "Figma", "places": ["Roaming/Figma", "Local/Figma"], "electron": "Figma"},
-  {"name": "Bitwarden", "publisher": "Bitwarden", "version": "2025.11", "folder": "Bitwarden", "places": ["Roaming/Bitwarden", "Local/bitwarden-updater"], "electron": "Bitwarden", "updater": "bitwarden-updater"},
-  {"name": "balenaEtcher", "publisher": "Balena", "version": "2.1", "folder": "balenaEtcher", "places": ["Roaming/balenaEtcher"], "electron": "balenaEtcher"},
-  {"name": "Spotify", "publisher": "Spotify AB", "version": "1.2", "folder": "Spotify", "places": ["Roaming/Spotify", "Local/Spotify", "Key/Spotify"]},
-  {"name": "Telegram Desktop", "publisher": "Telegram FZ-LLC", "version": "6.3", "folder": "Telegram Desktop", "places": ["Roaming/Telegram Desktop", "Key/TelegramDesktop"]},
-  {"name": "Playnite", "publisher": "Josef Nemec", "version": "10.4", "folder": "Playnite", "places": ["Roaming/Playnite", "Local/Playnite"]},
-  {"name": "VLC media player", "publisher": "VideoLAN", "version": "3.0.21", "folder": "VLC", "places": ["Roaming/vlc", "Key/VideoLAN/VLC"]},
-  {"name": "7-Zip", "publisher": "Igor Pavlov", "version": "25.01", "folder": "7-Zip", "places": ["Key/7-Zip"]},
-  {"name": "WinRAR", "publisher": "win.rar GmbH", "version": "7.13", "folder": "WinRAR", "places": ["Roaming/WinRAR", "Key/WinRAR"]},
-  {"name": "FileZilla", "publisher": "Tim Kosse", "version": "3.69", "folder": "FileZilla FTP Client", "places": ["Roaming/FileZilla", "Local/FileZilla", "Key/FileZilla 3"]},
-  {"name": "KeePass Password Safe", "publisher": "Dominik Reichl", "version": "2.59", "folder": "KeePass Password Safe 2", "places": ["Roaming/KeePass"]},
-  {"name": "KeePassXC", "publisher": "KeePassXC Team", "version": "2.7", "folder": "KeePassXC", "places": ["Roaming/KeePassXC", "Local/KeePassXC", "Key/KeePassXC"]},
-  {"name": "qBittorrent", "publisher": "The qBittorrent project", "version": "5.1", "folder": "qBittorrent", "places": ["Roaming/qBittorrent", "Local/qBittorrent", "Key/qBittorrent"]},
-  {"name": "OBS Studio", "publisher": "OBS Project", "version": "32.0", "folder": "obs-studio", "places": ["Roaming/obs-studio", "Key/OBS Studio"]},
-  {"name": "Audacity", "publisher": "Audacity Team", "version": "3.7", "folder": "Audacity", "places": ["Roaming/audacity", "Local/Audacity"]},
-  {"name": "GIMP", "publisher": "The GIMP Team", "version": "3.0.6", "folder": "GIMP 3", "places": ["Roaming/GIMP", "Local/gimp"]},
-  {"name": "Inkscape", "publisher": "Inkscape", "version": "1.4", "folder": "Inkscape", "places": ["Roaming/inkscape", "Key/Inkscape"]},
-  {"name": "Krita", "publisher": "Krita Foundation", "version": "5.2", "folder": "Krita", "places": ["Roaming/krita", "Local/krita", "Key/Krita"]},
-  {"name": "HandBrake", "publisher": "HandBrake Team", "version": "1.10", "folder": "HandBrake", "places": ["Roaming/HandBrake"]},
-  {"name": "Greenshot", "publisher": "Greenshot", "version": "1.3", "folder": "Greenshot", "places": ["Roaming/Greenshot", "Local/Greenshot"]},
-  {"name": "ShareX", "publisher": "ShareX Team", "version": "18.0", "folder": "ShareX", "places": ["Roaming/ShareX"]},
-  {"name": "IrfanView", "publisher": "Irfan Skiljan", "version": "4.72", "folder": "IrfanView", "places": ["Roaming/IrfanView"]},
-  {"name": "Everything", "publisher": "voidtools", "version": "1.4.1", "folder": "Everything", "places": ["Roaming/Everything", "Local/Everything", "Key/voidtools/Everything"]},
-  {"name": "TeamViewer", "publisher": "TeamViewer", "version": "15.70", "folder": "TeamViewer", "places": ["Roaming/TeamViewer", "Local/TeamViewer", "Key/TeamViewer"]},
-  {"name": "AnyDesk", "publisher": "AnyDesk Software", "version": "9.6", "folder": "AnyDesk", "places": ["Roaming/AnyDesk", "ProgramData/AnyDesk"]},
-  {"name": "Wireshark", "publisher": "The Wireshark developer community", "version": "4.6", "folder": "Wireshark", "places": ["Roaming/Wireshark", "Local/Wireshark"]},
-  {"name": "WinSCP", "publisher": "Martin Prikryl", "version": "6.5", "folder": "WinSCP", "places": ["Key/Martin Prikryl/WinSCP 2"]},
-  {"name": "PuTTY", "publisher": "Simon Tatham", "version": "0.83", "folder": "PuTTY", "places": ["Key/SimonTatham/PuTTY"]},
-  {"name": "HWiNFO64", "publisher": "Martin Malik", "version": "8.34", "folder": "HWiNFO64", "places": ["Key/HWiNFO64"]},
-  {"name": "Winamp", "publisher": "Winamp SA", "version": "5.9", "folder": "Winamp", "places": ["Roaming/Winamp", "Key/Winamp"]},
-  {"name": "foobar2000", "publisher": "Peter Pawlowski", "version": "2.25", "folder": "foobar2000", "places": ["Roaming/foobar2000-v2"]},
-  {"name": "Blender", "publisher": "Blender Foundation", "version": "4.2.1", "folder": "Blender 4.2", "places": ["Roaming/Blender Foundation/Blender/4.2"]},
-  {"name": "Blender", "publisher": "Blender Foundation", "version": "4.5.0", "folder": "Blender 4.5", "places": ["Roaming/Blender Foundation/Blender/4.5"]},
-  {"name": "Python", "publisher": "Python Software Foundation", "version": "3.12.4", "folder": "Python312", "places": ["Key/Python/PythonCore/3.12"]},
-  {"name": "Python", "publisher": "Python Software Foundation", "version": "3.14.1", "folder": "Python314", "places": ["Key/Python/PythonCore/3.14"]},
-  {"name": "JetBrains Rider", "publisher": "JetBrains s.r.o", "version": "2025.3", "folder": "JetBrains Rider 2025.3", "places": ["Roaming/JetBrains/Rider2025.3", "Local/JetBrains/Rider2025.3", "Key/JetBrains/Rider"]},
-  {"name": "JetBrains dotPeek", "publisher": "JetBrains s.r.o", "version": "2025.3", "folder": "JetBrains dotPeek", "places": ["Roaming/JetBrains/dotPeek", "Local/JetBrains/dotPeek"]},
-  {"name": "IntelliJ IDEA", "publisher": "JetBrains s.r.o", "version": "2025.3", "folder": "IntelliJ IDEA 2025.3", "places": ["Roaming/JetBrains/IntelliJIdea2025.3", "Local/JetBrains/IntelliJIdea2025.3", "Key/JetBrains/IntelliJ IDEA"]},
-  {"name": "GOG GALAXY", "publisher": "GOG.com", "version": "2.0.80", "folder": "GOG Galaxy", "places": ["ProgramData/GOG.com/Galaxy", "Local/GOG.com/Galaxy", "Roaming/GOG Galaxy Notifications Renderer", "Key/GOG.com/Galaxy"]},
-  {"name": "Epic Games Launcher", "publisher": "Epic Games", "version": "1.3", "folder": "Epic Games Launcher", "places": ["Local/EpicGamesLauncher", "ProgramData/Epic/EpicGamesLauncher"]},
-  {"name": "Ubisoft Connect", "publisher": "Ubisoft", "version": "165", "folder": "Ubisoft Game Launcher", "places": ["Local/Ubisoft Game Launcher", "Key/Ubisoft/Launcher"]},
-  {"name": "Prism Launcher", "publisher": "Prism Launcher Contributors", "version": "9.4", "folder": "PrismLauncher", "places": ["Roaming/PrismLauncher", "Key/PrismLauncher"]},
-  {"name": "Logitech G HUB", "publisher": "Logitech", "version": "2025.9", "folder": "LGHUB", "places": ["Roaming/lghub", "Local/LGHUB", "ProgramData/LGHUB"], "electron": "lghub"},
-  {"name": "Logitech Options+", "publisher": "Logitech", "version": "1.98", "folder": "LogiOptionsPlus", "places": ["Local/LogiOptionsPlus", "ProgramData/Logishrd/LogiOptionsPlus"]},
-  {"name": "NVIDIA App", "publisher": "NVIDIA", "version": "11.0", "folder": "NVIDIA App", "places": ["Local/NVIDIA Corporation/NVIDIA App", "ProgramData/NVIDIA Corporation/NVIDIA App"]},
-  {"name": "NVIDIA PhysX", "publisher": "NVIDIA", "version": "9.23", "folder": "PhysX", "places": ["Key/NVIDIA Corporation/PhysX"]},
-  {"name": "Adobe Photoshop 2025", "publisher": "Adobe", "version": "26.0", "folder": "Adobe Photoshop 2025", "places": ["Roaming/Adobe/Adobe Photoshop 2025", "Key/Adobe/Photoshop"]},
-  {"name": "Adobe Lightroom Classic", "publisher": "Adobe", "version": "15.0", "folder": "Adobe Lightroom Classic", "places": ["Roaming/Adobe/Lightroom", "Local/Adobe/Lightroom", "Key/Adobe/Lightroom"]},
-  {"name": "Adobe Acrobat Reader", "publisher": "Adobe", "version": "25.001", "folder": "Acrobat Reader DC", "places": ["Roaming/Adobe/Acrobat", "Local/Adobe/Acrobat", "Key/Adobe/Acrobat Reader"]},
-  {"name": "Zoom Workplace", "publisher": "Zoom Communications", "version": "6.6", "folder": "Zoom", "places": ["Roaming/Zoom", "Key/ZoomUMX"]},
-  {"name": "ONLYOFFICE Desktop Editors", "publisher": "Ascensio System SIA", "version": "9.1", "folder": "ONLYOFFICE", "places": ["Local/ONLYOFFICE", "Key/ONLYOFFICE"]},
-  {"name": "LibreOffice", "publisher": "The Document Foundation", "version": "25.8", "folder": "LibreOffice", "places": ["Roaming/LibreOffice", "Key/LibreOffice"]},
-  {"name": "Rainmeter", "publisher": "Rainmeter", "version": "4.5", "folder": "Rainmeter", "places": ["Roaming/Rainmeter", "Key/Rainmeter"]},
-  {"name": "MSI Afterburner", "publisher": "MSI Co., LTD", "version": "4.6.6", "folder": "MSI Afterburner", "places": ["Key/MSI/Afterburner"]},
-  {"name": "Lenovo Legion Toolkit", "publisher": "LenovoLegionToolkit-Team", "version": "2.26", "folder": "LenovoLegionToolkit", "places": ["Local/LenovoLegionToolkit"]},
-  {"name": "BCUninstaller", "publisher": "Marcin Szeniak", "version": "6.3.0.0", "folder": "BCUninstaller", "places": ["Roaming/BCUninstaller"]}
+  {
+    "name": "Mozilla Firefox",
+    "publisher": "Mozilla",
+    "version": "149.0",
+    "folder": "Mozilla Firefox",
+    "places": [ "Roaming/Mozilla/Firefox", "Local/Mozilla/Firefox", "Key/Mozilla/Firefox" ]
+  },
+  {
+    "name": "Mozilla Thunderbird",
+    "publisher": "Mozilla",
+    "version": "140.0",
+    "folder": "Mozilla Thunderbird",
+    "places": [ "Roaming/Thunderbird", "Local/Thunderbird", "Key/Mozilla/Thunderbird" ]
+  },
+  {
+    "name": "Mozilla Maintenance Service",
+    "publisher": "Mozilla",
+    "version": "149.0",
+    "folder": "Mozilla Maintenance Service",
+    "places": [ "ProgramData/Mozilla-1de4eec8-1241-4177-a864-e594e8d1fb38", "Key/Mozilla/MaintenanceService" ]
+  },
+  {
+    "name": "Mp3tag",
+    "publisher": "Florian Heidenreich",
+    "version": "3.37.2",
+    "folder": "Mp3tag",
+    "places": [ "Roaming/Mp3tag", "Key/Florian Heidenreich/Mp3tag" ]
+  },
+  {
+    "name": "Notepad++",
+    "publisher": "Notepad++ Team",
+    "version": "8.8.1",
+    "folder": "Notepad++",
+    "places": [ "Roaming/Notepad++", "Key/Notepad++" ]
+  },
+  {
+    "name": "GitHub Desktop",
+    "publisher": "GitHub",
+    "version": "3.5.4",
+    "folder": "GitHubDesktop",
+    "places": [ "Roaming/GitHub Desktop", "Local/GitHubDesktop" ],
+    "electron": "GitHub Desktop"
+  },
+  {
+    "name": "GitHub CLI",
+    "publisher": "GitHub",
+    "version": "2.83.0",
+    "folder": "GitHub CLI",
+    "places": [ "Roaming/GitHub CLI", "Local/GitHub CLI", "Key/GitHub/CLI" ]
+  },
+  {
+    "name": "Discord",
+    "publisher": "Discord",
+    "version": "1.0.9",
+    "folder": "Discord",
+    "places": [ "Roaming/discord", "Local/Discord", "Key/Discord" ],
+    "electron": "discord"
+  },
+  {
+    "name": "BetterDiscord",
+    "publisher": "BetterDiscord",
+    "version": "1.12",
+    "folder": "BetterDiscord",
+    "places": [ "Roaming/BetterDiscord" ]
+  },
+  {
+    "name": "Vortex",
+    "publisher": "Black Tree Gaming",
+    "version": "1.14",
+    "folder": "Vortex",
+    "places": [ "Roaming/Vortex", "Local/vortex-updater" ],
+    "electron": "Vortex",
+    "updater": "vortex-updater"
+  },
+  {
+    "name": "Visual Studio Code",
+    "publisher": "Microsoft",
+    "version": "1.110",
+    "folder": "Microsoft VS Code",
+    "places": [ "Roaming/Code" ],
+    "electron": "Code"
+  },
+  {
+    "name": "Slack",
+    "publisher": "Slack Technologies",
+    "version": "4.47",
+    "folder": "slack",
+    "places": [ "Roaming/Slack", "Local/slack" ],
+    "electron": "Slack"
+  },
+  {
+    "name": "Obsidian",
+    "publisher": "Obsidian",
+    "version": "1.9",
+    "folder": "Obsidian",
+    "places": [ "Roaming/obsidian", "Local/obsidian-updater" ],
+    "electron": "obsidian",
+    "updater": "obsidian-updater"
+  },
+  {
+    "name": "Signal",
+    "publisher": "Signal Messenger",
+    "version": "7.80",
+    "folder": "signal-desktop",
+    "places": [ "Roaming/Signal", "Local/signal-desktop-updater" ],
+    "electron": "Signal",
+    "updater": "signal-desktop-updater"
+  },
+  {
+    "name": "Postman",
+    "publisher": "Postman",
+    "version": "11.70",
+    "folder": "Postman",
+    "places": [ "Roaming/Postman", "Local/Postman" ],
+    "electron": "Postman"
+  },
+  {
+    "name": "Figma",
+    "publisher": "Figma",
+    "version": "125",
+    "folder": "Figma",
+    "places": [ "Roaming/Figma", "Local/Figma" ],
+    "electron": "Figma"
+  },
+  {
+    "name": "Bitwarden",
+    "publisher": "Bitwarden",
+    "version": "2025.11",
+    "folder": "Bitwarden",
+    "places": [ "Roaming/Bitwarden", "Local/bitwarden-updater" ],
+    "electron": "Bitwarden",
+    "updater": "bitwarden-updater"
+  },
+  {
+    "name": "balenaEtcher",
+    "publisher": "Balena",
+    "version": "2.1",
+    "folder": "balenaEtcher",
+    "places": [ "Roaming/balenaEtcher" ],
+    "electron": "balenaEtcher"
+  },
+  {
+    "name": "Spotify",
+    "publisher": "Spotify AB",
+    "version": "1.2",
+    "folder": "Spotify",
+    "places": [ "Roaming/Spotify", "Local/Spotify", "Key/Spotify" ]
+  },
+  {
+    "name": "Telegram Desktop",
+    "publisher": "Telegram FZ-LLC",
+    "version": "6.3",
+    "folder": "Telegram Desktop",
+    "places": [ "Roaming/Telegram Desktop", "Key/TelegramDesktop" ]
+  },
+  {
+    "name": "Playnite",
+    "publisher": "Josef Nemec",
+    "version": "10.4",
+    "folder": "Playnite",
+    "places": [ "Roaming/Playnite", "Local/Playnite" ]
+  },
+  {
+    "name": "VLC media player",
+    "publisher": "VideoLAN",
+    "version": "3.0.21",
+    "folder": "VLC",
+    "places": [ "Roaming/vlc", "Key/VideoLAN/VLC" ]
+  },
+  {
+    "name": "7-Zip",
+    "publisher": "Igor Pavlov",
+    "version": "25.01",
+    "folder": "7-Zip",
+    "places": [ "Key/7-Zip" ]
+  },
+  {
+    "name": "WinRAR",
+    "publisher": "win.rar GmbH",
+    "version": "7.13",
+    "folder": "WinRAR",
+    "places": [ "Roaming/WinRAR", "Key/WinRAR" ]
+  },
+  {
+    "name": "FileZilla",
+    "publisher": "Tim Kosse",
+    "version": "3.69",
+    "folder": "FileZilla FTP Client",
+    "places": [ "Roaming/FileZilla", "Local/FileZilla", "Key/FileZilla 3" ]
+  },
+  {
+    "name": "KeePass Password Safe",
+    "publisher": "Dominik Reichl",
+    "version": "2.59",
+    "folder": "KeePass Password Safe 2",
+    "places": [ "Roaming/KeePass" ]
+  },
+  {
+    "name": "KeePassXC",
+    "publisher": "KeePassXC Team",
+    "version": "2.7",
+    "folder": "KeePassXC",
+    "places": [ "Roaming/KeePassXC", "Local/KeePassXC", "Key/KeePassXC" ]
+  },
+  {
+    "name": "qBittorrent",
+    "publisher": "The qBittorrent project",
+    "version": "5.1",
+    "folder": "qBittorrent",
+    "places": [ "Roaming/qBittorrent", "Local/qBittorrent", "Key/qBittorrent" ]
+  },
+  {
+    "name": "OBS Studio",
+    "publisher": "OBS Project",
+    "version": "32.0",
+    "folder": "obs-studio",
+    "places": [ "Roaming/obs-studio", "Key/OBS Studio" ]
+  },
+  {
+    "name": "Audacity",
+    "publisher": "Audacity Team",
+    "version": "3.7",
+    "folder": "Audacity",
+    "places": [ "Roaming/audacity", "Local/Audacity" ]
+  },
+  {
+    "name": "GIMP",
+    "publisher": "The GIMP Team",
+    "version": "3.0.6",
+    "folder": "GIMP 3",
+    "places": [ "Roaming/GIMP", "Local/gimp" ]
+  },
+  {
+    "name": "Inkscape",
+    "publisher": "Inkscape",
+    "version": "1.4",
+    "folder": "Inkscape",
+    "places": [ "Roaming/inkscape", "Key/Inkscape" ]
+  },
+  {
+    "name": "Krita",
+    "publisher": "Krita Foundation",
+    "version": "5.2",
+    "folder": "Krita",
+    "places": [ "Roaming/krita", "Local/krita", "Key/Krita" ]
+  },
+  {
+    "name": "HandBrake",
+    "publisher": "HandBrake Team",
+    "version": "1.10",
+    "folder": "HandBrake",
+    "places": [ "Roaming/HandBrake" ]
+  },
+  {
+    "name": "Greenshot",
+    "publisher": "Greenshot",
+    "version": "1.3",
+    "folder": "Greenshot",
+    "places": [ "Roaming/Greenshot", "Local/Greenshot" ]
+  },
+  {
+    "name": "ShareX",
+    "publisher": "ShareX Team",
+    "version": "18.0",
+    "folder": "ShareX",
+    "places": [ "Roaming/ShareX" ]
+  },
+  {
+    "name": "IrfanView",
+    "publisher": "Irfan Skiljan",
+    "version": "4.72",
+    "folder": "IrfanView",
+    "places": [ "Roaming/IrfanView" ]
+  },
+  {
+    "name": "Everything",
+    "publisher": "voidtools",
+    "version": "1.4.1",
+    "folder": "Everything",
+    "places": [ "Roaming/Everything", "Local/Everything", "Key/voidtools/Everything" ]
+  },
+  {
+    "name": "TeamViewer",
+    "publisher": "TeamViewer",
+    "version": "15.70",
+    "folder": "TeamViewer",
+    "places": [ "Roaming/TeamViewer", "Local/TeamViewer", "Key/TeamViewer" ]
+  },
+  {
+    "name": "AnyDesk",
+    "publisher": "AnyDesk Software",
+    "version": "9.6",
+    "folder": "AnyDesk",
+    "places": [ "Roaming/AnyDesk", "ProgramData/AnyDesk" ]
+  },
+  {
+    "name": "Wireshark",
+    "publisher": "The Wireshark developer community",
+    "version": "4.6",
+    "folder": "Wireshark",
+    "places": [ "Roaming/Wireshark", "Local/Wireshark" ]
+  },
+  {
+    "name": "WinSCP",
+    "publisher": "Martin Prikryl",
+    "version": "6.5",
+    "folder": "WinSCP",
+    "places": [ "Key/Martin Prikryl/WinSCP 2" ]
+  },
+  {
+    "name": "PuTTY",
+    "publisher": "Simon Tatham",
+    "version": "0.83",
+    "folder": "PuTTY",
+    "places": [ "Key/SimonTatham/PuTTY" ]
+  },
+  {
+    "name": "HWiNFO64",
+    "publisher": "Martin Malik",
+    "version": "8.34",
+    "folder": "HWiNFO64",
+    "places": [ "Key/HWiNFO64" ]
+  },
+  {
+    "name": "Winamp",
+    "publisher": "Winamp SA",
+    "version": "5.9",
+    "folder": "Winamp",
+    "places": [ "Roaming/Winamp", "Key/Winamp" ]
+  },
+  {
+    "name": "foobar2000",
+    "publisher": "Peter Pawlowski",
+    "version": "2.25",
+    "folder": "foobar2000",
+    "places": [ "Roaming/foobar2000-v2" ]
+  },
+  {
+    "name": "Blender",
+    "publisher": "Blender Foundation",
+    "version": "4.2.1",
+    "folder": "Blender 4.2",
+    "places": [ "Roaming/Blender Foundation/Blender/4.2" ]
+  },
+  {
+    "name": "Blender",
+    "publisher": "Blender Foundation",
+    "version": "4.5.0",
+    "folder": "Blender 4.5",
+    "places": [ "Roaming/Blender Foundation/Blender/4.5" ]
+  },
+  {
+    "name": "Python",
+    "publisher": "Python Software Foundation",
+    "version": "3.12.4",
+    "folder": "Python312",
+    "places": [ "Key/Python/PythonCore/3.12" ]
+  },
+  {
+    "name": "Python",
+    "publisher": "Python Software Foundation",
+    "version": "3.14.1",
+    "folder": "Python314",
+    "places": [ "Key/Python/PythonCore/3.14" ]
+  },
+  {
+    "name": "JetBrains Rider",
+    "publisher": "JetBrains s.r.o",
+    "version": "2025.3",
+    "folder": "JetBrains Rider 2025.3",
+    "places": [ "Roaming/JetBrains/Rider2025.3", "Local/JetBrains/Rider2025.3", "Key/JetBrains/Rider" ]
+  },
+  {
+    "name": "JetBrains dotPeek",
+    "publisher": "JetBrains s.r.o",
+    "version": "2025.3",
+    "folder": "JetBrains dotPeek",
+    "places": [ "Roaming/JetBrains/dotPeek", "Local/JetBrains/dotPeek" ]
+  },
+  {
+    "name": "IntelliJ IDEA",
+    "publisher": "JetBrains s.r.o",
+    "version": "2025.3",
+    "folder": "IntelliJ IDEA 2025.3",
+    "places": [ "Roaming/JetBrains/IntelliJIdea2025.3", "Local/JetBrains/IntelliJIdea2025.3", "Key/JetBrains/IntelliJ IDEA" ]
+  },
+  {
+    "name": "GOG GALAXY",
+    "publisher": "GOG.com",
+    "version": "2.0.80",
+    "folder": "GOG Galaxy",
+    "places": [ "ProgramData/GOG.com/Galaxy", "Local/GOG.com/Galaxy", "Roaming/GOG Galaxy Notifications Renderer", "Key/GOG.com/Galaxy" ]
+  },
+  {
+    "name": "Epic Games Launcher",
+    "publisher": "Epic Games",
+    "version": "1.3",
+    "folder": "Epic Games Launcher",
+    "places": [ "Local/EpicGamesLauncher", "ProgramData/Epic/EpicGamesLauncher" ]
+  },
+  {
+    "name": "Ubisoft Connect",
+    "publisher": "Ubisoft",
+    "version": "165",
+    "folder": "Ubisoft Game Launcher",
+    "places": [ "Local/Ubisoft Game Launcher", "Key/Ubisoft/Launcher" ]
+  },
+  {
+    "name": "Prism Launcher",
+    "publisher": "Prism Launcher Contributors",
+    "version": "9.4",
+    "folder": "PrismLauncher",
+    "places": [ "Roaming/PrismLauncher", "Key/PrismLauncher" ]
+  },
+  {
+    "name": "Logitech G HUB",
+    "publisher": "Logitech",
+    "version": "2025.9",
+    "folder": "LGHUB",
+    "places": [ "Roaming/lghub", "Local/LGHUB", "ProgramData/LGHUB" ],
+    "electron": "lghub"
+  },
+  {
+    "name": "Logitech Options+",
+    "publisher": "Logitech",
+    "version": "1.98",
+    "folder": "LogiOptionsPlus",
+    "places": [ "Local/LogiOptionsPlus", "ProgramData/Logishrd/LogiOptionsPlus" ]
+  },
+  {
+    "name": "NVIDIA App",
+    "publisher": "NVIDIA",
+    "version": "11.0",
+    "folder": "NVIDIA App",
+    "places": [ "Local/NVIDIA Corporation/NVIDIA App", "ProgramData/NVIDIA Corporation/NVIDIA App" ]
+  },
+  {
+    "name": "NVIDIA PhysX",
+    "publisher": "NVIDIA",
+    "version": "9.23",
+    "folder": "PhysX",
+    "places": [ "Key/NVIDIA Corporation/PhysX" ]
+  },
+  {
+    "name": "Adobe Photoshop 2025",
+    "publisher": "Adobe",
+    "version": "26.0",
+    "folder": "Adobe Photoshop 2025",
+    "places": [ "Roaming/Adobe/Adobe Photoshop 2025", "Key/Adobe/Photoshop" ]
+  },
+  {
+    "name": "Adobe Lightroom Classic",
+    "publisher": "Adobe",
+    "version": "15.0",
+    "folder": "Adobe Lightroom Classic",
+    "places": [ "Roaming/Adobe/Lightroom", "Local/Adobe/Lightroom", "Key/Adobe/Lightroom" ]
+  },
+  {
+    "name": "Adobe Acrobat Reader",
+    "publisher": "Adobe",
+    "version": "25.001",
+    "folder": "Acrobat Reader DC",
+    "places": [ "Roaming/Adobe/Acrobat", "Local/Adobe/Acrobat", "Key/Adobe/Acrobat Reader" ]
+  },
+  {
+    "name": "Zoom Workplace",
+    "publisher": "Zoom Communications",
+    "version": "6.6",
+    "folder": "Zoom",
+    "places": [ "Roaming/Zoom", "Key/ZoomUMX" ]
+  },
+  {
+    "name": "ONLYOFFICE Desktop Editors",
+    "publisher": "Ascensio System SIA",
+    "version": "9.1",
+    "folder": "ONLYOFFICE",
+    "places": [ "Local/ONLYOFFICE", "Key/ONLYOFFICE" ]
+  },
+  {
+    "name": "LibreOffice",
+    "publisher": "The Document Foundation",
+    "version": "25.8",
+    "folder": "LibreOffice",
+    "places": [ "Roaming/LibreOffice", "Key/LibreOffice" ]
+  },
+  {
+    "name": "Rainmeter",
+    "publisher": "Rainmeter",
+    "version": "4.5",
+    "folder": "Rainmeter",
+    "places": [ "Roaming/Rainmeter", "Key/Rainmeter" ]
+  },
+  {
+    "name": "MSI Afterburner",
+    "publisher": "MSI Co., LTD",
+    "version": "4.6.6",
+    "folder": "MSI Afterburner",
+    "places": [ "Key/MSI/Afterburner" ]
+  },
+  {
+    "name": "Lenovo Legion Toolkit",
+    "publisher": "LenovoLegionToolkit-Team",
+    "version": "2.26",
+    "folder": "LenovoLegionToolkit",
+    "places": [ "Local/LenovoLegionToolkit" ]
+  },
+  {
+    "name": "BCUninstaller",
+    "publisher": "Marcin Szeniak",
+    "version": "6.3.0.0",
+    "folder": "BCUninstaller",
+    "places": [ "Roaming/BCUninstaller" ]
+  }
 ]

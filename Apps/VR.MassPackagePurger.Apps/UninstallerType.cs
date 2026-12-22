@@ -4,7 +4,6 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-
 using VR.MassPackagePurger.Apps.Properties;
 using VR.MassPackagePurger.Common.Localising;
 

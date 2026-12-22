@@ -2,11 +2,11 @@ using System.Windows.Media;
 
 using CommunityToolkit.Mvvm.ComponentModel;
 
-using Wpf.Ui.Controls;
-
 using VR.MassPackagePurger.Leftovers;
 using VR.MassPackagePurger.Models.Leftovers;
 using VR.MassPackagePurger.ViewModels.Apps;
+
+using Wpf.Ui.Controls;
 
 namespace VR.MassPackagePurger.ViewModels.Leftovers
 {

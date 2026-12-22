@@ -10,7 +10,7 @@ namespace VR.MassPackagePurger.Tests.Startup
         public void ShowsRunEntry()
         {
             var location = new RunLocation(@"HKLM\Run", @"HKEY_CURRENT_USER\Software\MppMissing\Run", @"HKEY_CURRENT_USER\Software\MppMissing\Approved")
-                { AllUsers = true };
+            { AllUsers = true };
             var item = new StartupItem(RunEntry.FromValue(location, "Tool", @"""C:\Missing\tool.exe"" -run", [location]));
 
             Assert.Multiple(() =>

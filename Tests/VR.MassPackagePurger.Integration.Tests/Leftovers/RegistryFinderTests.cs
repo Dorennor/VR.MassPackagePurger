@@ -4,7 +4,6 @@ using VR.MassPackagePurger.Leftovers;
 using VR.MassPackagePurger.Leftovers.Finders;
 using VR.MassPackagePurger.Leftovers.Finders.Registry;
 using VR.MassPackagePurger.Leftovers.Finders.Registry.Com;
-using VR.MassPackagePurger.Leftovers.Scoring;
 using VR.MassPackagePurger.Native.Installer;
 using VR.MassPackagePurger.Native.Shell;
 

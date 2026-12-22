@@ -1,11 +1,11 @@
 using System.Windows;
 using System.Windows.Media;
 
-using Wpf.Ui.Appearance;
-using Wpf.Ui.Controls;
-
 using VR.MassPackagePurger.Models.Settings;
 using VR.MassPackagePurger.ViewModels.Settings;
+
+using Wpf.Ui.Appearance;
+using Wpf.Ui.Controls;
 
 namespace VR.MassPackagePurger.UI.Shared.Services
 {
