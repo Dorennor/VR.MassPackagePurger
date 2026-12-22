@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/Common/">
+    <Project Path="Common/VR.MassPackagePurger.Common/VR.MassPackagePurger.Common.csproj" />
+  </Folder>
   <Folder Name="/Helpers/" />
   <Folder Name="/Helpers/Oculus/">
     <Project Path="Helpers/Oculus/VR.MassPackagePurger.Helpers.Oculus/VR.MassPackagePurger.Helpers.Oculus.csproj" />

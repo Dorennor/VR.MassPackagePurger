@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Ports to the world outside the process and their Windows adapters, shared by the core and our services
+    (Documentation/Legacy_Plan.md, "Ports and adapters"). BCU's tools are used only inside the adapters.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\VR.MassPackagePurger.Core.Tools\VR.MassPackagePurger.Core.Tools.csproj" />
+  </ItemGroup>
+
+</Project>
