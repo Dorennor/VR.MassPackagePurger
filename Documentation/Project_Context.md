@@ -59,7 +59,7 @@ and an installer with exactly that name.
 `Settings.json`: a value that can't be read gets its default, the rest stays (`SettingsReader`); the file as it was is kept as `Settings.old.json`.
 
 Versions:
-- 0.5.0: leftovers named after the app's programs or kept by the Godot and Ren'Py engines are found; a "Launcher" of another publisher is no longer offered as "unsure".
+- 0.5.0: leftovers named after the app's programs or kept by the Godot and Ren'Py engines are found; a "Launcher" of another publisher is no longer offered as "unsure". Windows Installer records of products installed for all users are found.
 - 0.4.0: updates from inside the app; one unreadable value no longer resets all settings.
 - 0.3.2: a publisher key left empty is offered like the folders; "No" in an Inno uninstaller counts as skipped and is not asked again. The orphan search rates a data folder with files as unlikely when an installed app keeps data in it or a folder inside has its name (`GOG Sp. z o.o\GOG GALAXY`); empty folders stay likely.
 - 0.3.1: the operation menus are off only while the list loads, no longer until an app is selected; their items show what needs a selection.

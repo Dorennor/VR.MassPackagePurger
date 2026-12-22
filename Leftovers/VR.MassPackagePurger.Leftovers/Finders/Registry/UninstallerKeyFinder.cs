@@ -31,14 +31,18 @@ namespace VR.MassPackagePurger.Leftovers.Finders.Registry
             get
             {
                 const string classes = @"HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Installer";
-                var keys = new List<string> { $@"{classes}\Products", $@"{classes}\Features", $@"{classes}\Patches" };
+                const string userData = @"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Installer\UserData";
+
+                // Products installed for all users are under the account of Windows itself
+                const string allUsers = $@"{userData}\S-1-5-18";
+                var keys = new List<string> { $@"{classes}\Products", $@"{classes}\Features", $@"{classes}\Patches", $@"{allUsers}\Products", $@"{allUsers}\Patches" };
 
                 using var user = WindowsIdentity.GetCurrent();
 
                 if (user.User is not { } id)
                     return keys;
 
-                var data = $@"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Installer\UserData\{id.Value}";
+                var data = $@"{userData}\{id.Value}";
 
                 return [.. keys, $@"{data}\Products", $@"{data}\Patches", $@"{data}\Components"];
             }

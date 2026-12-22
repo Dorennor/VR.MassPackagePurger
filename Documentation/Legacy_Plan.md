@@ -230,7 +230,7 @@ the scan snapshot (phase 0) unchanged unless the change is meant to change it, a
     Fixed on the way: since 0.2.5 `WindowsFolders.TryGet` returned a type name instead of the path, so Downloads was unprotected.
     Left for later: the `Junk*` / `Confidence*` texts in the core's Localisation.resx are unused but kept until the languages are
     done; opening a key in Registry Editor still closes a running one; keys of products installed for all users
-    (`Installer\UserData\S-1-5-18`) are not searched (as in BCU).
+    (`Installer\UserData\S-1-5-18`) are not searched (as in BCU); searched since 0.5.0.
   - [x] Apps (2026-12-22): `Apps/*` (`AddAppScan()`): `Apps` (model, matching, merging, export), `Apps.Sources` (one `IAppSource`
     per store, plus registry and folders), `Apps.Details` (one `IAppDetail` per detail instead of InfoAdders found by reflection),
     `Apps.Scanning` (`IAppScanner`; options, progress, cancellation instead of static settings and own threads). `Core/Factory` and
