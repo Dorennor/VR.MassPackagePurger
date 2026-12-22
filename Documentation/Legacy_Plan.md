@@ -216,6 +216,7 @@ the scan snapshot (phase 0) unchanged unless the change is meant to change it, a
 - [ ] **3. Themes out of Core, one at a time** (small first): Lists → Startup → Leftovers → Apps (Sources, Details) →
   Uninstall. Each: move into its theme project, our namespaces + conventions, replace WinForms calls with interfaces
   (dialogs come from our UI), tests, BCU_Origin.md updated. `Common` takes the used Core.Tools / Core.Shared parts.
+  - [x] Lists (2026-12-22): `Lists/VR.MassPackagePurger.Lists` (`AddLists()`), rewritten on our own list models; `Core/Lists` deleted.
 - [ ] **4. Helpers.** Done 2026-12-22: Automatizer and UniversalUninstaller (`Helpers/FolderRemoval`) are libraries + WPF
   windows on `VR.MassPackagePurger.UI.Shared` (theme, prompts, window helpers of the app); ObjectListView deleted; the core
   opens no windows any more. Left: the scan calls the helpers' logic in-process.

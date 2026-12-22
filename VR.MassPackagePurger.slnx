@@ -32,6 +32,9 @@
     <Project Path="Helpers/WindowsUpdate/VR.MassPackagePurger.Helpers.WindowsUpdate/VR.MassPackagePurger.Helpers.WindowsUpdate.csproj" />
     <Project Path="Helpers/WindowsUpdate/VR.MassPackagePurger.Helpers.WindowsUpdate.Host/VR.MassPackagePurger.Helpers.WindowsUpdate.Host.csproj" />
   </Folder>
+  <Folder Name="/Lists/">
+    <Project Path="Lists/VR.MassPackagePurger.Lists/VR.MassPackagePurger.Lists.csproj" />
+  </Folder>
   <Folder Name="/Solution Items/">
     <File Path=".editorconfig" />
     <File Path="Directory.Build.props" />

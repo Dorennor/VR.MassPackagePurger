@@ -57,6 +57,7 @@
     <ProjectReference Include="..\VR.MassPackagePurger.UI.Shared\VR.MassPackagePurger.UI.Shared.csproj" />
     <ProjectReference Include="..\VR.MassPackagePurger.ViewModels\VR.MassPackagePurger.ViewModels.csproj" />
     <ProjectReference Include="..\VR.MassPackagePurger.Services\VR.MassPackagePurger.Services.csproj" />
+    <ProjectReference Include="..\Lists\VR.MassPackagePurger.Lists\VR.MassPackagePurger.Lists.csproj" />
     <!--  MPP-console.exe next to ours (same folder: same Settings.json and BCU helpers).  -->
     <ProjectReference Include="..\VR.MassPackagePurger.Cli\VR.MassPackagePurger.Cli.csproj" />
   </ItemGroup>

@@ -29,6 +29,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\VR.MassPackagePurger.Services\VR.MassPackagePurger.Services.csproj" />
+    <ProjectReference Include="..\Lists\VR.MassPackagePurger.Lists\VR.MassPackagePurger.Lists.csproj" />
   </ItemGroup>
 
 </Project>

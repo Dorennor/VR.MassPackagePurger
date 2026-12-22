@@ -5,6 +5,11 @@ namespace VR.MassPackagePurger.Models.Lists
     /// </summary>
     public class UninstallListDocument
     {
+        /// <summary>
+        /// A list that is switched off selects nothing.
+        /// </summary>
+        public bool Enabled { get; set; } = true;
+
         public List<ListFilter> Filters { get; set; } = [];
     }
 }

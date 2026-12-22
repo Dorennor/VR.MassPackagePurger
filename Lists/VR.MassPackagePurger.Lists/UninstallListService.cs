@@ -1,22 +1,18 @@
-using System.Reflection;
-
-using Klocman.Localising;
-
 using UninstallTools;
-using UninstallTools.Lists;
 
 using VR.MassPackagePurger.Interfaces;
+using VR.MassPackagePurger.Lists.Matching;
+using VR.MassPackagePurger.Lists.Storage;
 using VR.MassPackagePurger.Models;
 using VR.MassPackagePurger.Models.Enums;
 using VR.MassPackagePurger.Models.Lists;
 using VR.MassPackagePurger.Models.Settings;
 using VR.MassPackagePurger.Models.Storage;
 
-namespace VR.MassPackagePurger.Services
+namespace VR.MassPackagePurger.Lists
 {
     /// <summary>
-    /// Uses BCU's own UninstallList for reading, writing and matching, so lists made in BCU (and for BCU-console) work
-    /// here unchanged.
+    /// Uninstall lists in BCU's file format and with its matching rules, so lists made in BCU work here unchanged and back.
     /// </summary>
     public class UninstallListService : IUninstallListService
     {
@@ -33,21 +29,19 @@ namespace VR.MassPackagePurger.Services
 
         public UninstallListDocument Load(string path)
         {
-            var list = UninstallList.ReadFromFile(path);
-
-            return new UninstallListDocument { Filters = [.. list.Filters.Select(FromBcu)] };
+            return ListFile.Read(path);
         }
 
         public void Save(UninstallListDocument list, string path)
         {
-            ToBcu(list).SaveToFile(path);
+            ListFile.Write(list, path);
         }
 
         public Func<InstalledApp, bool> CreateMatcher(UninstallListDocument list)
         {
-            var bcuList = ToBcu(list);
+            var matcher = new ListMatcher(list);
 
-            return app => bcuList.TestEntry(app.Entry) == true;
+            return app => matcher.IsSelected(app.Entry);
         }
 
         public UninstallListDocument CreateEquivalent(FilterSettings filters, AppSearch search, string searchText)
@@ -242,117 +236,9 @@ namespace VR.MassPackagePurger.Services
             return Exclude(name, value.ToString(), targetId, SearchComparison.Equals);
         }
 
-        private static ListFilter FromBcu(Filter filter)
-        {
-            return new ListFilter
-            {
-                Name = filter.Name ?? string.Empty,
-                Exclude = filter.Exclude,
-                Enabled = filter.Enabled,
-                Conditions = [.. filter.ComparisonEntries.Select(FromBcu)],
-            };
-        }
-
-        private static ListCondition FromBcu(FilterCondition condition)
-        {
-            return new ListCondition
-            {
-                Text = condition.FilterText ?? string.Empty,
-                Comparison = FromBcu(condition.ComparisonMethod),
-                TargetId = condition.TargetPropertyId,
-                Invert = condition.InvertResults,
-                Enabled = condition.Enabled,
-            };
-        }
-
-        private static UninstallList ToBcu(UninstallListDocument list)
-        {
-            return new UninstallList(list.Filters.Select(ToBcu));
-        }
-
-        private static Filter ToBcu(ListFilter filter)
-        {
-            var conditions = filter.Conditions.Select(condition => new FilterCondition(condition.Text, ToBcu(condition.Comparison), condition.TargetId)
-            {
-                InvertResults = condition.Invert,
-                Enabled = condition.Enabled,
-            });
-
-            return new Filter(filter.Name, filter.Exclude, [.. conditions]) { Enabled = filter.Enabled };
-        }
-
-        private static SearchComparison FromBcu(ComparisonMethod method)
-        {
-            switch (method)
-            {
-                case ComparisonMethod.Any:
-                    return SearchComparison.AnyWord;
-
-                case ComparisonMethod.Equals:
-                    return SearchComparison.Equals;
-
-                case ComparisonMethod.StartsWith:
-                    return SearchComparison.StartsWith;
-
-                case ComparisonMethod.EndsWith:
-                    return SearchComparison.EndsWith;
-
-                case ComparisonMethod.Regex:
-                    return SearchComparison.Regex;
-
-                default:
-                    return SearchComparison.Contains;
-            }
-        }
-
-        private static ComparisonMethod ToBcu(SearchComparison comparison)
-        {
-            switch (comparison)
-            {
-                case SearchComparison.AnyWord:
-                    return ComparisonMethod.Any;
-
-                case SearchComparison.Equals:
-                    return ComparisonMethod.Equals;
-
-                case SearchComparison.StartsWith:
-                    return ComparisonMethod.StartsWith;
-
-                case SearchComparison.EndsWith:
-                    return ComparisonMethod.EndsWith;
-
-                case SearchComparison.Regex:
-                    return ComparisonMethod.Regex;
-
-                default:
-                    return ComparisonMethod.Contains;
-            }
-        }
-
-        /// <summary>
-        /// The same properties BCU offers ([ComparisonTarget] on ApplicationUninstallerEntry), with its localised names.
-        /// </summary>
         private static IReadOnlyList<ListTarget> ReadTargets()
         {
-            var properties = typeof(ApplicationUninstallerEntry)
-                .GetProperties(BindingFlags.Instance | BindingFlags.Public)
-                .Where(property => property.GetCustomAttributes(false).Any(attribute => attribute.GetType().Name == "ComparisonTargetAttribute"));
-
-            var targets = new List<ListTarget>();
-
-            foreach (var property in properties)
-            {
-                IReadOnlyList<string> choices = [];
-
-                if (property.PropertyType == typeof(bool))
-                    choices = [bool.TrueString, bool.FalseString];
-                else if (property.PropertyType.IsEnum)
-                    choices = [.. Enum.GetNames(property.PropertyType).Order()];
-
-                targets.Add(new ListTarget(property.Name, property.GetLocalisedName(), choices));
-            }
-
-            return [.. targets.OrderBy(target => target.Name, StringComparer.CurrentCultureIgnoreCase)];
+            return [.. ListProperty.All.Select(property => property.ToTarget()).OrderBy(target => target.Name, StringComparer.CurrentCultureIgnoreCase)];
         }
     }
 }

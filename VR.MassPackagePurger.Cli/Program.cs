@@ -6,6 +6,7 @@ using VR.MassPackagePurger.Common.Errors;
 using VR.MassPackagePurger.Common.Processes;
 using VR.MassPackagePurger.Interfaces;
 using VR.MassPackagePurger.Models.Storage;
+using VR.MassPackagePurger.Lists;
 using VR.MassPackagePurger.Services;
 
 namespace VR.MassPackagePurger.Cli
@@ -67,7 +68,7 @@ namespace VR.MassPackagePurger.Cli
             services.AddSingleton<IProtectedPaths, ProtectedPaths>();
             services.AddSingleton<ILeftoverService, BcuLeftoverService>();
             services.AddSingleton<IUninstallRunner, BcuUninstallRunner>();
-            services.AddSingleton<IUninstallListService, UninstallListService>();
+            services.AddLists();
             services.AddSingleton<IAppExporter, AppExporter>();
             services.AddSingleton<IUninstallHooks, UninstallHooks>();
             services.AddSingleton<CliApp>();

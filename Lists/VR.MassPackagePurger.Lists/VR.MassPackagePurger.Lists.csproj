@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--  Uninstall lists (BCU's .bcul files): reading, writing and deciding which apps a list selects.  -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.14" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="VR.MassPackagePurger.Integration.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\VR.MassPackagePurger.Interfaces\VR.MassPackagePurger.Interfaces.csproj" />
+    <ProjectReference Include="..\..\VR.MassPackagePurger.Models\VR.MassPackagePurger.Models.csproj" />
+  </ItemGroup>
+
+</Project>

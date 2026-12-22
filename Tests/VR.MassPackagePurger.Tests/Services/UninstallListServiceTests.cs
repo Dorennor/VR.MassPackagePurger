@@ -1,5 +1,6 @@
 using UninstallTools;
 
+using VR.MassPackagePurger.Lists;
 using VR.MassPackagePurger.Models;
 using VR.MassPackagePurger.Models.Enums;
 using VR.MassPackagePurger.Models.Lists;

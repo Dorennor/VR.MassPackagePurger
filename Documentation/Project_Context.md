@@ -25,6 +25,7 @@ analyzers clean. Next (Legacy_Plan.md phase 0): the first run of the end-to-end 
 0.2.2: leftover search no longer offers things of an installed app with a longer name; real uninstall test
 `tools\TestUninstall.ps1` with our own app (Inno, NSIS, MSI; portable compilers must be in PATH).
 0.2.3: loud MSI uninstalls really remove the app (`/X`), and an MSI that is still installed never counts as removed.
+0.2.6: phase 3 started, uninstall lists are our own project (`Lists/VR.MassPackagePurger.Lists`).
 0.2.5: Legacy_Plan phase 2. All Windows calls of the core live in `Common/VR.MassPackagePurger.Native` (CsWin32), ~25k old lines deleted;
 MPP-console accepts "y" piped from PowerShell with a byte order mark (this is what failed on GitHub after 0.2.4).
 0.2.4: no BCU windows left. The automation and folder-removal windows are ours (`Helpers/Automatizer`, `Helpers/FolderRemoval`,
