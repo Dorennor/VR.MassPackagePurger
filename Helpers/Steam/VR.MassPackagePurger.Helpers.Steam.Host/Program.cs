@@ -12,9 +12,8 @@ using System.Text;
 
 using Klocman;
 
-using Microsoft.Win32.Interop;
-
 using VR.MassPackagePurger.Helpers.Steam;
+using VR.MassPackagePurger.Native.Errors;
 
 namespace SteamHelper
 {
@@ -80,20 +79,20 @@ namespace SteamHelper
             }
             catch (OperationCanceledException)
             {
-                return (int)ResultWin32.ERROR_CANCELLED;
+                return ExitCodes.Cancelled;
             }
             catch (FormatException ex)
             {
                 LogWriter.WriteExceptionToLog(ex);
-                return (int)ResultWin32.ERROR_BAD_ARGUMENTS;
+                return ExitCodes.BadArguments;
             }
             catch (Exception ex)
             {
                 LogWriter.WriteExceptionToLog(ex);
-                return (int)ResultWin32.ERROR_UNEXP_NET_ERR;
+                return ExitCodes.UnexpectedError;
             }
 
-            return (int)ResultWin32.ERROR_SUCCESS;
+            return ExitCodes.Success;
         }
     }
 }

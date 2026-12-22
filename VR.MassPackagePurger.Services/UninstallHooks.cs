@@ -1,21 +1,17 @@
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
-using System.Runtime.InteropServices;
 
-using Klocman.IO;
 using Klocman.Tools;
 
 using VR.MassPackagePurger.Common.Processes;
 using VR.MassPackagePurger.Interfaces;
+using VR.MassPackagePurger.Native.Machine;
 
 namespace VR.MassPackagePurger.Services
 {
-    public partial class UninstallHooks : IUninstallHooks
+    public class UninstallHooks : IUninstallHooks
     {
-        private const uint EsContinuous = 0x80000000;
-        private const uint EsSystemRequired = 0x00000001;
-
         private readonly IProcessRunner processes;
         private long restorePointId = long.MinValue;
 
@@ -28,18 +24,22 @@ namespace VR.MassPackagePurger.Services
         {
             return Task.Run<string?>(() =>
             {
-                if (!SysRestore.SysRestoreAvailable())
+                if (!RestorePoint.IsAvailable())
                     return "System Restore is turned off";
 
-                // -1: Windows' own rule (at most one restore point per 24 h) — the system setting is not changed.
+                // Windows' own rule (at most one restore point per 24 h) — the system setting is not changed.
                 var description = string.Create(CultureInfo.InvariantCulture, $"Mass Package Purger: removing {appCount} apps");
-                var status = SysRestore.StartRestore(description, out var id, -1);
-                if (status < 0)
-                    return "Windows could not create a restore point";
 
-                this.restorePointId = id;
+                try
+                {
+                    this.restorePointId = RestorePoint.Begin(description);
 
-                return null;
+                    return null;
+                }
+                catch (Win32Exception ex)
+                {
+                    return $"Windows could not create a restore point: {ex.Message}";
+                }
             });
         }
 
@@ -48,8 +48,17 @@ namespace VR.MassPackagePurger.Services
             if (this.restorePointId == long.MinValue)
                 return;
 
-            SysRestore.EndRestore(this.restorePointId);
+            var id = this.restorePointId;
             this.restorePointId = long.MinValue;
+
+            try
+            {
+                RestorePoint.End(id);
+            }
+            catch (Win32Exception ex)
+            {
+                Trace.WriteLine($"Finishing the restore point failed: {ex.Message}");
+            }
         }
 
         public Task<IReadOnlyList<string>> RunCommandsAsync(string commands)
@@ -82,38 +91,7 @@ namespace VR.MassPackagePurger.Services
 
         public IDisposable KeepAwake()
         {
-            return new AwakeScope();
-        }
-
-        [LibraryImport("kernel32.dll")]
-        private static partial uint SetThreadExecutionState(uint flags);
-
-        /// <summary>
-        /// The request is tied to the thread that made it, so it is made and cleared on a dedicated thread.
-        /// </summary>
-        private sealed class AwakeScope : IDisposable
-        {
-            private readonly ManualResetEventSlim release = new();
-
-            public AwakeScope()
-            {
-                var thread = new Thread(() =>
-                {
-                    SetThreadExecutionState(EsContinuous | EsSystemRequired);
-                    this.release.Wait();
-                    SetThreadExecutionState(EsContinuous);
-                })
-                {
-                    IsBackground = true,
-                    Name = "Keep awake",
-                };
-                thread.Start();
-            }
-
-            public void Dispose()
-            {
-                this.release.Set();
-            }
+            return new KeepAwakeScope();
         }
     }
 }

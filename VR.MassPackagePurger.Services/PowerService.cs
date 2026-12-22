@@ -1,6 +1,5 @@
-using Klocman.Tools;
-
 using VR.MassPackagePurger.Interfaces;
+using VR.MassPackagePurger.Native.Machine;
 
 namespace VR.MassPackagePurger.Services
 {
@@ -8,7 +7,7 @@ namespace VR.MassPackagePurger.Services
     {
         public bool Sleep()
         {
-            return SleepControls.PutToSleep();
+            return SystemPower.Sleep();
         }
     }
 }

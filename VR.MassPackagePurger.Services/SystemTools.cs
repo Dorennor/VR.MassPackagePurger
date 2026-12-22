@@ -1,13 +1,14 @@
+using System.ComponentModel;
 using System.Diagnostics;
 
 using Klocman.IO;
-using Klocman.Native;
-using Klocman.Tools;
 
 using Microsoft.Win32;
 
 using VR.MassPackagePurger.Common.Processes;
 using VR.MassPackagePurger.Interfaces;
+using VR.MassPackagePurger.Native.Machine;
+using VR.MassPackagePurger.Native.Shell;
 
 namespace VR.MassPackagePurger.Services
 {
@@ -25,7 +26,7 @@ namespace VR.MassPackagePurger.Services
             this.processes = processes;
         }
 
-        public bool IsRestoreAvailable => SysRestore.SysRestoreAvailable();
+        public bool IsRestoreAvailable => RestorePoint.IsAvailable();
 
         /// <summary>
         /// Windows makes at most one restore point a day unless the frequency is 0. BCU leaves it at 0 for good; here
@@ -35,25 +36,25 @@ namespace VR.MassPackagePurger.Services
         {
             return Task.Run<string?>(() =>
             {
-                if (!SysRestore.SysRestoreAvailable())
+                if (!RestorePoint.IsAvailable())
                     return "System Restore is turned off";
 
                 var previous = ReadFrequency();
 
                 try
                 {
-                    var status = SysRestore.StartRestore(description, out var id, 0);
-
-                    if (status < 0)
-                        return "Windows could not create a restore point";
-
-                    SysRestore.EndRestore(id);
+                    WriteFrequency(0);
+                    RestorePoint.End(RestorePoint.Begin(description));
 
                     return null;
                 }
+                catch (Win32Exception ex)
+                {
+                    return $"Windows could not create a restore point: {ex.Message}";
+                }
                 finally
                 {
-                    RestoreFrequency(previous);
+                    WriteFrequency(previous);
                 }
             });
         }
@@ -97,12 +98,12 @@ namespace VR.MassPackagePurger.Services
 
         public void OpenProgramsAndFeatures()
         {
-            WindowsTools.OpenControlPanelApplet(ControlPanelCanonicalNames.ProgramsAndFeatures);
+            using var process = this.processes.Start(ControlPanel.CreateStartInfo(ControlPanel.ProgramsAndFeatures));
         }
 
         public void OpenSystemRecovery()
         {
-            WindowsTools.OpenControlPanelApplet(ControlPanelCanonicalNames.Recovery);
+            using var process = this.processes.Start(ControlPanel.CreateStartInfo(ControlPanel.Recovery));
         }
 
         private static object? ReadFrequency()
@@ -112,17 +113,17 @@ namespace VR.MassPackagePurger.Services
             return key?.GetValue(FrequencyValue);
         }
 
-        private static void RestoreFrequency(object? previous)
+        private static void WriteFrequency(object? value)
         {
             using var key = Registry.LocalMachine.OpenSubKey(RestoreKeyPath, true);
 
             if (key is null)
                 return;
 
-            if (previous is null)
+            if (value is null)
                 key.DeleteValue(FrequencyValue, false);
             else
-                key.SetValue(FrequencyValue, previous, RegistryValueKind.DWord);
+                key.SetValue(FrequencyValue, value, RegistryValueKind.DWord);
         }
     }
 }

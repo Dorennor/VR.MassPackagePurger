@@ -13,6 +13,7 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\VR.MassPackagePurger.Helpers.WindowsUpdate\VR.MassPackagePurger.Helpers.WindowsUpdate.csproj" />
+		<ProjectReference Include="..\..\..\Common\VR.MassPackagePurger.Native\VR.MassPackagePurger.Native.csproj" />
 	</ItemGroup>
 
 	<Import Project="..\..\..\VR.MassPackagePurger.Core.Shared\BcuCode.props" />

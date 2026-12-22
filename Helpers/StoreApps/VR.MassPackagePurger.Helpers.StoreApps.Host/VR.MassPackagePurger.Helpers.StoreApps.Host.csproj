@@ -13,6 +13,7 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\VR.MassPackagePurger.Helpers.StoreApps\VR.MassPackagePurger.Helpers.StoreApps.csproj" />
+		<ProjectReference Include="..\..\..\Common\VR.MassPackagePurger.Native\VR.MassPackagePurger.Native.csproj" />
 	</ItemGroup>
 
 	<Import Project="..\..\..\VR.MassPackagePurger.Core.Shared\BcuCode.props" />

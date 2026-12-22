@@ -12,6 +12,7 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\VR.MassPackagePurger.Helpers.Oculus\VR.MassPackagePurger.Helpers.Oculus.csproj" />
+		<ProjectReference Include="..\..\..\Common\VR.MassPackagePurger.Native\VR.MassPackagePurger.Native.csproj" />
 	</ItemGroup>
 
 	<Import Project="..\..\..\VR.MassPackagePurger.Core.Shared\BcuCode.props" />

@@ -13,9 +13,8 @@ using System.Text;
 
 using Klocman;
 
-using Microsoft.Win32.Interop;
-
 using VR.MassPackagePurger.Helpers.WindowsUpdate;
+using VR.MassPackagePurger.Native.Errors;
 
 namespace WinUpdateHelper
 {
@@ -55,21 +54,21 @@ namespace WinUpdateHelper
             }
             catch (OperationCanceledException)
             {
-                return (int)ResultWin32.ERROR_CANCELLED;
+                return ExitCodes.Cancelled;
             }
             catch (COMException ex)
             {
                 LogWriter.WriteMessageToLog(ex.ToString());
                 Console.WriteLine("Error: {0}", WindowsUpdateErrors.Describe(ex.ErrorCode));
-                return (int)ResultWin32.ERROR_UNEXP_NET_ERR;
+                return ExitCodes.UnexpectedError;
             }
             catch (Exception ex)
             {
                 LogWriter.WriteMessageToLog(ex.ToString());
                 Console.WriteLine("Error: {0}", ex.Message);
-                return (int)ResultWin32.ERROR_UNEXP_NET_ERR;
+                return ExitCodes.UnexpectedError;
             }
-            return (int)ResultWin32.ERROR_SUCCESS;
+            return ExitCodes.Success;
         }
 
         /// <summary>

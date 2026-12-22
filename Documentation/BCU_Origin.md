@@ -13,8 +13,8 @@ The BCU projects we use are ordinary projects of `VR.MassPackagePurger.slnx` (so
 | Our project | Original | Output | Role |
 | --- | --- | --- | --- |
 | `VR.MassPackagePurger.Core` | `UninstallTools` | `VR.MassPackagePurger.Core.dll` | Finds installed apps, runs uninstallers, searches leftovers, startup entries, uninstall lists. |
-| `VR.MassPackagePurger.Core.Tools` | `KlocTools` | `VR.MassPackagePurger.Core.Tools.dll` | BCU's general helpers (registry, MSI, files, processes). |
-| `VR.MassPackagePurger.Core.Shared` | `HelperTools` (+ `GlobalAssemblyInfo.cs`, `app.manifest`) | compiled into each project | Logging, Win32 results, console output; `BcuCode.props` = shared settings of these projects. |
+| `VR.MassPackagePurger.Core.Tools` | `KlocTools` | `VR.MassPackagePurger.Core.Tools.dll` | BCU's general helpers (registry, files, processes); unused members deleted. Its Windows calls (`Klocman.Native`, `MsiTools`, `SysRestore`) were rewritten in `Common/VR.MassPackagePurger.Native`. |
+| `VR.MassPackagePurger.Core.Shared` | `HelperTools` (+ `GlobalAssemblyInfo.cs`, `app.manifest`) | compiled into each project | Logging, console output; `BcuCode.props` = shared settings of these projects. |
 | `Helpers/Oculus/VR.MassPackagePurger.Helpers.Oculus` + `.Host` | `OculusHelper` | `VR.MassPackagePurger.Helpers.Oculus.dll` + `OculusHelper.exe` | Oculus apps. Logic in the library (our conventions, testable through `IOculusEnvironment`), the exe is only its command line. |
 | `Helpers/Script/VR.MassPackagePurger.Helpers.Script` + `.Host` | `ScriptHelper` | `VR.MassPackagePurger.Helpers.Script.dll` + `ScriptHelper.exe` | Built-in Windows tweaks shown as removable entries. Logic in the library (our conventions, testable through `ITweakRegistry`), the exe is only its command line. |
 | `Helpers/Steam/VR.MassPackagePurger.Helpers.Steam` + `.Host` | `SteamHelper` | `VR.MassPackagePurger.Helpers.Steam.dll` + `SteamHelper.exe` | Steam games. Logic in the library (our conventions, testable through `ISteamEnvironment`), the exe is only its command line. |
@@ -50,7 +50,7 @@ the WinForms editors in `UninstallTools/Controls` and `UninstallTools/Dialogs`, 
 | `KlocTools/*` | Everything nobody calls is deleted (all windows and controls, about 60 files). |
 | `UninstallTools`: `Factory/{ApplicationUninstallerFactory,FactoryTools}.cs`, `Junk/JunkManager.cs`, `Junk/Containers/RunProcessJunk.cs`, `Startup/Normal/StartupEntryFactory.cs`, `Startup/Task/TaskEntry.cs`, `Uninstaller/NoWayToUninstallException.cs` | No message boxes: a survived failure goes to `ErrorReports` (`VR.MassPackagePurger.Common`) and is shown in the status bar or on the console's error output. |
 | `WinUpdateHelper/*` | Windows Update Agent API late-bound instead of the WUApiLib COM reference; then split into the `VR.MassPackagePurger.Helpers.WindowsUpdate` library (`WindowsUpdateManager`, `WindowsUpdateAgent` COM adapter behind `IWindowsUpdateAgent`, `WindowsUpdateCommandLine`, `WindowsUpdateErrors`) and a thin `Program.cs`. Same commands and output; the update id must be a GUID, the busy wait times out only while still busy, an unknown HRESULT is described instead of crashing; two installed revisions of one update stay apart. |
-| `KlocTools/IO/MsiTools.cs` | MSI component lookup built from the Installer registry data (faster scan). |
+| `KlocTools/IO/MsiTools.cs`, `IO/SysRestore.cs`, `Native/*`, `UninstallTools/KnownFolders.cs` | Rewritten in `Common/VR.MassPackagePurger.Native` (typed classes over CsWin32); callers in `UninstallTools` changed to it. |
 | `KlocTools/Tools/RegistryTools.cs` | A unique temp file for each registry export (no clash with a running BCU). |
 | `UninstallTools/Factory/ApplicationUninstallerFactory.cs` | Duplicate candidates scored in parallel; timing trace. |
 | `UninstallTools/Factory/InfoAdders/InfoAdderManager.cs` | Time spent in each info adder traced. |

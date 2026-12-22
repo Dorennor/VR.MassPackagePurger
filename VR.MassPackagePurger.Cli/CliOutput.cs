@@ -1,3 +1,5 @@
+using System.Text;
+
 namespace VR.MassPackagePurger.Cli
 {
     /// <summary>
@@ -6,6 +8,7 @@ namespace VR.MassPackagePurger.Cli
     public sealed class CliOutput
     {
         private readonly TextWriter messages;
+        private readonly Lazy<StreamReader> pipedAnswers = new(() => CreateReader(Console.OpenStandardInput(), Console.InputEncoding));
 
         public CliOutput(bool dataOnStandardOutput, bool verbose)
         {
@@ -42,9 +45,22 @@ namespace VR.MassPackagePurger.Cli
             this.messages.WriteLine(question + " [Y]es/[N]o");
 
             if (Console.IsInputRedirected)
-                return string.Equals(Console.ReadLine()?.Trim(), "y", StringComparison.OrdinalIgnoreCase);
+                return IsYes(this.pipedAnswers.Value.ReadLine());
 
             return Console.ReadKey(true).Key == ConsoleKey.Y;
+        }
+
+        /// <summary>
+        /// Unlike <see cref="Console.In"/> this skips the byte order mark PowerShell can send before the first answer.
+        /// </summary>
+        internal static StreamReader CreateReader(Stream input, Encoding encoding)
+        {
+            return new StreamReader(input, encoding, true);
+        }
+
+        internal static bool IsYes(string? answer)
+        {
+            return string.Equals(answer?.Trim(), "y", StringComparison.OrdinalIgnoreCase);
         }
     }
 }

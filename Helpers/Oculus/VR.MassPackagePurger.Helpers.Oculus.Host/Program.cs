@@ -11,9 +11,8 @@ using System.IO;
 
 using Klocman;
 
-using Microsoft.Win32.Interop;
-
 using VR.MassPackagePurger.Helpers.Oculus;
+using VR.MassPackagePurger.Native.Errors;
 
 namespace OculusHelper
 {
@@ -22,7 +21,7 @@ namespace OculusHelper
         private static int Main(string[] args)
         {
             if (args.Length == 0)
-                return (int)ResultWin32.ERROR_BAD_ARGUMENTS;
+                return ExitCodes.BadArguments;
 
             HelperTools.SetupEncoding();
 
@@ -33,42 +32,42 @@ namespace OculusHelper
                 {
                     foreach (var app in manager.QueryApps(LogWriter.WriteExceptionToLog))
                         Console.WriteLine(HelperTools.ObjectToConsoleOutput(app));
-                    return (int)ResultWin32.ERROR_SUCCESS;
+                    return ExitCodes.Success;
                 }
                 catch (IOException ex)
                 {
                     LogWriter.WriteExceptionToLog(ex);
-                    return (int)HelperTools.ExtractHrefCode(ex);
+                    return ErrorCodeText.GetCode(ex);
                 }
                 catch (Exception ex)
                 {
                     LogWriter.WriteExceptionToLog(ex);
-                    return (int)ResultWin32.ERROR_FUNCTION_FAILED;
+                    return ExitCodes.FunctionFailed;
                 }
 
             if (args.Length == 2 && string.Equals(args[0], @"/uninstall", StringComparison.OrdinalIgnoreCase))
                 try
                 {
                     manager.RemoveApp(args[1], LogWriter.WriteExceptionToLog);
-                    return (int)ResultWin32.ERROR_SUCCESS;
+                    return ExitCodes.Success;
                 }
                 catch (IOException ex)
                 {
-                    return (int)HelperTools.ExtractHrefCode(ex);
+                    return ErrorCodeText.GetCode(ex);
                 }
                 catch (UnauthorizedAccessException ex)
                 {
                     LogWriter.WriteExceptionToLog(ex);
-                    return (int)ResultWin32.ERROR_FUNCTION_FAILED;
+                    return ExitCodes.FunctionFailed;
                 }
                 catch (Exception ex)
                 {
                     // As in BCU: an unknown app is logged and reported as done.
                     LogWriter.WriteExceptionToLog(ex);
-                    return (int)ResultWin32.ERROR_SUCCESS;
+                    return ExitCodes.Success;
                 }
 
-            return (int)ResultWin32.ERROR_BAD_ARGUMENTS;
+            return ExitCodes.BadArguments;
         }
     }
 }

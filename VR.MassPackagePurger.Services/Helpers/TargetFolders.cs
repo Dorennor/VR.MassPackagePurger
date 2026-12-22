@@ -2,6 +2,8 @@ using Klocman.Tools;
 
 using UninstallTools;
 
+using VR.MassPackagePurger.Native.Shell;
+
 namespace VR.MassPackagePurger.Services.Helpers
 {
     /// <summary>
@@ -65,7 +67,7 @@ namespace VR.MassPackagePurger.Services.Helpers
             // A shortcut may point to another shortcut; a few hops are plenty.
             for (var hop = 0; hop < 4 && current.EndsWith(".lnk", StringComparison.OrdinalIgnoreCase); hop++)
             {
-                if (!File.Exists(current) || WindowsTools.ResolveShortcut(current) is not { Length: > 0 } target)
+                if (!File.Exists(current) || Shortcut.ResolveTarget(current) is not { Length: > 0 } target)
                     return null;
 
                 current = target;

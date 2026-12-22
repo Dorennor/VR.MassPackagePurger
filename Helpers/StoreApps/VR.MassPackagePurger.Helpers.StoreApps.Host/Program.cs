@@ -10,9 +10,8 @@ using System.IO;
 
 using Klocman;
 
-using Microsoft.Win32.Interop;
-
 using VR.MassPackagePurger.Helpers.StoreApps;
+using VR.MassPackagePurger.Native.Errors;
 
 namespace StoreAppHelper
 {
@@ -22,7 +21,7 @@ namespace StoreAppHelper
         private static int Main(string[] args)
         {
             if (args.Length == 0)
-                return (int)ResultWin32.ERROR_BAD_ARGUMENTS;
+                return ExitCodes.BadArguments;
 
             HelperTools.SetupEncoding();
 
@@ -33,17 +32,17 @@ namespace StoreAppHelper
                     var reader = new StoreAppReader(new PackageCatalog(), new ShellResourceStrings());
                     foreach (var app in reader.ReadApps(LogWriter.WriteExceptionToLog))
                         Console.WriteLine(HelperTools.ObjectToConsoleOutput(app));
-                    return (int)ResultWin32.ERROR_SUCCESS;
+                    return ExitCodes.Success;
                 }
                 catch (IOException ex)
                 {
                     LogWriter.WriteExceptionToLog(ex);
-                    return (int)HelperTools.ExtractHrefCode(ex);
+                    return ErrorCodeText.GetCode(ex);
                 }
                 catch (Exception ex)
                 {
                     LogWriter.WriteExceptionToLog(ex);
-                    return (int)ResultWin32.ERROR_FUNCTION_FAILED;
+                    return ExitCodes.FunctionFailed;
                 }
             }
 
@@ -52,20 +51,20 @@ namespace StoreAppHelper
                 try
                 {
                     new StoreAppUninstaller(new PackageCatalog(), Console.Out).Uninstall(args[1]);
-                    return (int)ResultWin32.ERROR_SUCCESS;
+                    return ExitCodes.Success;
                 }
                 catch (IOException ex)
                 {
-                    return (int)HelperTools.ExtractHrefCode(ex);
+                    return ErrorCodeText.GetCode(ex);
                 }
                 catch (Exception ex)
                 {
                     LogWriter.WriteExceptionToLog(ex);
-                    return (int)ResultWin32.ERROR_FUNCTION_FAILED;
+                    return ExitCodes.FunctionFailed;
                 }
             }
 
-            return (int)ResultWin32.ERROR_BAD_ARGUMENTS;
+            return ExitCodes.BadArguments;
         }
     }
 }

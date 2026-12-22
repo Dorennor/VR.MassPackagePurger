@@ -20,3 +20,4 @@ Other components:
   Microsoft troubleshooters (Resources\*.diagcab: "Program Install and Uninstall", shipped by BCU, and
   "Show or hide updates", wushowhide) - (c) Microsoft Corporation, signed by Microsoft, unmodified
   FlaUI - MIT, (c) FlaUI contributors
+  CsWin32 (generated code) - MIT, (c) Microsoft Corporation
