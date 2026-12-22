@@ -2,7 +2,8 @@
     Copyright (c) 2018 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
     Modified in 2026 by Dorennor for Mass Package Purger (a fork): only the command line now; listing and removing live
-    in the VR.MassPackagePurger.Helpers.Oculus library (same commands, output and return codes).
+    in the VR.MassPackagePurger.Helpers.Oculus library (same commands, output and return codes, except that a removal that
+    could not delete everything returns an error; BCU returned success for access denied).
 */
 
 using System;
@@ -54,6 +55,11 @@ namespace OculusHelper
                 catch (IOException ex)
                 {
                     return (int)HelperTools.ExtractHrefCode(ex);
+                }
+                catch (UnauthorizedAccessException ex)
+                {
+                    LogWriter.WriteExceptionToLog(ex);
+                    return (int)ResultWin32.ERROR_FUNCTION_FAILED;
                 }
                 catch (Exception ex)
                 {

@@ -5,6 +5,8 @@
     UpdateManager (Microsoft.Update.Session, searcher, installer, UpdateColl) as the IWindowsUpdateAgent adapter.
 */
 
+using System.Globalization;
+
 namespace VR.MassPackagePurger.Helpers.WindowsUpdate
 {
     /// <summary>
@@ -44,10 +46,11 @@ namespace VR.MassPackagePurger.Helpers.WindowsUpdate
                 var update = found.Item(index);
                 var identity = update.Identity;
                 string updateId = identity.UpdateID;
-                this.lastSearch[updateId] = update;
+                int revision = identity.RevisionNumber;
+                this.lastSearch[GetKey(updateId, revision)] = update;
                 result.Add(new InstalledUpdate(
                     updateId,
-                    (int)identity.RevisionNumber,
+                    revision,
                     (string)update.Title,
                     (bool)update.IsUninstallable,
                     (string?)update.SupportUrl,
@@ -67,13 +70,21 @@ namespace VR.MassPackagePurger.Helpers.WindowsUpdate
             var collection = CreateComObject("Microsoft.Update.UpdateColl");
 
             foreach (var update in updates)
-                collection.Add(this.lastSearch[update.UpdateId]);
+                collection.Add(this.lastSearch[GetKey(update.UpdateId, update.RevisionNumber)]);
 
             this.installer ??= this.session.CreateUpdateInstaller();
             this.installer.Updates = collection;
             var result = this.installer.Uninstall();
 
             return new UninstallOutcome((int)result.ResultCode, (int)result.HResult);
+        }
+
+        /// <summary>
+        /// Two revisions of one update can be installed side by side; BCU uninstalled both.
+        /// </summary>
+        private static string GetKey(string updateId, int revision)
+        {
+            return updateId + "|" + revision.ToString(CultureInfo.InvariantCulture);
         }
 
         private static dynamic CreateComObject(string progId)

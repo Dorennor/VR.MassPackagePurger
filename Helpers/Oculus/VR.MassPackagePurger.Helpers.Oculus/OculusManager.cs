@@ -6,8 +6,8 @@
     DeserializeXNode (same values); a malformed manifest is skipped and reported instead of failing the whole list; a
     match inside a folder already deleted is skipped instead of failing the removal halfway; a library listed both by
     volume id and by drive letter is listed once (the replaced drive letter differed in case).
-    Removal still deletes every library entry whose name contains the canonical name, as in BCU (Legacy_Plan.md: to be
-    narrowed once the real library layout is checked).
+    Removal deletes every library entry whose name contains the canonical name, as in BCU, except what belongs to another
+    installed app with a longer name (BCU deleted "vendor-game-two" together with "vendor-game").
 */
 
 using System.Text.Json;
@@ -19,6 +19,9 @@ namespace VR.MassPackagePurger.Helpers.Oculus
     /// </summary>
     public sealed class OculusManager
     {
+        // Newtonsoft accepted both, so BCU listed such manifests.
+        private static readonly JsonDocumentOptions ManifestOptions = new() { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true };
+
         private readonly IOculusEnvironment environment;
 
         private readonly TextWriter output;
@@ -97,7 +100,8 @@ namespace VR.MassPackagePurger.Helpers.Oculus
 
             this.output.WriteLine("Looking for apps with canonical name: " + canonicalName);
 
-            var apps = this.QueryApps(onError)
+            var installed = this.QueryApps(onError);
+            var apps = installed
                 .Where(app => canonicalName.Equals(app.CanonicalName, StringComparison.OrdinalIgnoreCase))
                 .ToList();
 
@@ -108,13 +112,18 @@ namespace VR.MassPackagePurger.Helpers.Oculus
                 throw new InvalidOperationException($"{canonicalName} is not a recognized or allowed app name");
             }
 
+            // Apps whose names contain this one: their files match too, but must stay.
+            var otherNames = installed.Select(app => app.CanonicalName)
+                .Where(name => name.Length > canonicalName.Length && name.Contains(canonicalName, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+
             foreach (var app in apps)
-                this.RemoveApp(app);
+                this.RemoveApp(app, otherNames);
         }
 
         private static OculusApp? ReadManifest(string manifestPath, string softwareFolder)
         {
-            using var document = JsonDocument.Parse(File.ReadAllText(manifestPath));
+            using var document = JsonDocument.Parse(File.ReadAllText(manifestPath), ManifestOptions);
             var root = document.RootElement;
 
             if (root.ValueKind != JsonValueKind.Object)
@@ -188,16 +197,23 @@ namespace VR.MassPackagePurger.Helpers.Oculus
             return path;
         }
 
-        private void RemoveApp(OculusApp app)
+        private void RemoveApp(OculusApp app, IReadOnlyList<string> otherNames)
         {
             this.environment.CloseClient();
             this.output.WriteLine("Removing Oculus app: " + app.CanonicalName);
 
             foreach (var library in this.LibraryLocations)
             {
+                bool IsOwn(string path)
+                {
+                    var relativePath = Path.GetRelativePath(library, path);
+
+                    return !otherNames.Any(name => relativePath.Contains(name, StringComparison.OrdinalIgnoreCase));
+                }
+
                 // Collect the paths first so a failure doesn't stop halfway through the listing.
-                var directories = Directory.GetDirectories(library, $"*{app.CanonicalName}*", SearchOption.AllDirectories);
-                var files = Directory.GetFiles(library, $"*{app.CanonicalName}*", SearchOption.AllDirectories);
+                var directories = Directory.GetDirectories(library, $"*{app.CanonicalName}*", SearchOption.AllDirectories).Where(IsOwn).ToList();
+                var files = Directory.GetFiles(library, $"*{app.CanonicalName}*", SearchOption.AllDirectories).Where(IsOwn).ToList();
 
                 foreach (var path in directories)
                 {
