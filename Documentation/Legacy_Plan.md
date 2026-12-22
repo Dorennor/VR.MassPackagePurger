@@ -240,7 +240,7 @@ the scan snapshot (phase 0) unchanged unless the change is meant to change it, a
   - [x] Uninstall (2026-12-22): `Uninstall/VR.MassPackagePurger.Uninstall`: `UninstallRun` (which app next, several at a time),
     `UninstallJob` (one app), and small parts for the command, exit codes, collisions, watched processes, stuck ones and the
     click-through helper (`IClickThrough`). The project `Core` is deleted. BCU's tests of phase 0 pass on it; fixes in BCU_Origin.md.
-    Kept from BCU, to decide later: a cancelled Inno uninstall is "failed" (same exit code as an error).
+    Kept from BCU, to decide later: a cancelled Inno uninstall is "failed" (same exit code as an error). Decided 2026-12-22: skipped, unless it ran quietly.
 - [x] **4. Helpers (2026-12-22).** Automatizer and UniversalUninstaller (`Helpers/FolderRemoval`) are libraries + WPF
   windows on `VR.MassPackagePurger.UI.Shared` (theme, prompts, window helpers of the app); ObjectListView deleted; the core
   opens no windows any more, and the scan calls the helpers' logic in-process (0.2.9). Their list commands are gone (0.2.11); the console ones share

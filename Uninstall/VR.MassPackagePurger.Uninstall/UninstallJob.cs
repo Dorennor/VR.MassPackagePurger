@@ -256,7 +256,7 @@ namespace VR.MassPackagePurger.Uninstall
 
             var exitCode = uninstaller.ExitCode;
 
-            return this.GetResult(ExitCodes.Read(this.App.UninstallerKind, exitCode), exitCode, isQuiet, options);
+            return this.GetResult(ExitCodes.Read(this.App.UninstallerKind, exitCode, isQuiet), exitCode, isQuiet, options);
         }
 
         /// <summary>

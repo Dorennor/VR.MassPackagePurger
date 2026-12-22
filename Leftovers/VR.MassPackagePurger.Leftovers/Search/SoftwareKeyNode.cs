@@ -81,6 +81,14 @@ namespace VR.MassPackagePurger.Leftovers.Search
             }
         }
 
+        /// <summary>
+        /// Directly below SOFTWARE: never a publisher's key.
+        /// </summary>
+        public static bool IsOfWindows(string name)
+        {
+            return SharedKeys.Contains(name) || name.Equals("Policies", StringComparison.OrdinalIgnoreCase);
+        }
+
         private static IReadOnlyList<string> ReadFolders(RegistryKey key)
         {
             var paths = new List<string?>();

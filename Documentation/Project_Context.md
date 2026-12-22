@@ -48,6 +48,7 @@ included). Settings.json, Backups and Logs stay on update and uninstall. First G
 when the user asks. In-app updates are still to do.
 
 Versions:
+- Not released yet: a publisher key left empty is offered like the folders; "No" in an Inno uninstaller counts as skipped and is not asked again.
 - 0.3.1: the operation menus are off only while the list loads, no longer until an app is selected; their items show what needs a selection.
 - 0.3.0: smarter leftover search (above), more places (file types, context menus, tasks in folders, empty publisher folders), game saves as their own group, "Check likely" and "Check everything".
 - 0.2.20: the stricter leftover names of 0.2.19 are taken back (user: they could cost real finds); the search is the one of 0.2.18 until the smarter analysis (Plan.md stage 3).

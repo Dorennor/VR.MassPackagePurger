@@ -11,6 +11,7 @@ using Microsoft.Extensions.Logging;
 using VR.MassPackagePurger.Common.Paths;
 using VR.MassPackagePurger.Common.RegistryKeys;
 using VR.MassPackagePurger.Leftovers.Finders;
+using VR.MassPackagePurger.Leftovers.Finders.Registry;
 using VR.MassPackagePurger.Leftovers.Orphans;
 using VR.MassPackagePurger.Leftovers.Search;
 using VR.MassPackagePurger.Logging;
@@ -60,7 +61,7 @@ namespace VR.MassPackagePurger.Leftovers
             }
 
             var unique = CleanUp(found);
-            var items = CleanUp([.. unique, .. EmptyFolders.Find(context, removed, unique)]);
+            var items = CleanUp([.. unique, .. EmptyFolders.Find(context, removed, unique), .. EmptyKeys.Find(context, SoftwareKeyFinder.DefaultRoots, removed, unique)]);
             InstallTimes.Rate(context, items);
             MarkSaves(items);
 

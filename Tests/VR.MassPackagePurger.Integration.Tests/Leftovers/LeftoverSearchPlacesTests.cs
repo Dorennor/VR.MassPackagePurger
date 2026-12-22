@@ -1,6 +1,7 @@
 using VR.MassPackagePurger.Integration.Tests.Startup;
 using VR.MassPackagePurger.Leftovers;
 using VR.MassPackagePurger.Leftovers.Finders;
+using VR.MassPackagePurger.Leftovers.Finders.Registry;
 using VR.MassPackagePurger.Leftovers.Places;
 using VR.MassPackagePurger.Leftovers.Scoring;
 using VR.MassPackagePurger.Leftovers.Search;
@@ -22,6 +23,56 @@ namespace VR.MassPackagePurger.Integration.Tests.Leftovers
             var around = EmptyFolders.Find(context, [app], [.. new FolderFinder().Prepare(context)(app)]).ToList();
 
             Assert.That(around.Select(item => item.Location), Is.EqualTo((string[])[Path.Combine(place.Folder, "Data", "BulwarkStudios")]));
+        }
+
+        [TestCase("Contoso", null, true)]
+        [TestCase("Contoso", "Player", false)]
+        [TestCase("Policies", null, false)]
+        public void PublisherKeyGoesWithItsLastKey(string publisher, string? otherKey, bool expected)
+        {
+            using var place = new LeftoverTestPlace();
+            place.SetValue($@"{publisher}\Studio", "Language", "en");
+
+            if (otherKey is not null)
+                place.SetValue($@"{publisher}\{otherKey}", "Language", "en");
+
+            var app = TestApps.Create("Studio", publisher);
+            var context = place.CreateContext();
+            var found = new SoftwareKeyFinder([place.Key.Name]).Prepare(context)(app).ToList();
+
+            var around = EmptyKeys.Find(context, [place.Key.Name], [app], found).ToList();
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(found.Select(item => item.Location), Does.Contain(place.KeyName($@"{publisher}\Studio")));
+                Assert.That(around.Select(item => item.Location).Contains(place.KeyName(publisher)), Is.EqualTo(expected));
+                Assert.That(around.All(item => item.Score.Confidence >= LeftoverConfidence.Good));
+            });
+        }
+
+        [TestCase(false, LeftoverConfidence.Good)]
+        [TestCase(true, LeftoverConfidence.Questionable)]
+        public void EmptyPublisherKeyIsLikelyUnlessThePublisherHasAnotherApp(bool hasOther, LeftoverConfidence expected)
+        {
+            using var place = new LeftoverTestPlace();
+            place.Key.CreateSubKey("Contoso").Dispose();
+            var context = place.CreateContext();
+
+            if (hasOther)
+                context = place.CreateContext(TestApps.Create("Player"));
+
+            var found = EmptyKeys.Find(context, [place.Key.Name], [TestApps.Create("Studio")], []).Single();
+
+            Assert.That(found.Score.Confidence, Is.EqualTo(expected));
+        }
+
+        [Test]
+        public void PublisherKeyWithAValueStays()
+        {
+            using var place = new LeftoverTestPlace();
+            place.SetValue("Contoso", "Shared", "1");
+
+            Assert.That(EmptyKeys.Find(place.CreateContext(), [place.Key.Name], [TestApps.Create("Studio")], []), Is.Empty);
         }
 
         [Test]

@@ -36,7 +36,7 @@ namespace VR.MassPackagePurger.Uninstall
         /// </summary>
         private const int PartOfWindows = unchecked((int)0x80070032);
 
-        public static ExitCodeResult Read(UninstallerType kind, int exitCode)
+        public static ExitCodeResult Read(UninstallerType kind, int exitCode, bool isQuiet)
         {
             if (exitCode == 0)
                 return ExitCodeResult.Removed;
@@ -54,6 +54,9 @@ namespace VR.MassPackagePurger.Uninstall
                 case UninstallerType.Msiexec when exitCode == MsiCancelled:
                 case UninstallerType.Nsis when exitCode is 1 or 2:
                 case UninstallerType.SimpleDelete when exitCode == 1:
+
+                // Inno Setup: 1 is No in its question, but also an error. In its own window it told the user about that itself.
+                case UninstallerType.InnoSetup when exitCode == 1 && !isQuiet:
                     return ExitCodeResult.Cancelled;
             }
 

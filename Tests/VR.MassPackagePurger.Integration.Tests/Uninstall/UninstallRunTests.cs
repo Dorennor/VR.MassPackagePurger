@@ -109,9 +109,9 @@ namespace VR.MassPackagePurger.Integration.Tests.Uninstall
             });
         }
 
-        // 1602: cancelled in the MSI dialog, 3010 / 1641: removed, Windows has to restart; NSIS and simple delete return 1 / 2 on cancel; 1627 is fine for NSIS.
+        // 1602: cancelled in the MSI dialog, 3010 / 1641: removed, Windows has to restart; NSIS, simple delete and Inno Setup return 1 (NSIS also 2) on cancel; 1627 is fine for NSIS.
         [TestCase(UninstallerType.InnoSetup, 0, UninstallState.Completed)]
-        [TestCase(UninstallerType.InnoSetup, 1, UninstallState.Failed)]
+        [TestCase(UninstallerType.InnoSetup, 1, UninstallState.Skipped)]
         [TestCase(UninstallerType.InnoSetup, 5, UninstallState.Failed)]
         [TestCase(UninstallerType.InnoSetup, 1602, UninstallState.Failed)]
         [TestCase(UninstallerType.InnoSetup, -1073741510, UninstallState.Skipped)]
@@ -136,6 +136,32 @@ namespace VR.MassPackagePurger.Integration.Tests.Uninstall
                 Assert.That(entry.Error is null, Is.EqualTo(expected == UninstallState.Completed));
                 Assert.That(runner.Started, Has.Count.EqualTo(1));
             });
+        }
+
+        [Test]
+        public void CancelledInnoSetupIsNotAskedAgain()
+        {
+            var runner = new FakeProcessRunner { OnStart = _ => FakeProcess.Exited(1) };
+            var entry = CreateEntry("App");
+
+            Run(runner, Quiet(retry: true), entry);
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(entry.State, Is.EqualTo(UninstallState.Skipped));
+                Assert.That(runner.Started, Has.Count.EqualTo(1));
+            });
+        }
+
+        [Test]
+        public void NobodyCancelsAQuietInnoSetup()
+        {
+            var runner = new FakeProcessRunner { OnStart = _ => FakeProcess.Exited(1) };
+            var entry = CreateEntry("App", quiet: true);
+
+            Run(runner, Quiet(), entry);
+
+            Assert.That(entry.State, Is.EqualTo(UninstallState.Failed));
         }
 
         [Test]

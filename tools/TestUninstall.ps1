@@ -280,15 +280,14 @@ function Test-Kind([string] $compiler) {
     $output | Where-Object { $_ -match '^Running|^Failed|^Skipped' } | ForEach-Object { "        $_" }
     Assert-That (Test-Path -LiteralPath (Get-Traces $second)['uninstall key']) "$second`: is still installed"
     $last = @($output -match '^Running: ')[-1]
-    Assert-That ($last -like 'Running: 0, Waiting: 0, Finished: 0*') 'a cancelled uninstall is not reported as finished'
+    Assert-That ($last -like 'Running: 0, Waiting: 0, Finished: 0, Failed: 0*') 'a cancelled uninstall is reported neither as finished nor as failed'
 
     Write-Output "loud: Yes in the uninstaller of '$second'"
     $output = Invoke-Uninstall $second '/J=Good' '6'
     $output | Where-Object { $_ -match '^\[|^Removed|^Failed|^Skipped' } | ForEach-Object { "        $_" }
     foreach ($trace in (Get-Traces $second).GetEnumerator()) { Assert-That (-not (Test-Path -LiteralPath $trace.Value)) "$second`: $($trace.Key) is gone" }
     foreach ($path in "$env:ProgramFiles\$publisher", "$env:LOCALAPPDATA\$publisher", "$localLow\$publisher", "HKCU:\Software\$publisher") {
-        # Not offered yet (Documentation/Plan.md, "Empty parent cleanup"): turn into an assert when it is built.
-        if (Test-Path -LiteralPath $path) { Write-Output "  known the empty publisher entry stays: $path" }
+        Assert-That (-not (Test-Path -LiteralPath $path)) "the empty publisher entry is gone: $path"
     }
 }
 
