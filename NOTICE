@@ -19,5 +19,4 @@ Other components:
   es.exe (Everything command line) - MIT, (c) voidtools; bundled by BCU
   Microsoft troubleshooters (Resources\*.diagcab: "Program Install and Uninstall", shipped by BCU, and
   "Show or hide updates", wushowhide) - (c) Microsoft Corporation, signed by Microsoft, unmodified
-  ObjectListView - GPL-3.0-or-later, (c) 2006-2015 Phillip Piper; bundled by BCU and used only by its separate
-    UniversalUninstaller.exe helper (VR.MassPackagePurger.ThirdParty.ObjectListView, licence text in its source headers)
+  FlaUI - MIT, (c) FlaUI contributors

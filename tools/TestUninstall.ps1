@@ -146,7 +146,7 @@ function Invoke-Uninstall([string] $product, [string] $switches, [string] $Click
     $console = [Diagnostics.Process]::Start($start)
     $lines = New-Object Collections.Generic.List[string]
     $next = $console.StandardOutput.ReadLineAsync()
-    $deadline = (Get-Date).AddSeconds(90)
+    $deadline = (Get-Date).AddSeconds(180)
 
     while ($true) {
         if ((Get-Date) -gt $deadline) { $console.Kill(); Get-UninstallerProcesses | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }; throw "Timed out. Output:`n$($lines -join "`n")" }
@@ -287,6 +287,9 @@ New-Item -ItemType Directory $work | Out-Null
 try {
     # A copy, so the user's settings, logs and backups next to the real exe stay as they are.
     robocopy (Join-Path $repo "VR.MassPackagePurger.UI\bin\$Configuration\$framework\win-x64") (Join-Path $work 'app') /E /XD Logs Backups /XF Settings.json /NFL /NDL /NJH /NJS /NP | Out-Null
+
+    # Not needed here, and on a fresh machine the Windows Update service can take minutes.
+    [IO.File]::WriteAllText((Join-Path $work 'app\Settings.json'), '{ "SetupDone": true, "Scan": { "WindowsUpdates": false } }')
 
     # What an interrupted run may have left.
     foreach ($installerKind in 'Inno', 'Nsis', 'Msi') {

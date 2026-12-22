@@ -20,9 +20,8 @@ The BCU projects we use are ordinary projects of `VR.MassPackagePurger.slnx` (so
 | `Helpers/Steam/VR.MassPackagePurger.Helpers.Steam` + `.Host` | `SteamHelper` | `VR.MassPackagePurger.Helpers.Steam.dll` + `SteamHelper.exe` | Steam games. Logic in the library (our conventions, testable through `ISteamEnvironment`), the exe is only its command line. |
 | `Helpers/StoreApps/VR.MassPackagePurger.Helpers.StoreApps` + `.Host` | `StoreAppHelper` | `VR.MassPackagePurger.Helpers.StoreApps.dll` + `StoreAppHelper.exe` | Microsoft Store apps. Logic in the library (our conventions, testable through `IPackageCatalog` / `IResourceStrings`), the exe is only its command line. |
 | `Helpers/WindowsUpdate/VR.MassPackagePurger.Helpers.WindowsUpdate` + `.Host` | `WinUpdateHelper` | `VR.MassPackagePurger.Helpers.WindowsUpdate.dll` + `WinUpdateHelper.exe` | Windows updates. Logic in the library (our conventions, testable through `IWindowsUpdateAgent`), the exe is only its command line. |
-| `VR.MassPackagePurger.Helpers.Automatizer` | `UninstallerAutomatizer` | `UninstallerAutomatizer.exe` | Clicks through uninstaller windows. |
-| `VR.MassPackagePurger.Helpers.UniversalUninstaller` | `UniversalUninstaller` | `UniversalUninstaller.exe` | Removes apps that have no uninstaller (folder-only entries). |
-| `VR.MassPackagePurger.ThirdParty.ObjectListView` | `ObjectListView` | `ObjectListView.dll` | WinForms list control by Phillip Piper (GPL-3.0-or-later, see its headers), bundled by BCU; used only by `UniversalUninstaller.exe`. |
+| `Helpers/Automatizer/VR.MassPackagePurger.Helpers.Automatizer` + `.Host` | `UninstallerAutomatizer` | `VR.MassPackagePurger.Helpers.Automatizer.dll` + `UninstallerAutomatizer.exe` | Clicks through NSIS uninstallers that have no quiet mode. The exe is our own WPF window. |
+| `Helpers/FolderRemoval/VR.MassPackagePurger.Helpers.FolderRemoval` + `.Host` | `UniversalUninstaller` | `VR.MassPackagePurger.Helpers.FolderRemoval.dll` + `UniversalUninstaller.exe` | Deletes the folder of an app without an uninstaller. The exe is our own WPF window. |
 | `VR.MassPackagePurger.Core/es.exe` | `es.exe` | `es.exe` | Everything command line 1.1.0.30 (voidtools, MIT): fast folder sizes when the Everything service runs. |
 | `VR.MassPackagePurger.UI/Resources/MicrosoftProgram_Install_and_Uninstall.meta.diagcab` | `BulkCrapUninstaller/Resources/...` | `Resources\...` | Microsoft "Program Install and Uninstall" troubleshooter (Tools menu), as in BCU. |
 
@@ -36,8 +35,8 @@ namespaces, nullable) until it is ours like the rest of the solution.
 ## Left out (not used by Mass Package Purger)
 
 BCU's WinForms program (`BulkCrapUninstaller`), `BCU-console` (ours is `VR.MassPackagePurger.Cli`), `BCU-launcher`, tests,
-`NBug_custom`, `NetSettingBinder`, `PortableSettingsProvider`, `SimpleTreeMap` (+ test app), the WinForms editors in
-`UninstallTools/Controls` and `UninstallTools/Dialogs`, the installer, docs and build scripts. They are all in the upstream repository.
+`NBug_custom`, `NetSettingBinder`, `PortableSettingsProvider`, `SimpleTreeMap` (+ test app), `ObjectListView` (only its folder window used it),
+the WinForms editors in `UninstallTools/Controls` and `UninstallTools/Dialogs`, the installer, docs and build scripts. They are all in the upstream repository.
 
 ## Our changes (Apache-2.0 section 4b: every changed file says so in its header)
 
@@ -46,7 +45,10 @@ BCU's WinForms program (`BulkCrapUninstaller`), `BCU-console` (ours is `VR.MassP
 | All project files | Moved and renamed into our solution; shared settings from `BcuCode.props` (.NET 10, self-contained win-x64 helpers). |
 | `VR.MassPackagePurger.Core.csproj` | No COM reference, no ObjectListView / WinForms editors, no explicit Microsoft.VisualBasic package; ships `es.exe`. |
 | `UninstallTools/Factory/InfoAdders/FastSizeGenerator.cs` | `Scripting.FileSystemObject` late-bound instead of a COM reference. |
-| `UniversalUninstaller/TargetList.cs` (+ csproj) | The same for its folder sizes. |
+| `UniversalUninstaller/*` | Rewritten as the `VR.MassPackagePurger.Helpers.FolderRemoval` library and a WPF window; same command line and return codes. Fixes: junctions and symbolic links are deleted without what they point to (BCU emptied their targets); unticking a folder keeps its content (BCU still deleted it); a locked file no longer stops the rest; drives, Windows, Program Files, profile and protected folders are refused. |
+| `UninstallerAutomatizer/*` | Split into the `VR.MassPackagePurger.Helpers.Automatizer` library and a WPF window; same command line, pipe and return codes; FlaUI without its White adapter; the button words of all language files in `ButtonWords.cs`. Fixes: an uninstaller the automation gives up on is moved back on screen; the daemon ends when the program that started it is gone; the copies of NSIS 3 (`Un.exe`) are recognised. |
+| `KlocTools/*` | Everything nobody calls is deleted (all windows and controls, about 60 files). |
+| `UninstallTools`: `Factory/{ApplicationUninstallerFactory,FactoryTools}.cs`, `Junk/JunkManager.cs`, `Junk/Containers/RunProcessJunk.cs`, `Startup/Normal/StartupEntryFactory.cs`, `Startup/Task/TaskEntry.cs`, `Uninstaller/NoWayToUninstallException.cs` | No message boxes: a survived failure goes to `ErrorReports` (`VR.MassPackagePurger.Common`) and is shown in the status bar or on the console's error output. |
 | `WinUpdateHelper/*` | Windows Update Agent API late-bound instead of the WUApiLib COM reference; then split into the `VR.MassPackagePurger.Helpers.WindowsUpdate` library (`WindowsUpdateManager`, `WindowsUpdateAgent` COM adapter behind `IWindowsUpdateAgent`, `WindowsUpdateCommandLine`, `WindowsUpdateErrors`) and a thin `Program.cs`. Same commands and output; the update id must be a GUID, the busy wait times out only while still busy, an unknown HRESULT is described instead of crashing; two installed revisions of one update stay apart. |
 | `KlocTools/IO/MsiTools.cs` | MSI component lookup built from the Installer registry data (faster scan). |
 | `KlocTools/Tools/RegistryTools.cs` | A unique temp file for each registry export (no clash with a running BCU). |

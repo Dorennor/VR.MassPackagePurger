@@ -31,8 +31,8 @@ Without BCU none of this would exist — all credit for the core goes to its aut
 | `Tests/VR.MassPackagePurger.Tests` | NUnit unit tests of our code. |
 | `Tests/VR.MassPackagePurger.Integration.Tests` | NUnit tests that pin existing behaviour (BCU code, helpers) with fixtures and fakes, no real uninstalls. |
 | `VR.MassPackagePurger.Core`, `.Core.Tools`, `.Core.Shared` | The original BCU core (UninstallTools, KlocTools, HelperTools): finds apps, uninstalls, searches leftovers. |
-| `VR.MassPackagePurger.Helpers.*`, `Helpers/` | The original BCU helper exes (moving into `Helpers/<name>/`: a library + a thin exe, Steam done): Steam, Store apps, Windows Update, Oculus, Script, Automatizer, UniversalUninstaller. |
-| `VR.MassPackagePurger.ThirdParty.ObjectListView` | List control bundled by BCU, used by the UniversalUninstaller helper. |
+| `Helpers/` | Separate programs for Steam, Store apps, Windows Update, Oculus, Windows tweaks, automatic clicking and folder removal: each a library + a thin exe. |
+| `VR.MassPackagePurger.UI.Shared` | The look of every window: theme, icon, prompts. |
 | `Licenses/` | BCU licence and NOTICE. |
 | `Documentation/` | Project context, BCU feature checklist, origin of the BCU code ([BCU_Origin.md](Documentation/BCU_Origin.md)), plan, analysis. |
 | `tools/IconGen` | Renders the app icon. |
@@ -54,7 +54,6 @@ rights at start, like BCU. Output: `VR.MassPackagePurger.UI\bin\<configuration>\
 - **Bulk Crap Uninstaller** (`VR.MassPackagePurger.Core*`, `VR.MassPackagePurger.Helpers.*`) — Apache License 2.0, © Marcin Szeniak.
   Licence and NOTICE: `Licenses/`, shipped as `BCU-Licence.txt` / `BCU-NOTICE.txt`. Changed files are listed in
   [Documentation/BCU_Origin.md](Documentation/BCU_Origin.md) and marked in their headers.
-- **ObjectListView** (bundled by BCU, used only by its `UniversalUninstaller.exe` helper) — GPL-3.0-or-later, © Phillip Piper.
 - **es.exe** (Everything command line, bundled by BCU) — MIT, © voidtools.
 - **Microsoft troubleshooters** (`Resources\*.diagcab`: "Program Install and Uninstall", shipped by BCU; "Show or hide updates") — © Microsoft, unmodified.
 - **WPF-UI** — MIT, © lepo.co. **CommunityToolkit.Mvvm**, **Microsoft.Extensions.DependencyInjection** — MIT, © .NET Foundation.

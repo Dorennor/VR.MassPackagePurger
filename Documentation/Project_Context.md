@@ -25,14 +25,18 @@ analyzers clean. Next (Legacy_Plan.md phase 0): the first run of the end-to-end 
 0.2.2: leftover search no longer offers things of an installed app with a longer name; real uninstall test
 `tools\TestUninstall.ps1` with our own app (Inno, NSIS, MSI; portable compilers must be in PATH).
 0.2.3: loud MSI uninstalls really remove the app (`/X`), and an MSI that is still installed never counts as removed.
-0.2.1: an NSIS uninstall that removed nothing is no longer "completed"; quiet or loud is respected per app (Legacy_Plan.md). Automatizer and UniversalUninstaller wait for phase 4. Known: Script tweaks now really change
+0.2.4: no BCU windows left. The automation and folder-removal windows are ours (`Helpers/Automatizer`, `Helpers/FolderRemoval`,
+look shared through `VR.MassPackagePurger.UI.Shared`), core errors go to the status bar (`IProblemLog`) instead of message
+boxes, ObjectListView and all unused Core.Tools code deleted. Next: Legacy_Plan phase 2 and on, until there is no
+"Core (from BCU)" folder; all BCU languages for our interface only after that.
+0.2.1: an NSIS uninstall that removed nothing is no longer "completed"; quiet or loud is respected per app (Legacy_Plan.md). Known: Script tweaks now really change
 settings (BCU opened keys read-only). The design brief
 for the UI designer friend is in Documentation/DesignBrief/.
 
 
 2026-12-17 restructure: solution `VR.MassPackagePurger.slnx`, projects split like Universal Backup Tool (see README "Solution
 layout"); the needed BCU projects are ordinary solution projects `VR.MassPackagePurger.Core*` / `.Helpers.*` /
-`.ThirdParty.ObjectListView` (BCU code inside unchanged in namespaces and style; see Documentation/BCU_Origin.md) and
+(BCU code inside unchanged in namespaces and style; see Documentation/BCU_Origin.md) and
 build with plain `dotnet build` (COM references replaced by late binding); everything else of BCU's source was removed. Scan after the restructure: same 671 apps incl. Steam, Store,
 Windows updates. Build + analyzers clean, 165 tests pass.
 Next for the BCU code (user, 2026-12-17): cover it with tests as far as possible, then refresh it step by step into our
@@ -96,7 +100,7 @@ dotnet test VR.MassPackagePurger.slnx
 
 - BCU code: `VR.MassPackagePurger.Core` (UninstallTools), `.Core.Tools` (KlocTools), `.Core.Shared` (HelperTools shared
   project + `BcuCode.props`: their settings, imported last in each of their csproj; analyzers off), `.Helpers.*` (exes
-  keep BCU file names: the core starts them by name), `.ThirdParty.ObjectListView`; base upstream 30da6093 (v6.3).
+  keep BCU file names: the core starts them by name); base upstream 30da6093 (v6.3).
   `.editorconfig` has a section turning our rules off for them. See Documentation/BCU_Origin.md.
 - `Common/VR.MassPackagePurger.Common` — ports to the outside world with their Windows adapters (processes so far), used by
   Core and Services. New code starts processes through `IProcessRunner`, never `Process.Start`.

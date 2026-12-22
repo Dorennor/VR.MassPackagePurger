@@ -201,7 +201,7 @@ the scan snapshot (phase 0) unchanged unless the change is meant to change it, a
     leaves both behind counts as failed (nobody could cancel it).
   - [x] Quiet or loud per app (2026-12-22): BCU used one "prefer quiet" for the whole task, so an app set to loud ran quietly
     next to a quiet one, and "run again" (meant to show the window) ran quietly too. Now each entry's own choice counts.
-- [ ] **1. Quick wins (no moves).**
+- [x] **1. Quick wins (2026-12-22) (no moves).**
   - Delete unused Core.Tools code (WinForms controls, dialogs, extensions nobody calls; verified by build).
   - System.Management → 10.x; FlaUI.Adapter.White out; Newtonsoft.Json → System.Text.Json.
 - [ ] **2. Native layer.** New `Common/Native` with CsWin32; move Klocman.Native, MsiWrapper (or DTF), ShellLink callers
@@ -209,12 +209,20 @@ the scan snapshot (phase 0) unchanged unless the change is meant to change it, a
 - [ ] **3. Themes out of Core, one at a time** (small first): Lists → Startup → Leftovers → Apps (Sources, Details) →
   Uninstall. Each: move into its theme project, our namespaces + conventions, replace WinForms calls with interfaces
   (dialogs come from our UI), tests, BCU_Origin.md updated. `Common` takes the used Core.Tools / Core.Shared parts.
-- [ ] **4. Helpers.** Per helper: logic library used in-process + thin host exe where needed; UniversalUninstaller window
-  in WPF; Automatizer window gone or WPF. Then delete ThirdParty.ObjectListView.
+- [ ] **4. Helpers.** Done 2026-12-22: Automatizer and UniversalUninstaller (`Helpers/FolderRemoval`) are libraries + WPF
+  windows on `VR.MassPackagePurger.UI.Shared` (theme, prompts, window helpers of the app); ObjectListView deleted; the core
+  opens no windows any more. Left: the scan calls the helpers' logic in-process.
 - [ ] **5. No WinForms left.** `UseWindowsForms` off in every project; BcuCode.props and Core.Shared removed.
 - [ ] **6. Logging.** Microsoft.Extensions.Logging everywhere; LogWriter removed.
 - [ ] **7. Our own projects by theme.** Check Models / Interfaces / Services (and ViewModels folders): move each theme's
   models / interfaces / services next to the theme projects above (e.g. leftover scanners into `Leftovers`), keep
   ViewModels / UI as one project each with theme folders. Decide per theme; small themes stay folders, not projects.
+
+**End state (user, 2026-12-22): no "Core (from BCU)" folder.** Everything in it is moved, rewritten or deleted; a new
+`Core` may exist, but only with processed code.
+
+**Only after all phases (user, 2026-12-22): all BCU languages** in our own interface, not only in the core's texts: BCU's
+translations reused where the text is the same (deleted ones are in git before 0.2.4), our own texts translated into every
+language, Ukrainian checked for completeness, a test that no language misses a key.
 
 After this: About window redesign, installers + releases + in-app updates, all BCU languages (see Project_Context).
