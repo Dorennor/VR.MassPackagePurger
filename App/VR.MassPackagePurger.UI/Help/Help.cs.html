@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mass Package Purger — Nápověda</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+            --bg: #f3f4f7;
+            --card: #fff;
+            --text: #1b1d22;
+            --muted: #5d6470;
+            --line: #e2e5eb;
+            --accent: #1f6fd1;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0f1115;
+                --card: #16191f;
+                --text: #e8eaee;
+                --muted: #9aa1ad;
+                --line: #262b35;
+                --accent: #5aa7ff;
+            }
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 15px/1.6 "Segoe UI", system-ui, sans-serif;
+        }
+
+        main {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 32px 24px 64px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin: 0 0 4px;
+        }
+
+        h2 {
+            font-size: 19px;
+            margin: 32px 0 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--line);
+        }
+
+        h3 {
+            font-size: 15px;
+            margin: 18px 0 4px;
+        }
+
+        p, li {
+            color: var(--text);
+        }
+
+        .lead {
+            color: var(--muted);
+            margin-top: 0;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 12px 0;
+        }
+
+        .note {
+            border-left: 3px solid var(--accent);
+        }
+
+        kbd {
+            font: 12px "Cascadia Mono", Consolas, monospace;
+            padding: 1px 6px;
+            border: 1px solid var(--line);
+            border-bottom-width: 2px;
+            border-radius: 4px;
+            background: var(--card);
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        td {
+            padding: 6px 8px;
+            border-bottom: 1px solid var(--line);
+            vertical-align: top;
+        }
+
+            td:first-child {
+                white-space: nowrap;
+                width: 1%;
+            }
+
+        nav a {
+            color: var(--accent);
+            text-decoration: none;
+            margin-right: 14px;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Mass Package Purger</h1>
+        <p class="lead">Neoficiální fork programu Bulk Crap Uninstaller od Marcina Szeniaka s novým rozhraním: najde všechny nainstalované programy, odebere jich mnoho najednou, pokud možno tiše, a uklidí, co po sobě nechají.</p>
+        <nav><a href="#list">Seznam</a><a href="#select">Výběr</a><a href="#uninstall">Odinstalace</a><a href="#tools">Nástroje</a><a href="#safety">Bezpečnost</a><a href="#console">Příkazový řádek</a><a href="#keys">Klávesové zkratky</a></nav>
+
+        <h2 id="list">Seznam</h2>
+        <p>Každý nalezený program je jeden řádek: položky registru a MSI, hry ze Steamu, aplikace z Microsoft Storu, funkce a aktualizace Windows, balíčky Chocolatey a Scoop a složky, které nepatří žádnému nainstalovanému programu (<i>osiřelé složky</i>).</p>
+        <h3>Zúžení seznamu</h3>
+        <ul>
+            <li><b>Hledat</b> (<kbd>Ctrl</kbd>+<kbd>F</kbd>) hledá v názvu, vydavateli a složce; tlačítko vedle určuje, kde a jak hledat (obsahuje, začíná na, regulární výraz, obráceně).</li>
+            <li><b>Zdroje</b> vlevo: zaškrtněte druhy programů, které se mají zobrazit. Kliknutím s <kbd>Ctrl</kbd>/<kbd>Shift</kbd> vyberete několik; zaškrtnutí jednoho pak zaškrtne všechny. Malá tlačítka zaškrtnou vše, nic, obrátí výběr nebo ho obnoví.</li>
+            <li><b>Velikost</b> a <b>Nainstalováno</b>: předvolby, nebo zadejte přesný rozsah (například <i>1,5 GB</i>) a vyberte jednotku.</li>
+            <li><b>Filtry sloupců</b>: trychtýř v záhlaví sloupce ukazuje jeho hodnoty s počty jako v Excelu. Zrušením zaškrtnutí hodnoty skryjete; trychtýř svítí, dokud něco skrývá. <i>Obnovit</i> vlevo vymaže všechny filtry.</li>
+            <li><b>Rychlé filtry</b> (nabídka): běžné pohledy jedním kliknutím; <i>Soubor → Otevřít seznam k odinstalaci</i> načte uložený seznam (<i>.bcul</i>, i z BCU).</li>
+        </ul>
+        <h3>Čtení seznamu</h3>
+        <ul>
+            <li><b>Skupiny</b> (levý panel, <i>Zobrazení seznamu</i>): seskupují řádky podle řazeného sloupce: vydavatele podle firmy, verzi podle hlavní verze, velikost do rozsahů, datum podle měsíce.</li>
+            <li><b>Zvýraznění</b>: barevné názvy pro podepsané, chybějící a zvláštní odinstalátory; k dispozici je paleta pro barvoslepé.</li>
+            <li><b>Podrobnosti</b>: poklepejte na řádek (nebo zvolte jinou akci v nastavení); <kbd>Alt</kbd>+<kbd>Enter</kbd> otevře <i>Vlastnosti</i> se vším, co se o programu ví.</li>
+            <li><b>Mapa velikostí</b> (<i>Zobrazení → Zobrazit mapu velikostí</i>): zobrazené programy jako dlaždice podle místa na disku. Kliknutí program vybere, pravé tlačítko otevře jeho nabídku, tažením horního okraje změníte výšku.</li>
+            <li>Kliknutím pravým tlačítkem na záhlaví sloupce lze sloupce zobrazit, skrýt nebo přizpůsobit; rozložení a řazení se pamatují.</li>
+        </ul>
+
+        <h2 id="select">Výběr</h2>
+        <p>Zaškrtněte programy, které chcete odebrat. Kliknutím s <kbd>Ctrl</kbd>/<kbd>Shift</kbd> vyberete více řádků; zaškrtnutí jednoho z nich nebo stisk <kbd>Space</kbd> zaškrtne všechny. <kbd>Ctrl</kbd>+<kbd>A</kbd> vybere všechny řádky, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> zruší všechna zaškrtnutí, <kbd>Ctrl</kbd>+<kbd>I</kbd> je obrátí. Bez zaškrtávacích políček (nastavení nebo levý panel) platí vybrané řádky.</p>
+
+        <h2 id="uninstall">Odinstalace</h2>
+        <ol>
+            <li><b>Potvrzení</b>: seznam v pořadí spouštění (ve výchozím stavu chytře seřazený; změníte ho tažením úchytu nebo pravým tlačítkem). Zrušením zaškrtnutí aplikaci vynecháte, u každé zvolíte tichý režim nebo vlastní okno a můžete vytvořit bod obnovení. Níže se nabízejí související programy (aktualizace, doplňky).</li>
+            <li><b>Spuštěné programy</b>: pokud se soubory programů používají, průvodce vypíše procesy a pokračuje, jakmile se zavřou.</li>
+            <li><b>Odinstalace</b>: jeden po druhém (nebo několik najednou, viz nastavení). Pravým tlačítkem na řádku ho přeskočíte, ukončíte zaseknutý odinstalátor, spustíte ho znovu s oknem, odeberete program ručně, otevřete jeho složku nebo vlastnosti. <i>Po dokončení uspat počítač</i>: počítač usne po 30sekundovém odpočtu, který lze zrušit.</li>
+            <li><b>Zbytky</b>: soubory, složky a položky registru, které po programech zůstaly, každá s mírou jistoty. Zaškrtnuté jsou jen ty pravděpodobné; poklepání položku otevře, pravé tlačítko seznam zkopíruje nebo exportuje. Položky registru se nejprve zálohují do souboru .reg (nastavení), soubory jdou do Koše.</li>
+        </ol>
+        <div class="card note">Programy s vlastním oknem odinstalátoru se spouštějí po jednom, aby se jejich okna nikdy nemíchala. Tiché odinstalátory mohou běžet souběžně.</div>
+
+        <h2 id="tools">Nástroje</h2>
+        <ul>
+            <li><b>Odinstalovat ukázáním</b>: přetáhněte zaměřovač na okno nebo vyberte zástupce, soubor či složku a najděte program, ke kterému patří.</li>
+            <li><b>Odinstalovat ze složky</b> a <b>Najít osiřelé složky</b> (v BCU „Clean up Program Files“): najde programy ve složce, nebo složky, které nepatří žádnému programu (i datové složky, uložené hry a knihovny Steamu).</li>
+            <li><b>Odinstalovat ručně</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Del</kbd>): pro rozbitý odinstalátor; hledají a odstraňují se jen zbytky.</li>
+            <li><b>Správce spouštění</b>: vše, co se spouští s Windows (registr, složky Po spuštění, služby, naplánované úlohy), s přepínači a filtry sloupců.</li>
+            <li><b>Kopírovat do schránky → Pokročilé</b>: vzor se zástupnými znaky <i>{Property}</i>, které se vyplní pro každý vybraný program.</li>
+            <li><b>Soubor → Exportovat</b>: data vybraných programů (XML z BCU, JSON, CSV), dávkový skript k odinstalaci, skript PowerShellu pro aplikace ze Storu.</li>
+            <li>Vyčištění disku, nástroj Microsoftu pro řešení potíží s odinstalací a jeho nástroj pro zobrazení či skrytí aktualizací, .NET 3.5, bod obnovení, „Programy a funkce“ a Obnovení systému najdete na jedno kliknutí v nabídce <i>Nástroje</i>.</li>
+        </ul>
+
+        <h2 id="safety">Bezpečnost</h2>
+        <ul>
+            <li><b>Chráněné aplikace</b> (ovladače, běhová prostředí, části Windows): jsou skryté a odmítají se, pokud to nastavení nepovolí.</li>
+            <li><b>Chráněné složky</b> (nastavení): nikdy se nenabízejí jako zbytky.</li>
+            <li><b>Režim simulace</b> (Nastavení → Odinstalace): projde celého průvodce, aniž by cokoli změnil.</li>
+            <li><b>Bod obnovení</b> lze vytvořit před každým spuštěním a vypnutí počítače je blokováno, dokud odinstalátory pracují.</li>
+        </ul>
+
+        <h2 id="console">Příkazový řádek</h2>
+        <p><i>MPP-console.exe</i> vedle programu funguje jako konzole BCU a čte stejné nastavení: <span dir="ltr"><i>list</i> [/F=json|xml]</span>, <span dir="ltr"><i>export</i> file [/F=json|xml]</span>, <span dir="ltr"><i>uninstall</i> list.bcul [/Q] [/U] [/N] [/J=level] [/V]</span>. <i>/Q</i> tiše, <i>/U</i> bez dotazů, <i>/N</i> zkušební běh, <i>/J</i> odstranit zbytky od této míry jistoty. Návratové kódy: 0 hotovo, 1 neplatné zadání nebo při zkušebním běhu nic nenalezeno, 1223 zrušeno. Podrobnosti ukáže <i>MPP-console /?</i>; odinstalace vyžaduje příkazový řádek spuštěný jako správce.</p>
+
+        <h2 id="keys">Klávesové zkratky</h2>
+        <table>
+            <tr><td><kbd>F5</kbd></td><td>Hledat znovu</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>F3</kbd></td><td>Hledat (<kbd>Esc</kbd> pole vymaže)</td></tr>
+            <tr><td><kbd>Del</kbd> / <kbd>Shift</kbd>+<kbd>Del</kbd></td><td>Odinstalovat / Odinstalovat potichu</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Del</kbd></td><td>Odinstalovat ručně</td></tr>
+            <tr><td><kbd>Space</kbd></td><td>Zaškrtnout nebo odškrtnout vybrané řádky</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> / <kbd>Ctrl</kbd>+<kbd>I</kbd></td><td>Zrušit všechna zaškrtnutí / obrátit je</td></tr>
+            <tr><td><kbd>Alt</kbd>+<kbd>Enter</kbd></td><td>Vlastnosti</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd></td><td>Kopírovat do schránky: Úplné informace</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>Ctrl</kbd>+<kbd>R</kbd></td><td>Zálohovat klíč registru / otevřít ho v Editoru registru</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd> / <kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Otevřít / uložit seznam k odinstalaci</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Nastavení</td></tr>
+            <tr><td><kbd>F1</kbd></td><td>Nápověda</td></tr>
+            <tr><td><kbd>Esc</kbd></td><td>Zavře panely, filtry a dialogy</td></tr>
+        </table>
+
+        <h2 id="credits">Poděkování</h2>
+        <p>Mass Package Purger je neoficiální fork a modernizace programu <a href="https://github.com/Klocman/Bulk-Crap-Uninstaller">Bulk Crap Uninstaller</a> od Marcina Szeniaka (Apache License 2.0). Hledání programů, jejich odinstalace a hledání zbytků vycházejí z myšlenek a pravidel BCU, zde krok za krokem napsaných znovu; rozhraní je nové. Licence a upozornění BCU jsou vedle programu (<i>BCU-Licence.txt</i>, <i>BCU-NOTICE.txt</i>), stejně jako licence knihoven (<i>NOTICE.txt</i>, <i>Third-Party-Licences.txt</i>). Toto není oficiální vydání BCU: problémy s ním prosím nehlaste projektu BCU.</p>
+
+        <h2>Nastavení</h2>
+        <p>Nastavení je v souboru <i>Settings.json</i> vedle programu. <i>Nápověda → Průvodce nastavením</i> znovu ukáže volby z prvního spuštění; <i>Nápověda → Obnovit všechna nastavení</i> vrátí výchozí hodnoty.</p>
+    </main>
+</body>
+</html>

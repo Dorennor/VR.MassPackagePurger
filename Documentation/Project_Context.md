@@ -16,19 +16,21 @@ fork of BCU + upstream PRs in a separate repo (following the author's docs/stand
 
 ## Current status and next steps (resume here)
 
-**Resume here (2026-12-22, 0.2.15).** No BCU project is left; the code is ours, by theme (README "Solution layout"). Next, in this order:
-1. Help pages (`UI/Help/Help.<code>.html`) in the other 21 languages; English and Ukrainian exist, the rest open the English one.
-   A new text goes into `Strings.resx` and all 22 `Strings.<code>.resx`; `TranslationTests` fails when one is missing or loses a
-   placeholder. No native speaker has checked the translations yet, except Ukrainian. Arabic windows are mirrored
-   (`WindowDirection`); names, paths and sizes stay left to right (style `CellText`).
-2. Steam uninstalls, tested together with the user.
-3. Smarter leftover analysis (Plan.md stage 3).
+**Resume here (2026-12-22, 0.2.16).** No BCU project is left; the code is ours, by theme (README "Solution layout"). Next, in this order:
+1. Steam uninstalls, tested together with the user.
+2. Smarter leftover analysis (Plan.md stage 3).
+
+Languages: a new text goes into `Strings.resx` and all 22 `Strings.<code>.resx`, a change in the help into all 23
+`UI/Help/Help.<code>.html`; `TranslationTests` fails when a text, a placeholder or a part of a help page is missing. No native
+speaker has checked the translations yet, except Ukrainian. Arabic windows are mirrored (`WindowDirection`); names, paths and
+sizes stay left to right (style `CellText`).
 
 How it is tested: unit tests, tests with fakes, a scan compared with an older version (`tools/ScanSnapshot.ps1`), and
 `tools/TestUninstall.ps1`: real uninstalls of our own test app (Inno, NSIS, MSI; portable compilers must be in PATH), also on GitHub
 (`uninstall.yml`). Never tested for real: Windows Update and Oculus uninstalls.
 
 Versions:
+- 0.2.16: the help page in all 23 languages.
 - 0.2.15: the interface in all 23 languages of BCU (list in `AppLanguageInfo`); every exe file has the MPP icon.
 - 0.2.14: documentation, credits and licences match what is really in the program; licence texts of the libraries are shipped.
 - 0.2.13: our own projects in `App/`, sorted by theme inside (`Main` for the main window); the namespace follows the folder. The install

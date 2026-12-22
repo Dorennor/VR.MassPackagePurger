@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mass Package Purger — Yardım</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+            --bg: #f3f4f7;
+            --card: #fff;
+            --text: #1b1d22;
+            --muted: #5d6470;
+            --line: #e2e5eb;
+            --accent: #1f6fd1;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0f1115;
+                --card: #16191f;
+                --text: #e8eaee;
+                --muted: #9aa1ad;
+                --line: #262b35;
+                --accent: #5aa7ff;
+            }
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 15px/1.6 "Segoe UI", system-ui, sans-serif;
+        }
+
+        main {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 32px 24px 64px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin: 0 0 4px;
+        }
+
+        h2 {
+            font-size: 19px;
+            margin: 32px 0 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--line);
+        }
+
+        h3 {
+            font-size: 15px;
+            margin: 18px 0 4px;
+        }
+
+        p, li {
+            color: var(--text);
+        }
+
+        .lead {
+            color: var(--muted);
+            margin-top: 0;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 12px 0;
+        }
+
+        .note {
+            border-left: 3px solid var(--accent);
+        }
+
+        kbd {
+            font: 12px "Cascadia Mono", Consolas, monospace;
+            padding: 1px 6px;
+            border: 1px solid var(--line);
+            border-bottom-width: 2px;
+            border-radius: 4px;
+            background: var(--card);
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        td {
+            padding: 6px 8px;
+            border-bottom: 1px solid var(--line);
+            vertical-align: top;
+        }
+
+            td:first-child {
+                white-space: nowrap;
+                width: 1%;
+            }
+
+        nav a {
+            color: var(--accent);
+            text-decoration: none;
+            margin-right: 14px;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Mass Package Purger</h1>
+        <p class="lead">Marcin Szeniak'ın Bulk Crap Uninstaller programının yeni arayüzlü, resmî olmayan bir çatalı: yüklü tüm programları bulur, birçoğunu bir kerede, mümkünse sessizce kaldırır ve geride bıraktıklarını temizler.</p>
+        <nav><a href="#list">Liste</a><a href="#select">Seçme</a><a href="#uninstall">Kaldırma</a><a href="#tools">Araçlar</a><a href="#safety">Güvenlik</a><a href="#console">Komut satırı</a><a href="#keys">Klavye kısayolları</a></nav>
+
+        <h2 id="list">Liste</h2>
+        <p>Bulunan her program bir satırdır: kayıt defteri ve MSI girdileri, Steam oyunları, Microsoft Store uygulamaları, Windows özellikleri ve güncelleştirmeleri, Chocolatey ve Scoop paketleri ve yüklü hiçbir programa ait olmayan klasörler (<i>sahipsiz klasörler</i>).</p>
+        <h3>Listeyi daraltma</h3>
+        <ul>
+            <li><b>Ara</b> (<kbd>Ctrl</kbd>+<kbd>F</kbd>): ad, yayımcı ve klasörde arar; yanındaki düğme nerede ve nasıl aranacağını belirler (içerir, ile başlar, normal ifade, ters).</li>
+            <li>Soldaki <b>Kaynaklar</b>: gösterilecek program türlerini işaretleyin. <kbd>Ctrl</kbd>/<kbd>Shift</kbd> ile tıklamak birden çoğunu seçer; birini işaretlemek hepsini işaretler. Küçük düğmeler tümünü işaretler, hiçbirini işaretlemez, tersine çevirir veya sıfırlar.</li>
+            <li><b>Boyut</b> ve <b>Yüklenme</b>: hazır seçenekler; ya da tam bir aralık yazın (örneğin <i>1,5 GB</i>) ve birimi seçin.</li>
+            <li><b>Sütun filtreleri</b>: sütun başlığındaki huni, Excel'deki gibi sütunun değerlerini sayılarıyla listeler. Gizlemek istediğiniz değerlerin işaretini kaldırın; huni bir şey gizlediği sürece yanar. Soldaki <i>Sıfırla</i> tüm filtreleri temizler.</li>
+            <li><b>Hızlı filtreler</b> (menü): sık kullanılan görünümler tek tıkla; <i>Dosya → Kaldırma listesi aç</i>: kayıtlı bir listeyi yükler (<i>.bcul</i>, BCU'nunkiler de).</li>
+        </ul>
+        <h3>Listeyi okuma</h3>
+        <ul>
+            <li><b>Gruplar</b> (sol bölme, <i>Liste görünümü</i>): satırları sıralanan sütuna göre gruplar: yayımcıyı şirkete, sürümü ana sürüme, boyutu aralıklara, tarihi aya göre.</li>
+            <li><b>Vurgular</b>: imzalı, eksik ve özel kaldırıcılar için renkli adlar; renk körleri için bir palet de vardır.</li>
+            <li><b>Ayrıntılar</b>: bir satıra çift tıklayın (veya ayarlarda başka bir eylem seçin); <kbd>Alt</kbd>+<kbd>Enter</kbd>, program hakkında bilinen her şeyle <i>Özellikler</i> penceresini açar.</li>
+            <li><b>Boyut haritası</b> (<i>Görünüm → Boyut haritasını göster</i>): gösterilen programlar disk alanına göre kutucuklar hâlinde. Programı seçmek için tıklayın, menüsü için sağ tıklayın, yüksekliği değiştirmek için üst kenarı sürükleyin.</li>
+            <li>Sütunları göstermek, gizlemek veya sığdırmak için bir sütun başlığına sağ tıklayın; düzen ve sıralama hatırlanır.</li>
+        </ul>
+
+        <h2 id="select">Seçme</h2>
+        <p>Kaldırılacak programların kutularını işaretleyin. <kbd>Ctrl</kbd>/<kbd>Shift</kbd> ile tıklamak birden çok satır seçer; birini işaretlemek veya <kbd>Space</kbd> tuşuna basmak hepsini işaretler. <kbd>Ctrl</kbd>+<kbd>A</kbd> tüm satırları seçer, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> tüm işaretleri kaldırır, <kbd>Ctrl</kbd>+<kbd>I</kbd> tersine çevirir. Kutular kapalıyken (ayarlar veya sol bölme) seçili satırlar geçerlidir.</p>
+
+        <h2 id="uninstall">Kaldırma</h2>
+        <ol>
+            <li><b>Onay</b>: kaldırıcıların çalışma sırasına göre liste (varsayılan olarak akıllıca sıralanır; tutamacı sürükleyerek veya sağ tıklayarak değiştirin). Atlamak istediğiniz uygulamanın işaretini kaldırın, her biri için sessiz modu veya kendi penceresini seçin, geri yükleme noktası oluşturun. İlgili programlar (güncelleştirmeler, eklentiler) altta önerilir.</li>
+            <li><b>Çalışan programlar</b>: programların dosyaları kullanımdaysa sihirbaz işlemleri listeler ve kapandıklarında devam eder.</li>
+            <li><b>Kaldırma</b>: birer birer (veya aynı anda birkaçı, ayarlara bakın). Bir satıra sağ tıklayarak onu atlayabilir, takılan kaldırıcıyı sonlandırabilir, penceresiyle yeniden çalıştırabilir, programı elle kaldırabilir, klasörünü veya özelliklerini açabilirsiniz. <i>Bitince bilgisayarı uykuya al</i>: bilgisayar, iptal edebileceğiniz 30 saniyelik geri sayımdan sonra uykuya geçer.</li>
+            <li><b>Kalıntılar</b>: programların geride bıraktığı dosyalar, klasörler ve kayıt defteri girdileri, her biri bir güven düzeyiyle. Yalnızca olası olanlar işaretlidir; çift tıklama öğeyi açar, sağ tıklama listeyi kopyalar veya dışa aktarır. Kayıt defteri girdileri önce bir .reg dosyasına yedeklenir (ayarlar), dosyalar Geri Dönüşüm Kutusu'na gider.</li>
+        </ol>
+        <div class="card note">Kendi kaldırma penceresini gösteren programlar teker teker çalıştırılır, böylece pencereleri asla karışmaz. Sessiz kaldırıcılar aynı anda çalışabilir.</div>
+
+        <h2 id="tools">Araçlar</h2>
+        <ul>
+            <li><b>Hedefleyerek kaldır</b>: nişangâhı bir pencereye sürükleyin veya bir kısayol, dosya ya da klasör seçerek ait olduğu programı bulun.</li>
+            <li><b>Klasörden kaldır</b> ve <b>Sahipsiz klasörleri bul</b> (BCU'da “Clean up Program Files”): bir klasördeki programları veya hiçbir programa ait olmayan klasörleri bulun (veri klasörleri, oyun kayıtları ve Steam kitaplıkları dâhil).</li>
+            <li><b>Elle kaldır</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Del</kbd>): bozuk bir kaldırıcı için; yalnızca kalıntılar aranır ve kaldırılır.</li>
+            <li><b>Başlangıç yöneticisi</b>: Windows ile başlayan her şey (kayıt defteri, başlangıç klasörleri, hizmetler, zamanlanmış görevler), açma/kapama düğmeleri ve sütun filtreleriyle.</li>
+            <li><b>Panoya kopyala → Gelişmiş</b>: seçili her program için doldurulan <i>{Property}</i> yer tutuculu bir kalıp.</li>
+            <li><b>Dosya → Dışa aktar</b>: seçili programların verileri (BCU XML, JSON, CSV), toplu kaldırma betiği, Store uygulamaları için PowerShell betiği.</li>
+            <li>Disk Temizleme, Microsoft'un kaldırma sorun gidericisi ve güncelleştirmeleri gösterme veya gizleme aracı, .NET 3.5, geri yükleme noktası, “Programlar ve Özellikler” ve Sistem Geri Yükleme, <i>Araçlar</i> menüsünde bir tık uzağınızdadır.</li>
+        </ul>
+
+        <h2 id="safety">Güvenlik</h2>
+        <ul>
+            <li><b>Korumalı uygulamalar</b> (sürücüler, çalışma zamanları, Windows'un parçaları): ayarlarda izin verilmedikçe gizlenir ve reddedilir.</li>
+            <li><b>Korumalı klasörler</b> (ayarlar): hiçbir zaman kalıntı olarak önerilmez.</li>
+            <li><b>Benzetim modu</b> (Ayarlar → Kaldırma): hiçbir şeyi değiştirmeden tüm sihirbazı çalıştırır.</li>
+            <li><b>Geri yükleme noktası</b>: her çalıştırmadan önce oluşturulabilir; kaldırıcılar çalışırken bilgisayarın kapatılması engellenir.</li>
+        </ul>
+
+        <h2 id="console">Komut satırı</h2>
+        <p>Programın yanındaki <i>MPP-console.exe</i>, BCU'nun konsolu gibi çalışır ve aynı ayarları okur: <span dir="ltr"><i>list</i> [/F=json|xml]</span>, <span dir="ltr"><i>export</i> file [/F=json|xml]</span>, <span dir="ltr"><i>uninstall</i> list.bcul [/Q] [/U] [/N] [/J=level] [/V]</span>. <i>/Q</i> sessiz, <i>/U</i> soru sormadan, <i>/N</i> deneme çalıştırması, <i>/J</i> bu güven düzeyinden başlayarak kalıntıları kaldır. Çıkış kodları: 0 tamam, 1 geçersiz veya denemede eşleşme yok, 1223 iptal edildi. Ayrıntılar için <i>MPP-console /?</i>; kaldırma için yönetici komut istemi gerekir.</p>
+
+        <h2 id="keys">Klavye kısayolları</h2>
+        <table>
+            <tr><td><kbd>F5</kbd></td><td>Yeniden tara</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>F3</kbd></td><td>Ara (<kbd>Esc</kbd> temizler)</td></tr>
+            <tr><td><kbd>Del</kbd> / <kbd>Shift</kbd>+<kbd>Del</kbd></td><td>Kaldır / Sessizce kaldır</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Del</kbd></td><td>Elle kaldır</td></tr>
+            <tr><td><kbd>Space</kbd></td><td>Seçili satırları işaretle veya işaretlerini kaldır</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> / <kbd>Ctrl</kbd>+<kbd>I</kbd></td><td>Tüm işaretleri kaldır / tersine çevir</td></tr>
+            <tr><td><kbd>Alt</kbd>+<kbd>Enter</kbd></td><td>Özellikler</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd></td><td>Panoya kopyala: Tüm bilgiler</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>Ctrl</kbd>+<kbd>R</kbd></td><td>Kayıt defteri anahtarını yedekle / Kayıt Defteri Düzenleyicisi'nde aç</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd> / <kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Kaldırma listesi aç / kaydet</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Ayarlar</td></tr>
+            <tr><td><kbd>F1</kbd></td><td>Yardım</td></tr>
+            <tr><td><kbd>Esc</kbd></td><td>Bölmeleri, filtreleri ve iletişim kutularını kapatır</td></tr>
+        </table>
+
+        <h2 id="credits">Teşekkürler</h2>
+        <p>Mass Package Purger, Marcin Szeniak'ın <a href="https://github.com/Klocman/Bulk-Crap-Uninstaller">Bulk Crap Uninstaller</a> programının (Apache License 2.0) resmî olmayan bir çatalı ve modernleştirilmiş hâlidir. Programları bulma, kaldırma ve kalıntı arama, burada adım adım yeniden yazılan BCU fikirlerini ve kurallarını izler; arayüz yenidir. BCU'nun lisansı ve bildirimi programın yanındadır (<i>BCU-Licence.txt</i>, <i>BCU-NOTICE.txt</i>), kitaplıklarınki de öyle (<i>NOTICE.txt</i>, <i>Third-Party-Licences.txt</i>). Bu, resmî bir BCU sürümü değildir: lütfen sorunlarını BCU projesine bildirmeyin.</p>
+
+        <h2>Ayarlar</h2>
+        <p>Ayarlar, programın yanındaki <i>Settings.json</i> dosyasındadır. <i>Yardım → Kurulum sihirbazı</i>: ilk çalıştırma seçeneklerini yeniden gösterir; <i>Yardım → Tüm ayarları sıfırla</i>: varsayılanlara döner.</p>
+    </main>
+</body>
+</html>

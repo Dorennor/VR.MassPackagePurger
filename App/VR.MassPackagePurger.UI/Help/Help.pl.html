@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mass Package Purger — Pomoc</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+            --bg: #f3f4f7;
+            --card: #fff;
+            --text: #1b1d22;
+            --muted: #5d6470;
+            --line: #e2e5eb;
+            --accent: #1f6fd1;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0f1115;
+                --card: #16191f;
+                --text: #e8eaee;
+                --muted: #9aa1ad;
+                --line: #262b35;
+                --accent: #5aa7ff;
+            }
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 15px/1.6 "Segoe UI", system-ui, sans-serif;
+        }
+
+        main {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 32px 24px 64px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin: 0 0 4px;
+        }
+
+        h2 {
+            font-size: 19px;
+            margin: 32px 0 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--line);
+        }
+
+        h3 {
+            font-size: 15px;
+            margin: 18px 0 4px;
+        }
+
+        p, li {
+            color: var(--text);
+        }
+
+        .lead {
+            color: var(--muted);
+            margin-top: 0;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 12px 0;
+        }
+
+        .note {
+            border-left: 3px solid var(--accent);
+        }
+
+        kbd {
+            font: 12px "Cascadia Mono", Consolas, monospace;
+            padding: 1px 6px;
+            border: 1px solid var(--line);
+            border-bottom-width: 2px;
+            border-radius: 4px;
+            background: var(--card);
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        td {
+            padding: 6px 8px;
+            border-bottom: 1px solid var(--line);
+            vertical-align: top;
+        }
+
+            td:first-child {
+                white-space: nowrap;
+                width: 1%;
+            }
+
+        nav a {
+            color: var(--accent);
+            text-decoration: none;
+            margin-right: 14px;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Mass Package Purger</h1>
+        <p class="lead">Nieoficjalny fork programu Bulk Crap Uninstaller Marcina Szeniaka z nowym interfejsem: znajduje wszystkie zainstalowane programy, usuwa wiele naraz, w miarę możliwości po cichu, i sprząta to, co po sobie zostawiają.</p>
+        <nav><a href="#list">Lista</a><a href="#select">Zaznaczanie</a><a href="#uninstall">Dezinstalacja</a><a href="#tools">Narzędzia</a><a href="#safety">Bezpieczeństwo</a><a href="#console">Wiersz polecenia</a><a href="#keys">Skróty klawiszowe</a></nav>
+
+        <h2 id="list">Lista</h2>
+        <p>Każdy znaleziony program to jeden wiersz: wpisy rejestru i MSI, gry Steam, aplikacje Microsoft Store, funkcje i aktualizacje systemu Windows, pakiety Chocolatey i Scoop oraz foldery, które nie należą do żadnego zainstalowanego programu (<i>osierocone foldery</i>).</p>
+        <h3>Zawężanie listy</h3>
+        <ul>
+            <li><b>Szukaj</b> (<kbd>Ctrl</kbd>+<kbd>F</kbd>) szuka w nazwie, wydawcy i folderze; przycisk obok określa, gdzie i jak szukać (zawiera, zaczyna się od, wyrażenie regularne, odwrócone).</li>
+            <li><b>Źródła</b> po lewej: zaznacz rodzaje programów do pokazania. Kliknięcie z <kbd>Ctrl</kbd>/<kbd>Shift</kbd> wybiera kilka; zaznaczenie jednego zaznacza wtedy wszystkie. Małe przyciski zaznaczają wszystko, nic, odwracają lub resetują.</li>
+            <li><b>Rozmiar</b> i <b>Zainstalowano</b>: gotowe zakresy albo wpisz dokładny (na przykład <i>1,5 GB</i>) i wybierz jednostkę.</li>
+            <li><b>Filtry kolumn</b>: lejek w nagłówku kolumny pokazuje jej wartości wraz z liczbą wystąpień, jak w Excelu. Odznacz wartości, aby je ukryć; lejek świeci, dopóki coś ukrywa. <i>Resetuj</i> po lewej czyści wszystkie filtry.</li>
+            <li><b>Szybkie filtry</b> (menu): typowe widoki jednym kliknięciem; <i>Plik → Otwórz listę dezinstalacji</i> wczytuje zapisaną listę (<i>.bcul</i>, także z BCU).</li>
+        </ul>
+        <h3>Czytanie listy</h3>
+        <ul>
+            <li><b>Grupy</b> (lewy panel, <i>Widok listy</i>): łączą wiersze według sortowanej kolumny: wydawca według firmy, wersja według wersji głównej, rozmiar w przedziałach, data według miesiąca.</li>
+            <li><b>Wyróżnienia</b>: kolorowe nazwy dla podpisanych, brakujących i specjalnych dezinstalatorów; dostępna jest paleta dla daltonistów.</li>
+            <li><b>Szczegóły</b>: kliknij wiersz dwukrotnie (lub wybierz inną czynność w ustawieniach); <kbd>Alt</kbd>+<kbd>Enter</kbd> otwiera <i>Właściwości</i> ze wszystkim, co wiadomo o programie.</li>
+            <li><b>Mapa rozmiarów</b> (<i>Widok → Pokaż mapę rozmiarów</i>): pokazane programy jako kafelki według miejsca na dysku. Kliknięcie zaznacza program, prawy przycisk otwiera jego menu, przeciągnięcie górnej krawędzi zmienia wysokość.</li>
+            <li>Kliknij nagłówek kolumny prawym przyciskiem, aby pokazać, ukryć lub dopasować kolumny; układ i sortowanie są zapamiętywane.</li>
+        </ul>
+
+        <h2 id="select">Zaznaczanie</h2>
+        <p>Zaznacz pola wyboru programów do usunięcia. Kliknięcie z <kbd>Ctrl</kbd>/<kbd>Shift</kbd> zaznacza kilka wierszy; zaznaczenie pola jednego z nich lub naciśnięcie <kbd>Space</kbd> zaznacza pola wszystkich. <kbd>Ctrl</kbd>+<kbd>A</kbd> wybiera wszystkie wiersze, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> odznacza wszystko, <kbd>Ctrl</kbd>+<kbd>I</kbd> odwraca. Bez pól wyboru (ustawienia lub lewy panel) liczą się wybrane wiersze.</p>
+
+        <h2 id="uninstall">Dezinstalacja</h2>
+        <ol>
+            <li><b>Potwierdzenie</b>: lista w kolejności uruchamiania (domyślnie sortowana inteligentnie; zmienisz ją, przeciągając uchwyt lub prawym przyciskiem). Odznacz aplikację, aby ją pominąć, wybierz dla każdej tryb cichy lub z własnym oknem, utwórz punkt przywracania. Poniżej proponowane są powiązane programy (aktualizacje, dodatki).</li>
+            <li><b>Uruchomione programy</b>: jeśli pliki programów są w użyciu, kreator pokazuje procesy i przechodzi dalej po ich zamknięciu.</li>
+            <li><b>Dezinstalacja</b>: jeden po drugim (lub kilka naraz, zobacz ustawienia). Kliknij wiersz prawym przyciskiem, aby go pominąć, zakończyć zawieszony dezinstalator, uruchomić go ponownie z oknem, usunąć program ręcznie, otworzyć jego folder lub właściwości. <i>Uśpij komputer po zakończeniu</i>: komputer zasypia po 30-sekundowym odliczaniu, które można anulować.</li>
+            <li><b>Pozostałości</b>: pliki, foldery i wpisy rejestru pozostawione przez programy, każdy z oceną pewności. Zaznaczone są tylko te prawdopodobne; dwukrotne kliknięcie otwiera element, prawy przycisk kopiuje lub eksportuje listę. Wpisy rejestru są najpierw zapisywane w pliku .reg (ustawienia), a pliki trafiają do Kosza.</li>
+        </ol>
+        <div class="card note">Programy z własnym oknem dezinstalatora uruchamiane są pojedynczo, żeby ich okna nigdy się nie mieszały. Ciche dezinstalatory mogą działać równolegle.</div>
+
+        <h2 id="tools">Narzędzia</h2>
+        <ul>
+            <li><b>Odinstaluj wskazane</b>: przeciągnij celownik na okno albo wskaż skrót, plik lub folder, aby znaleźć program, do którego należy.</li>
+            <li><b>Odinstaluj z folderu</b> i <b>Znajdź osierocone foldery</b> (w BCU „Clean up Program Files”): znajdź programy w folderze albo foldery, które nie należą do żadnego programu (także foldery danych, zapisy gier i biblioteki Steam).</li>
+            <li><b>Odinstaluj ręcznie</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Del</kbd>): gdy dezinstalator jest uszkodzony; wyszukiwane i usuwane są tylko pozostałości.</li>
+            <li><b>Menedżer autostartu</b>: wszystko, co uruchamia się z systemem Windows (rejestr, foldery autostartu, usługi, zaplanowane zadania), z przełącznikami i filtrami kolumn.</li>
+            <li><b>Kopiuj do schowka → Zaawansowane</b>: wzorzec z symbolami <i>{Property}</i>, wypełnianymi dla każdego zaznaczonego programu.</li>
+            <li><b>Plik → Eksportuj</b>: dane zaznaczonych programów (XML z BCU, JSON, CSV), skrypt wsadowy do odinstalowania, skrypt PowerShell dla aplikacji ze Sklepu.</li>
+            <li>Oczyszczanie dysku, narzędzie Microsoftu do rozwiązywania problemów z odinstalowaniem i narzędzie do pokazywania lub ukrywania aktualizacji, .NET 3.5, punkt przywracania, „Programy i funkcje” oraz Przywracanie systemu są o jedno kliknięcie stąd, w menu <i>Narzędzia</i>.</li>
+        </ul>
+
+        <h2 id="safety">Bezpieczeństwo</h2>
+        <ul>
+            <li><b>Chronione aplikacje</b> (sterowniki, środowiska uruchomieniowe, części Windows): są ukryte i odrzucane, chyba że ustawienia na to pozwalają.</li>
+            <li><b>Chronione foldery</b> (ustawienia): nigdy nie są proponowane jako pozostałości.</li>
+            <li><b>Tryb symulacji</b> (Ustawienia → Dezinstalacja): przechodzi przez cały kreator, niczego nie zmieniając.</li>
+            <li><b>Punkt przywracania</b> może powstać przed każdym uruchomieniem, a zamknięcie systemu jest zablokowane, gdy pracują dezinstalatory.</li>
+        </ul>
+
+        <h2 id="console">Wiersz polecenia</h2>
+        <p><i>MPP-console.exe</i> obok programu działa jak konsola BCU i czyta te same ustawienia: <span dir="ltr"><i>list</i> [/F=json|xml]</span>, <span dir="ltr"><i>export</i> file [/F=json|xml]</span>, <span dir="ltr"><i>uninstall</i> list.bcul [/Q] [/U] [/N] [/J=level] [/V]</span>. <i>/Q</i> po cichu, <i>/U</i> bez pytań, <i>/N</i> przebieg próbny, <i>/J</i> usuwanie pozostałości od tego poziomu pewności. Kody wyjścia: 0 gotowe, 1 nieprawidłowe dane lub nic nie znaleziono w przebiegu próbnym, 1223 anulowano. Szczegóły pokazuje <i>MPP-console /?</i>; odinstalowanie wymaga wiersza polecenia z uprawnieniami administratora.</p>
+
+        <h2 id="keys">Skróty klawiszowe</h2>
+        <table>
+            <tr><td><kbd>F5</kbd></td><td>Skanuj ponownie</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>F3</kbd></td><td>Szukaj (<kbd>Esc</kbd> czyści pole)</td></tr>
+            <tr><td><kbd>Del</kbd> / <kbd>Shift</kbd>+<kbd>Del</kbd></td><td>Odinstaluj / Odinstaluj po cichu</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Del</kbd></td><td>Odinstaluj ręcznie</td></tr>
+            <tr><td><kbd>Space</kbd></td><td>Zaznacz lub odznacz pola wybranych wierszy</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> / <kbd>Ctrl</kbd>+<kbd>I</kbd></td><td>Odznacz wszystko / odwróć zaznaczenie</td></tr>
+            <tr><td><kbd>Alt</kbd>+<kbd>Enter</kbd></td><td>Właściwości</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd></td><td>Kopiuj do schowka: Pełne informacje</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>Ctrl</kbd>+<kbd>R</kbd></td><td>Kopia zapasowa klucza rejestru / otwarcie w Edytorze rejestru</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd> / <kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Otwórz / zapisz listę dezinstalacji</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Ustawienia</td></tr>
+            <tr><td><kbd>F1</kbd></td><td>Pomoc</td></tr>
+            <tr><td><kbd>Esc</kbd></td><td>Zamyka panele, filtry i okna dialogowe</td></tr>
+        </table>
+
+        <h2 id="credits">Podziękowania</h2>
+        <p>Mass Package Purger to nieoficjalny fork i unowocześnienie programu <a href="https://github.com/Klocman/Bulk-Crap-Uninstaller">Bulk Crap Uninstaller</a> Marcina Szeniaka (Apache License 2.0). Wyszukiwanie programów, ich odinstalowywanie i szukanie pozostałości opierają się na pomysłach i regułach BCU, napisanych tu krok po kroku od nowa; interfejs jest nowy. Licencja i informacje BCU leżą obok programu (<i>BCU-Licence.txt</i>, <i>BCU-NOTICE.txt</i>), podobnie jak licencje bibliotek (<i>NOTICE.txt</i>, <i>Third-Party-Licences.txt</i>). To nie jest oficjalne wydanie BCU: prosimy nie zgłaszać jego problemów projektowi BCU.</p>
+
+        <h2>Ustawienia</h2>
+        <p>Ustawienia są w pliku <i>Settings.json</i> obok programu. <i>Pomoc → Kreator ustawień</i> ponownie pokazuje wybory z pierwszego uruchomienia; <i>Pomoc → Resetuj wszystkie ustawienia</i> przywraca wartości domyślne.</p>
+    </main>
+</body>
+</html>

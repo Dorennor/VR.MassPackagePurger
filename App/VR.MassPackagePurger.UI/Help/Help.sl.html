@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mass Package Purger — Pomoč</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+            --bg: #f3f4f7;
+            --card: #fff;
+            --text: #1b1d22;
+            --muted: #5d6470;
+            --line: #e2e5eb;
+            --accent: #1f6fd1;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0f1115;
+                --card: #16191f;
+                --text: #e8eaee;
+                --muted: #9aa1ad;
+                --line: #262b35;
+                --accent: #5aa7ff;
+            }
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 15px/1.6 "Segoe UI", system-ui, sans-serif;
+        }
+
+        main {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 32px 24px 64px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin: 0 0 4px;
+        }
+
+        h2 {
+            font-size: 19px;
+            margin: 32px 0 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--line);
+        }
+
+        h3 {
+            font-size: 15px;
+            margin: 18px 0 4px;
+        }
+
+        p, li {
+            color: var(--text);
+        }
+
+        .lead {
+            color: var(--muted);
+            margin-top: 0;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 12px 0;
+        }
+
+        .note {
+            border-left: 3px solid var(--accent);
+        }
+
+        kbd {
+            font: 12px "Cascadia Mono", Consolas, monospace;
+            padding: 1px 6px;
+            border: 1px solid var(--line);
+            border-bottom-width: 2px;
+            border-radius: 4px;
+            background: var(--card);
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        td {
+            padding: 6px 8px;
+            border-bottom: 1px solid var(--line);
+            vertical-align: top;
+        }
+
+            td:first-child {
+                white-space: nowrap;
+                width: 1%;
+            }
+
+        nav a {
+            color: var(--accent);
+            text-decoration: none;
+            margin-right: 14px;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Mass Package Purger</h1>
+        <p class="lead">Neuradni fork programa Bulk Crap Uninstaller avtorja Marcina Szeniaka z novim vmesnikom: poišče vse nameščene programe, odstrani jih več hkrati, po možnosti tiho, in počisti, kar pustijo za sabo.</p>
+        <nav><a href="#list">Seznam</a><a href="#select">Izbiranje</a><a href="#uninstall">Odstranjevanje</a><a href="#tools">Orodja</a><a href="#safety">Varnost</a><a href="#console">Ukazna vrstica</a><a href="#keys">Bližnjice na tipkovnici</a></nav>
+
+        <h2 id="list">Seznam</h2>
+        <p>Vsak najdeni program je ena vrstica: vnosi v registru in MSI, igre Steam, aplikacije Microsoft Store, funkcije in posodobitve sistema Windows, paketi Chocolatey in Scoop ter mape, ki ne pripadajo nobenemu nameščenemu programu (<i>osirotele mape</i>).</p>
+        <h3>Oženje seznama</h3>
+        <ul>
+            <li><b>Išči</b> (<kbd>Ctrl</kbd>+<kbd>F</kbd>) išče po imenu, založniku in mapi; gumb zraven določa, kje in kako iskati (vsebuje, se začne z, regularni izraz, obrnjeno).</li>
+            <li><b>Viri</b> na levi: označite vrste programov, ki naj bodo prikazane. S klikom in <kbd>Ctrl</kbd>/<kbd>Shift</kbd> jih izberete več; če označite enega, se označijo vsi. Majhni gumbi označijo vse, nič, obrnejo ali ponastavijo.</li>
+            <li><b>Velikost</b> in <b>Nameščeno</b>: pripravljene izbire ali pa vnesite natančen obseg (na primer <i>1,5 GB</i>) in izberite enoto.</li>
+            <li><b>Filtri stolpcev</b>: lijak v glavi stolpca pokaže vrednosti stolpca z njihovim številom, kot v Excelu. Vrednosti skrijete tako, da jih odznačite; lijak sveti, dokler kaj skriva. <i>Ponastavi</i> na levi počisti vse filtre.</li>
+            <li><b>Hitri filtri</b> (meni): pogosti pogledi z enim klikom; <i>Datoteka → Odpri seznam za odstranitev</i> naloži shranjen seznam (<i>.bcul</i>, tudi iz BCU).</li>
+        </ul>
+        <h3>Branje seznama</h3>
+        <ul>
+            <li><b>Skupine</b> (levo podokno, <i>Pogled seznama</i>): združijo vrstice po razvrščenem stolpcu: založnika po podjetju, različico po glavni različici, velikost v razrede, datum po mesecih.</li>
+            <li><b>Poudarki</b>: obarvana imena za podpisane, manjkajoče in posebne odstranjevalce; na voljo je paleta za barvno slepe.</li>
+            <li><b>Podrobnosti</b>: dvokliknite vrstico (ali izberite drugo dejanje v nastavitvah); <kbd>Alt</kbd>+<kbd>Enter</kbd> odpre <i>Lastnosti</i> z vsem, kar je o programu znano.</li>
+            <li><b>Zemljevid velikosti</b> (<i>Pogled → Prikaži zemljevid velikosti</i>): prikazani programi kot ploščice glede na prostor na disku. Klik izbere program, desni klik odpre njegov meni, z vlečenjem zgornjega roba spremenite višino.</li>
+            <li>Z desnim klikom na glavo stolpca prikažete, skrijete ali prilagodite stolpce; postavitev in razvrstitev se zapomnita.</li>
+        </ul>
+
+        <h2 id="select">Izbiranje</h2>
+        <p>Označite programe, ki jih želite odstraniti. S klikom in <kbd>Ctrl</kbd>/<kbd>Shift</kbd> izberete več vrstic; če eno označite ali pritisnete <kbd>Space</kbd>, se označijo vse. <kbd>Ctrl</kbd>+<kbd>A</kbd> izbere vse vrstice, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> odznači vse, <kbd>Ctrl</kbd>+<kbd>I</kbd> obrne oznake. Brez potrditvenih polj (nastavitve ali levo podokno) veljajo izbrane vrstice.</p>
+
+        <h2 id="uninstall">Odstranjevanje</h2>
+        <ol>
+            <li><b>Potrditev</b>: seznam v vrstnem redu izvajanja (privzeto pametno razvrščen; spremenite ga z vlečenjem ročice ali z desnim klikom). Odznačite aplikacijo, da jo izpustite, za vsako izberite tihi način ali njeno okno, ustvarite obnovitveno točko. Spodaj so ponujeni povezani programi (posodobitve, dodatki).</li>
+            <li><b>Zagnani programi</b>: če so datoteke programov v uporabi, čarovnik pokaže procese in nadaljuje, ko so zaprti.</li>
+            <li><b>Odstranjevanje</b>: drug za drugim (ali več hkrati, glejte nastavitve). Z desnim klikom na vrstico jo preskočite, končate obstali odstranjevalec, ga znova zaženete z oknom, program odstranite ročno, odprete njegovo mapo ali lastnosti. <i>Po koncu preklopi računalnik v spanje</i>: računalnik zaspi po 30-sekundnem odštevanju, ki ga lahko prekličete.</li>
+            <li><b>Ostanki</b>: datoteke, mape in vnosi v registru, ki so ostali, vsak s stopnjo zanesljivosti. Označeni so le verjetni; dvoklik odpre element, desni klik kopira ali izvozi seznam. Vnosi v registru se najprej shranijo v datoteko .reg (nastavitve), datoteke gredo v Koš.</li>
+        </ol>
+        <div class="card note">Programi z lastnim oknom odstranjevalca se zaganjajo posamično, da se okna nikoli ne pomešajo. Tihi odstranjevalci lahko tečejo vzporedno.</div>
+
+        <h2 id="tools">Orodja</h2>
+        <ul>
+            <li><b>Odstrani s ciljanjem</b>: povlecite merek na okno ali izberite bližnjico, datoteko ali mapo, da najdete program, ki mu pripada.</li>
+            <li><b>Odstrani iz mape</b> in <b>Poišči osirotele mape</b> (v BCU »Clean up Program Files«): poiščite programe v mapi ali mape, ki niso od nobenega programa (tudi podatkovne mape, shranjene igre in knjižnice Steam).</li>
+            <li><b>Odstrani ročno</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Del</kbd>): za pokvarjen odstranjevalec; iščejo in odstranijo se le ostanki.</li>
+            <li><b>Upravitelj zagona</b>: vse, kar se zažene z Windows (register, zagonske mape, storitve, načrtovana opravila), s stikali in filtri stolpcev.</li>
+            <li><b>Kopiraj v odložišče → Napredno</b>: vzorec z označbami <i>{Property}</i>, ki se izpolnijo za vsak izbrani program.</li>
+            <li><b>Datoteka → Izvozi</b>: podatki izbranih programov (XML iz BCU, JSON, CSV), paketni skript za odstranitev, skript PowerShell za aplikacije iz trgovine.</li>
+            <li>Čiščenje diska, Microsoftovo orodje za težave pri odstranjevanju in orodje za prikaz ali skrivanje posodobitev, .NET 3.5, obnovitvena točka, »Programi in funkcije« ter obnovitev sistema so en klik stran v meniju <i>Orodja</i>.</li>
+        </ul>
+
+        <h2 id="safety">Varnost</h2>
+        <ul>
+            <li><b>Zaščiteni programi</b> (gonilniki, izvajalna okolja, deli sistema Windows): so skrite in zavrnjene, razen če nastavitve to dovolijo.</li>
+            <li><b>Zaščitene mape</b> (nastavitve): nikoli niso ponujene kot ostanki.</li>
+            <li><b>Način simulacije</b> (Nastavitve → Odstranjevanje): izvede celotnega čarovnika, ne da bi karkoli spremenil.</li>
+            <li><b>Obnovitvena točka</b>: ustvarite jo lahko pred vsakim zagonom; med delom odstranjevalcev je zaustavitev računalnika blokirana.</li>
+        </ul>
+
+        <h2 id="console">Ukazna vrstica</h2>
+        <p><i>MPP-console.exe</i> poleg programa deluje kot konzola BCU in bere iste nastavitve: <span dir="ltr"><i>list</i> [/F=json|xml]</span>, <span dir="ltr"><i>export</i> file [/F=json|xml]</span>, <span dir="ltr"><i>uninstall</i> list.bcul [/Q] [/U] [/N] [/J=level] [/V]</span>. <i>/Q</i> tiho, <i>/U</i> brez vprašanj, <i>/N</i> poskusni zagon, <i>/J</i> odstrani ostanke od te stopnje zanesljivosti. Izhodne kode: 0 končano, 1 neveljavno ali pri poskusnem zagonu ni zadetkov, 1223 preklicano. Podrobnosti pokaže <i>MPP-console /?</i>; za odstranjevanje potrebujete ukazni poziv s skrbniškimi pravicami.</p>
+
+        <h2 id="keys">Bližnjice na tipkovnici</h2>
+        <table>
+            <tr><td><kbd>F5</kbd></td><td>Išči znova</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>F3</kbd></td><td>Išči (<kbd>Esc</kbd> počisti polje)</td></tr>
+            <tr><td><kbd>Del</kbd> / <kbd>Shift</kbd>+<kbd>Del</kbd></td><td>Odstrani / Odstrani tiho</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Del</kbd></td><td>Odstrani ročno</td></tr>
+            <tr><td><kbd>Space</kbd></td><td>Označi ali odznači izbrane vrstice</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> / <kbd>Ctrl</kbd>+<kbd>I</kbd></td><td>Odznači vse / obrni oznake</td></tr>
+            <tr><td><kbd>Alt</kbd>+<kbd>Enter</kbd></td><td>Lastnosti</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd></td><td>Kopiraj v odložišče: Vse informacije</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>Ctrl</kbd>+<kbd>R</kbd></td><td>Varnostno kopiraj registrski ključ / odpri ga v urejevalniku registra</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd> / <kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Odpri / shrani seznam za odstranitev</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Nastavitve</td></tr>
+            <tr><td><kbd>F1</kbd></td><td>Pomoč</td></tr>
+            <tr><td><kbd>Esc</kbd></td><td>Zapre podokna, filtre in pogovorna okna</td></tr>
+        </table>
+
+        <h2 id="credits">Zahvale</h2>
+        <p>Mass Package Purger je neuradni fork in posodobitev programa <a href="https://github.com/Klocman/Bulk-Crap-Uninstaller">Bulk Crap Uninstaller</a> avtorja Marcina Szeniaka (Apache License 2.0). Iskanje programov, odstranjevanje in iskanje ostankov sledijo zamislim in pravilom BCU, ki so tu korak za korakom napisana na novo; vmesnik je nov. Licenca in obvestilo BCU sta poleg programa (<i>BCU-Licence.txt</i>, <i>BCU-NOTICE.txt</i>), prav tako licence knjižnic (<i>NOTICE.txt</i>, <i>Third-Party-Licences.txt</i>). To ni uradna izdaja BCU: težav z njo ne prijavljajte projektu BCU.</p>
+
+        <h2>Nastavitve</h2>
+        <p>Nastavitve so v datoteki <i>Settings.json</i> poleg programa. <i>Pomoč → Čarovnik za nastavitev</i> znova pokaže izbire ob prvem zagonu; <i>Pomoč → Ponastavi vse nastavitve</i> povrne privzete vrednosti.</p>
+    </main>
+</body>
+</html>

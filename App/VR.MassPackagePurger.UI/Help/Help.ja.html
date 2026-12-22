@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mass Package Purger — ヘルプ</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+            --bg: #f3f4f7;
+            --card: #fff;
+            --text: #1b1d22;
+            --muted: #5d6470;
+            --line: #e2e5eb;
+            --accent: #1f6fd1;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0f1115;
+                --card: #16191f;
+                --text: #e8eaee;
+                --muted: #9aa1ad;
+                --line: #262b35;
+                --accent: #5aa7ff;
+            }
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 15px/1.6 "Segoe UI", system-ui, sans-serif;
+        }
+
+        main {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 32px 24px 64px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin: 0 0 4px;
+        }
+
+        h2 {
+            font-size: 19px;
+            margin: 32px 0 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--line);
+        }
+
+        h3 {
+            font-size: 15px;
+            margin: 18px 0 4px;
+        }
+
+        p, li {
+            color: var(--text);
+        }
+
+        .lead {
+            color: var(--muted);
+            margin-top: 0;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 12px 0;
+        }
+
+        .note {
+            border-left: 3px solid var(--accent);
+        }
+
+        kbd {
+            font: 12px "Cascadia Mono", Consolas, monospace;
+            padding: 1px 6px;
+            border: 1px solid var(--line);
+            border-bottom-width: 2px;
+            border-radius: 4px;
+            background: var(--card);
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        td {
+            padding: 6px 8px;
+            border-bottom: 1px solid var(--line);
+            vertical-align: top;
+        }
+
+            td:first-child {
+                white-space: nowrap;
+                width: 1%;
+            }
+
+        nav a {
+            color: var(--accent);
+            text-decoration: none;
+            margin-right: 14px;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Mass Package Purger</h1>
+        <p class="lead">Marcin Szeniak 氏の Bulk Crap Uninstaller を新しい画面で作り直した非公式フォークです。インストール済みのプログラムをすべて見つけ、できるだけ静かにまとめて削除し、残ったものを片付けます。</p>
+        <nav><a href="#list">一覧</a><a href="#select">選択</a><a href="#uninstall">アンインストール</a><a href="#tools">ツール</a><a href="#safety">安全対策</a><a href="#console">コマンドライン</a><a href="#keys">キーボード ショートカット</a></nav>
+
+        <h2 id="list">一覧</h2>
+        <p>見つかったプログラムは 1 つにつき 1 行です。レジストリと MSI の項目、Steam のゲーム、Microsoft Store アプリ、Windows の機能と更新プログラム、Chocolatey と Scoop のパッケージ、そしてどのプログラムにも属さないフォルダー (<i>孤立フォルダー</i>) が含まれます。</p>
+        <h3>一覧を絞り込む</h3>
+        <ul>
+            <li><b>検索</b> (<kbd>Ctrl</kbd>+<kbd>F</kbd>): 名前、発行元、フォルダーを検索します。隣のボタンで検索の対象と方法 (含む、で始まる、正規表現、反転) を選べます。</li>
+            <li>左側の <b>ソース</b>: 表示するプログラムの種類にチェックを付けます。<kbd>Ctrl</kbd>/<kbd>Shift</kbd> を押しながらクリックすると複数選択でき、1 つにチェックを付けるとすべてに付きます。小さなボタンは、すべて選択、すべて解除、反転、リセットです。</li>
+            <li><b>サイズ</b> と <b>インストール日</b>: 用意された選択肢を使うか、正確な範囲 (例: <i>1.5 GB</i>) を入力して単位を選びます。</li>
+            <li><b>列フィルター</b>: 列見出しのじょうごに、Excel のように列の値と件数が表示されます。チェックを外した値は隠れ、何かを隠している間はじょうごが点灯します。左側の <i>リセット</i> ですべてのフィルターを解除します。</li>
+            <li><b>クイック フィルター</b> (メニュー): よく使う表示をワンクリックで切り替えます。<i>ファイル → アンインストール リストを開く</i> で保存した一覧 (<i>.bcul</i>、BCU のものも可) を読み込みます。</li>
+        </ul>
+        <h3>一覧の見方</h3>
+        <ul>
+            <li><b>グループ</b> (左側のペイン、<i>一覧の表示</i>): 並べ替えた列で行をまとめます。発行元は会社別、バージョンはメジャー バージョン別、サイズは範囲別、日付は月別です。</li>
+            <li><b>強調表示</b>: 署名済み、見つからない、特殊なアンインストーラーの名前に色が付きます。色覚に配慮した配色もあります。</li>
+            <li><b>詳細</b>: 行をダブルクリックします (設定で別の動作も選べます)。<kbd>Alt</kbd>+<kbd>Enter</kbd> で <i>プロパティ</i> を開くと、そのプログラムについて分かっていることがすべて表示されます。</li>
+            <li><b>サイズ マップ</b> (<i>表示 → ツリーマップを表示</i>): 表示中のプログラムをディスク使用量に応じたタイルで示します。クリックで選択、右クリックでメニュー、上端のドラッグで高さの変更ができます。</li>
+            <li>列見出しを右クリックすると、列の表示、非表示、幅の自動調整ができます。配置と並べ替えは記憶されます。</li>
+        </ul>
+
+        <h2 id="select">選択</h2>
+        <p>削除するプログラムにチェックを付けます。<kbd>Ctrl</kbd>/<kbd>Shift</kbd> を押しながらクリックすると複数の行を選択でき、1 つにチェックを付けるか <kbd>Space</kbd> を押すとすべてに付きます。<kbd>Ctrl</kbd>+<kbd>A</kbd> は全行を選択、<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> はすべてのチェックを解除、<kbd>Ctrl</kbd>+<kbd>I</kbd> は反転します。チェック ボックスを使わない場合 (設定または左側のペイン) は、選択した行が対象です。</p>
+
+        <h2 id="uninstall">アンインストール</h2>
+        <ol>
+            <li><b>確認</b>: 実行する順の一覧です (既定では賢く並べ替えられ、つまみのドラッグや右クリックで変更できます)。チェックを外すと除外され、アプリごとにサイレントか専用ウィンドウかを選べ、復元ポイントも作成できます。関連するプログラム (更新、アドオン) は下に提案されます。</li>
+            <li><b>実行中のプログラム</b>: ファイルが使用中の場合、ウィザードがプロセスを表示し、閉じられると先に進みます。</li>
+            <li><b>アンインストール</b>: 1 つずつ (設定により複数同時に) 実行します。行を右クリックすると、スキップ、応答しないアンインストーラーの終了、ウィンドウ付きでの再実行、手動での削除、フォルダーやプロパティの表示ができます。<i>完了したら PC をスリープ</i>: 30 秒のカウントダウン後にスリープします。途中で取り消せます。</li>
+            <li><b>残留物</b>: 残されたファイル、フォルダー、レジストリ項目を、それぞれの確度とともに表示します。可能性の高いものだけにチェックが付きます。ダブルクリックで開き、右クリックで一覧をコピーまたはエクスポートします。レジストリ項目は先に .reg ファイルへバックアップされ (設定)、ファイルはごみ箱に移動します。</li>
+        </ol>
+        <div class="card note">専用のアンインストール ウィンドウを表示するプログラムは 1 つずつ実行されるため、ウィンドウが混ざることはありません。サイレント アンインストーラーは並行して実行できます。</div>
+
+        <h2 id="tools">ツール</h2>
+        <ul>
+            <li><b>ターゲット アンインストール</b>: 照準をウィンドウにドラッグするか、ショートカット、ファイル、フォルダーを選ぶと、対応するプログラムが見つかります。</li>
+            <li><b>フォルダーからアンインストール</b> と <b>孤立フォルダーを検索</b> (BCU の「Clean up Program Files」): フォルダー内のプログラムや、どのプログラムにも属さないフォルダー (データ フォルダー、ゲームのセーブ、Steam ライブラリも含む) を探します。</li>
+            <li><b>手動でアンインストール</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Del</kbd>): アンインストーラーが壊れている場合に使います。残ったものだけを検索して削除します。</li>
+            <li><b>スタートアップ マネージャー</b>: Windows と同時に起動するものすべて (レジストリ、スタートアップ フォルダー、サービス、スケジュールされたタスク) を、オン/オフのスイッチと列フィルター付きで表示します。</li>
+            <li><b>クリップボードにコピー → 詳細設定</b>: <i>{Property}</i> というプレースホルダーを含むパターンで、選択したプログラムごとに値が入ります。</li>
+            <li><b>ファイル → エクスポート</b>: 選択したプログラムのデータ (BCU XML、JSON、CSV)、アンインストール用バッチ スクリプト、Store アプリ用 PowerShell スクリプトを出力します。</li>
+            <li>ディスク クリーンアップ、Microsoft のアンインストールのトラブルシューティング ツールと更新プログラムの表示/非表示ツール、.NET 3.5、復元ポイント、「プログラムと機能」、システムの復元は、<i>ツール</i> からワンクリックで開けます。</li>
+        </ul>
+
+        <h2 id="safety">安全対策</h2>
+        <ul>
+            <li><b>保護されたアプリ</b> (ドライバー、ランタイム、Windows の一部): 設定で許可しない限り、表示されず、削除も拒否されます。</li>
+            <li><b>保護フォルダー</b> (設定): 残ったものとして提案されることはありません。</li>
+            <li><b>シミュレーション モード</b> (設定 → アンインストール): 何も変更せずにウィザード全体を実行します。</li>
+            <li><b>復元ポイント</b>: 毎回の実行前に作成できます。アンインストーラーの動作中は PC のシャットダウンがブロックされます。</li>
+        </ul>
+
+        <h2 id="console">コマンドライン</h2>
+        <p>プログラムと同じ場所の <i>MPP-console.exe</i> は BCU のコンソールと同じように動作し、同じ設定を読み込みます: <span dir="ltr"><i>list</i> [/F=json|xml]</span>, <span dir="ltr"><i>export</i> file [/F=json|xml]</span>, <span dir="ltr"><i>uninstall</i> list.bcul [/Q] [/U] [/N] [/J=level] [/V]</span>。<i>/Q</i> サイレント、<i>/U</i> 確認なし、<i>/N</i> 試行 (変更なし)、<i>/J</i> 指定した確度以上の残りを削除。終了コード: 0 完了、1 無効または試行で該当なし、1223 キャンセル。詳しくは <i>MPP-console /?</i> を実行してください。アンインストールには管理者のコマンド プロンプトが必要です。</p>
+
+        <h2 id="keys">キーボード ショートカット</h2>
+        <table>
+            <tr><td><kbd>F5</kbd></td><td>再スキャン</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>F3</kbd></td><td>検索 (<kbd>Esc</kbd> でクリア)</td></tr>
+            <tr><td><kbd>Del</kbd> / <kbd>Shift</kbd>+<kbd>Del</kbd></td><td>アンインストール / サイレント アンインストール</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Del</kbd></td><td>手動でアンインストール</td></tr>
+            <tr><td><kbd>Space</kbd></td><td>選択した行のチェックを付ける/外す</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> / <kbd>Ctrl</kbd>+<kbd>I</kbd></td><td>すべてのチェックを外す / 反転する</td></tr>
+            <tr><td><kbd>Alt</kbd>+<kbd>Enter</kbd></td><td>プロパティ</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd></td><td>クリップボードにコピー: すべての情報</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>Ctrl</kbd>+<kbd>R</kbd></td><td>レジストリ キーをバックアップ / レジストリ エディターで開く</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd> / <kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>アンインストール リストを開く / 保存する</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>設定</td></tr>
+            <tr><td><kbd>F1</kbd></td><td>ヘルプ</td></tr>
+            <tr><td><kbd>Esc</kbd></td><td>パネル、フィルター、ダイアログを閉じる</td></tr>
+        </table>
+
+        <h2 id="credits">クレジット</h2>
+        <p>Mass Package Purger は、Marcin Szeniak 氏の <a href="https://github.com/Klocman/Bulk-Crap-Uninstaller">Bulk Crap Uninstaller</a> (Apache License 2.0) を現代化した非公式フォークです。プログラムの検出、アンインストール、残ったものの検索は BCU の考え方とルールに従い、ここで段階的に書き直しました。画面は新しいものです。BCU のライセンスと告知はプログラムと同じ場所にあり (<i>BCU-Licence.txt</i>, <i>BCU-NOTICE.txt</i>)、ライブラリのものも同様です (<i>NOTICE.txt</i>, <i>Third-Party-Licences.txt</i>)。これは BCU の公式リリースではありません。問題を BCU プロジェクトに報告しないでください。</p>
+
+        <h2>設定</h2>
+        <p>設定はプログラムと同じ場所の <i>Settings.json</i> に保存されます。<i>ヘルプ → セットアップ ウィザード</i> で初回起動時の選択をもう一度表示し、<i>ヘルプ → すべての設定をリセット</i> で既定値に戻します。</p>
+    </main>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mass Package Purger — 帮助</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+            --bg: #f3f4f7;
+            --card: #fff;
+            --text: #1b1d22;
+            --muted: #5d6470;
+            --line: #e2e5eb;
+            --accent: #1f6fd1;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0f1115;
+                --card: #16191f;
+                --text: #e8eaee;
+                --muted: #9aa1ad;
+                --line: #262b35;
+                --accent: #5aa7ff;
+            }
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 15px/1.6 "Segoe UI", system-ui, sans-serif;
+        }
+
+        main {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 32px 24px 64px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin: 0 0 4px;
+        }
+
+        h2 {
+            font-size: 19px;
+            margin: 32px 0 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--line);
+        }
+
+        h3 {
+            font-size: 15px;
+            margin: 18px 0 4px;
+        }
+
+        p, li {
+            color: var(--text);
+        }
+
+        .lead {
+            color: var(--muted);
+            margin-top: 0;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 12px 0;
+        }
+
+        .note {
+            border-left: 3px solid var(--accent);
+        }
+
+        kbd {
+            font: 12px "Cascadia Mono", Consolas, monospace;
+            padding: 1px 6px;
+            border: 1px solid var(--line);
+            border-bottom-width: 2px;
+            border-radius: 4px;
+            background: var(--card);
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        td {
+            padding: 6px 8px;
+            border-bottom: 1px solid var(--line);
+            vertical-align: top;
+        }
+
+            td:first-child {
+                white-space: nowrap;
+                width: 1%;
+            }
+
+        nav a {
+            color: var(--accent);
+            text-decoration: none;
+            margin-right: 14px;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Mass Package Purger</h1>
+        <p class="lead">Marcin Szeniak 所作 Bulk Crap Uninstaller 的非官方分支，采用全新界面：找出所有已安装的程序，尽可能静默地一次卸载多个，并清理它们留下的内容。</p>
+        <nav><a href="#list">列表</a><a href="#select">选择</a><a href="#uninstall">卸载</a><a href="#tools">工具</a><a href="#safety">安全</a><a href="#console">命令行</a><a href="#keys">键盘快捷键</a></nav>
+
+        <h2 id="list">列表</h2>
+        <p>找到的每个程序占一行：注册表和 MSI 条目、Steam 游戏、Microsoft Store 应用、Windows 功能和更新、Chocolatey 和 Scoop 软件包，以及不属于任何已安装程序的文件夹（<i>孤立文件夹</i>）。</p>
+        <h3>缩小范围</h3>
+        <ul>
+            <li><b>搜索</b>（<kbd>Ctrl</kbd>+<kbd>F</kbd>）：在名称、发布者和文件夹中查找；旁边的按钮用于选择查找位置和方式（包含、开头为、正则表达式、反向）。</li>
+            <li>左侧的<b>来源</b>：勾选要显示的程序类型。按住 <kbd>Ctrl</kbd>/<kbd>Shift</kbd> 单击可选择多个，勾选其中一个即全部勾选。小按钮分别为全部勾选、全部取消、反向和重置。</li>
+            <li><b>大小</b>和<b>安装日期</b>：使用预设，或输入精确范围（例如 <i>1.5 GB</i>）并选择单位。</li>
+            <li><b>列筛选器</b>：列标题中的漏斗会像 Excel 一样列出该列的值及其数量。取消勾选可隐藏相应的值；隐藏内容时漏斗会亮起。左侧的<i>重置</i>可清除所有筛选。</li>
+            <li><b>快速筛选</b>（菜单）：一键切换常用视图；<i>文件 → 打开卸载列表</i>可加载已保存的列表（<i>.bcul</i>，也支持 BCU 的列表）。</li>
+        </ul>
+        <h3>查看列表</h3>
+        <ul>
+            <li><b>分组</b>（左侧窗格，<i>列表视图</i>）：按排序的列对行分组：发布者按公司，版本按主版本，大小按范围，日期按月份。</li>
+            <li><b>突出显示</b>：已签名、缺失和特殊的卸载程序以彩色名称显示；也提供色盲友好的配色。</li>
+            <li><b>详细信息</b>：双击一行（或在设置中选择其他操作）；<kbd>Alt</kbd>+<kbd>Enter</kbd> 打开<i>属性</i>，显示该程序的所有已知信息。</li>
+            <li><b>大小图</b>（<i>视图 → 显示树状图</i>）：按磁盘空间以方块显示当前列出的程序。单击选择程序，右键单击打开菜单，拖动上边缘调整高度。</li>
+            <li>右键单击列标题可显示、隐藏列或自动调整列宽；布局和排序会被记住。</li>
+        </ul>
+
+        <h2 id="select">选择</h2>
+        <p>勾选要删除的程序。按住 <kbd>Ctrl</kbd>/<kbd>Shift</kbd> 单击可选择多行；勾选其中一行或按 <kbd>Space</kbd> 即全部勾选。<kbd>Ctrl</kbd>+<kbd>A</kbd> 选择所有行，<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> 取消所有勾选，<kbd>Ctrl</kbd>+<kbd>I</kbd> 反向勾选。不使用复选框时（设置或左侧窗格），以选中的行为准。</p>
+
+        <h2 id="uninstall">卸载</h2>
+        <ol>
+            <li><b>确认</b>：按执行顺序显示的列表（默认智能排序；拖动手柄或右键单击可更改）。取消勾选可排除某个应用，可为每个应用选择静默或显示其窗口，还可创建还原点。相关程序（更新、加载项）会在下方列出。</li>
+            <li><b>正在运行的程序</b>：如果程序的文件正在使用，向导会列出相关进程，待其关闭后继续。</li>
+            <li><b>卸载</b>：逐个进行（或同时进行多个，见设置）。右键单击一行可跳过、结束卡住的卸载程序、显示窗口重新运行、手动删除、打开其文件夹或查看属性。<i>完成后让电脑睡眠</i>：倒计时 30 秒后进入睡眠，期间可以取消。</li>
+            <li><b>残留项</b>：程序留下的文件、文件夹和注册表条目，每项都标有可信度。只有可能性较高的才会预先勾选；双击可打开，右键单击可复制或导出列表。注册表条目会先备份到 .reg 文件（设置），文件会移到回收站。</li>
+        </ol>
+        <div class="card note">会显示自己卸载窗口的程序逐个运行，因此窗口不会混在一起。静默卸载程序可以同时运行。</div>
+
+        <h2 id="tools">工具</h2>
+        <ul>
+            <li><b>定位卸载</b>：将准星拖到某个窗口上，或选择快捷方式、文件或文件夹，即可找到对应的程序。</li>
+            <li><b>从文件夹卸载</b>和<b>查找孤立文件夹</b>（BCU 中的“Clean up Program Files”）：查找某个文件夹中的程序，或不属于任何程序的文件夹（包括数据文件夹、游戏存档和 Steam 库）。</li>
+            <li><b>手动卸载</b>（<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Del</kbd>）：用于卸载程序损坏的情况；只搜索并删除残留内容。</li>
+            <li><b>启动项管理器</b>：随 Windows 启动的所有内容（注册表、启动文件夹、服务、计划任务），带有开关和列筛选器。</li>
+            <li><b>复制到剪贴板 → 高级</b>：包含 <i>{Property}</i> 占位符的模板，会为每个所选程序填入相应的值。</li>
+            <li><b>文件 → 导出</b>：所选程序的数据（BCU XML、JSON、CSV）、批处理卸载脚本、用于 Store 应用的 PowerShell 脚本。</li>
+            <li>磁盘清理、Microsoft 的卸载疑难解答和显示或隐藏更新的工具、.NET 3.5、还原点、“程序和功能”以及系统还原，都可在<i>工具</i>中一键打开。</li>
+        </ul>
+
+        <h2 id="safety">安全</h2>
+        <ul>
+            <li><b>受保护的应用</b>（驱动程序、运行时、Windows 组件）：默认隐藏并拒绝卸载，除非在设置中允许。</li>
+            <li><b>受保护的文件夹</b>（设置）：绝不会被列为残留内容。</li>
+            <li><b>模拟模式</b>（设置 → 卸载）：运行整个向导，但不做任何更改。</li>
+            <li><b>还原点</b>：每次运行前都可以创建；卸载程序工作期间会阻止关机。</li>
+        </ul>
+
+        <h2 id="console">命令行</h2>
+        <p>程序旁边的 <i>MPP-console.exe</i> 与 BCU 的控制台用法相同，并读取相同的设置：<span dir="ltr"><i>list</i> [/F=json|xml]</span>, <span dir="ltr"><i>export</i> file [/F=json|xml]</span>, <span dir="ltr"><i>uninstall</i> list.bcul [/Q] [/U] [/N] [/J=level] [/V]</span>。<i>/Q</i> 静默，<i>/U</i> 不询问，<i>/N</i> 试运行，<i>/J</i> 删除达到该可信度的残留内容。返回代码：0 完成，1 无效或试运行未找到匹配项，1223 已取消。运行 <i>MPP-console /?</i> 可查看详细信息；卸载需要管理员命令提示符。</p>
+
+        <h2 id="keys">键盘快捷键</h2>
+        <table>
+            <tr><td><kbd>F5</kbd></td><td>重新扫描</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>F3</kbd></td><td>搜索（<kbd>Esc</kbd> 清除）</td></tr>
+            <tr><td><kbd>Del</kbd> / <kbd>Shift</kbd>+<kbd>Del</kbd></td><td>卸载 / 静默卸载</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Del</kbd></td><td>手动卸载</td></tr>
+            <tr><td><kbd>Space</kbd></td><td>勾选或取消勾选所选的行</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> / <kbd>Ctrl</kbd>+<kbd>I</kbd></td><td>取消所有勾选 / 反向勾选</td></tr>
+            <tr><td><kbd>Alt</kbd>+<kbd>Enter</kbd></td><td>属性</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd></td><td>复制到剪贴板: 完整信息</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>Ctrl</kbd>+<kbd>R</kbd></td><td>备份注册表项 / 在注册表编辑器中打开</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd> / <kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>打开 / 保存卸载列表</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>设置</td></tr>
+            <tr><td><kbd>F1</kbd></td><td>帮助</td></tr>
+            <tr><td><kbd>Esc</kbd></td><td>关闭面板、筛选器和对话框</td></tr>
+        </table>
+
+        <h2 id="credits">致谢</h2>
+        <p>Mass Package Purger 是 Marcin Szeniak 所作 <a href="https://github.com/Klocman/Bulk-Crap-Uninstaller">Bulk Crap Uninstaller</a>（Apache License 2.0）的非官方分支和现代化版本。查找程序、卸载程序和搜索残留内容沿用了 BCU 的思路和规则，并在此逐步重写；界面是全新的。BCU 的许可证和声明位于程序旁边（<i>BCU-Licence.txt</i>, <i>BCU-NOTICE.txt</i>），各个库的许可证也在那里（<i>NOTICE.txt</i>, <i>Third-Party-Licences.txt</i>）。这不是 BCU 的官方版本：请不要向 BCU 项目报告本程序的问题。</p>
+
+        <h2>设置</h2>
+        <p>设置保存在程序旁边的 <i>Settings.json</i> 中。<i>帮助 → 设置向导</i>会再次显示首次运行时的选项；<i>帮助 → 重置所有设置</i>会恢复默认值。</p>
+    </main>
+</body>
+</html>

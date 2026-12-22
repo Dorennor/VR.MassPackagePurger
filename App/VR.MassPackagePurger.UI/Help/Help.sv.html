@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mass Package Purger — Hjälp</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+            --bg: #f3f4f7;
+            --card: #fff;
+            --text: #1b1d22;
+            --muted: #5d6470;
+            --line: #e2e5eb;
+            --accent: #1f6fd1;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0f1115;
+                --card: #16191f;
+                --text: #e8eaee;
+                --muted: #9aa1ad;
+                --line: #262b35;
+                --accent: #5aa7ff;
+            }
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 15px/1.6 "Segoe UI", system-ui, sans-serif;
+        }
+
+        main {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 32px 24px 64px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin: 0 0 4px;
+        }
+
+        h2 {
+            font-size: 19px;
+            margin: 32px 0 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--line);
+        }
+
+        h3 {
+            font-size: 15px;
+            margin: 18px 0 4px;
+        }
+
+        p, li {
+            color: var(--text);
+        }
+
+        .lead {
+            color: var(--muted);
+            margin-top: 0;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 12px 0;
+        }
+
+        .note {
+            border-left: 3px solid var(--accent);
+        }
+
+        kbd {
+            font: 12px "Cascadia Mono", Consolas, monospace;
+            padding: 1px 6px;
+            border: 1px solid var(--line);
+            border-bottom-width: 2px;
+            border-radius: 4px;
+            background: var(--card);
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        td {
+            padding: 6px 8px;
+            border-bottom: 1px solid var(--line);
+            vertical-align: top;
+        }
+
+            td:first-child {
+                white-space: nowrap;
+                width: 1%;
+            }
+
+        nav a {
+            color: var(--accent);
+            text-decoration: none;
+            margin-right: 14px;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Mass Package Purger</h1>
+        <p class="lead">En inofficiell fork av Bulk Crap Uninstaller av Marcin Szeniak med ett nytt gränssnitt: hitta alla installerade program, ta bort många på en gång, tyst där det går, och städa upp det de lämnar efter sig.</p>
+        <nav><a href="#list">Listan</a><a href="#select">Markera</a><a href="#uninstall">Avinstallation</a><a href="#tools">Verktyg</a><a href="#safety">Säkerhet</a><a href="#console">Kommandorad</a><a href="#keys">Kortkommandon</a></nav>
+
+        <h2 id="list">Listan</h2>
+        <p>Varje program som hittas är en rad: register- och MSI-poster, Steam-spel, Microsoft Store-appar, Windows-funktioner och uppdateringar, Chocolatey- och Scoop-paket samt mappar som inte hör till något installerat program (<i>övergivna mappar</i>).</p>
+        <h3>Begränsa listan</h3>
+        <ul>
+            <li><b>Sök</b> (<kbd>Ctrl</kbd>+<kbd>F</kbd>) söker i namn, utgivare och mapp; knappen bredvid väljer var och hur (innehåller, börjar med, reguljärt uttryck, omvänt).</li>
+            <li><b>Källor</b> till vänster: bocka för de typer av program som ska visas. Klick med <kbd>Ctrl</kbd>/<kbd>Shift</kbd> väljer flera; bockar du för en bockas alla för. De små knapparna bockar för alla, inga, inverterar eller återställer.</li>
+            <li><b>Storlek</b> och <b>Installerad</b>: färdiga val, eller skriv ett exakt intervall (till exempel <i>1,5 GB</i>) och välj enhet.</li>
+            <li><b>Kolumnfilter</b>: tratten i ett kolumnhuvud visar kolumnens värden med antal, som i Excel. Avmarkera värden för att dölja dem; tratten lyser så länge den döljer något. <i>Återställ</i> till vänster rensar alla filter.</li>
+            <li><b>Snabbfilter</b> (meny): vanliga vyer med ett klick; <i>Arkiv → Öppna avinstallationslista</i> läser in en sparad lista (<i>.bcul</i>, även från BCU).</li>
+        </ul>
+        <h3>Läsa listan</h3>
+        <ul>
+            <li><b>Grupper</b> (vänster panel, <i>Listvy</i>): grupperar raderna efter den sorterade kolumnen: utgivare per företag, version per huvudversion, storlek i intervall, datum per månad.</li>
+            <li><b>Markeringar</b>: färgade namn för signerade, saknade och särskilda avinstallerare; det finns en palett för färgblinda.</li>
+            <li><b>Detaljer</b>: dubbelklicka på en rad (eller välj en annan åtgärd i inställningarna); <kbd>Alt</kbd>+<kbd>Enter</kbd> öppnar <i>Egenskaper</i> med allt som är känt om programmet.</li>
+            <li><b>Storlekskarta</b> (<i>Visa → Visa storlekskarta</i>): de visade programmen som rutor efter diskutrymme. Klicka för att markera programmet, högerklicka för dess meny, dra i överkanten för att ändra höjden.</li>
+            <li>Högerklicka på ett kolumnhuvud för att visa, dölja eller anpassa kolumner; layout och sortering sparas.</li>
+        </ul>
+
+        <h2 id="select">Markera</h2>
+        <p>Bocka för de program som ska tas bort. Klick med <kbd>Ctrl</kbd>/<kbd>Shift</kbd> markerar flera rader; bockar du för en av dem, eller trycker på <kbd>Space</kbd>, bockas alla för. <kbd>Ctrl</kbd>+<kbd>A</kbd> markerar alla rader, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> tar bort alla bockar, <kbd>Ctrl</kbd>+<kbd>I</kbd> inverterar. Utan kryssrutor (inställningarna eller vänster panel) gäller de markerade raderna.</p>
+
+        <h2 id="uninstall">Avinstallation</h2>
+        <ol>
+            <li><b>Bekräfta</b>: listan i den ordning avinstallerarna körs (smart sorterad som standard; dra i handtaget eller högerklicka för att ändra). Avmarkera en app för att utelämna den, välj tyst eller med eget fönster för varje app, skapa en återställningspunkt. Relaterade program (uppdateringar, tillägg) erbjuds nedanför.</li>
+            <li><b>Program som körs</b>: om programmens filer används visar guiden processerna och fortsätter när de har stängts.</li>
+            <li><b>Avinstallation</b>: en i taget (eller flera samtidigt, se inställningarna). Högerklicka på en rad för att hoppa över den, avsluta en avinstallerare som hängt sig, köra den igen med fönster, ta bort programmet manuellt, öppna dess mapp eller se egenskaperna. <i>Försätt datorn i strömsparläge när det är klart</i>: datorn försätts i strömsparläge efter 30 sekunders nedräkning som du kan avbryta.</li>
+            <li><b>Rester</b>: filer, mappar och registerposter som blev kvar, var och en med en säkerhetsgrad. Bara de troliga är förbockade; dubbelklick öppnar en post, högerklick kopierar eller exporterar listan. Registerposter säkerhetskopieras först till en .reg-fil (inställningarna), filer hamnar i Papperskorgen.</li>
+        </ol>
+        <div class="card note">Program som visar ett eget avinstallationsfönster körs ett i taget, så att fönstren aldrig blandas ihop. Tysta avinstallerare kan köras parallellt.</div>
+
+        <h2 id="tools">Verktyg</h2>
+        <ul>
+            <li><b>Avinstallera via mål</b>: dra siktet till ett fönster, eller välj en genväg, fil eller mapp, för att hitta programmet bakom.</li>
+            <li><b>Avinstallera från mapp</b> och <b>Hitta övergivna mappar</b> (i BCU ”Clean up Program Files”): hitta program i en mapp, eller mappar som inget program äger (även datamappar, sparade spel och Steam-bibliotek).</li>
+            <li><b>Avinstallera manuellt</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Del</kbd>): för en trasig avinstallerare; bara resterna söks upp och tas bort.</li>
+            <li><b>Autostarthanteraren</b>: allt som startar med Windows (registret, startmappar, tjänster, schemalagda aktiviteter), med reglage och kolumnfilter.</li>
+            <li><b>Kopiera till Urklipp → Avancerat</b>: ett mönster med platshållare <i>{Property}</i> som fylls i för varje markerat program.</li>
+            <li><b>Arkiv → Exportera</b>: data om de markerade programmen (BCU-XML, JSON, CSV), ett batchskript för avinstallation, ett PowerShell-skript för Store-appar.</li>
+            <li>Diskrensning, Microsofts felsökare för avinstallation och verktyget som visar eller döljer uppdateringar, .NET 3.5, en återställningspunkt, ”Program och funktioner” och Systemåterställning finns ett klick bort under <i>Verktyg</i>.</li>
+        </ul>
+
+        <h2 id="safety">Säkerhet</h2>
+        <ul>
+            <li><b>Skyddade appar</b> (drivrutiner, körmiljöer, delar av Windows): är dolda och nekas om inte inställningarna tillåter det.</li>
+            <li><b>Skyddade mappar</b> (inställningarna): erbjuds aldrig som rester.</li>
+            <li><b>Simuleringsläge</b> (Inställningar → Avinstallation): kör hela guiden utan att ändra något.</li>
+            <li><b>Återställningspunkt</b>: kan skapas före varje körning, och avstängning blockeras medan avinstallerarna arbetar.</li>
+        </ul>
+
+        <h2 id="console">Kommandorad</h2>
+        <p><i>MPP-console.exe</i> bredvid programmet fungerar som BCU:s konsol och läser samma inställningar: <span dir="ltr"><i>list</i> [/F=json|xml]</span>, <span dir="ltr"><i>export</i> file [/F=json|xml]</span>, <span dir="ltr"><i>uninstall</i> list.bcul [/Q] [/U] [/N] [/J=level] [/V]</span>. <i>/Q</i> tyst, <i>/U</i> utan frågor, <i>/N</i> provkörning, <i>/J</i> ta bort rester från den säkerhetsgraden. Returkoder: 0 klart, 1 ogiltigt eller inget hittat vid provkörning, 1223 avbrutet. <i>MPP-console /?</i> visar mer; avinstallation kräver en kommandotolk med administratörsbehörighet.</p>
+
+        <h2 id="keys">Kortkommandon</h2>
+        <table>
+            <tr><td><kbd>F5</kbd></td><td>Sök igen</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>F3</kbd></td><td>Sök (<kbd>Esc</kbd> rensar)</td></tr>
+            <tr><td><kbd>Del</kbd> / <kbd>Shift</kbd>+<kbd>Del</kbd></td><td>Avinstallera / Avinstallera tyst</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Del</kbd></td><td>Avinstallera manuellt</td></tr>
+            <tr><td><kbd>Space</kbd></td><td>Bocka för eller av de markerade raderna</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> / <kbd>Ctrl</kbd>+<kbd>I</kbd></td><td>Ta bort alla bockar / invertera dem</td></tr>
+            <tr><td><kbd>Alt</kbd>+<kbd>Enter</kbd></td><td>Egenskaper</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd></td><td>Kopiera till Urklipp: Fullständig information</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>Ctrl</kbd>+<kbd>R</kbd></td><td>Säkerhetskopiera registernyckeln / öppna den i Registereditorn</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd> / <kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Öppna / spara en avinstallationslista</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Inställningar</td></tr>
+            <tr><td><kbd>F1</kbd></td><td>Hjälp</td></tr>
+            <tr><td><kbd>Esc</kbd></td><td>Stänger paneler, filter och dialogrutor</td></tr>
+        </table>
+
+        <h2 id="credits">Tack till</h2>
+        <p>Mass Package Purger är en inofficiell fork och modernisering av <a href="https://github.com/Klocman/Bulk-Crap-Uninstaller">Bulk Crap Uninstaller</a> av Marcin Szeniak (Apache License 2.0). Att hitta program, avinstallera dem och söka efter rester följer BCU:s idéer och regler, här omskrivna steg för steg; gränssnittet är nytt. BCU:s licens och meddelande ligger bredvid programmet (<i>BCU-Licence.txt</i>, <i>BCU-NOTICE.txt</i>), liksom bibliotekens (<i>NOTICE.txt</i>, <i>Third-Party-Licences.txt</i>). Detta är ingen officiell BCU-version: rapportera inte problem med den till BCU-projektet.</p>
+
+        <h2>Inställningar</h2>
+        <p>Inställningarna finns i <i>Settings.json</i> bredvid programmet. <i>Hjälp → Installationsguide</i> visar valen från första starten igen; <i>Hjälp → Återställ alla inställningar</i> återställer standardvärdena.</p>
+    </main>
+</body>
+</html>

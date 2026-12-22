@@ -20,6 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Include="..\..\App\VR.MassPackagePurger.UI\Help\*.html" Link="Help\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="..\..\App\VR.MassPackagePurger.Services\VR.MassPackagePurger.Services.csproj" />
     <ProjectReference Include="..\..\App\VR.MassPackagePurger.ViewModels\VR.MassPackagePurger.ViewModels.csproj" />
     <ProjectReference Include="..\..\App\VR.MassPackagePurger.Cli\VR.MassPackagePurger.Cli.csproj" />

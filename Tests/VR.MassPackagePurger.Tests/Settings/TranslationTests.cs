@@ -42,6 +42,22 @@ namespace VR.MassPackagePurger.Tests.Settings
             Assert.That(broken, Is.Empty);
         }
 
+        /// <summary>
+        /// Every help page has the sections, lists, table rows and links of the English one.
+        /// </summary>
+        [TestCaseSource(nameof(Codes))]
+        public void HelpPageIsComplete(string code)
+        {
+            Assert.That(GetStructure(code), Is.EqualTo(GetStructure("en")));
+        }
+
+        private static IEnumerable<string> GetStructure(string code)
+        {
+            var page = File.ReadAllText(Path.Combine(TestContext.CurrentContext.TestDirectory, "Help", $"Help.{code}.html"));
+
+            return [.. HelpElement().Matches(page).Select(match => match.Value)];
+        }
+
         private static IEnumerable<string> GetPlaceholders(string text)
         {
             return Placeholder().Matches(text).Select(match => match.Value).Order(StringComparer.Ordinal);
@@ -59,5 +75,8 @@ namespace VR.MassPackagePurger.Tests.Settings
 
         [GeneratedRegex(@"\{\d+(?::[^}]*)?\}|\\n")]
         private static partial Regex Placeholder();
+
+        [GeneratedRegex(@"</?(?:h\d|p|ul|ol|li|tr|td|table|nav)\b|<a href=""[^""]*""|\bid=""\w+""")]
+        private static partial Regex HelpElement();
     }
 }

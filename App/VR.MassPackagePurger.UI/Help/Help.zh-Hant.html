@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mass Package Purger — 說明</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+            --bg: #f3f4f7;
+            --card: #fff;
+            --text: #1b1d22;
+            --muted: #5d6470;
+            --line: #e2e5eb;
+            --accent: #1f6fd1;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0f1115;
+                --card: #16191f;
+                --text: #e8eaee;
+                --muted: #9aa1ad;
+                --line: #262b35;
+                --accent: #5aa7ff;
+            }
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 15px/1.6 "Segoe UI", system-ui, sans-serif;
+        }
+
+        main {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 32px 24px 64px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin: 0 0 4px;
+        }
+
+        h2 {
+            font-size: 19px;
+            margin: 32px 0 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--line);
+        }
+
+        h3 {
+            font-size: 15px;
+            margin: 18px 0 4px;
+        }
+
+        p, li {
+            color: var(--text);
+        }
+
+        .lead {
+            color: var(--muted);
+            margin-top: 0;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 12px 0;
+        }
+
+        .note {
+            border-left: 3px solid var(--accent);
+        }
+
+        kbd {
+            font: 12px "Cascadia Mono", Consolas, monospace;
+            padding: 1px 6px;
+            border: 1px solid var(--line);
+            border-bottom-width: 2px;
+            border-radius: 4px;
+            background: var(--card);
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        td {
+            padding: 6px 8px;
+            border-bottom: 1px solid var(--line);
+            vertical-align: top;
+        }
+
+            td:first-child {
+                white-space: nowrap;
+                width: 1%;
+            }
+
+        nav a {
+            color: var(--accent);
+            text-decoration: none;
+            margin-right: 14px;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Mass Package Purger</h1>
+        <p class="lead">Marcin Szeniak 所作 Bulk Crap Uninstaller 的非官方分支，採用全新介面：找出所有已安裝的程式，盡可能以無訊息方式一次解除安裝多個，並清理它們留下的內容。</p>
+        <nav><a href="#list">清單</a><a href="#select">選取</a><a href="#uninstall">解除安裝</a><a href="#tools">工具</a><a href="#safety">安全</a><a href="#console">命令列</a><a href="#keys">鍵盤快速鍵</a></nav>
+
+        <h2 id="list">清單</h2>
+        <p>找到的每個程式佔一列：登錄和 MSI 項目、Steam 遊戲、Microsoft Store 應用程式、Windows 功能和更新、Chocolatey 和 Scoop 套件，以及不屬於任何已安裝程式的資料夾（<i>孤立資料夾</i>）。</p>
+        <h3>縮小範圍</h3>
+        <ul>
+            <li><b>搜尋</b>（<kbd>Ctrl</kbd>+<kbd>F</kbd>）：在名稱、發行者和資料夾中尋找；旁邊的按鈕可選擇尋找的位置和方式（包含、開頭為、規則運算式、反向）。</li>
+            <li>左側的<b>來源</b>：勾選要顯示的程式類型。按住 <kbd>Ctrl</kbd>/<kbd>Shift</kbd> 並按一下可選取多個，勾選其中一個即全部勾選。小按鈕分別為全部勾選、全部取消、反向和重設。</li>
+            <li><b>大小</b>和<b>安裝日期</b>：使用預設選項，或輸入精確範圍（例如 <i>1.5 GB</i>）並選擇單位。</li>
+            <li><b>欄篩選</b>：欄標題中的漏斗會像 Excel 一樣列出該欄的值及其數量。取消勾選可隱藏相應的值；隱藏內容時漏斗會亮起。左側的<i>重設</i>可清除所有篩選。</li>
+            <li><b>快速篩選</b>（功能表）：一鍵切換常用檢視；<i>檔案 → 開啟解除安裝清單</i>可載入已儲存的清單（<i>.bcul</i>，也支援 BCU 的清單）。</li>
+        </ul>
+        <h3>檢視清單</h3>
+        <ul>
+            <li><b>群組</b>（左側窗格，<i>清單檢視</i>）：依排序的欄將各列分組：發行者依公司，版本依主要版本，大小依範圍，日期依月份。</li>
+            <li><b>醒目提示</b>：已簽署、遺失和特殊的解除安裝程式以彩色名稱顯示；也提供適合色盲的配色。</li>
+            <li><b>詳細資料</b>：按兩下某一列（或在設定中選擇其他動作）；<kbd>Alt</kbd>+<kbd>Enter</kbd> 會開啟<i>內容</i>，顯示該程式的所有已知資訊。</li>
+            <li><b>大小圖</b>（<i>檢視 → 顯示樹狀圖</i>）：依磁碟空間以方塊顯示目前列出的程式。按一下可選取程式，按右鍵開啟功能表，拖曳上邊緣可調整高度。</li>
+            <li>在欄標題上按右鍵可顯示、隱藏欄或自動調整欄寬；版面配置和排序會被記住。</li>
+        </ul>
+
+        <h2 id="select">選取</h2>
+        <p>勾選要移除的程式。按住 <kbd>Ctrl</kbd>/<kbd>Shift</kbd> 並按一下可選取多列；勾選其中一列或按 <kbd>Space</kbd> 即全部勾選。<kbd>Ctrl</kbd>+<kbd>A</kbd> 選取所有列，<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> 取消所有勾選，<kbd>Ctrl</kbd>+<kbd>I</kbd> 反向勾選。不使用核取方塊時（設定或左側窗格），以選取的列為準。</p>
+
+        <h2 id="uninstall">解除安裝</h2>
+        <ol>
+            <li><b>確認</b>：依執行順序顯示的清單（預設為智慧排序；拖曳控點或按右鍵可變更）。取消勾選可排除某個應用程式，可為每個應用程式選擇無訊息或顯示其視窗，也可建立還原點。相關程式（更新、附加元件）會列在下方。</li>
+            <li><b>執行中的程式</b>：如果程式的檔案正在使用中，精靈會列出相關處理程序，待其關閉後繼續。</li>
+            <li><b>解除安裝</b>：逐一進行（或同時進行多個，請見設定）。在某一列上按右鍵可略過、結束沒有回應的解除安裝程式、顯示視窗重新執行、手動移除、開啟其資料夾或檢視內容。<i>完成後讓電腦睡眠</i>：倒數 30 秒後進入睡眠，期間可以取消。</li>
+            <li><b>殘留項目</b>：程式留下的檔案、資料夾和登錄項目，每一項都標有可信度。只有可能性較高的才會預先勾選；按兩下可開啟，按右鍵可複製或匯出清單。登錄項目會先備份到 .reg 檔案（設定），檔案會移到資源回收筒。</li>
+        </ol>
+        <div class="card note">會顯示自己解除安裝視窗的程式逐一執行，因此視窗不會混在一起。無訊息解除安裝程式可以同時執行。</div>
+
+        <h2 id="tools">工具</h2>
+        <ul>
+            <li><b>指定目標解除安裝</b>：將準星拖曳到某個視窗上，或選擇捷徑、檔案或資料夾，即可找到對應的程式。</li>
+            <li><b>從資料夾解除安裝</b>和<b>尋找孤立資料夾</b>（BCU 中的「Clean up Program Files」）：尋找某個資料夾中的程式，或不屬於任何程式的資料夾（包括資料的資料夾、遊戲存檔和 Steam 收藏庫）。</li>
+            <li><b>手動解除安裝</b>（<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Del</kbd>）：用於解除安裝程式損壞的情況；只搜尋並移除殘留內容。</li>
+            <li><b>啟動管理員</b>：隨 Windows 啟動的所有內容（登錄、啟動資料夾、服務、排定的工作），附有開關和欄篩選。</li>
+            <li><b>複製到剪貼簿 → 進階</b>：包含 <i>{Property}</i> 預留位置的範本，會為每個選取的程式填入相應的值。</li>
+            <li><b>檔案 → 匯出</b>：選取程式的資料（BCU XML、JSON、CSV）、批次解除安裝指令碼、用於 Store 應用程式的 PowerShell 指令碼。</li>
+            <li>磁碟清理、Microsoft 的解除安裝疑難排解員和顯示或隱藏更新的工具、.NET 3.5、還原點、「程式和功能」以及系統還原，都可在<i>工具</i>中一鍵開啟。</li>
+        </ul>
+
+        <h2 id="safety">安全</h2>
+        <ul>
+            <li><b>受保護的應用程式</b>（驅動程式、執行階段、Windows 元件）：預設會隱藏並拒絕解除安裝，除非在設定中允許。</li>
+            <li><b>受保護的資料夾</b>（設定）：絕不會被列為殘留內容。</li>
+            <li><b>模擬模式</b>（設定 → 解除安裝）：執行整個精靈，但不做任何變更。</li>
+            <li><b>還原點</b>：每次執行前都可以建立；解除安裝程式運作期間會阻止關機。</li>
+        </ul>
+
+        <h2 id="console">命令列</h2>
+        <p>程式旁邊的 <i>MPP-console.exe</i> 與 BCU 的主控台用法相同，並讀取相同的設定：<span dir="ltr"><i>list</i> [/F=json|xml]</span>, <span dir="ltr"><i>export</i> file [/F=json|xml]</span>, <span dir="ltr"><i>uninstall</i> list.bcul [/Q] [/U] [/N] [/J=level] [/V]</span>。<i>/Q</i> 無訊息，<i>/U</i> 不詢問，<i>/N</i> 試執行，<i>/J</i> 移除達到該可信度的殘留內容。傳回碼：0 完成，1 無效或試執行找不到相符項目，1223 已取消。執行 <i>MPP-console /?</i> 可檢視詳細資訊；解除安裝需要系統管理員命令提示字元。</p>
+
+        <h2 id="keys">鍵盤快速鍵</h2>
+        <table>
+            <tr><td><kbd>F5</kbd></td><td>重新掃描</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>F3</kbd></td><td>搜尋（<kbd>Esc</kbd> 清除）</td></tr>
+            <tr><td><kbd>Del</kbd> / <kbd>Shift</kbd>+<kbd>Del</kbd></td><td>解除安裝 / 無訊息解除安裝</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Del</kbd></td><td>手動解除安裝</td></tr>
+            <tr><td><kbd>Space</kbd></td><td>勾選或取消勾選選取的列</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> / <kbd>Ctrl</kbd>+<kbd>I</kbd></td><td>取消所有勾選 / 反向勾選</td></tr>
+            <tr><td><kbd>Alt</kbd>+<kbd>Enter</kbd></td><td>內容</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd></td><td>複製到剪貼簿: 完整資訊</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>Ctrl</kbd>+<kbd>R</kbd></td><td>備份登錄機碼 / 在登錄編輯程式中開啟</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd> / <kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>開啟 / 儲存解除安裝清單</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>設定</td></tr>
+            <tr><td><kbd>F1</kbd></td><td>說明</td></tr>
+            <tr><td><kbd>Esc</kbd></td><td>關閉面板、篩選和對話方塊</td></tr>
+        </table>
+
+        <h2 id="credits">致謝</h2>
+        <p>Mass Package Purger 是 Marcin Szeniak 所作 <a href="https://github.com/Klocman/Bulk-Crap-Uninstaller">Bulk Crap Uninstaller</a>（Apache License 2.0）的非官方分支和現代化版本。尋找程式、解除安裝和搜尋殘留內容沿用了 BCU 的想法和規則，並在此逐步重寫；介面是全新的。BCU 的授權和聲明位於程式旁邊（<i>BCU-Licence.txt</i>, <i>BCU-NOTICE.txt</i>），各個程式庫的授權也在那裡（<i>NOTICE.txt</i>, <i>Third-Party-Licences.txt</i>）。這不是 BCU 的官方版本：請不要向 BCU 專案回報本程式的問題。</p>
+
+        <h2>設定</h2>
+        <p>設定儲存在程式旁邊的 <i>Settings.json</i> 中。<i>說明 → 設定精靈</i>會再次顯示首次執行時的選項；<i>說明 → 重設所有設定</i>會還原預設值。</p>
+    </main>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mass Package Purger — Trợ giúp</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+            --bg: #f3f4f7;
+            --card: #fff;
+            --text: #1b1d22;
+            --muted: #5d6470;
+            --line: #e2e5eb;
+            --accent: #1f6fd1;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0f1115;
+                --card: #16191f;
+                --text: #e8eaee;
+                --muted: #9aa1ad;
+                --line: #262b35;
+                --accent: #5aa7ff;
+            }
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 15px/1.6 "Segoe UI", system-ui, sans-serif;
+        }
+
+        main {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 32px 24px 64px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin: 0 0 4px;
+        }
+
+        h2 {
+            font-size: 19px;
+            margin: 32px 0 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--line);
+        }
+
+        h3 {
+            font-size: 15px;
+            margin: 18px 0 4px;
+        }
+
+        p, li {
+            color: var(--text);
+        }
+
+        .lead {
+            color: var(--muted);
+            margin-top: 0;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 12px 0;
+        }
+
+        .note {
+            border-left: 3px solid var(--accent);
+        }
+
+        kbd {
+            font: 12px "Cascadia Mono", Consolas, monospace;
+            padding: 1px 6px;
+            border: 1px solid var(--line);
+            border-bottom-width: 2px;
+            border-radius: 4px;
+            background: var(--card);
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        td {
+            padding: 6px 8px;
+            border-bottom: 1px solid var(--line);
+            vertical-align: top;
+        }
+
+            td:first-child {
+                white-space: nowrap;
+                width: 1%;
+            }
+
+        nav a {
+            color: var(--accent);
+            text-decoration: none;
+            margin-right: 14px;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Mass Package Purger</h1>
+        <p class="lead">Bản fork không chính thức của Bulk Crap Uninstaller do Marcin Szeniak viết, với giao diện mới: tìm mọi chương trình đã cài, gỡ nhiều chương trình cùng lúc, im lặng khi có thể, và dọn sạch những gì chúng để lại.</p>
+        <nav><a href="#list">Danh sách</a><a href="#select">Chọn chương trình</a><a href="#uninstall">Gỡ cài đặt</a><a href="#tools">Công cụ</a><a href="#safety">An toàn</a><a href="#console">Dòng lệnh</a><a href="#keys">Phím tắt</a></nav>
+
+        <h2 id="list">Danh sách</h2>
+        <p>Mỗi chương trình tìm thấy là một hàng: mục registry và MSI, trò chơi Steam, ứng dụng Microsoft Store, tính năng và bản cập nhật Windows, gói Chocolatey và Scoop, cùng các thư mục không thuộc chương trình đã cài nào (<i>thư mục mồ côi</i>).</p>
+        <h3>Thu hẹp danh sách</h3>
+        <ul>
+            <li><b>Tìm kiếm</b> (<kbd>Ctrl</kbd>+<kbd>F</kbd>) tìm trong tên, nhà phát hành và thư mục; nút bên cạnh chọn nơi tìm và cách tìm (chứa, bắt đầu bằng, biểu thức chính quy, đảo ngược).</li>
+            <li><b>Nguồn</b> ở bên trái: đánh dấu các loại chương trình cần hiện. Nhấp cùng <kbd>Ctrl</kbd>/<kbd>Shift</kbd> để chọn nhiều loại; đánh dấu một loại thì tất cả được đánh dấu. Các nút nhỏ đánh dấu tất cả, bỏ hết, đảo ngược hoặc đặt lại.</li>
+            <li><b>Kích thước</b> và <b>Ngày cài</b>: các lựa chọn có sẵn, hoặc nhập khoảng chính xác (ví dụ <i>1,5 GB</i>) rồi chọn đơn vị.</li>
+            <li><b>Bộ lọc cột</b>: biểu tượng phễu ở tiêu đề cột liệt kê các giá trị của cột kèm số lượng, như trong Excel. Bỏ dấu để ẩn giá trị; phễu sáng lên khi đang ẩn gì đó. <i>Đặt lại</i> ở bên trái xóa mọi bộ lọc.</li>
+            <li><b>Bộ lọc nhanh</b> (menu): các cách xem thường dùng chỉ với một cú nhấp; <i>Tệp → Mở danh sách gỡ</i> tải danh sách đã lưu (<i>.bcul</i>, kể cả của BCU).</li>
+        </ul>
+        <h3>Đọc danh sách</h3>
+        <ul>
+            <li><b>Nhóm</b> (ngăn trái, <i>Kiểu danh sách</i>): nhóm các hàng theo cột đang sắp xếp: nhà phát hành theo công ty, phiên bản theo phiên bản chính, kích thước theo khoảng, ngày theo tháng.</li>
+            <li><b>Tô màu</b>: tên có màu cho trình gỡ có chữ ký, bị thiếu và đặc biệt; có bảng màu cho người mù màu.</li>
+            <li><b>Chi tiết</b>: nhấp đúp vào một hàng (hoặc chọn thao tác khác trong cài đặt); <kbd>Alt</kbd>+<kbd>Enter</kbd> mở <i>Thuộc tính</i> với mọi thông tin biết được về chương trình.</li>
+            <li><b>Bản đồ kích thước</b> (<i>Xem → Hiện bản đồ kích thước</i>): các chương trình đang hiện dưới dạng ô theo dung lượng đĩa. Nhấp để chọn chương trình, nhấp chuột phải để mở menu, kéo cạnh trên để đổi chiều cao.</li>
+            <li>Nhấp chuột phải vào tiêu đề cột để hiện, ẩn hoặc tự chỉnh độ rộng cột; bố cục và cách sắp xếp được ghi nhớ.</li>
+        </ul>
+
+        <h2 id="select">Chọn chương trình</h2>
+        <p>Đánh dấu ô của các chương trình cần gỡ. Nhấp cùng <kbd>Ctrl</kbd>/<kbd>Shift</kbd> để chọn nhiều hàng; đánh dấu một hàng, hoặc nhấn <kbd>Space</kbd>, thì tất cả được đánh dấu. <kbd>Ctrl</kbd>+<kbd>A</kbd> chọn mọi hàng, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> bỏ mọi dấu, <kbd>Ctrl</kbd>+<kbd>I</kbd> đảo ngược. Khi không có ô đánh dấu (cài đặt hoặc ngăn trái), các hàng đang chọn sẽ được dùng.</p>
+
+        <h2 id="uninstall">Gỡ cài đặt</h2>
+        <ol>
+            <li><b>Xác nhận</b>: danh sách theo thứ tự sẽ chạy (mặc định được sắp xếp thông minh; kéo tay nắm hoặc nhấp chuột phải để đổi). Bỏ dấu để loại một ứng dụng, chọn chế độ im lặng hoặc cửa sổ riêng cho từng ứng dụng, tạo điểm khôi phục. Các chương trình liên quan (bản cập nhật, tiện ích bổ sung) được đề xuất bên dưới.</li>
+            <li><b>Chương trình đang chạy</b>: nếu tệp của chương trình đang được dùng, trình hướng dẫn liệt kê các tiến trình và tiếp tục khi chúng đã đóng.</li>
+            <li><b>Gỡ cài đặt</b>: lần lượt từng chương trình (hoặc nhiều cùng lúc, xem cài đặt). Nhấp chuột phải vào một hàng để bỏ qua, kết thúc trình gỡ bị treo, chạy lại với cửa sổ, gỡ thủ công, mở thư mục hoặc xem thuộc tính. <i>Cho máy ngủ khi xong</i>: máy sẽ ngủ sau 30 giây đếm ngược, bạn có thể hủy.</li>
+            <li><b>Phần còn sót</b>: tệp, thư mục và mục registry còn sót lại, mỗi mục có mức độ tin cậy. Chỉ những mục có khả năng cao được đánh dấu; nhấp đúp để mở, nhấp chuột phải để sao chép hoặc xuất danh sách. Mục registry được sao lưu vào tệp .reg trước (cài đặt), tệp được đưa vào Thùng rác.</li>
+        </ol>
+        <div class="card note">Các chương trình có cửa sổ gỡ riêng được chạy từng cái một để cửa sổ không bao giờ lẫn lộn. Các trình gỡ im lặng có thể chạy song song.</div>
+
+        <h2 id="tools">Công cụ</h2>
+        <ul>
+            <li><b>Gỡ theo mục tiêu</b>: kéo tâm ngắm vào một cửa sổ, hoặc chọn lối tắt, tệp hay thư mục, để tìm chương trình tương ứng.</li>
+            <li><b>Gỡ từ thư mục</b> và <b>Tìm thư mục mồ côi</b> (trong BCU là “Clean up Program Files”): tìm chương trình trong một thư mục, hoặc các thư mục không thuộc chương trình nào (kể cả thư mục dữ liệu, tệp lưu trò chơi và thư viện Steam).</li>
+            <li><b>Gỡ thủ công</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Del</kbd>): khi trình gỡ bị hỏng; chỉ tìm và xóa phần còn sót.</li>
+            <li><b>Trình quản lý khởi động</b>: mọi thứ khởi động cùng Windows (registry, thư mục khởi động, dịch vụ, tác vụ đã lên lịch), có nút bật/tắt và bộ lọc cột.</li>
+            <li><b>Sao chép vào bảng tạm → Nâng cao</b>: một mẫu với các chỗ trống <i>{Property}</i>, được điền cho từng chương trình đã chọn.</li>
+            <li><b>Tệp → Xuất</b>: dữ liệu của các chương trình đã chọn (XML của BCU, JSON, CSV), tập lệnh batch để gỡ, tập lệnh PowerShell cho ứng dụng Store.</li>
+            <li>Dọn dẹp ổ đĩa, trình khắc phục sự cố gỡ cài đặt của Microsoft và công cụ hiện hoặc ẩn bản cập nhật, .NET 3.5, điểm khôi phục, “Chương trình và tính năng” và Khôi phục hệ thống chỉ cách một cú nhấp trong <i>Công cụ</i>.</li>
+        </ul>
+
+        <h2 id="safety">An toàn</h2>
+        <ul>
+            <li><b>Ứng dụng được bảo vệ</b> (trình điều khiển, môi trường chạy, các phần của Windows): bị ẩn và bị từ chối trừ khi cài đặt cho phép.</li>
+            <li><b>Thư mục được bảo vệ</b> (cài đặt): không bao giờ được đề xuất như phần còn sót.</li>
+            <li><b>Chế độ mô phỏng</b> (Cài đặt → Gỡ cài đặt): chạy toàn bộ trình hướng dẫn mà không thay đổi gì.</li>
+            <li><b>Điểm khôi phục</b>: có thể được tạo trước mỗi lần chạy; việc tắt máy bị chặn trong khi các trình gỡ làm việc.</li>
+        </ul>
+
+        <h2 id="console">Dòng lệnh</h2>
+        <p><i>MPP-console.exe</i> bên cạnh chương trình hoạt động như bảng điều khiển của BCU và đọc cùng cài đặt: <span dir="ltr"><i>list</i> [/F=json|xml]</span>, <span dir="ltr"><i>export</i> file [/F=json|xml]</span>, <span dir="ltr"><i>uninstall</i> list.bcul [/Q] [/U] [/N] [/J=level] [/V]</span>. <i>/Q</i> im lặng, <i>/U</i> không hỏi, <i>/N</i> chạy thử, <i>/J</i> xóa phần còn sót từ mức tin cậy đó. Mã thoát: 0 xong, 1 không hợp lệ hoặc không tìm thấy gì khi chạy thử, 1223 đã hủy. Chạy <i>MPP-console /?</i> để xem chi tiết; việc gỡ cần dấu nhắc lệnh có quyền quản trị.</p>
+
+        <h2 id="keys">Phím tắt</h2>
+        <table>
+            <tr><td><kbd>F5</kbd></td><td>Quét lại</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>F3</kbd></td><td>Tìm kiếm (<kbd>Esc</kbd> để xóa)</td></tr>
+            <tr><td><kbd>Del</kbd> / <kbd>Shift</kbd>+<kbd>Del</kbd></td><td>Gỡ cài đặt / Gỡ cài đặt im lặng</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Del</kbd></td><td>Gỡ thủ công</td></tr>
+            <tr><td><kbd>Space</kbd></td><td>Đánh dấu hoặc bỏ dấu các hàng đang chọn</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> / <kbd>Ctrl</kbd>+<kbd>I</kbd></td><td>Bỏ mọi dấu / đảo ngược dấu</td></tr>
+            <tr><td><kbd>Alt</kbd>+<kbd>Enter</kbd></td><td>Thuộc tính</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd></td><td>Sao chép vào bảng tạm: Toàn bộ thông tin</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>Ctrl</kbd>+<kbd>R</kbd></td><td>Sao lưu khóa registry / mở trong Registry Editor</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd> / <kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Mở / lưu danh sách gỡ cài đặt</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Cài đặt</td></tr>
+            <tr><td><kbd>F1</kbd></td><td>Trợ giúp</td></tr>
+            <tr><td><kbd>Esc</kbd></td><td>Đóng các ngăn, bộ lọc và hộp thoại</td></tr>
+        </table>
+
+        <h2 id="credits">Ghi công</h2>
+        <p>Mass Package Purger là bản fork không chính thức và bản hiện đại hóa của <a href="https://github.com/Klocman/Bulk-Crap-Uninstaller">Bulk Crap Uninstaller</a> do Marcin Szeniak viết (Apache License 2.0). Việc tìm chương trình, gỡ chúng và tìm phần còn sót theo ý tưởng và quy tắc của BCU, được viết lại ở đây từng bước một; giao diện là mới. Giấy phép và thông báo của BCU nằm cạnh chương trình (<i>BCU-Licence.txt</i>, <i>BCU-NOTICE.txt</i>), của các thư viện cũng vậy (<i>NOTICE.txt</i>, <i>Third-Party-Licences.txt</i>). Đây không phải bản phát hành chính thức của BCU: vui lòng không báo lỗi của nó cho dự án BCU.</p>
+
+        <h2>Cài đặt</h2>
+        <p>Cài đặt nằm trong <i>Settings.json</i> bên cạnh chương trình. <i>Trợ giúp → Trình hướng dẫn thiết lập</i> hiện lại các lựa chọn của lần chạy đầu; <i>Trợ giúp → Đặt lại mọi cài đặt</i> trở về mặc định.</p>
+    </main>
+</body>
+</html>

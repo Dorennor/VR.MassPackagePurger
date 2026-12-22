@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mass Package Purger — مساعدة</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+            --bg: #f3f4f7;
+            --card: #fff;
+            --text: #1b1d22;
+            --muted: #5d6470;
+            --line: #e2e5eb;
+            --accent: #1f6fd1;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0f1115;
+                --card: #16191f;
+                --text: #e8eaee;
+                --muted: #9aa1ad;
+                --line: #262b35;
+                --accent: #5aa7ff;
+            }
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 15px/1.6 "Segoe UI", system-ui, sans-serif;
+        }
+
+        main {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 32px 24px 64px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin: 0 0 4px;
+        }
+
+        h2 {
+            font-size: 19px;
+            margin: 32px 0 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--line);
+        }
+
+        h3 {
+            font-size: 15px;
+            margin: 18px 0 4px;
+        }
+
+        p, li {
+            color: var(--text);
+        }
+
+        .lead {
+            color: var(--muted);
+            margin-top: 0;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 12px 0;
+        }
+
+        .note {
+            border-right: 3px solid var(--accent);
+        }
+
+        kbd {
+            font: 12px "Cascadia Mono", Consolas, monospace;
+            padding: 1px 6px;
+            border: 1px solid var(--line);
+            border-bottom-width: 2px;
+            border-radius: 4px;
+            background: var(--card);
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        td {
+            padding: 6px 8px;
+            border-bottom: 1px solid var(--line);
+            vertical-align: top;
+        }
+
+            td:first-child {
+                white-space: nowrap;
+                width: 1%;
+            }
+
+        nav a {
+            color: var(--accent);
+            text-decoration: none;
+            margin-left: 14px;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Mass Package Purger</h1>
+        <p class="lead">نسخة متفرعة غير رسمية من Bulk Crap Uninstaller لمارتشين شينياك بواجهة جديدة: تعثر على كل البرامج المثبتة، وتزيل الكثير منها دفعة واحدة، بصمت حيثما أمكن، وتنظف ما تتركه وراءها.</p>
+        <nav><a href="#list">القائمة</a><a href="#select">التحديد</a><a href="#uninstall">إلغاء التثبيت</a><a href="#tools">أدوات</a><a href="#safety">الأمان</a><a href="#console">سطر الأوامر</a><a href="#keys">اختصارات لوحة المفاتيح</a></nav>
+
+        <h2 id="list">القائمة</h2>
+        <p>كل برنامج يُعثر عليه هو صف واحد: إدخالات السجل وMSI، وألعاب Steam، وتطبيقات Microsoft Store، وميزات Windows وتحديثاته، وحزم Chocolatey وScoop، والمجلدات التي لا تخص أي برنامج مثبت (<i>المجلدات اليتيمة</i>).</p>
+        <h3>تضييق القائمة</h3>
+        <ul>
+            <li><b>بحث</b> (<span dir="ltr"><kbd>Ctrl</kbd>+<kbd>F</kbd></span>): في الاسم والناشر والمجلد؛ والزر المجاور يحدد أين وكيف يكون البحث (يحتوي، يبدأ بـ، تعبير نمطي، معكوس).</li>
+            <li><b>المصادر</b> في الجانب: علّم أنواع البرامج المطلوب عرضها. النقر مع <span dir="ltr"><kbd>Ctrl</kbd></span>/<span dir="ltr"><kbd>Shift</kbd></span> يحدد عدة أنواع، وتعليم واحد منها يعلّمها كلها. الأزرار الصغيرة تعلّم الكل أو لا شيء أو تعكس أو تعيد التعيين.</li>
+            <li><b>الحجم</b> و<b>تاريخ التثبيت</b>: خيارات جاهزة، أو اكتب نطاقًا دقيقًا (مثل <i dir="ltr">1.5 GB</i>) واختر الوحدة.</li>
+            <li><b>عوامل تصفية الأعمدة</b>: القمع في رأس العمود يعرض قيم العمود مع أعدادها كما في Excel. أزل العلامة عن القيم لإخفائها؛ ويضيء القمع ما دام يخفي شيئًا. <i>إعادة تعيين</i> في الجانب يمسح كل عوامل التصفية.</li>
+            <li><b>تصفية سريعة</b> (القائمة العلوية): طرق عرض شائعة بنقرة واحدة؛ <i>ملف ← فتح قائمة إلغاء التثبيت</i> لتحميل قائمة محفوظة (<i dir="ltr">.bcul</i>، وقوائم BCU أيضًا).</li>
+        </ul>
+        <h3>قراءة القائمة</h3>
+        <ul>
+            <li><b>المجموعات</b> (اللوحة الجانبية، <i>عرض القائمة</i>): تجمع الصفوف حسب العمود المفروز: الناشر حسب الشركة، والإصدار حسب الإصدار الرئيسي، والحجم في نطاقات، والتاريخ حسب الشهر.</li>
+            <li><b>التمييز</b>: أسماء ملونة لبرامج إلغاء التثبيت الموقّعة والمفقودة والخاصة؛ وتتوفر ألوان لمن لديهم عمى الألوان.</li>
+            <li><b>التفاصيل</b>: انقر صفًا نقرًا مزدوجًا (أو اختر إجراءً آخر في الإعدادات)؛ <span dir="ltr"><kbd>Alt</kbd>+<kbd>Enter</kbd></span> يفتح <i>الخصائص</i> مع كل ما هو معروف عن البرنامج.</li>
+            <li><b>خريطة الأحجام</b> (<i>عرض ← إظهار خريطة الأحجام</i>): البرامج المعروضة على شكل مربعات حسب مساحة القرص. انقر لتحديد البرنامج، وانقر بالزر الأيمن لقائمته، واسحب الحافة العلوية لتغيير الارتفاع.</li>
+            <li>انقر رأس عمود بالزر الأيمن لإظهار الأعمدة أو إخفائها أو ضبط عرضها؛ ويُحفظ التخطيط والفرز.</li>
+        </ul>
+
+        <h2 id="select">التحديد</h2>
+        <p>علّم مربعات البرامج المراد إزالتها. النقر مع <span dir="ltr"><kbd>Ctrl</kbd></span>/<span dir="ltr"><kbd>Shift</kbd></span> يحدد عدة صفوف؛ وتعليم أحدها أو الضغط على <span dir="ltr"><kbd>Space</kbd></span> يعلّمها كلها. <span dir="ltr"><kbd>Ctrl</kbd>+<kbd>A</kbd></span> يحدد كل الصفوف، و<span dir="ltr"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd></span> يزيل كل العلامات، و<span dir="ltr"><kbd>Ctrl</kbd>+<kbd>I</kbd></span> يعكسها. من دون المربعات (الإعدادات أو اللوحة الجانبية) تُعتمد الصفوف المحددة.</p>
+
+        <h2 id="uninstall">إلغاء التثبيت</h2>
+        <ol>
+            <li><b>التأكيد</b>: القائمة بترتيب التشغيل (مرتبة بذكاء افتراضيًا؛ اسحب المقبض أو انقر بالزر الأيمن لتغييره). أزل العلامة عن تطبيق لاستبعاده، واختر لكل تطبيق الوضع الصامت أو نافذته الخاصة، وأنشئ نقطة استعادة. وتُعرض أسفلها البرامج المرتبطة (التحديثات والإضافات).</li>
+            <li><b>البرامج قيد التشغيل</b>: إذا كانت ملفات البرامج مستخدمة، يعرض المعالج العمليات ويتابع بعد إغلاقها.</li>
+            <li><b>إلغاء التثبيت</b>: واحدًا تلو الآخر (أو عدة برامج معًا، راجع الإعدادات). انقر صفًا بالزر الأيمن لتخطيه، أو إنهاء برنامج إلغاء تثبيت متوقف، أو تشغيله من جديد بنافذته، أو الإزالة يدويًا، أو فتح المجلد أو الخصائص. <i>إسبات الكمبيوتر عند الانتهاء</i>: يدخل الكمبيوتر في السكون بعد عد تنازلي مدته 30 ثانية يمكنك إلغاؤه.</li>
+            <li><b>البقايا</b>: الملفات والمجلدات وإدخالات السجل المتبقية، ولكل منها درجة ثقة. المرجّح منها فقط معلَّم؛ النقر المزدوج يفتح العنصر، والزر الأيمن ينسخ القائمة أو يصدّرها. تُنسخ إدخالات السجل احتياطيًا أولًا إلى ملف ‎.reg (الإعدادات)، وتذهب الملفات إلى سلة المحذوفات.</li>
+        </ol>
+        <div class="card note">البرامج التي تعرض نافذة إلغاء تثبيت خاصة بها تعمل واحدًا في كل مرة حتى لا تختلط نوافذها أبدًا. أما الصامتة فيمكن أن تعمل بالتوازي.</div>
+
+        <h2 id="tools">أدوات</h2>
+        <ul>
+            <li><b>إلغاء التثبيت بالتصويب</b>: اسحب علامة التصويب إلى نافذة، أو اختر اختصارًا أو ملفًا أو مجلدًا، للعثور على البرنامج الذي يخصه.</li>
+            <li><b>إلغاء التثبيت من مجلد</b> و<b>البحث عن المجلدات اليتيمة</b> (في BCU: “Clean up Program Files”): للعثور على البرامج في مجلد، أو على المجلدات التي لا تخص أي برنامج (ومنها مجلدات البيانات وحفظ الألعاب ومكتبات Steam).</li>
+            <li><b>إلغاء التثبيت يدويًا</b> (<span dir="ltr"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Del</kbd></span>): عند تعطل برنامج إلغاء التثبيت؛ يجري البحث عن البقايا وحدها وإزالتها.</li>
+            <li><b>مدير بدء التشغيل</b>: كل ما يبدأ مع Windows (السجل، ومجلدات بدء التشغيل، والخدمات، والمهام المجدولة)، مع مفاتيح تشغيل وإيقاف وعوامل تصفية للأعمدة.</li>
+            <li><b>نسخ إلى الحافظة ← متقدم</b>: نمط فيه عناصر نائبة <i dir="ltr">{Property}</i> تُملأ لكل برنامج محدد.</li>
+            <li><b>ملف ← تصدير</b>: بيانات البرامج المحددة (XML الخاص بـ BCU وJSON وCSV)، وبرنامج نصي دفعي لإلغاء التثبيت، وبرنامج PowerShell نصي لتطبيقات المتجر.</li>
+            <li>تنظيف القرص، وأداة Microsoft لحل مشكلات إلغاء التثبيت وأداتها لإظهار التحديثات أو إخفائها، و‎.NET 3.5، ونقطة استعادة، و«البرامج والميزات»، واستعادة النظام، كلها على بعد نقرة واحدة في <i>أدوات</i>.</li>
+        </ul>
+
+        <h2 id="safety">الأمان</h2>
+        <ul>
+            <li><b>التطبيقات المحمية</b> (برامج التشغيل، وبيئات التشغيل، وأجزاء Windows): مخفية ومرفوضة ما لم تسمح بها الإعدادات.</li>
+            <li><b>المجلدات المحمية</b> (الإعدادات): لا تُعرض أبدًا على أنها بقايا.</li>
+            <li><b>وضع المحاكاة</b> (الإعدادات ← إلغاء التثبيت): يشغّل المعالج كاملًا من دون تغيير أي شيء.</li>
+            <li><b>نقطة استعادة</b>: يمكن إنشاؤها قبل كل تشغيل، ويُمنع إيقاف تشغيل الكمبيوتر أثناء عمل برامج إلغاء التثبيت.</li>
+        </ul>
+
+        <h2 id="console">سطر الأوامر</h2>
+        <p>يعمل <i dir="ltr">MPP-console.exe</i> الموجود بجانب البرنامج مثل وحدة تحكم BCU ويقرأ الإعدادات نفسها: <span dir="ltr"><i>list</i> [/F=json|xml]</span>, <span dir="ltr"><i>export</i> file [/F=json|xml]</span>, <span dir="ltr"><i>uninstall</i> list.bcul [/Q] [/U] [/N] [/J=level] [/V]</span>. <i dir="ltr">/Q</i> بصمت، <i dir="ltr">/U</i> من دون أسئلة، <i dir="ltr">/N</i> تشغيل تجريبي، <i dir="ltr">/J</i> إزالة البقايا بدءًا من درجة الثقة هذه. رموز الخروج: 0 تم، 1 غير صالح أو لم يُعثر على شيء في التشغيل التجريبي، 1223 أُلغي. للتفاصيل شغّل <i dir="ltr">MPP-console /?</i>؛ ويحتاج إلغاء التثبيت إلى موجه أوامر بصلاحيات المسؤول.</p>
+
+        <h2 id="keys">اختصارات لوحة المفاتيح</h2>
+        <table>
+            <tr><td><span dir="ltr"><kbd>F5</kbd></span></td><td>إعادة الفحص</td></tr>
+            <tr><td><span dir="ltr"><kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>F3</kbd></span></td><td>بحث (<span dir="ltr"><kbd>Esc</kbd></span> يمسحه)</td></tr>
+            <tr><td><span dir="ltr"><kbd>Del</kbd> / <kbd>Shift</kbd>+<kbd>Del</kbd></span></td><td>إلغاء التثبيت / إلغاء التثبيت بصمت</td></tr>
+            <tr><td><span dir="ltr"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Del</kbd></span></td><td>إلغاء التثبيت يدويًا</td></tr>
+            <tr><td><span dir="ltr"><kbd>Space</kbd></span></td><td>تعليم الصفوف المحددة أو إزالة علاماتها</td></tr>
+            <tr><td><span dir="ltr"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> / <kbd>Ctrl</kbd>+<kbd>I</kbd></span></td><td>إزالة كل العلامات / عكسها</td></tr>
+            <tr><td><span dir="ltr"><kbd>Alt</kbd>+<kbd>Enter</kbd></span></td><td>الخصائص</td></tr>
+            <tr><td><span dir="ltr"><kbd>Ctrl</kbd>+<kbd>C</kbd></span></td><td>نسخ إلى الحافظة: المعلومات الكاملة</td></tr>
+            <tr><td><span dir="ltr"><kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>Ctrl</kbd>+<kbd>R</kbd></span></td><td>نسخ مفتاح السجل احتياطيًا / فتحه في محرر السجل</td></tr>
+            <tr><td><span dir="ltr"><kbd>Ctrl</kbd>+<kbd>O</kbd> / <kbd>Ctrl</kbd>+<kbd>S</kbd></span></td><td>فتح قائمة إلغاء تثبيت / حفظها</td></tr>
+            <tr><td><span dir="ltr"><kbd>Ctrl</kbd>+<kbd>P</kbd></span></td><td>الإعدادات</td></tr>
+            <tr><td><span dir="ltr"><kbd>F1</kbd></span></td><td>مساعدة</td></tr>
+            <tr><td><span dir="ltr"><kbd>Esc</kbd></span></td><td>يغلق اللوحات وعوامل التصفية ومربعات الحوار</td></tr>
+        </table>
+
+        <h2 id="credits">شكر وتقدير</h2>
+        <p>Mass Package Purger نسخة متفرعة غير رسمية وتحديث لبرنامج <a href="https://github.com/Klocman/Bulk-Crap-Uninstaller">Bulk Crap Uninstaller</a> لمارتشين شينياك (Apache License 2.0). العثور على البرامج وإلغاء تثبيتها والبحث عن البقايا يتبع أفكار BCU وقواعده، وقد أعيدت كتابتها هنا خطوة بخطوة؛ أما الواجهة فجديدة. رخصة BCU وإشعاره بجانب البرنامج (<i>BCU-Licence.txt</i>, <i>BCU-NOTICE.txt</i>)، وكذلك رخص المكتبات (<i>NOTICE.txt</i>, <i>Third-Party-Licences.txt</i>). هذا ليس إصدارًا رسميًا من BCU: يُرجى عدم إبلاغ مشروع BCU بمشكلاته.</p>
+
+        <h2>الإعدادات</h2>
+        <p>تُحفظ الإعدادات في <i dir="ltr">Settings.json</i> بجانب البرنامج. <i>مساعدة ← معالج الإعداد</i> يعرض خيارات التشغيل الأول من جديد؛ و<i>مساعدة ← إعادة تعيين كل الإعدادات</i> يعيد القيم الافتراضية.</p>
+    </main>
+</body>
+</html>

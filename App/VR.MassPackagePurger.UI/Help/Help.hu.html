@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mass Package Purger — Súgó</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+            --bg: #f3f4f7;
+            --card: #fff;
+            --text: #1b1d22;
+            --muted: #5d6470;
+            --line: #e2e5eb;
+            --accent: #1f6fd1;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0f1115;
+                --card: #16191f;
+                --text: #e8eaee;
+                --muted: #9aa1ad;
+                --line: #262b35;
+                --accent: #5aa7ff;
+            }
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 15px/1.6 "Segoe UI", system-ui, sans-serif;
+        }
+
+        main {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 32px 24px 64px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin: 0 0 4px;
+        }
+
+        h2 {
+            font-size: 19px;
+            margin: 32px 0 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--line);
+        }
+
+        h3 {
+            font-size: 15px;
+            margin: 18px 0 4px;
+        }
+
+        p, li {
+            color: var(--text);
+        }
+
+        .lead {
+            color: var(--muted);
+            margin-top: 0;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 12px 0;
+        }
+
+        .note {
+            border-left: 3px solid var(--accent);
+        }
+
+        kbd {
+            font: 12px "Cascadia Mono", Consolas, monospace;
+            padding: 1px 6px;
+            border: 1px solid var(--line);
+            border-bottom-width: 2px;
+            border-radius: 4px;
+            background: var(--card);
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        td {
+            padding: 6px 8px;
+            border-bottom: 1px solid var(--line);
+            vertical-align: top;
+        }
+
+            td:first-child {
+                white-space: nowrap;
+                width: 1%;
+            }
+
+        nav a {
+            color: var(--accent);
+            text-decoration: none;
+            margin-right: 14px;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Mass Package Purger</h1>
+        <p class="lead">Marcin Szeniak Bulk Crap Uninstaller programjának nem hivatalos forkja új felülettel: megtalálja az összes telepített programot, egyszerre sokat eltávolít, ahol lehet, csendben, és feltakarítja, amit hátrahagynak.</p>
+        <nav><a href="#list">A lista</a><a href="#select">Kijelölés</a><a href="#uninstall">Eltávolítás</a><a href="#tools">Eszközök</a><a href="#safety">Biztonság</a><a href="#console">Parancssor</a><a href="#keys">Billentyűparancsok</a></nav>
+
+        <h2 id="list">A lista</h2>
+        <p>Minden megtalált program egy sor: beállításjegyzék- és MSI-bejegyzések, Steam-játékok, Microsoft Store-alkalmazások, Windows-szolgáltatások és -frissítések, Chocolatey- és Scoop-csomagok, valamint olyan mappák, amelyek egyetlen telepített programhoz sem tartoznak (<i>árva mappák</i>).</p>
+        <h3>A lista szűkítése</h3>
+        <ul>
+            <li><b>Keresés</b> (<kbd>Ctrl</kbd>+<kbd>F</kbd>): a névben, a kiadóban és a mappában keres; a mellette lévő gomb adja meg, hol és hogyan keressen (tartalmazza, ezzel kezdődik, reguláris kifejezés, fordítva).</li>
+            <li><b>Források</b> bal oldalt: jelölje be a megjelenítendő programfajtákat. <kbd>Ctrl</kbd>/<kbd>Shift</kbd> és kattintás többet választ ki; egyet bejelölve mind bejelölődik. A kis gombok mindent vagy semmit sem jelölnek be, megfordítanak vagy visszaállítanak.</li>
+            <li><b>Méret</b> és <b>Telepítve</b>: kész választások, vagy írjon be pontos tartományt (például <i>1,5 GB</i>), és válassza ki a mértékegységet.</li>
+            <li><b>Oszlopszűrők</b>: az oszlopfejléc tölcsére az oszlop értékeit mutatja a darabszámukkal, mint az Excelben. Az elrejtendő értékek jelölését törölje; a tölcsér világít, amíg elrejt valamit. Bal oldalt a <i>Visszaállítás</i> minden szűrőt töröl.</li>
+            <li><b>Gyorsszűrők</b> (menü): gyakori nézetek egy kattintással; <i>Fájl → Eltávolítási lista megnyitása</i>: mentett lista betöltése (<i>.bcul</i>, a BCU listái is).</li>
+        </ul>
+        <h3>A lista olvasása</h3>
+        <ul>
+            <li><b>Csoportok</b> (bal oldali panel, <i>Listanézet</i>): a sorokat a rendezett oszlop szerint csoportosítja: a kiadót cég, a verziót főverzió, a méretet tartományok, a dátumot hónap szerint.</li>
+            <li><b>Kiemelések</b>: színes nevek az aláírt, a hiányzó és a különleges eltávolítókhoz; színtévesztőknek szánt paletta is van.</li>
+            <li><b>Részletek</b>: kattintson duplán egy sorra (vagy válasszon más műveletet a beállításokban); <kbd>Alt</kbd>+<kbd>Enter</kbd>: <i>Tulajdonságok</i>, minden ismert adattal.</li>
+            <li><b>Mérettérkép</b> (<i>Nézet → Mérettérkép megjelenítése</i>): a megjelenített programok csempékként, lemezterület szerint. Kattintással kijelöli a programot, jobb gombbal megnyitja a menüjét, a felső szél húzásával átméretezi a térképet.</li>
+            <li>Az oszlopfejlécre jobb gombbal kattintva megjeleníthet, elrejthet vagy méretre igazíthat oszlopokat; az elrendezést és a rendezést a program megjegyzi.</li>
+        </ul>
+
+        <h2 id="select">Kijelölés</h2>
+        <p>Jelölje be az eltávolítandó programok jelölőnégyzetét. <kbd>Ctrl</kbd>/<kbd>Shift</kbd> és kattintás több sort választ ki; egyet bejelölve vagy a <kbd>Space</kbd> billentyűt megnyomva mind bejelölődik. <kbd>Ctrl</kbd>+<kbd>A</kbd> minden sort kiválaszt, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> minden jelölést töröl, <kbd>Ctrl</kbd>+<kbd>I</kbd> megfordítja őket. Jelölőnégyzetek nélkül (beállítások vagy bal oldali panel) a kiválasztott sorok számítanak.</p>
+
+        <h2 id="uninstall">Eltávolítás</h2>
+        <ol>
+            <li><b>Megerősítés</b>: a lista a futtatás sorrendjében (alapesetben okosan rendezve; a fogantyú húzásával vagy jobb gombbal módosítható). A jelölés törlésével kihagyhat egy alkalmazást, mindegyiknél választhat csendes módot vagy saját ablakot, és visszaállítási pontot készíthet. Alul a kapcsolódó programok (frissítések, bővítmények) láthatók.</li>
+            <li><b>Futó programok</b>: ha a programok fájljai használatban vannak, a varázsló felsorolja a folyamatokat, és bezárásuk után folytatja.</li>
+            <li><b>Eltávolítás</b>: egymás után (vagy egyszerre több, lásd a beállításokat). Egy sorra jobb gombbal kattintva kihagyhatja, leállíthatja a lefagyott eltávolítót, újra futtathatja ablakkal, kézzel eltávolíthatja a programot, megnyithatja a mappáját vagy a tulajdonságait. <i>A gép altatása, ha kész</i>: a gép 30 másodperces, megszakítható visszaszámlálás után alszik el.</li>
+            <li><b>Maradványok</b>: a hátramaradt fájlok, mappák és beállításjegyzék-bejegyzések, mindegyik a bizonyosság fokával. Csak a valószínűek vannak bejelölve; dupla kattintás megnyitja az elemet, a jobb gomb másolja vagy exportálja a listát. A beállításjegyzék-bejegyzésekről előbb .reg fájlba mentés készül (beállítások), a fájlok a Lomtárba kerülnek.</li>
+        </ol>
+        <div class="card note">A saját ablakot mutató eltávolítók egyenként futnak, így az ablakaik sosem keverednek. A csendes eltávolítók párhuzamosan is futhatnak.</div>
+
+        <h2 id="tools">Eszközök</h2>
+        <ul>
+            <li><b>Eltávolítás célzással</b>: húzza a célkeresztet egy ablakra, vagy válasszon parancsikont, fájlt vagy mappát, hogy megtalálja a hozzá tartozó programot.</li>
+            <li><b>Eltávolítás mappából</b> és <b>Árva mappák keresése</b> (a BCU-ban „Clean up Program Files”): programok keresése egy mappában, vagy olyan mappáké, amelyek egyik programhoz sem tartoznak (adatmappák, játékmentések és Steam-könyvtárak is).</li>
+            <li><b>Eltávolítás kézzel</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Del</kbd>): hibás eltávolítóhoz; csak a maradványokat keresi meg és távolítja el.</li>
+            <li><b>Indításkezelő</b>: minden, ami a Windowszal indul (beállításjegyzék, indítópult-mappák, szolgáltatások, ütemezett feladatok), kapcsolókkal és oszlopszűrőkkel.</li>
+            <li><b>Másolás a vágólapra → Speciális</b>: minta <i>{Property}</i> helyőrzőkkel, minden kijelölt programhoz kitöltve.</li>
+            <li><b>Fájl → Exportálás</b>: a kijelölt programok adatai (BCU XML, JSON, CSV), kötegelt eltávolító parancsfájl, PowerShell-parancsfájl az áruházi alkalmazásokhoz.</li>
+            <li>A Lemezkarbantartó, a Microsoft eltávolítási hibaelhárítója és a frissítéseket megjelenítő vagy elrejtő eszköze, a .NET 3.5, a visszaállítási pont, a „Programok és szolgáltatások” és a Rendszer-visszaállítás egy kattintásra van itt: <i>Eszközök</i>.</li>
+        </ul>
+
+        <h2 id="safety">Biztonság</h2>
+        <ul>
+            <li><b>Védett alkalmazások</b> (illesztőprogramok, futtatókörnyezetek, a Windows részei): rejtettek, és a program elutasítja őket, hacsak a beállítások nem engedik.</li>
+            <li><b>Védett mappák</b> (beállítások): sosem jelennek meg maradványként.</li>
+            <li><b>Szimulációs mód</b> (Beállítások → Eltávolítás): a teljes varázslót végigfuttatja, de semmit sem változtat meg.</li>
+            <li><b>Visszaállítási pont</b>: minden futtatás előtt készíthető, és a leállítás le van tiltva, amíg az eltávolítók dolgoznak.</li>
+        </ul>
+
+        <h2 id="console">Parancssor</h2>
+        <p>A program melletti <i>MPP-console.exe</i> úgy működik, mint a BCU konzolja, és ugyanazokat a beállításokat olvassa: <span dir="ltr"><i>list</i> [/F=json|xml]</span>, <span dir="ltr"><i>export</i> file [/F=json|xml]</span>, <span dir="ltr"><i>uninstall</i> list.bcul [/Q] [/U] [/N] [/J=level] [/V]</span>. <i>/Q</i> csendes, <i>/U</i> kérdések nélkül, <i>/N</i> próbafuttatás, <i>/J</i> maradványok eltávolítása ettől a bizonyossági foktól. Kilépési kódok: 0 kész, 1 érvénytelen vagy a próbafuttatás nem talált semmit, 1223 megszakítva. Részletek: <i>MPP-console /?</i>; az eltávolításhoz rendszergazdai parancssor kell.</p>
+
+        <h2 id="keys">Billentyűparancsok</h2>
+        <table>
+            <tr><td><kbd>F5</kbd></td><td>Újrakeresés</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>F3</kbd></td><td>Keresés (<kbd>Esc</kbd> törli)</td></tr>
+            <tr><td><kbd>Del</kbd> / <kbd>Shift</kbd>+<kbd>Del</kbd></td><td>Eltávolítás / Csendes eltávolítás</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Del</kbd></td><td>Eltávolítás kézzel</td></tr>
+            <tr><td><kbd>Space</kbd></td><td>A kiválasztott sorok bejelölése vagy jelölésük törlése</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> / <kbd>Ctrl</kbd>+<kbd>I</kbd></td><td>Minden jelölés törlése / megfordítása</td></tr>
+            <tr><td><kbd>Alt</kbd>+<kbd>Enter</kbd></td><td>Tulajdonságok</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd></td><td>Másolás a vágólapra: Teljes információ</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>Ctrl</kbd>+<kbd>R</kbd></td><td>A beállításkulcs mentése / megnyitása a Beállításszerkesztőben</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd> / <kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Eltávolítási lista megnyitása / mentése</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Beállítások</td></tr>
+            <tr><td><kbd>F1</kbd></td><td>Súgó</td></tr>
+            <tr><td><kbd>Esc</kbd></td><td>Bezárja a paneleket, szűrőket és párbeszédablakokat</td></tr>
+        </table>
+
+        <h2 id="credits">Köszönet</h2>
+        <p>A Mass Package Purger a <a href="https://github.com/Klocman/Bulk-Crap-Uninstaller">Bulk Crap Uninstaller</a> (Marcin Szeniak, Apache License 2.0) nem hivatalos forkja és korszerűsítése. A programok megtalálása, eltávolítása és a maradványok keresése a BCU ötleteit és szabályait követi, itt lépésről lépésre újraírva; a felület új. A BCU licence és közleménye a program mellett van (<i>BCU-Licence.txt</i>, <i>BCU-NOTICE.txt</i>), akárcsak a könyvtáraké (<i>NOTICE.txt</i>, <i>Third-Party-Licences.txt</i>). Ez nem hivatalos BCU-kiadás: kérjük, a hibáit ne a BCU projektnek jelentse.</p>
+
+        <h2>Beállítások</h2>
+        <p>A beállítások a program melletti <i>Settings.json</i> fájlban vannak. <i>Súgó → Beállítási varázsló</i>: újra megmutatja az első indítás választásait; <i>Súgó → Minden beállítás visszaállítása</i>: visszaállítja az alapértékeket.</p>
+    </main>
+</body>
+</html>
