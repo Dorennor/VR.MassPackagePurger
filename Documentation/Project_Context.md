@@ -29,6 +29,10 @@ How it is tested: unit tests, tests with fakes, a scan compared with an older ve
 `tools/TestUninstall.ps1`: real uninstalls of our own test app (Inno, NSIS, MSI; portable compilers must be in PATH), also on GitHub
 (`uninstall.yml`, started by hand only: no workflow runs on push, user 2026-12-22). Never tested for real: Windows Update and Oculus uninstalls.
 
+Installer: `installer\Build-Installer.ps1` publishes the app and builds `dist\MassPackagePurgerSetup-<version>.exe` (Inno Setup, .NET
+included). Settings.json, Backups and Logs stay on update and uninstall. First GitHub release: v0.2.16 (2026-12-22); releases only
+when the user asks. In-app updates are still to do.
+
 Versions:
 - 0.2.16: the help page in all 23 languages.
 - 0.2.15: the interface in all 23 languages of BCU (list in `AppLanguageInfo`); every exe file has the MPP icon.
