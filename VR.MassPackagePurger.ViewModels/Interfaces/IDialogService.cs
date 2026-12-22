@@ -14,7 +14,7 @@ namespace VR.MassPackagePurger.ViewModels.Interfaces
 
         void ShowInfo(string title, string message, string details = "");
 
-        void ShowError(string title, string message);
+        void ShowError(string title, string message, string details = "");
 
         /// <summary>
         /// Asks for a line (or several) of text; null when cancelled.

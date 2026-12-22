@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Folder removal logic (from BCU's UniversalUninstaller, Documentation/BCU_Origin.md): reads and deletes the folder of an
+    app that has no working uninstaller. Its window is the .Host project next to this one (UniversalUninstaller.exe).
+  -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="VR.MassPackagePurger.Integration.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\VR.MassPackagePurger.Interfaces\VR.MassPackagePurger.Interfaces.csproj" />
+  </ItemGroup>
+
+</Project>

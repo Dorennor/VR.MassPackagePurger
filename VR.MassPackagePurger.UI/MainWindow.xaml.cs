@@ -12,8 +12,9 @@ using System.Windows.Threading;
 using CommunityToolkit.Mvvm.Input;
 
 using VR.MassPackagePurger.UI.Helpers;
-using VR.MassPackagePurger.ViewModels;
+using VR.MassPackagePurger.UI.Shared.Helpers;
 using VR.MassPackagePurger.ViewModels.Interfaces;
+using VR.MassPackagePurger.ViewModels;
 
 namespace VR.MassPackagePurger.UI
 {

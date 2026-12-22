@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
+    <ApplicationIcon>..\VR.MassPackagePurger.UI.Shared\Assets\AppIcon.ico</ApplicationIcon>
     <OutputType>WinExe</OutputType>
     <!-- LibraryImport (window targeting) generates unsafe marshalling code. -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -20,16 +20,6 @@
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>
   </PropertyGroup>
-
-  <ItemGroup>
-    <Resource Include="Assets\AppIcon.ico" />
-    <Resource Include="Assets\AppIcon.png" />
-    <!--  Title bar and taskbar icon by theme (Helpers/ThemedAppIcon; sources in tools/IconGen/Svg).  -->
-    <Resource Include="Assets\AppIcon.Light.ico" />
-    <Resource Include="Assets\AppIcon.Light.png" />
-    <Resource Include="Assets\AppIcon.Dark.ico" />
-    <Resource Include="Assets\AppIcon.Dark.png" />
-  </ItemGroup>
 
   <!--  Uninstalling and leftover removal (HKLM, Program Files) need admin rights: Windows asks (UAC) at start, like BCU.  -->
   <PropertyGroup>
@@ -64,6 +54,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\VR.MassPackagePurger.UI.Shared\VR.MassPackagePurger.UI.Shared.csproj" />
     <ProjectReference Include="..\VR.MassPackagePurger.ViewModels\VR.MassPackagePurger.ViewModels.csproj" />
     <ProjectReference Include="..\VR.MassPackagePurger.Services\VR.MassPackagePurger.Services.csproj" />
     <!--  MPP-console.exe next to ours (same folder: same Settings.json and BCU helpers).  -->
@@ -75,12 +66,12 @@
     (Steam, Store apps, Windows updates, Oculus, scripts, click-through automation, folder-only uninstalls).
   -->
   <ItemGroup>
+    <ProjectReference Include="..\Helpers\Automatizer\VR.MassPackagePurger.Helpers.Automatizer.Host\VR.MassPackagePurger.Helpers.Automatizer.Host.csproj" />
+    <ProjectReference Include="..\Helpers\FolderRemoval\VR.MassPackagePurger.Helpers.FolderRemoval.Host\VR.MassPackagePurger.Helpers.FolderRemoval.Host.csproj" />
     <ProjectReference Include="..\Helpers\Oculus\VR.MassPackagePurger.Helpers.Oculus.Host\VR.MassPackagePurger.Helpers.Oculus.Host.csproj" />
     <ProjectReference Include="..\Helpers\Script\VR.MassPackagePurger.Helpers.Script.Host\VR.MassPackagePurger.Helpers.Script.Host.csproj" />
     <ProjectReference Include="..\Helpers\Steam\VR.MassPackagePurger.Helpers.Steam.Host\VR.MassPackagePurger.Helpers.Steam.Host.csproj" />
     <ProjectReference Include="..\Helpers\StoreApps\VR.MassPackagePurger.Helpers.StoreApps.Host\VR.MassPackagePurger.Helpers.StoreApps.Host.csproj" />
-    <ProjectReference Include="..\VR.MassPackagePurger.Helpers.Automatizer\VR.MassPackagePurger.Helpers.Automatizer.csproj" />
-    <ProjectReference Include="..\VR.MassPackagePurger.Helpers.UniversalUninstaller\VR.MassPackagePurger.Helpers.UniversalUninstaller.csproj" />
     <ProjectReference Include="..\Helpers\WindowsUpdate\VR.MassPackagePurger.Helpers.WindowsUpdate.Host\VR.MassPackagePurger.Helpers.WindowsUpdate.Host.csproj" />
   </ItemGroup>
 

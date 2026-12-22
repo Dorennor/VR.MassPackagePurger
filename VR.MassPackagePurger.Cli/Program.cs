@@ -2,6 +2,7 @@ using System.Text;
 
 using Microsoft.Extensions.DependencyInjection;
 
+using VR.MassPackagePurger.Common.Errors;
 using VR.MassPackagePurger.Common.Processes;
 using VR.MassPackagePurger.Interfaces;
 using VR.MassPackagePurger.Models.Storage;
@@ -35,6 +36,7 @@ namespace VR.MassPackagePurger.Cli
 
             try
             {
+                ErrorReports.Reported += (_, report) => Console.Error.WriteLine($"Skipped {report.Context}: {report.Exception.Message}");
                 using var services = CreateServices();
                 var app = services.GetRequiredService<CliApp>();
 

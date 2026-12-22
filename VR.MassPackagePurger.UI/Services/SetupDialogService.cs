@@ -4,10 +4,11 @@ using System.Windows;
 using VR.MassPackagePurger.Interfaces;
 using VR.MassPackagePurger.Models.Settings;
 using VR.MassPackagePurger.UI.Helpers;
+using VR.MassPackagePurger.UI.Shared.Helpers;
 using VR.MassPackagePurger.UI.Views;
-using VR.MassPackagePurger.ViewModels;
 using VR.MassPackagePurger.ViewModels.Interfaces;
 using VR.MassPackagePurger.ViewModels.Models;
+using VR.MassPackagePurger.ViewModels;
 
 namespace VR.MassPackagePurger.UI.Services
 {

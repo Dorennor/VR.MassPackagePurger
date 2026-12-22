@@ -2,7 +2,7 @@
     x:Class="VR.MassPackagePurger.UI.Views.ColumnFilterPanel"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:helpers="clr-namespace:VR.MassPackagePurger.UI.Helpers"
+    xmlns:helpers="clr-namespace:VR.MassPackagePurger.UI.Shared.Helpers;assembly=VR.MassPackagePurger.UI.Shared"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     xmlns:vm="clr-namespace:VR.MassPackagePurger.ViewModels;assembly=VR.MassPackagePurger.ViewModels"
     Focusable="True"

@@ -1,5 +1,4 @@
 using System.Windows;
-using System.Windows.Threading;
 
 using Microsoft.Extensions.DependencyInjection;
 
@@ -10,9 +9,10 @@ using VR.MassPackagePurger.Models.Storage;
 using VR.MassPackagePurger.Services;
 using VR.MassPackagePurger.UI.Helpers;
 using VR.MassPackagePurger.UI.Services;
-using VR.MassPackagePurger.ViewModels;
-using VR.MassPackagePurger.ViewModels.Helpers;
+using VR.MassPackagePurger.UI.Shared.Helpers;
+using VR.MassPackagePurger.UI.Shared.Services;
 using VR.MassPackagePurger.ViewModels.Interfaces;
+using VR.MassPackagePurger.ViewModels;
 
 namespace VR.MassPackagePurger.UI
 {
@@ -22,9 +22,7 @@ namespace VR.MassPackagePurger.UI
 
         protected override void OnStartup(StartupEventArgs e)
         {
-            this.DispatcherUnhandledException += OnUnhandledException;
-            WindowFit.Register();
-            WindowBackground.Register();
+            AppStartup.Register(this);
             base.OnStartup(e);
 
             var services = new ServiceCollection();
@@ -83,6 +81,7 @@ namespace VR.MassPackagePurger.UI
             services.AddTransient<CopyPatternViewModel>();
             services.AddSingleton<IFileTimes, FileTimes>();
             services.AddSingleton<IInstallDateResolver, InstallDateResolver>();
+            services.AddSingleton<IProblemLog, ProblemLog>();
             services.AddSingleton<IAppCatalog, BcuAppCatalog>();
             services.AddSingleton<IProtectedPaths, ProtectedPaths>();
             services.AddSingleton<ILeftoverService, BcuLeftoverService>();
@@ -94,16 +93,6 @@ namespace VR.MassPackagePurger.UI
             services.AddTransient<UninstallViewModel>();
             services.AddSingleton<MainViewModel>();
             services.AddSingleton<MainWindow>();
-        }
-
-        /// <summary>
-        /// UI culture only: dates and numbers keep the Windows format. Set as the default for all threads, so the BCU
-        /// core (it runs on worker threads) reports progress in the same language.
-        /// </summary>
-        private static void OnUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
-        {
-            MessageBox.Show(e.Exception.ToString(), Loc.Get("Error_Title"), MessageBoxButton.OK, MessageBoxImage.Error);
-            e.Handled = true;
         }
     }
 }

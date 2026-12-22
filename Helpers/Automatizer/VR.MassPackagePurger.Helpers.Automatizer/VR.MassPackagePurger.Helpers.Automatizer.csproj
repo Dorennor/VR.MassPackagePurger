@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Automation logic (from BCU's UninstallerAutomatizer, Documentation/BCU_Origin.md): presses the buttons of an NSIS
+    uninstaller through UI Automation, so an uninstaller without a quiet mode can run unattended. Its window is the
+    .Host project next to this one (UninstallerAutomatizer.exe).
+  -->
+  <PropertyGroup>
+    <!--  LibraryImport (moving windows) generates unsafe marshalling code.  -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="VR.MassPackagePurger.Integration.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FlaUI.UIA3" Version="5.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\VR.MassPackagePurger.Interfaces\VR.MassPackagePurger.Interfaces.csproj" />
+    <ProjectReference Include="..\..\..\VR.MassPackagePurger.Core.Tools\VR.MassPackagePurger.Core.Tools.csproj" />
+  </ItemGroup>
+
+</Project>

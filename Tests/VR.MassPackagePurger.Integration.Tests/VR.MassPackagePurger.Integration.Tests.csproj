@@ -25,6 +25,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\VR.MassPackagePurger.Core\VR.MassPackagePurger.Core.csproj" />
+    <ProjectReference Include="..\..\Helpers\Automatizer\VR.MassPackagePurger.Helpers.Automatizer\VR.MassPackagePurger.Helpers.Automatizer.csproj" />
+    <ProjectReference Include="..\..\Helpers\FolderRemoval\VR.MassPackagePurger.Helpers.FolderRemoval\VR.MassPackagePurger.Helpers.FolderRemoval.csproj" />
     <ProjectReference Include="..\..\Helpers\Oculus\VR.MassPackagePurger.Helpers.Oculus\VR.MassPackagePurger.Helpers.Oculus.csproj" />
     <ProjectReference Include="..\..\Helpers\Script\VR.MassPackagePurger.Helpers.Script\VR.MassPackagePurger.Helpers.Script.csproj" />
     <ProjectReference Include="..\..\Helpers\Steam\VR.MassPackagePurger.Helpers.Steam\VR.MassPackagePurger.Helpers.Steam.csproj" />

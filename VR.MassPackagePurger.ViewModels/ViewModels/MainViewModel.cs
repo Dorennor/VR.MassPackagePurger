@@ -35,6 +35,7 @@ namespace VR.MassPackagePurger.ViewModels
         private readonly IStartupManagerDialogService startupManagerDialogService;
         private readonly ITargetDialogService targetDialogService;
         private readonly IOrphanScopeDialogService orphanScopeDialogService;
+        private readonly IProblemLog problemLog;
         private readonly AppPaths appPaths;
         private readonly TimeProvider timeProvider;
         private bool isRestoringFilters;
@@ -167,6 +168,7 @@ namespace VR.MassPackagePurger.ViewModels
             IStartupManagerDialogService startupManagerDialogService,
             ITargetDialogService targetDialogService,
             IOrphanScopeDialogService orphanScopeDialogService,
+            IProblemLog problemLog,
             AppPaths appPaths,
             TimeProvider timeProvider)
         {
@@ -187,6 +189,8 @@ namespace VR.MassPackagePurger.ViewModels
             this.startupManagerDialogService = startupManagerDialogService;
             this.targetDialogService = targetDialogService;
             this.orphanScopeDialogService = orphanScopeDialogService;
+            this.problemLog = problemLog;
+            this.problemLog.Changed += this.OnProblemsChanged;
             this.appPaths = appPaths;
             this.timeProvider = timeProvider;
 
@@ -303,6 +307,7 @@ namespace VR.MassPackagePurger.ViewModels
             this.IsProgressIndeterminate = true;
             this.ProgressText = Loc.Get("Loading");
             this.ProgressDetail = string.Empty;
+            this.problemLog.Clear();
 
             // Windows updates load in parallel and join the list when they arrive (the Windows Update service can take
             // half a minute); a newer scan makes an older one's late results obsolete.

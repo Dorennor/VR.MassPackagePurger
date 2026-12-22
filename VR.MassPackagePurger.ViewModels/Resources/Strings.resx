@@ -742,4 +742,53 @@
   <data name="Col_DateSource" xml:space="preserve"><value>Install date source</value></data>
   <data name="DateSource_Reported" xml:space="preserve"><value>Installer</value></data>
   <data name="DateSource_FileTime" xml:space="preserve"><value>File times</value></data>
+  <data name="Automation_Title" xml:space="preserve"><value>Automatic uninstall</value></data>
+  <data name="Automation_Heading" xml:space="preserve"><value>Uninstalling for you</value></data>
+  <data name="Automation_Hint" xml:space="preserve"><value>This uninstaller has no quiet mode, so its buttons are pressed for you. Please don't type until it is done: it uses the keyboard.</value></data>
+  <data name="Automation_ShowUninstaller" xml:space="preserve"><value>Show the uninstaller's own window</value></data>
+  <data name="Automation_Stop" xml:space="preserve"><value>Stop</value></data>
+  <data name="Automation_Stopping" xml:space="preserve"><value>Stopping…</value></data>
+  <data name="Automation_BadArguments" xml:space="preserve"><value>The helper was started with wrong arguments.</value></data>
+  <data name="Automation_NotSupported" xml:space="preserve"><value>Uninstallers of type "{0}" can't be automated.</value></data>
+  <data name="Automation_NotFound" xml:space="preserve"><value>The uninstaller does not exist: {0}</value></data>
+  <data name="Automation_NotStarted" xml:space="preserve"><value>The uninstaller did not start.</value></data>
+  <data name="Automation_ProcessNotFound" xml:space="preserve"><value>The unpacked NSIS uninstaller was not found.</value></data>
+  <data name="Automation_Unpacking" xml:space="preserve"><value>Waiting for the uninstaller to unpack…</value></data>
+  <data name="Automation_Attached" xml:space="preserve"><value>Working with "{0}"</value></data>
+  <data name="Automation_Searching" xml:space="preserve"><value>Looking for its window…</value></data>
+  <data name="Automation_Window" xml:space="preserve"><value>Found window "{0}"</value></data>
+  <data name="Automation_WindowClosed" xml:space="preserve"><value>The window closed</value></data>
+  <data name="Automation_Popup" xml:space="preserve"><value>Found a question: "{0}"</value></data>
+  <data name="Automation_PopupAgain" xml:space="preserve"><value>The uninstaller keeps asking the same question.</value></data>
+  <data name="Automation_Buttons" xml:space="preserve"><value>Looking for a button to press…</value></data>
+  <data name="Automation_Press" xml:space="preserve"><value>Pressing "{0}"</value></data>
+  <data name="Automation_Option" xml:space="preserve"><value>Choosing "{0}"</value></data>
+  <data name="Automation_Daemon" xml:space="preserve"><value>Ready to help uninstallers with their windows</value></data>
+  <data name="Automation_Done" xml:space="preserve"><value>Done</value></data>
+  <data name="Automation_Failed" xml:space="preserve"><value>Automatic uninstall failed: {0}</value></data>
+  <data name="Automation_Stopped" xml:space="preserve"><value>stopped by you</value></data>
+  <data name="FolderRemoval_Title" xml:space="preserve"><value>Delete "{0}"</value></data>
+  <data name="FolderRemoval_Text" xml:space="preserve"><value>This app has no working uninstaller, so its folder is deleted instead. Untick what you want to keep.</value></data>
+  <data name="FolderRemoval_Reading" xml:space="preserve"><value>Reading the folder…</value></data>
+  <data name="FolderRemoval_Deleting" xml:space="preserve"><value>Deleting {0}</value></data>
+  <data name="FolderRemoval_Whole" xml:space="preserve"><value>The whole folder will be deleted for good, {0}</value></data>
+  <data name="FolderRemoval_Part" xml:space="preserve"><value>Items to delete for good: {0}, {1}</value></data>
+  <data name="FolderRemoval_Nothing" xml:space="preserve"><value>Nothing is ticked</value></data>
+  <data name="FolderRemoval_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="FolderRemoval_SelectAll" xml:space="preserve"><value>Tick all</value></data>
+  <data name="FolderRemoval_SelectNone" xml:space="preserve"><value>Untick all</value></data>
+  <data name="FolderRemoval_Collapse" xml:space="preserve"><value>Collapse</value></data>
+  <data name="FolderRemoval_Open" xml:space="preserve"><value>Show in Explorer</value></data>
+  <data name="FolderRemoval_Link" xml:space="preserve"><value>link, only the link itself is deleted</value></data>
+  <data name="FolderRemoval_Failed_Title" xml:space="preserve"><value>Not everything was deleted</value></data>
+  <data name="FolderRemoval_Failed" xml:space="preserve"><value>Files or folders that could not be deleted: {0}. They may be in use.</value></data>
+  <data name="FolderRemoval_BadArguments" xml:space="preserve"><value>Give the full path of the folder to delete, and optionally /q to delete it without asking.</value></data>
+  <data name="FolderRemoval_Protected" xml:space="preserve"><value>This folder is protected and will not be deleted:
+{0}</value></data>
+  <data name="FolderRemoval_Gone" xml:space="preserve"><value>The folder is already gone:
+{0}</value></data>
+  <data name="App_Title" xml:space="preserve"><value>Mass Package Purger</value></data>
+  <data name="Problems_Status" xml:space="preserve"><value>Problems: {0}</value></data>
+  <data name="Problems_Title" xml:space="preserve"><value>Some things were skipped</value></data>
+  <data name="Problems_Text" xml:space="preserve"><value>The scan went on, but these parts failed:</value></data>
 </root>

@@ -12,16 +12,7 @@ namespace VR.MassPackagePurger.UI.Helpers.Native
         [return: MarshalAs(UnmanagedType.Bool)]
         internal static partial bool ShutdownBlockReasonDestroy(IntPtr window);
 
-        internal const uint MonitorDefaultToNearest = 2;
-
         internal const uint RootAncestor = 2;
-
-        [LibraryImport("user32.dll")]
-        internal static partial IntPtr MonitorFromWindow(IntPtr window, uint flags);
-
-        [LibraryImport("user32.dll", EntryPoint = "GetMonitorInfoW")]
-        [return: MarshalAs(UnmanagedType.Bool)]
-        internal static partial bool GetMonitorInfo(IntPtr monitor, ref MonitorInfo info);
 
         [LibraryImport("user32.dll")]
         [return: MarshalAs(UnmanagedType.Bool)]

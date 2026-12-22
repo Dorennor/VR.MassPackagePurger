@@ -6,6 +6,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:enums="clr-namespace:VR.MassPackagePurger.Models.Enums;assembly=VR.MassPackagePurger.Models"
     xmlns:helpers="clr-namespace:VR.MassPackagePurger.UI.Helpers"
+    xmlns:shared="clr-namespace:VR.MassPackagePurger.UI.Shared.Helpers;assembly=VR.MassPackagePurger.UI.Shared"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     xmlns:vm="clr-namespace:VR.MassPackagePurger.ViewModels;assembly=VR.MassPackagePurger.ViewModels"
@@ -18,7 +19,7 @@
     Background="{DynamicResource AppBackgroundBrush}"
     ExtendsContentIntoTitleBar="True"
     Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-    Icon="pack://application:,,,/Assets/AppIcon.Dark.ico"
+    Icon="pack://application:,,,/VR.MassPackagePurger.UI.Shared;component/Assets/AppIcon.Dark.ico"
     WindowBackdropType="None"
     WindowCornerPreference="Round"
     WindowStartupLocation="CenterScreen"
@@ -57,7 +58,7 @@
             Type="{x:Type Control}">
             <MenuItem
                 Command="{Binding UninstallTargetsCommand}"
-                Header="{helpers:Tr Op_Uninstall}"
+                Header="{shared:Tr Op_Uninstall}"
                 InputGestureText="Del">
                 <MenuItem.Icon>
                     <ui:SymbolIcon Symbol="Delete24" />
@@ -65,7 +66,7 @@
             </MenuItem>
             <MenuItem
                 Command="{Binding UninstallTargetsQuietlyCommand}"
-                Header="{helpers:Tr Op_UninstallQuietly}"
+                Header="{shared:Tr Op_UninstallQuietly}"
                 InputGestureText="Shift+Del">
                 <MenuItem.Icon>
                     <ui:SymbolIcon Symbol="DeleteLines20" />
@@ -73,60 +74,60 @@
             </MenuItem>
             <MenuItem
                 Command="{Binding ModifyCommand}"
-                Header="{helpers:Tr Op_Modify}"
+                Header="{shared:Tr Op_Modify}"
                 IsEnabled="{Binding CanModify}">
                 <MenuItem.Icon>
                     <ui:SymbolIcon Symbol="Wrench24" />
                 </MenuItem.Icon>
             </MenuItem>
             <Separator />
-            <MenuItem Header="{helpers:Tr Op_Copy}">
+            <MenuItem Header="{shared:Tr Op_Copy}">
                 <MenuItem.Icon>
                     <ui:SymbolIcon Symbol="Copy24" />
                 </MenuItem.Icon>
                 <MenuItem
                     Command="{Binding CopyFullInfoCommand}"
-                    Header="{helpers:Tr Op_CopyFull}"
+                    Header="{shared:Tr Op_CopyFull}"
                     InputGestureText="Ctrl+C" />
-                <MenuItem Command="{Binding CopyNameCommand}" Header="{helpers:Tr Op_CopyName}" />
+                <MenuItem Command="{Binding CopyNameCommand}" Header="{shared:Tr Op_CopyName}" />
                 <MenuItem
                     Command="{Binding CopyProductCodeCommand}"
-                    Header="{helpers:Tr Op_CopyProductCode}"
+                    Header="{shared:Tr Op_CopyProductCode}"
                     IsEnabled="{Binding CanCopyProductCode}" />
                 <MenuItem
                     Command="{Binding CopyRegistryPathCommand}"
-                    Header="{helpers:Tr Op_CopyRegistryPath}"
+                    Header="{shared:Tr Op_CopyRegistryPath}"
                     IsEnabled="{Binding CanUseRegistry}" />
-                <MenuItem Command="{Binding CopyUninstallStringCommand}" Header="{helpers:Tr Op_CopyUninstallString}" />
+                <MenuItem Command="{Binding CopyUninstallStringCommand}" Header="{shared:Tr Op_CopyUninstallString}" />
                 <Separator />
-                <MenuItem Command="{Binding CopyAdvancedCommand}" Header="{helpers:Tr Op_CopyAdvanced}" />
+                <MenuItem Command="{Binding CopyAdvancedCommand}" Header="{shared:Tr Op_CopyAdvanced}" />
             </MenuItem>
-            <MenuItem Header="{helpers:Tr Op_OpenInExplorer}">
+            <MenuItem Header="{shared:Tr Op_OpenInExplorer}">
                 <MenuItem.Icon>
                     <ui:SymbolIcon Symbol="FolderOpen24" />
                 </MenuItem.Icon>
                 <MenuItem
                     Command="{Binding OpenTargetInstallFoldersCommand}"
-                    Header="{helpers:Tr Op_OpenInstallFolder}"
+                    Header="{shared:Tr Op_OpenInstallFolder}"
                     IsEnabled="{Binding CanOpenInstallFolder}" />
                 <MenuItem
                     Command="{Binding OpenTargetUninstallerFoldersCommand}"
-                    Header="{helpers:Tr Op_OpenUninstallerFolder}"
+                    Header="{shared:Tr Op_OpenUninstallerFolder}"
                     IsEnabled="{Binding CanOpenUninstallerFolder}" />
                 <MenuItem
                     Command="{Binding OpenTargetSourceFoldersCommand}"
-                    Header="{helpers:Tr Op_OpenSourceFolder}"
+                    Header="{shared:Tr Op_OpenSourceFolder}"
                     IsEnabled="{Binding CanOpenSourceFolder}" />
             </MenuItem>
             <MenuItem
                 Command="{Binding OpenWebPagesCommand}"
-                Header="{helpers:Tr Op_OpenWebPage}"
+                Header="{shared:Tr Op_OpenWebPage}"
                 IsEnabled="{Binding CanOpenWebPage}">
                 <MenuItem.Icon>
                     <ui:SymbolIcon Symbol="Globe24" />
                 </MenuItem.Icon>
             </MenuItem>
-            <MenuItem Header="{helpers:Tr Op_SearchOnline}">
+            <MenuItem Header="{shared:Tr Op_SearchOnline}">
                 <MenuItem.Icon>
                     <ui:SymbolIcon Symbol="Search24" />
                 </MenuItem.Icon>
@@ -161,7 +162,7 @@
                     Header="FileHippo" />
             </MenuItem>
             <MenuItem
-                Header="{helpers:Tr Op_Run}"
+                Header="{shared:Tr Op_Run}"
                 IsEnabled="{Binding HasExecutables}"
                 ItemsSource="{Binding TargetExecutables}"
                 Tag="Run">
@@ -175,20 +176,20 @@
                 </MenuItem.ItemTemplate>
             </MenuItem>
             <Separator />
-            <MenuItem Command="{Binding ShowDetailsCommand}" Header="{helpers:Tr Op_ShowDetails}">
+            <MenuItem Command="{Binding ShowDetailsCommand}" Header="{shared:Tr Op_ShowDetails}">
                 <MenuItem.Icon>
                     <ui:SymbolIcon Symbol="PanelRight24" />
                 </MenuItem.Icon>
             </MenuItem>
             <MenuItem
                 Command="{Binding ShowPropertiesCommand}"
-                Header="{helpers:Tr Op_Properties}"
+                Header="{shared:Tr Op_Properties}"
                 InputGestureText="Alt+Enter">
                 <MenuItem.Icon>
                     <ui:SymbolIcon Symbol="TextBulletListSquare24" />
                 </MenuItem.Icon>
             </MenuItem>
-            <MenuItem Command="{Binding EditNoteCommand}" Header="{helpers:Tr Op_Note}">
+            <MenuItem Command="{Binding EditNoteCommand}" Header="{shared:Tr Op_Note}">
                 <MenuItem.Icon>
                     <ui:SymbolIcon Symbol="Note24" />
                 </MenuItem.Icon>
@@ -202,32 +203,32 @@
             Type="{x:Type Control}">
             <MenuItem
                 Command="{Binding UninstallManuallyCommand}"
-                Header="{helpers:Tr Op_Manual}"
+                Header="{shared:Tr Op_Manual}"
                 InputGestureText="Ctrl+Shift+Del">
                 <MenuItem.Icon>
                     <ui:SymbolIcon Symbol="Broom24" />
                 </MenuItem.Icon>
             </MenuItem>
-            <MenuItem Header="{helpers:Tr Op_MsiExec}" IsEnabled="{Binding CanUseMsiExec}">
+            <MenuItem Header="{shared:Tr Op_MsiExec}" IsEnabled="{Binding CanUseMsiExec}">
                 <MenuItem.Icon>
                     <ui:SymbolIcon Symbol="Box24" />
                 </MenuItem.Icon>
                 <MenuItem
                     Command="{Binding RunMsiExecCommand}"
                     CommandParameter="{x:Static enums:MsiAction.Configure}"
-                    Header="{helpers:Tr Op_MsiConfigure}" />
+                    Header="{shared:Tr Op_MsiConfigure}" />
                 <MenuItem
                     Command="{Binding RunMsiExecCommand}"
                     CommandParameter="{x:Static enums:MsiAction.Uninstall}"
-                    Header="{helpers:Tr Op_MsiUninstall}" />
+                    Header="{shared:Tr Op_MsiUninstall}" />
                 <MenuItem
                     Command="{Binding RunMsiExecCommand}"
                     CommandParameter="{x:Static enums:MsiAction.QuietUninstall}"
-                    Header="{helpers:Tr Op_MsiQuiet}" />
+                    Header="{shared:Tr Op_MsiQuiet}" />
             </MenuItem>
             <MenuItem
                 Command="{Binding RenameCommand}"
-                Header="{helpers:Tr Op_Rename}"
+                Header="{shared:Tr Op_Rename}"
                 IsEnabled="{Binding CanRename}">
                 <MenuItem.Icon>
                     <ui:SymbolIcon Symbol="Rename24" />
@@ -235,7 +236,7 @@
             </MenuItem>
             <MenuItem
                 Command="{Binding DisableAutostartCommand}"
-                Header="{helpers:Tr Op_DisableAutostart}"
+                Header="{shared:Tr Op_DisableAutostart}"
                 IsEnabled="{Binding CanDisableAutostart}">
                 <MenuItem.Icon>
                     <ui:SymbolIcon Symbol="Power24" />
@@ -244,7 +245,7 @@
             <Separator />
             <MenuItem
                 Command="{Binding DeleteRegistryKeysCommand}"
-                Header="{helpers:Tr Op_DeleteKey}"
+                Header="{shared:Tr Op_DeleteKey}"
                 IsEnabled="{Binding CanUseRegistry}">
                 <MenuItem.Icon>
                     <ui:SymbolIcon Symbol="DismissCircle24" />
@@ -252,7 +253,7 @@
             </MenuItem>
             <MenuItem
                 Command="{Binding BackupRegistryCommand}"
-                Header="{helpers:Tr Op_Backup}"
+                Header="{shared:Tr Op_Backup}"
                 InputGestureText="Ctrl+B"
                 IsEnabled="{Binding CanUseRegistry}">
                 <MenuItem.Icon>
@@ -261,7 +262,7 @@
             </MenuItem>
             <MenuItem
                 Command="{Binding OpenTargetRegistryKeyCommand}"
-                Header="{helpers:Tr Op_Regedit}"
+                Header="{shared:Tr Op_Regedit}"
                 InputGestureText="Ctrl+R"
                 IsEnabled="{Binding CanUseRegistry}">
                 <MenuItem.Icon>
@@ -270,7 +271,7 @@
             </MenuItem>
             <Separator />
             <MenuItem
-                Header="{helpers:Tr Op_TakeOwnership}"
+                Header="{shared:Tr Op_TakeOwnership}"
                 IsEnabled="{Binding HasOwnershipFolders}"
                 ItemsSource="{Binding OwnershipFolders}"
                 Tag="Ownership">
@@ -294,7 +295,7 @@
                     <Separator Visibility="{Binding IsListActive, Converter={StaticResource BoolToVisibility}}" />
                     <MenuItem
                         Command="{Binding IncludeInListCommand}"
-                        Header="{helpers:Tr List_Include}"
+                        Header="{shared:Tr List_Include}"
                         Visibility="{Binding IsListActive, Converter={StaticResource BoolToVisibility}}">
                         <MenuItem.Icon>
                             <ui:SymbolIcon Symbol="AddCircle24" />
@@ -302,7 +303,7 @@
                     </MenuItem>
                     <MenuItem
                         Command="{Binding ExcludeFromListCommand}"
-                        Header="{helpers:Tr List_Exclude}"
+                        Header="{shared:Tr List_Exclude}"
                         Visibility="{Binding IsListActive, Converter={StaticResource BoolToVisibility}}">
                         <MenuItem.Icon>
                             <ui:SymbolIcon Symbol="SubtractCircle24" />
@@ -354,10 +355,10 @@
             Margin="12,0,20,6"
             Background="Transparent"
             FontSize="13">
-            <MenuItem Header="{helpers:Tr Menu_File}" SubmenuOpened="OnOperationsMenuOpened">
+            <MenuItem Header="{shared:Tr Menu_File}" SubmenuOpened="OnOperationsMenuOpened">
                 <MenuItem
                     Command="{Binding ReloadCommand}"
-                    Header="{helpers:Tr Menu_Reload}"
+                    Header="{shared:Tr Menu_Reload}"
                     InputGestureText="F5">
                     <MenuItem.Icon>
                         <ui:SymbolIcon Symbol="ArrowClockwise24" />
@@ -366,7 +367,7 @@
                 <Separator />
                 <MenuItem
                     Command="{Binding OpenListCommand}"
-                    Header="{helpers:Tr List_Open}"
+                    Header="{shared:Tr List_Open}"
                     InputGestureText="Ctrl+O">
                     <MenuItem.Icon>
                         <ui:SymbolIcon Symbol="FolderOpen24" />
@@ -374,7 +375,7 @@
                 </MenuItem>
                 <MenuItem
                     Command="{Binding SaveListCommand}"
-                    Header="{helpers:Tr List_Save}"
+                    Header="{shared:Tr List_Save}"
                     InputGestureText="Ctrl+S"
                     IsEnabled="{Binding IsListActive}">
                     <MenuItem.Icon>
@@ -383,17 +384,17 @@
                 </MenuItem>
                 <MenuItem
                     Command="{Binding SaveListAsCommand}"
-                    Header="{helpers:Tr List_SaveAs}"
+                    Header="{shared:Tr List_SaveAs}"
                     IsEnabled="{Binding IsListActive}" />
-                <MenuItem Command="{Binding StartAdvancedFilteringCommand}" Header="{helpers:Tr List_FromFilters}" />
+                <MenuItem Command="{Binding StartAdvancedFilteringCommand}" Header="{shared:Tr List_FromFilters}" />
                 <MenuItem
                     Command="{Binding CloseListCommand}"
-                    Header="{helpers:Tr List_Close}"
+                    Header="{shared:Tr List_Close}"
                     IsEnabled="{Binding IsListActive}" />
                 <Separator />
                 <MenuItem
                     Command="{Binding ExportDataCommand}"
-                    Header="{helpers:Tr Export_Data}"
+                    Header="{shared:Tr Export_Data}"
                     IsEnabled="{Binding HasTargets}">
                     <MenuItem.Icon>
                         <ui:SymbolIcon Symbol="ArrowExportLtr24" />
@@ -401,144 +402,144 @@
                 </MenuItem>
                 <MenuItem
                     Command="{Binding ExportBatchScriptCommand}"
-                    Header="{helpers:Tr Export_Batch}"
+                    Header="{shared:Tr Export_Batch}"
                     IsEnabled="{Binding HasTargets}" />
                 <MenuItem
                     Command="{Binding ExportStoreScriptCommand}"
-                    Header="{helpers:Tr Export_Store}"
+                    Header="{shared:Tr Export_Store}"
                     IsEnabled="{Binding CanExportStoreScript}" />
                 <Separator />
                 <MenuItem
                     Click="OnExitClick"
-                    Header="{helpers:Tr Menu_Exit}"
+                    Header="{shared:Tr Menu_Exit}"
                     InputGestureText="Alt+F4" />
             </MenuItem>
-            <MenuItem Header="{helpers:Tr Menu_View}">
+            <MenuItem Header="{shared:Tr Menu_View}">
                 <MenuItem
-                    Header="{helpers:Tr Pane_Filters}"
+                    Header="{shared:Tr Pane_Filters}"
                     IsCheckable="True"
                     IsChecked="{Binding ShowFilterPane}" />
                 <MenuItem
-                    Header="{helpers:Tr View_Treemap}"
+                    Header="{shared:Tr View_Treemap}"
                     IsCheckable="True"
                     IsChecked="{Binding ShowTreemap}" />
-                <MenuItem Header="{helpers:Tr Menu_Details}">
+                <MenuItem Header="{shared:Tr Menu_Details}">
                     <MenuItem
                         Command="{Binding SetDetailsViewCommand}"
                         CommandParameter="{x:Static enums:DetailsView.SlideOver}"
-                        Header="{helpers:Tr DetailsView_SlideOver}"
+                        Header="{shared:Tr DetailsView_SlideOver}"
                         IsChecked="{Binding IsSlideOverMode, Mode=OneWay}" />
                     <MenuItem
                         Command="{Binding SetDetailsViewCommand}"
                         CommandParameter="{x:Static enums:DetailsView.Docked}"
-                        Header="{helpers:Tr DetailsView_Docked}"
+                        Header="{shared:Tr DetailsView_Docked}"
                         IsChecked="{Binding IsDockedMode, Mode=OneWay}" />
                     <MenuItem
                         Command="{Binding SetDetailsViewCommand}"
                         CommandParameter="{x:Static enums:DetailsView.Off}"
-                        Header="{helpers:Tr DetailsView_Off}"
+                        Header="{shared:Tr DetailsView_Off}"
                         IsChecked="{Binding IsDetailsOffMode, Mode=OneWay}" />
                 </MenuItem>
                 <Separator />
                 <MenuItem
                     Command="{Binding FocusSearchCommand, RelativeSource={RelativeSource AncestorType=Window}}"
-                    Header="{helpers:Tr Menu_Search}"
+                    Header="{shared:Tr Menu_Search}"
                     InputGestureText="Ctrl+F" />
-                <MenuItem Click="OnAutoResizeColumnsClick" Header="{helpers:Tr Menu_AutoResize}" />
+                <MenuItem Click="OnAutoResizeColumnsClick" Header="{shared:Tr Menu_AutoResize}" />
             </MenuItem>
-            <MenuItem Header="{helpers:Tr Menu_QuickFilters}">
+            <MenuItem Header="{shared:Tr Menu_QuickFilters}">
                 <MenuItem
                     Command="{Binding ApplyQuickFilterCommand}"
                     CommandParameter="{x:Static enums:QuickFilter.Default}"
-                    Header="{helpers:Tr QF_Default}" />
+                    Header="{shared:Tr QF_Default}" />
                 <MenuItem
                     Command="{Binding ApplyQuickFilterCommand}"
                     CommandParameter="{x:Static enums:QuickFilter.BasicOnly}"
-                    Header="{helpers:Tr QF_BasicOnly}" />
+                    Header="{shared:Tr QF_BasicOnly}" />
                 <MenuItem
                     Command="{Binding ApplyQuickFilterCommand}"
                     CommandParameter="{x:Static enums:QuickFilter.SystemOnly}"
-                    Header="{helpers:Tr QF_SystemOnly}" />
+                    Header="{shared:Tr QF_SystemOnly}" />
                 <MenuItem
                     Command="{Binding ApplyQuickFilterCommand}"
                     CommandParameter="{x:Static enums:QuickFilter.Everything}"
-                    Header="{helpers:Tr QF_Everything}" />
+                    Header="{shared:Tr QF_Everything}" />
                 <Separator />
                 <MenuItem
                     Command="{Binding ApplyQuickFilterCommand}"
                     CommandParameter="{x:Static enums:QuickFilter.Autostart}"
-                    Header="{helpers:Tr QF_Autostart}" />
+                    Header="{shared:Tr QF_Autostart}" />
                 <MenuItem
                     Command="{Binding ApplyQuickFilterCommand}"
                     CommandParameter="{x:Static enums:QuickFilter.WebBrowsers}"
-                    Header="{helpers:Tr QF_WebBrowsers}" />
+                    Header="{shared:Tr QF_WebBrowsers}" />
                 <Separator />
-                <MenuItem Header="{helpers:Tr QF_View}">
+                <MenuItem Header="{shared:Tr QF_View}">
                     <MenuItem
                         Command="{Binding ApplyQuickFilterCommand}"
                         CommandParameter="{x:Static enums:QuickFilter.Tweaks}"
-                        Header="{helpers:Tr QF_Tweaks}" />
+                        Header="{shared:Tr QF_Tweaks}" />
                     <MenuItem
                         Command="{Binding ApplyQuickFilterCommand}"
                         CommandParameter="{x:Static enums:QuickFilter.Unregistered}"
-                        Header="{helpers:Tr QF_Unregistered}" />
+                        Header="{shared:Tr QF_Unregistered}" />
                     <MenuItem
                         Command="{Binding ApplyQuickFilterCommand}"
                         CommandParameter="{x:Static enums:QuickFilter.Updates}"
-                        Header="{helpers:Tr QF_Updates}" />
+                        Header="{shared:Tr QF_Updates}" />
                     <MenuItem
                         Command="{Binding ApplyQuickFilterCommand}"
                         CommandParameter="{x:Static enums:QuickFilter.Invalid}"
-                        Header="{helpers:Tr QF_Invalid}" />
+                        Header="{shared:Tr QF_Invalid}" />
                     <MenuItem
                         Command="{Binding ApplyQuickFilterCommand}"
                         CommandParameter="{x:Static enums:QuickFilter.WindowsFeatures}"
-                        Header="{helpers:Tr QF_WindowsFeatures}" />
+                        Header="{shared:Tr QF_WindowsFeatures}" />
                     <MenuItem
                         Command="{Binding ApplyQuickFilterCommand}"
                         CommandParameter="{x:Static enums:QuickFilter.StoreApps}"
-                        Header="{helpers:Tr QF_StoreApps}" />
+                        Header="{shared:Tr QF_StoreApps}" />
                 </MenuItem>
             </MenuItem>
-            <MenuItem Header="{helpers:Tr Menu_Selection}">
-                <MenuItem Command="{Binding CheckAllShownCommand}" Header="{helpers:Tr CheckAllShown}" />
+            <MenuItem Header="{shared:Tr Menu_Selection}">
+                <MenuItem Command="{Binding CheckAllShownCommand}" Header="{shared:Tr CheckAllShown}" />
                 <MenuItem
                     Command="{Binding UncheckAllCommand}"
-                    Header="{helpers:Tr UncheckAll}"
+                    Header="{shared:Tr UncheckAll}"
                     InputGestureText="Ctrl+Shift+A" />
                 <MenuItem
                     Command="{Binding InvertChecksCommand}"
-                    Header="{helpers:Tr InvertChecks}"
+                    Header="{shared:Tr InvertChecks}"
                     InputGestureText="Ctrl+I" />
             </MenuItem>
             <MenuItem
-                Header="{helpers:Tr Menu_BasicOps}"
+                Header="{shared:Tr Menu_BasicOps}"
                 IsEnabled="{Binding HasTargets}"
                 ItemsSource="{StaticResource BasicOperationItems}"
                 SubmenuOpened="OnOperationsMenuOpened" />
             <MenuItem
-                Header="{helpers:Tr Menu_AdvancedOps}"
+                Header="{shared:Tr Menu_AdvancedOps}"
                 IsEnabled="{Binding HasTargets}"
                 ItemsSource="{StaticResource AdvancedOperationItems}"
                 SubmenuOpened="OnOperationsMenuOpened" />
-            <MenuItem Header="{helpers:Tr Menu_Tools}">
-                <MenuItem Command="{Binding OpenStartupManagerCommand}" Header="{helpers:Tr Startup_Title}">
+            <MenuItem Header="{shared:Tr Menu_Tools}">
+                <MenuItem Command="{Binding OpenStartupManagerCommand}" Header="{shared:Tr Startup_Title}">
                     <MenuItem.Icon>
                         <ui:SymbolIcon Symbol="Rocket24" />
                     </MenuItem.Icon>
                 </MenuItem>
                 <Separator />
-                <MenuItem Command="{Binding FindOrphanedFoldersCommand}" Header="{helpers:Tr Orphan_Menu}">
+                <MenuItem Command="{Binding FindOrphanedFoldersCommand}" Header="{shared:Tr Orphan_Menu}">
                     <MenuItem.Icon>
                         <ui:SymbolIcon Symbol="Broom24" />
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Command="{Binding UninstallByTargetCommand}" Header="{helpers:Tr Target_Menu}">
+                <MenuItem Command="{Binding UninstallByTargetCommand}" Header="{shared:Tr Target_Menu}">
                     <MenuItem.Icon>
                         <ui:SymbolIcon Symbol="Target24" />
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Command="{Binding UninstallFromDirectoryCommand}" Header="{helpers:Tr FromDir_Menu}">
+                <MenuItem Command="{Binding UninstallFromDirectoryCommand}" Header="{shared:Tr FromDir_Menu}">
                     <MenuItem.Icon>
                         <ui:SymbolIcon Symbol="FolderArrowRight24" />
                     </MenuItem.Icon>
@@ -546,63 +547,63 @@
                 <Separator />
                 <MenuItem
                     Command="{Binding CreateRestorePointCommand}"
-                    Header="{helpers:Tr Tools_RestorePoint}"
+                    Header="{shared:Tr Tools_RestorePoint}"
                     IsEnabled="{Binding CanCreateRestorePoint}">
                     <MenuItem.Icon>
                         <ui:SymbolIcon Symbol="History24" />
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Command="{Binding OpenSystemRecoveryCommand}" Header="{helpers:Tr Tools_Recovery}" />
+                <MenuItem Command="{Binding OpenSystemRecoveryCommand}" Header="{shared:Tr Tools_Recovery}" />
                 <Separator />
-                <MenuItem Command="{Binding StartDiskCleanupCommand}" Header="{helpers:Tr Tools_DiskCleanup}">
+                <MenuItem Command="{Binding StartDiskCleanupCommand}" Header="{shared:Tr Tools_DiskCleanup}">
                     <MenuItem.Icon>
                         <ui:SymbolIcon Symbol="Broom24" />
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Command="{Binding StartUninstallTroubleshooterCommand}" Header="{helpers:Tr Tools_Troubleshooter}">
+                <MenuItem Command="{Binding StartUninstallTroubleshooterCommand}" Header="{shared:Tr Tools_Troubleshooter}">
                     <MenuItem.Icon>
                         <ui:SymbolIcon Symbol="Wrench24" />
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Command="{Binding StartShowHideUpdatesCommand}" Header="{helpers:Tr Tools_ShowHideUpdates}" />
-                <MenuItem Command="{Binding InstallNetFx3Command}" Header="{helpers:Tr Tools_NetFx3}" />
-                <MenuItem Command="{Binding OpenProgramsAndFeaturesCommand}" Header="{helpers:Tr Tools_ProgramsAndFeatures}" />
+                <MenuItem Command="{Binding StartShowHideUpdatesCommand}" Header="{shared:Tr Tools_ShowHideUpdates}" />
+                <MenuItem Command="{Binding InstallNetFx3Command}" Header="{shared:Tr Tools_NetFx3}" />
+                <MenuItem Command="{Binding OpenProgramsAndFeaturesCommand}" Header="{shared:Tr Tools_ProgramsAndFeatures}" />
                 <Separator />
                 <MenuItem
                     Command="{Binding OpenSettingsCommand}"
-                    Header="{helpers:Tr Settings}"
+                    Header="{shared:Tr Settings}"
                     InputGestureText="Ctrl+P">
                     <MenuItem.Icon>
                         <ui:SymbolIcon Symbol="Settings24" />
                     </MenuItem.Icon>
                 </MenuItem>
             </MenuItem>
-            <MenuItem Header="{helpers:Tr Menu_Help}">
+            <MenuItem Header="{shared:Tr Menu_Help}">
                 <MenuItem
                     Command="{Binding OpenHelpCommand}"
-                    Header="{helpers:Tr Help_Open}"
+                    Header="{shared:Tr Help_Open}"
                     InputGestureText="F1">
                     <MenuItem.Icon>
                         <ui:SymbolIcon Symbol="QuestionCircle24" />
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Command="{Binding RunSetupWizardCommand}" Header="{helpers:Tr Help_SetupWizard}">
+                <MenuItem Command="{Binding RunSetupWizardCommand}" Header="{shared:Tr Help_SetupWizard}">
                     <MenuItem.Icon>
                         <ui:SymbolIcon Symbol="Wand24" />
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Command="{Binding OpenLogsFolderCommand}" Header="{helpers:Tr Help_Logs}">
+                <MenuItem Command="{Binding OpenLogsFolderCommand}" Header="{shared:Tr Help_Logs}">
                     <MenuItem.Icon>
                         <ui:SymbolIcon Symbol="DocumentText24" />
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Command="{Binding ResetAllSettingsCommand}" Header="{helpers:Tr Help_ResetSettings}" />
+                <MenuItem Command="{Binding ResetAllSettingsCommand}" Header="{shared:Tr Help_ResetSettings}" />
                 <MenuItem
                     Command="{Binding UninstallThisAppCommand}"
-                    Header="{helpers:Tr Help_UninstallSelf}"
+                    Header="{shared:Tr Help_UninstallSelf}"
                     IsEnabled="{Binding CanUninstallThisApp}" />
                 <Separator />
-                <MenuItem Command="{Binding ShowAboutCommand}" Header="{helpers:Tr About_Title}">
+                <MenuItem Command="{Binding ShowAboutCommand}" Header="{shared:Tr About_Title}">
                     <MenuItem.Icon>
                         <ui:SymbolIcon Symbol="Info24" />
                     </MenuItem.Icon>
@@ -625,10 +626,10 @@
                     Margin="4,0,0,0"
                     Command="{Binding ReloadCommand}"
                     Style="{StaticResource FlatButton}"
-                    ToolTip="{helpers:Tr Rescan_Tip}">
+                    ToolTip="{shared:Tr Rescan_Tip}">
                     <StackPanel Orientation="Horizontal">
                         <ui:SymbolIcon Symbol="ArrowClockwise24" />
-                        <TextBlock Margin="8,0,0,0" Text="{helpers:Tr Rescan}" />
+                        <TextBlock Margin="8,0,0,0" Text="{shared:Tr Rescan}" />
                     </StackPanel>
                 </Button>
                 <Border
@@ -640,30 +641,30 @@
                     Margin="4,0,0,0"
                     Command="{Binding UninstallByTargetCommand}"
                     Style="{StaticResource FlatButton}"
-                    ToolTip="{helpers:Tr Target_Menu}">
+                    ToolTip="{shared:Tr Target_Menu}">
                     <StackPanel Orientation="Horizontal">
                         <ui:SymbolIcon Symbol="Target24" />
-                        <TextBlock Margin="8,0,0,0" Text="{helpers:Tr Tb_Target}" />
+                        <TextBlock Margin="8,0,0,0" Text="{shared:Tr Tb_Target}" />
                     </StackPanel>
                 </Button>
                 <Button
                     Margin="4,0,0,0"
                     Command="{Binding UninstallTargetsCommand}"
                     Style="{StaticResource FlatButton}"
-                    ToolTip="{helpers:Tr Tb_Uninstall_Tip}">
+                    ToolTip="{shared:Tr Tb_Uninstall_Tip}">
                     <StackPanel Orientation="Horizontal">
                         <ui:SymbolIcon Symbol="Delete24" />
-                        <TextBlock Margin="8,0,0,0" Text="{helpers:Tr Op_Uninstall}" />
+                        <TextBlock Margin="8,0,0,0" Text="{shared:Tr Op_Uninstall}" />
                     </StackPanel>
                 </Button>
                 <Button
                     Margin="4,0,0,0"
                     Command="{Binding UninstallTargetsQuietlyCommand}"
                     Style="{StaticResource FlatButton}"
-                    ToolTip="{helpers:Tr Tb_UninstallQuietly_Tip}">
+                    ToolTip="{shared:Tr Tb_UninstallQuietly_Tip}">
                     <StackPanel Orientation="Horizontal">
                         <ui:SymbolIcon Symbol="DeleteLines20" />
-                        <TextBlock Margin="8,0,0,0" Text="{helpers:Tr Op_UninstallQuietly}" />
+                        <TextBlock Margin="8,0,0,0" Text="{shared:Tr Op_UninstallQuietly}" />
                     </StackPanel>
                 </Button>
                 <Button
@@ -671,21 +672,21 @@
                     Command="{Binding ModifyCommand}"
                     IsEnabled="{Binding CanModify}"
                     Style="{StaticResource FlatButton}"
-                    ToolTip="{helpers:Tr Tb_Modify_Tip}"
+                    ToolTip="{shared:Tr Tb_Modify_Tip}"
                     ToolTipService.ShowOnDisabled="True">
                     <StackPanel Orientation="Horizontal">
                         <ui:SymbolIcon Symbol="Wrench24" />
-                        <TextBlock Margin="8,0,0,0" Text="{helpers:Tr Op_Modify}" />
+                        <TextBlock Margin="8,0,0,0" Text="{shared:Tr Op_Modify}" />
                     </StackPanel>
                 </Button>
                 <Button
                     Margin="4,0,0,0"
                     Command="{Binding ShowPropertiesCommand}"
                     Style="{StaticResource FlatButton}"
-                    ToolTip="{helpers:Tr Tb_Properties_Tip}">
+                    ToolTip="{shared:Tr Tb_Properties_Tip}">
                     <StackPanel Orientation="Horizontal">
                         <ui:SymbolIcon Symbol="DocumentBulletList24" />
-                        <TextBlock Margin="8,0,0,0" Text="{helpers:Tr Op_Properties}" />
+                        <TextBlock Margin="8,0,0,0" Text="{shared:Tr Op_Properties}" />
                     </StackPanel>
                 </Button>
                 <Border
@@ -697,14 +698,14 @@
                     Margin="4,0,0,0"
                     Command="{Binding OpenSettingsCommand}"
                     Style="{StaticResource FlatButton}"
-                    ToolTip="{helpers:Tr Tb_Settings_Tip}">
+                    ToolTip="{shared:Tr Tb_Settings_Tip}">
                     <ui:SymbolIcon Symbol="Settings24" />
                 </Button>
                 <Button
                     Margin="4,0,0,0"
                     Command="{Binding ShowAboutCommand}"
                     Style="{StaticResource FlatButton}"
-                    ToolTip="{helpers:Tr About_Title}">
+                    ToolTip="{shared:Tr About_Title}">
                     <ui:SymbolIcon Symbol="Info24" />
                 </Button>
             </StackPanel>
@@ -720,12 +721,12 @@
                             Foreground="{DynamicResource TextFillColorTertiaryBrush}"
                             Text="{Binding Apps.Count, Mode=OneWay, StringFormat=/ {0}}" />
                     </TextBlock>
-                    <TextBlock Style="{StaticResource StatLabel}" Text="{helpers:Tr Stat_AppsShown}" />
+                    <TextBlock Style="{StaticResource StatLabel}" Text="{shared:Tr Stat_AppsShown}" />
                 </StackPanel>
                 <Rectangle Style="{StaticResource StatDivider}" />
                 <StackPanel Margin="28,0">
                     <TextBlock Style="{StaticResource StatValue}" Text="{Binding ShownSizeText}" />
-                    <TextBlock Style="{StaticResource StatLabel}" Text="{helpers:Tr Stat_DiskSpace}" />
+                    <TextBlock Style="{StaticResource StatLabel}" Text="{shared:Tr Stat_DiskSpace}" />
                 </StackPanel>
                 <Rectangle Style="{StaticResource StatDivider}" />
                 <StackPanel Margin="28,0">
@@ -737,7 +738,7 @@
                             Foreground="{DynamicResource TextFillColorTertiaryBrush}"
                             Text="{Binding CheckedSizeText, Mode=OneWay}" />
                     </TextBlock>
-                    <TextBlock Style="{StaticResource StatLabel}" Text="{helpers:Tr Stat_Selected}" />
+                    <TextBlock Style="{StaticResource StatLabel}" Text="{shared:Tr Stat_Selected}" />
                 </StackPanel>
                 <!--  BCU status bar: work still going on after the list shows.  -->
                 <StackPanel
@@ -756,6 +757,20 @@
                         Foreground="{DynamicResource TextFillColorTertiaryBrush}"
                         Text="{Binding BackgroundStatus}" />
                 </StackPanel>
+                <!--  Sources that failed during the scan; the rest of the list is complete.  -->
+                <Button
+                    Margin="8,0,0,0"
+                    Command="{Binding ShowProblemsCommand}"
+                    Style="{StaticResource FlatButton}"
+                    Visibility="{Binding HasProblems, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon
+                            Margin="0,0,6,0"
+                            Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                            Symbol="Warning24" />
+                        <TextBlock Text="{Binding ProblemsText, Mode=OneWay}" />
+                    </StackPanel>
+                </Button>
             </StackPanel>
         </DockPanel>
 
@@ -781,17 +796,17 @@
                             <DockPanel Margin="0,8,0,0">
                                 <Button
                                     Padding="6,4"
-                                    AutomationProperties.Name="{helpers:Tr List_Close}"
+                                    AutomationProperties.Name="{shared:Tr List_Close}"
                                     Command="{Binding CloseListCommand}"
                                     DockPanel.Dock="Right"
                                     Style="{StaticResource FlatButton}"
-                                    ToolTip="{helpers:Tr List_Close_Tip}">
+                                    ToolTip="{shared:Tr List_Close_Tip}">
                                     <ui:SymbolIcon FontSize="14" Symbol="Dismiss24" />
                                 </Button>
                                 <TextBlock
                                     Margin="6,6,0,0"
                                     Style="{StaticResource PaneHeader}"
-                                    Text="{helpers:Tr List_Header}" />
+                                    Text="{shared:Tr List_Header}" />
                             </DockPanel>
                             <StackPanel Margin="6,2,0,8" Orientation="Horizontal">
                                 <ui:SymbolIcon
@@ -809,7 +824,7 @@
                                     Margin="6,0,0,0"
                                     Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
                                     Text="●"
-                                    ToolTip="{helpers:Tr List_Unsaved_Tip}"
+                                    ToolTip="{shared:Tr List_Unsaved_Tip}"
                                     Visibility="{Binding ActiveList.IsDirty, Converter={StaticResource BoolToVisibility}}" />
                             </StackPanel>
                             <WrapPanel Margin="2,0,0,6">
@@ -817,21 +832,21 @@
                                     Margin="0,0,4,4"
                                     Command="{Binding OpenListCommand}"
                                     Style="{StaticResource FlatButton}"
-                                    ToolTip="{helpers:Tr List_Open}">
+                                    ToolTip="{shared:Tr List_Open}">
                                     <ui:SymbolIcon FontSize="16" Symbol="FolderOpen24" />
                                 </Button>
                                 <Button
                                     Margin="0,0,4,4"
                                     Command="{Binding SaveListCommand}"
                                     Style="{StaticResource FlatButton}"
-                                    ToolTip="{helpers:Tr List_Save}">
+                                    ToolTip="{shared:Tr List_Save}">
                                     <ui:SymbolIcon FontSize="16" Symbol="Save24" />
                                 </Button>
                                 <Button
                                     Margin="0,0,4,4"
                                     Command="{Binding SaveListAsCommand}"
                                     Style="{StaticResource FlatButton}"
-                                    ToolTip="{helpers:Tr List_SaveAs}">
+                                    ToolTip="{shared:Tr List_SaveAs}">
                                     <ui:SymbolIcon FontSize="16" Symbol="SaveEdit24" />
                                 </Button>
                                 <Button
@@ -839,19 +854,19 @@
                                     Margin="0,0,4,4"
                                     Click="OnListMoreClick"
                                     Style="{StaticResource FlatButton}"
-                                    ToolTip="{helpers:Tr List_More_Tip}">
+                                    ToolTip="{shared:Tr List_More_Tip}">
                                     <ui:SymbolIcon FontSize="16" Symbol="MoreHorizontal24" />
                                     <Button.ContextMenu>
                                         <ContextMenu>
-                                            <MenuItem Command="{Binding SaveListAsDefaultCommand}" Header="{helpers:Tr List_SaveDefault}" />
+                                            <MenuItem Command="{Binding SaveListAsDefaultCommand}" Header="{shared:Tr List_SaveDefault}" />
                                             <MenuItem
                                                 Command="{Binding DeleteDefaultListCommand}"
-                                                Header="{helpers:Tr List_DeleteDefault}"
+                                                Header="{shared:Tr List_DeleteDefault}"
                                                 IsEnabled="{Binding HasDefaultList}" />
                                             <Separator />
                                             <MenuItem
                                                 Command="{Binding IncludeInListCommand}"
-                                                Header="{helpers:Tr List_AddSelected}"
+                                                Header="{shared:Tr List_AddSelected}"
                                                 IsEnabled="{Binding HasTargets}" />
                                         </ContextMenu>
                                     </Button.ContextMenu>
@@ -861,7 +876,7 @@
                                 Margin="6,0,0,10"
                                 FontSize="12"
                                 Foreground="{DynamicResource TextFillColorTertiaryBrush}"
-                                Text="{helpers:Tr List_Hint}"
+                                Text="{shared:Tr List_Hint}"
                                 TextWrapping="Wrap" />
                         </StackPanel>
                         <Button
@@ -875,7 +890,7 @@
                                     Margin="0,0,6,0"
                                     FontSize="14"
                                     Symbol="Add24" />
-                                <TextBlock Text="{helpers:Tr List_AddFilter}" />
+                                <TextBlock Text="{shared:Tr List_AddFilter}" />
                             </StackPanel>
                         </Button>
                         <ScrollViewer Padding="0,0,14,0" VerticalScrollBarVisibility="Auto">
@@ -883,7 +898,7 @@
                                 <TextBlock
                                     Margin="6,4,0,0"
                                     Foreground="{DynamicResource TextFillColorTertiaryBrush}"
-                                    Text="{helpers:Tr List_Empty}"
+                                    Text="{shared:Tr List_Empty}"
                                     TextWrapping="Wrap"
                                     Visibility="{Binding ActiveList.IsEmpty, Converter={StaticResource BoolToVisibility}}" />
                                 <ItemsControl ItemsSource="{Binding ActiveList.Filters}">
@@ -902,14 +917,14 @@
                                                             MinWidth="0"
                                                             Margin="0,0,2,0"
                                                             IsChecked="{Binding Enabled}"
-                                                            ToolTip="{helpers:Tr List_Enabled_Tip}" />
+                                                            ToolTip="{shared:Tr List_Enabled_Tip}" />
                                                         <Button
                                                             Padding="6,4"
                                                             Command="{Binding DataContext.ActiveList.RemoveFilterCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                             CommandParameter="{Binding}"
                                                             DockPanel.Dock="Right"
                                                             Style="{StaticResource FlatButton}"
-                                                            ToolTip="{helpers:Tr List_RemoveFilter}">
+                                                            ToolTip="{shared:Tr List_RemoveFilter}">
                                                             <ui:SymbolIcon FontSize="12" Symbol="Delete24" />
                                                         </Button>
                                                         <TextBox
@@ -920,11 +935,11 @@
                                                     </DockPanel>
                                                     <StackPanel Margin="0,6,0,4" Orientation="Horizontal">
                                                         <RadioButton
-                                                            Content="{helpers:Tr List_IncludeShort}"
+                                                            Content="{shared:Tr List_IncludeShort}"
                                                             IsChecked="{Binding IsInclude}"
                                                             Style="{StaticResource ChipRadio}" />
                                                         <RadioButton
-                                                            Content="{helpers:Tr List_ExcludeShort}"
+                                                            Content="{shared:Tr List_ExcludeShort}"
                                                             IsChecked="{Binding Exclude}"
                                                             Style="{StaticResource ChipRadio}" />
                                                     </StackPanel>
@@ -944,7 +959,7 @@
                                                                                 CommandParameter="{Binding}"
                                                                                 DockPanel.Dock="Right"
                                                                                 Style="{StaticResource FlatButton}"
-                                                                                ToolTip="{helpers:Tr List_RemoveCondition}">
+                                                                                ToolTip="{shared:Tr List_RemoveCondition}">
                                                                                 <ui:SymbolIcon FontSize="12" Symbol="Dismiss24" />
                                                                             </Button>
                                                                             <ComboBox
@@ -964,9 +979,9 @@
                                                                             Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}" />
                                                                         <CheckBox
                                                                             Margin="0,4,0,0"
-                                                                            Content="{helpers:Tr List_InvertCondition}"
+                                                                            Content="{shared:Tr List_InvertCondition}"
                                                                             IsChecked="{Binding Invert}"
-                                                                            ToolTip="{helpers:Tr List_InvertCondition_Tip}" />
+                                                                            ToolTip="{shared:Tr List_InvertCondition_Tip}" />
                                                                     </StackPanel>
                                                                 </Border>
                                                             </DataTemplate>
@@ -983,7 +998,7 @@
                                                                 Margin="0,0,4,0"
                                                                 FontSize="12"
                                                                 Symbol="Add24" />
-                                                            <TextBlock Text="{helpers:Tr List_AddCondition}" />
+                                                            <TextBlock Text="{shared:Tr List_AddCondition}" />
                                                         </StackPanel>
                                                     </Button>
                                                 </StackPanel>
@@ -1006,7 +1021,7 @@
                                     Command="{Binding ResetFiltersCommand}"
                                     DockPanel.Dock="Right"
                                     Style="{StaticResource FlatButton}"
-                                    ToolTip="{helpers:Tr Sources_Reset_Tip}">
+                                    ToolTip="{shared:Tr Sources_Reset_Tip}">
                                     <ui:SymbolIcon FontSize="14" Symbol="ArrowReset24" />
                                 </Button>
                                 <Button
@@ -1015,7 +1030,7 @@
                                     Command="{Binding InvertSourcesCommand}"
                                     DockPanel.Dock="Right"
                                     Style="{StaticResource FlatButton}"
-                                    ToolTip="{helpers:Tr Sources_Invert_Tip}">
+                                    ToolTip="{shared:Tr Sources_Invert_Tip}">
                                     <ui:SymbolIcon FontSize="14" Symbol="ArrowSwap24" />
                                 </Button>
                                 <Button
@@ -1024,7 +1039,7 @@
                                     Command="{Binding UncheckAllSourcesCommand}"
                                     DockPanel.Dock="Right"
                                     Style="{StaticResource FlatButton}"
-                                    ToolTip="{helpers:Tr Sources_None_Tip}">
+                                    ToolTip="{shared:Tr Sources_None_Tip}">
                                     <ui:SymbolIcon FontSize="14" Symbol="CheckboxUnchecked24" />
                                 </Button>
                                 <Button
@@ -1033,14 +1048,14 @@
                                     Command="{Binding CheckAllSourcesCommand}"
                                     DockPanel.Dock="Right"
                                     Style="{StaticResource FlatButton}"
-                                    ToolTip="{helpers:Tr Sources_All_Tip}">
+                                    ToolTip="{shared:Tr Sources_All_Tip}">
                                     <ui:SymbolIcon FontSize="14" Symbol="CheckboxChecked24" />
                                 </Button>
                                 <TextBlock
                                     Margin="6,14,0,6"
                                     Style="{StaticResource PaneHeader}"
-                                    Text="{helpers:Tr Sources}"
-                                    ToolTip="{helpers:Tr Sources_Multi_Tip}" />
+                                    Text="{shared:Tr Sources}"
+                                    ToolTip="{shared:Tr Sources_Multi_Tip}" />
                             </DockPanel>
                             <!--  Ctrl / Shift + click picks several sources; a check box click on a picked one applies to all (MainWindow.Sources.cs).  -->
                             <ItemsControl x:Name="SourceList" ItemsSource="{Binding SourceFilters}">
@@ -1084,7 +1099,7 @@
                             <TextBlock
                                 Margin="6,28,0,8"
                                 Style="{StaticResource PaneHeader}"
-                                Text="{helpers:Tr SizeHeader}" />
+                                Text="{shared:Tr SizeHeader}" />
                             <ListBox
                                 Margin="4,0,0,0"
                                 DisplayMemberPath="Label"
@@ -1108,14 +1123,14 @@
                                     VerticalAlignment="Center"
                                     FontSize="12"
                                     Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                    Text="{helpers:Tr From}" />
+                                    Text="{shared:Tr From}" />
                                 <ui:TextBox
                                     Grid.Column="1"
                                     Margin="0,0,0,6"
                                     ClearButtonEnabled="False"
-                                    PlaceholderText="{helpers:Tr SizeBox_FromPlaceholder}"
+                                    PlaceholderText="{shared:Tr SizeBox_FromPlaceholder}"
                                     Text="{Binding SizeFromText, UpdateSourceTrigger=PropertyChanged}"
-                                    ToolTip="{helpers:Tr SizeBox_Tip}">
+                                    ToolTip="{shared:Tr SizeBox_Tip}">
                                     <ui:TextBox.Style>
                                         <Style BasedOn="{StaticResource {x:Type ui:TextBox}}" TargetType="ui:TextBox">
                                             <Style.Triggers>
@@ -1132,22 +1147,22 @@
                                     Margin="6,0,0,6"
                                     ItemsSource="{Binding SizeUnits}"
                                     SelectedItem="{Binding SizeFromUnit}"
-                                    ToolTip="{helpers:Tr SizeUnit_Tip}" />
+                                    ToolTip="{shared:Tr SizeUnit_Tip}" />
                                 <TextBlock
                                     Grid.Row="1"
                                     Margin="0,0,10,0"
                                     VerticalAlignment="Center"
                                     FontSize="12"
                                     Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                    Text="{helpers:Tr To}" />
+                                    Text="{shared:Tr To}" />
                                 <ui:TextBox
                                     Grid.Row="1"
                                     Grid.Column="1"
                                     Margin="0"
                                     ClearButtonEnabled="False"
-                                    PlaceholderText="{helpers:Tr SizeBox_ToPlaceholder}"
+                                    PlaceholderText="{shared:Tr SizeBox_ToPlaceholder}"
                                     Text="{Binding SizeToText, UpdateSourceTrigger=PropertyChanged}"
-                                    ToolTip="{helpers:Tr SizeBox_Tip}">
+                                    ToolTip="{shared:Tr SizeBox_Tip}">
                                     <ui:TextBox.Style>
                                         <Style BasedOn="{StaticResource {x:Type ui:TextBox}}" TargetType="ui:TextBox">
                                             <Style.Triggers>
@@ -1165,7 +1180,7 @@
                                     Margin="6,0,0,0"
                                     ItemsSource="{Binding SizeUnits}"
                                     SelectedItem="{Binding SizeToUnit}"
-                                    ToolTip="{helpers:Tr SizeUnit_Tip}" />
+                                    ToolTip="{shared:Tr SizeUnit_Tip}" />
                             </Grid>
                             <controls:RangeSlider
                                 Margin="0,10,0,0"
@@ -1177,7 +1192,7 @@
                             <TextBlock
                                 Margin="6,28,0,8"
                                 Style="{StaticResource PaneHeader}"
-                                Text="{helpers:Tr InstalledHeader}" />
+                                Text="{shared:Tr InstalledHeader}" />
                             <ListBox
                                 Margin="4,0,0,0"
                                 DisplayMemberPath="Label"
@@ -1199,7 +1214,7 @@
                                     VerticalAlignment="Center"
                                     FontSize="12"
                                     Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                    Text="{helpers:Tr From}" />
+                                    Text="{shared:Tr From}" />
                                 <DatePicker
                                     Grid.Column="1"
                                     Margin="0,0,0,6"
@@ -1210,7 +1225,7 @@
                                     VerticalAlignment="Center"
                                     FontSize="12"
                                     Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                    Text="{helpers:Tr To}" />
+                                    Text="{shared:Tr To}" />
                                 <DatePicker
                                     Grid.Row="1"
                                     Grid.Column="1"
@@ -1220,71 +1235,71 @@
                             <TextBlock
                                 Margin="6,28,0,6"
                                 Style="{StaticResource PaneHeader}"
-                                Text="{helpers:Tr AlsoShow}" />
+                                Text="{shared:Tr AlsoShow}" />
                             <CheckBox
-                                Content="{helpers:Tr SystemComponents}"
+                                Content="{shared:Tr SystemComponents}"
                                 IsChecked="{Binding ShowSystemComponents}"
                                 Style="{StaticResource FilterRow}" />
                             <CheckBox IsChecked="{Binding ShowUpdates}" Style="{StaticResource FilterRow}">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{helpers:Tr Updates}" />
+                                    <TextBlock Text="{shared:Tr Updates}" />
                                     <ui:ProgressRing
                                         Width="12"
                                         Height="12"
                                         Margin="8,0,0,0"
                                         IsIndeterminate="True"
-                                        ToolTip="{helpers:Tr UpdatesLoading}"
+                                        ToolTip="{shared:Tr UpdatesLoading}"
                                         Visibility="{Binding IsLoadingUpdates, Converter={StaticResource BoolToVisibility}}" />
                                 </StackPanel>
                             </CheckBox>
                             <CheckBox
-                                Content="{helpers:Tr ProtectedApps}"
+                                Content="{shared:Tr ProtectedApps}"
                                 IsChecked="{Binding ShowProtected}"
                                 Style="{StaticResource FilterRow}" />
                             <CheckBox
-                                Content="{helpers:Tr Filter_Tweaks}"
+                                Content="{shared:Tr Filter_Tweaks}"
                                 IsChecked="{Binding ShowTweaks}"
                                 Style="{StaticResource FilterRow}" />
                             <CheckBox
-                                Content="{helpers:Tr Filter_Invalid}"
+                                Content="{shared:Tr Filter_Invalid}"
                                 IsChecked="{Binding ShowInvalid}"
                                 Style="{StaticResource FilterRow}" />
                             <CheckBox
                                 Margin="0,8,0,0"
-                                Content="{helpers:Tr Filter_HideMicrosoft}"
+                                Content="{shared:Tr Filter_HideMicrosoft}"
                                 IsChecked="{Binding HideMicrosoft}"
                                 Style="{StaticResource FilterRow}" />
 
                             <TextBlock
                                 Margin="6,28,0,6"
                                 Style="{StaticResource PaneHeader}"
-                                Text="{helpers:Tr Pane_ListView}" />
+                                Text="{shared:Tr Pane_ListView}" />
                             <CheckBox
                                 IsChecked="{Binding UseCheckboxes}"
                                 Style="{StaticResource FilterRow}"
-                                ToolTip="{helpers:Tr Pane_Checkboxes_Tip}">
+                                ToolTip="{shared:Tr Pane_Checkboxes_Tip}">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{helpers:Tr Pane_Checkboxes}" />
+                                    <TextBlock Text="{shared:Tr Pane_Checkboxes}" />
                                 </StackPanel>
                             </CheckBox>
                             <CheckBox
                                 IsChecked="{Binding ShowGroups}"
                                 Style="{StaticResource FilterRow}"
-                                ToolTip="{helpers:Tr Pane_Groups_Tip}">
+                                ToolTip="{shared:Tr Pane_Groups_Tip}">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{helpers:Tr Pane_Groups}" />
+                                    <TextBlock Text="{shared:Tr Pane_Groups}" />
                                 </StackPanel>
                             </CheckBox>
                             <TextBlock
                                 Margin="6,28,0,6"
                                 Style="{StaticResource PaneHeader}"
-                                Text="{helpers:Tr Pane_Highlight}" />
+                                Text="{shared:Tr Pane_Highlight}" />
                             <CheckBox
                                 IsChecked="{Binding HighlightCertified}"
                                 Style="{StaticResource FilterRow}"
-                                ToolTip="{helpers:Tr ListView_Certified_Tip}">
+                                ToolTip="{shared:Tr ListView_Certified_Tip}">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{helpers:Tr Pane_Certified}" />
+                                    <TextBlock Text="{shared:Tr Pane_Certified}" />
                                     <Ellipse
                                         Width="8"
                                         Height="8"
@@ -1300,9 +1315,9 @@
                             <CheckBox
                                 IsChecked="{Binding HighlightMissing}"
                                 Style="{StaticResource FilterRow}"
-                                ToolTip="{helpers:Tr ListView_Missing_Tip}">
+                                ToolTip="{shared:Tr ListView_Missing_Tip}">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{helpers:Tr Pane_Missing}" />
+                                    <TextBlock Text="{shared:Tr Pane_Missing}" />
                                     <Ellipse
                                         Width="8"
                                         Height="8"
@@ -1313,9 +1328,9 @@
                             <CheckBox
                                 IsChecked="{Binding HighlightSpecial}"
                                 Style="{StaticResource FilterRow}"
-                                ToolTip="{helpers:Tr ListView_Special_Tip}">
+                                ToolTip="{shared:Tr ListView_Special_Tip}">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{helpers:Tr Pane_Special}" />
+                                    <TextBlock Text="{shared:Tr Pane_Special}" />
                                     <Ellipse
                                         Width="8"
                                         Height="8"
@@ -1331,9 +1346,9 @@
                             <CheckBox
                                 IsChecked="{Binding ColorBlindMode}"
                                 Style="{StaticResource FilterRow}"
-                                ToolTip="{helpers:Tr ListView_ColorBlind_Tip}">
+                                ToolTip="{shared:Tr ListView_ColorBlind_Tip}">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{helpers:Tr Pane_ColorBlind}" />
+                                    <TextBlock Text="{shared:Tr Pane_ColorBlind}" />
                                 </StackPanel>
                             </CheckBox>
                             <Button
@@ -1341,13 +1356,13 @@
                                 HorizontalAlignment="Stretch"
                                 Command="{Binding StartAdvancedFilteringCommand}"
                                 Style="{StaticResource FlatButton}"
-                                ToolTip="{helpers:Tr List_FromFilters_Tip}">
+                                ToolTip="{shared:Tr List_FromFilters_Tip}">
                                 <StackPanel Orientation="Horizontal">
                                     <ui:SymbolIcon
                                         Margin="0,0,6,0"
                                         FontSize="14"
                                         Symbol="DocumentBulletList24" />
-                                    <TextBlock Text="{helpers:Tr List_AdvancedFiltering}" />
+                                    <TextBlock Text="{shared:Tr List_AdvancedFiltering}" />
                                 </StackPanel>
                             </Button>
                         </StackPanel>
@@ -1383,7 +1398,7 @@
                                     Padding="6,2"
                                     Command="{Binding ClearShowOnlyCommand}"
                                     Style="{StaticResource FlatButton}"
-                                    ToolTip="{helpers:Tr ShowOnly_Clear_Tip}">
+                                    ToolTip="{shared:Tr ShowOnly_Clear_Tip}">
                                     <ui:SymbolIcon FontSize="12" Symbol="Dismiss24" />
                                 </Button>
                             </StackPanel>
@@ -1392,21 +1407,21 @@
                             Margin="8,0,0,0"
                             Command="{Binding CheckAllShownCommand}"
                             Style="{StaticResource FlatButton}"
-                            ToolTip="{helpers:Tr CheckAllShown}">
+                            ToolTip="{shared:Tr CheckAllShown}">
                             <ui:SymbolIcon Symbol="CheckboxChecked24" />
                         </Button>
                         <Button
                             Margin="4,0,0,0"
                             Command="{Binding UncheckAllCommand}"
                             Style="{StaticResource FlatButton}"
-                            ToolTip="{helpers:Tr UncheckAll}">
+                            ToolTip="{shared:Tr UncheckAll}">
                             <ui:SymbolIcon Symbol="CheckboxUnchecked24" />
                         </Button>
                         <Button
                             Margin="4,0,0,0"
                             Command="{Binding InvertChecksCommand}"
                             Style="{StaticResource FlatButton}"
-                            ToolTip="{helpers:Tr InvertChecks}">
+                            ToolTip="{shared:Tr InvertChecks}">
                             <ui:SymbolIcon Symbol="ArrowSwap24" />
                         </Button>
                         <Button
@@ -1414,7 +1429,7 @@
                             Margin="4,0,0,0"
                             Click="OnColumnsButtonClick"
                             Style="{StaticResource FlatButton}"
-                            ToolTip="{helpers:Tr Columns_Tip}">
+                            ToolTip="{shared:Tr Columns_Tip}">
                             <ui:SymbolIcon Symbol="ColumnTriple24" />
                         </Button>
                     </StackPanel>
@@ -1434,7 +1449,7 @@
                                 Click="OnClearSearchClick"
                                 DockPanel.Dock="Right"
                                 Style="{StaticResource FlatButton}"
-                                ToolTip="{helpers:Tr ClearSearch_Tip}"
+                                ToolTip="{shared:Tr ClearSearch_Tip}"
                                 Visibility="{Binding SearchText, Converter={StaticResource EmptyToCollapsed}}">
                                 <ui:SymbolIcon FontSize="14" Symbol="Dismiss24" />
                             </Button>
@@ -1445,7 +1460,7 @@
                                 Click="OnSearchOptionsClick"
                                 DockPanel.Dock="Right"
                                 Style="{StaticResource FlatButton}"
-                                ToolTip="{helpers:Tr Search_Options_Tip}">
+                                ToolTip="{shared:Tr Search_Options_Tip}">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock
                                         Margin="0,0,6,0"
@@ -1458,7 +1473,7 @@
                                 </StackPanel>
                                 <Button.ContextMenu>
                                     <ContextMenu>
-                                        <MenuItem Header="{helpers:Tr Search_Match}" ItemsSource="{Binding SearchComparisonOptions}">
+                                        <MenuItem Header="{shared:Tr Search_Match}" ItemsSource="{Binding SearchComparisonOptions}">
                                             <MenuItem.ItemContainerStyle>
                                                 <Style BasedOn="{StaticResource {x:Type MenuItem}}" TargetType="MenuItem">
                                                     <Setter Property="Header" Value="{Binding Label}" />
@@ -1469,7 +1484,7 @@
                                                 </Style>
                                             </MenuItem.ItemContainerStyle>
                                         </MenuItem>
-                                        <MenuItem Header="{helpers:Tr Search_In}" ItemsSource="{Binding SearchTargetOptions}">
+                                        <MenuItem Header="{shared:Tr Search_In}" ItemsSource="{Binding SearchTargetOptions}">
                                             <MenuItem.ItemContainerStyle>
                                                 <Style BasedOn="{StaticResource {x:Type MenuItem}}" TargetType="MenuItem">
                                                     <Setter Property="Header" Value="{Binding Label}" />
@@ -1481,11 +1496,11 @@
                                             </MenuItem.ItemContainerStyle>
                                         </MenuItem>
                                         <MenuItem
-                                            Header="{helpers:Tr Search_Invert}"
+                                            Header="{shared:Tr Search_Invert}"
                                             IsCheckable="True"
                                             IsChecked="{Binding InvertSearch}" />
                                         <Separator />
-                                        <MenuItem Command="{Binding ResetSearchOptionsCommand}" Header="{helpers:Tr Search_ResetOptions}" />
+                                        <MenuItem Command="{Binding ResetSearchOptionsCommand}" Header="{shared:Tr Search_ResetOptions}" />
                                     </ContextMenu>
                                 </Button.ContextMenu>
                             </Button>
@@ -1501,7 +1516,7 @@
                                 <TextBlock
                                     FontSize="11"
                                     Foreground="White"
-                                    Text="{helpers:Tr Search_BadRegex}" />
+                                    Text="{shared:Tr Search_BadRegex}" />
                             </Border>
                             <Border
                                 Margin="0,0,10,0"
@@ -1521,7 +1536,7 @@
                                     VerticalAlignment="Center"
                                     Foreground="{DynamicResource TextFillColorTertiaryBrush}"
                                     IsHitTestVisible="False"
-                                    Text="{helpers:Tr Search_Placeholder}"
+                                    Text="{shared:Tr Search_Placeholder}"
                                     Visibility="{Binding Text, ElementName=SearchBox, Converter={StaticResource EmptyToVisible}}" />
                                 <TextBox
                                     x:Name="SearchBox"
@@ -1745,7 +1760,7 @@
                                 <DataGridTemplateColumn
                                     Width="2*"
                                     helpers:ColumnLayout.Key="Name"
-                                    Header="{helpers:Tr Col_Name}"
+                                    Header="{shared:Tr Col_Name}"
                                     SortMemberPath="Name">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate DataType="{x:Type vm:AppItemViewModel}">
@@ -1810,7 +1825,7 @@
                                     helpers:ColumnLayout.Key="Publisher"
                                     Binding="{Binding Publisher, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
-                                    Header="{helpers:Tr Col_Publisher}"
+                                    Header="{shared:Tr Col_Publisher}"
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="100"
@@ -1818,7 +1833,7 @@
                                     helpers:ColumnLayout.Key="Version"
                                     Binding="{Binding Version, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
-                                    Header="{helpers:Tr Col_Version}"
+                                    Header="{shared:Tr Col_Version}"
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="130"
@@ -1827,14 +1842,14 @@
                                     helpers:ColumnLayout.Key="Installed"
                                     Binding="{Binding InstallDateText, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
-                                    Header="{helpers:Tr Col_Installed}"
+                                    Header="{shared:Tr Col_Installed}"
                                     IsReadOnly="True"
                                     SortMemberPath="InstallDate" />
                                 <DataGridTemplateColumn
                                     Width="120"
                                     helpers:ColumnFilter.IsEnabled="True"
                                     helpers:ColumnLayout.Key="Size"
-                                    Header="{helpers:Tr Col_Size}"
+                                    Header="{shared:Tr Col_Size}"
                                     SortMemberPath="SizeBytes">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate DataType="{x:Type vm:AppItemViewModel}">
@@ -1863,7 +1878,7 @@
                                     Width="140"
                                     helpers:ColumnFilter.IsEnabled="True"
                                     helpers:ColumnLayout.Key="Source"
-                                    Header="{helpers:Tr Col_Source}"
+                                    Header="{shared:Tr Col_Source}"
                                     SortMemberPath="SourceName">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate DataType="{x:Type vm:AppItemViewModel}">
@@ -1887,28 +1902,28 @@
                                     helpers:ColumnLayout.Key="InstallFolder"
                                     Binding="{Binding InstallLocation, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
-                                    Header="{helpers:Tr Col_InstallFolder}"
+                                    Header="{shared:Tr Col_InstallFolder}"
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="260"
                                     helpers:ColumnLayout.Key="UninstallCommand"
                                     Binding="{Binding UninstallString, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
-                                    Header="{helpers:Tr Col_UninstallCommand}"
+                                    Header="{shared:Tr Col_UninstallCommand}"
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="260"
                                     helpers:ColumnLayout.Key="RegistryKey"
                                     Binding="{Binding RegistryPath, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
-                                    Header="{helpers:Tr Col_RegistryKey}"
+                                    Header="{shared:Tr Col_RegistryKey}"
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="260"
                                     helpers:ColumnLayout.Key="QuietCommand"
                                     Binding="{Binding QuietUninstallString, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
-                                    Header="{helpers:Tr Col_QuietCommand}"
+                                    Header="{shared:Tr Col_QuietCommand}"
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="110"
@@ -1916,7 +1931,7 @@
                                     helpers:ColumnLayout.Key="UninstallerKind"
                                     Binding="{Binding UninstallerKind, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
-                                    Header="{helpers:Tr Col_UninstallerKind}"
+                                    Header="{shared:Tr Col_UninstallerKind}"
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="70"
@@ -1924,7 +1939,7 @@
                                     helpers:ColumnLayout.Key="Architecture"
                                     Binding="{Binding Architecture, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
-                                    Header="{helpers:Tr Col_Architecture}"
+                                    Header="{shared:Tr Col_Architecture}"
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="80"
@@ -1932,7 +1947,7 @@
                                     helpers:ColumnLayout.Key="Startup"
                                     Binding="{Binding StartupText, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
-                                    Header="{helpers:Tr Col_Startup}"
+                                    Header="{shared:Tr Col_Startup}"
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="200"
@@ -1940,7 +1955,7 @@
                                     helpers:ColumnLayout.Key="Certificate"
                                     Binding="{Binding CertificateText, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
-                                    Header="{helpers:Tr Col_Certificate}"
+                                    Header="{shared:Tr Col_Certificate}"
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="90"
@@ -1948,7 +1963,7 @@
                                     helpers:ColumnLayout.Key="Integrity"
                                     Binding="{Binding IntegrityText, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
-                                    Header="{helpers:Tr Col_Integrity}"
+                                    Header="{shared:Tr Col_Integrity}"
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="90"
@@ -1956,7 +1971,7 @@
                                     helpers:ColumnLayout.Key="SystemComponent"
                                     Binding="{Binding SystemComponentText, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
-                                    Header="{helpers:Tr Col_SystemComponent}"
+                                    Header="{shared:Tr Col_SystemComponent}"
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="80"
@@ -1964,14 +1979,14 @@
                                     helpers:ColumnLayout.Key="Protected"
                                     Binding="{Binding ProtectedText, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
-                                    Header="{helpers:Tr Col_Protected}"
+                                    Header="{shared:Tr Col_Protected}"
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="280"
                                     helpers:ColumnLayout.Key="ProductCode"
                                     Binding="{Binding ProductCode, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
-                                    Header="{helpers:Tr Col_ProductCode}"
+                                    Header="{shared:Tr Col_ProductCode}"
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="200"
@@ -1979,7 +1994,7 @@
                                     helpers:ColumnLayout.Key="AboutUrl"
                                     Binding="{Binding AboutUrl, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
-                                    Header="{helpers:Tr Col_AboutUrl}"
+                                    Header="{shared:Tr Col_AboutUrl}"
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="220"
@@ -1987,7 +2002,7 @@
                                     helpers:ColumnLayout.Key="InstallSource"
                                     Binding="{Binding InstallSource, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
-                                    Header="{helpers:Tr Col_InstallSource}"
+                                    Header="{shared:Tr Col_InstallSource}"
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="220"
@@ -1995,28 +2010,28 @@
                                     helpers:ColumnLayout.Key="UninstallerLocation"
                                     Binding="{Binding UninstallerLocation, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
-                                    Header="{helpers:Tr Col_UninstallerLocation}"
+                                    Header="{shared:Tr Col_UninstallerLocation}"
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="220"
                                     helpers:ColumnLayout.Key="ModifyCommand"
                                     Binding="{Binding ModifyPath, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
-                                    Header="{helpers:Tr Col_ModifyCommand}"
+                                    Header="{shared:Tr Col_ModifyCommand}"
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="200"
                                     helpers:ColumnLayout.Key="Comment"
                                     Binding="{Binding Comment, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
-                                    Header="{helpers:Tr Col_Comment}"
+                                    Header="{shared:Tr Col_Comment}"
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="220"
                                     helpers:ColumnLayout.Key="DisplayIcon"
                                     Binding="{Binding DisplayIcon, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
-                                    Header="{helpers:Tr Col_DisplayIcon}"
+                                    Header="{shared:Tr Col_DisplayIcon}"
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="150"
@@ -2024,7 +2039,7 @@
                                     helpers:ColumnLayout.Key="DateSource"
                                     Binding="{Binding InstallDateSourceText, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
-                                    Header="{helpers:Tr Col_DateSource}"
+                                    Header="{shared:Tr Col_DateSource}"
                                     IsReadOnly="True" />
                                 <DataGridTextColumn
                                     Width="200"
@@ -2032,7 +2047,7 @@
                                     helpers:ColumnLayout.Key="Note"
                                     Binding="{Binding Note, Mode=OneWay}"
                                     ElementStyle="{StaticResource CellTextSecondary}"
-                                    Header="{helpers:Tr Col_Note}"
+                                    Header="{shared:Tr Col_Note}"
                                     IsReadOnly="True" />
                             </DataGrid.Columns>
                         </DataGrid>
@@ -2090,13 +2105,13 @@
                             Command="{Binding HideDetailsPaneCommand}"
                             DockPanel.Dock="Right"
                             Style="{StaticResource FlatButton}"
-                            ToolTip="{helpers:Tr Details_Hide}">
+                            ToolTip="{shared:Tr Details_Hide}">
                             <ui:SymbolIcon FontSize="14" Symbol="PanelRightContract24" />
                         </Button>
                         <TextBlock
                             VerticalAlignment="Center"
                             Style="{StaticResource PaneHeader}"
-                            Text="{helpers:Tr Details_Title}" />
+                            Text="{shared:Tr Details_Title}" />
                     </DockPanel>
                     <Grid>
                         <StackPanel
@@ -2113,7 +2128,7 @@
                                 Margin="0,10,0,0"
                                 HorizontalAlignment="Center"
                                 Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                Text="{helpers:Tr Details_Empty}" />
+                                Text="{shared:Tr Details_Empty}" />
                         </StackPanel>
                         <ScrollViewer
                             x:Name="DetailsScroll"
@@ -2163,13 +2178,13 @@
                             Command="{Binding DataContext.CloseDetailsCommand, RelativeSource={RelativeSource AncestorType=Window}}"
                             DockPanel.Dock="Right"
                             Style="{StaticResource FlatButton}"
-                            ToolTip="{helpers:Tr Details_Close}">
+                            ToolTip="{shared:Tr Details_Close}">
                             <ui:SymbolIcon FontSize="14" Symbol="Dismiss24" />
                         </Button>
                         <TextBlock
                             VerticalAlignment="Center"
                             Style="{StaticResource PaneHeader}"
-                            Text="{helpers:Tr Details_Title}" />
+                            Text="{shared:Tr Details_Title}" />
                     </DockPanel>
                     <ScrollViewer Padding="0,0,14,0" VerticalScrollBarVisibility="Auto">
                         <controls:AppDetailsView />
@@ -2241,18 +2256,18 @@
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                     <ui:ToggleSwitch
                         Margin="0,0,16,0"
-                        Content="{helpers:Tr QuietWhenPossible}"
+                        Content="{shared:Tr QuietWhenPossible}"
                         IsChecked="{Binding PreferQuietUninstall}"
-                        ToolTip="{helpers:Tr Quiet_Tip}" />
+                        ToolTip="{shared:Tr Quiet_Tip}" />
                     <Button
                         Margin="0,0,8,0"
                         Command="{Binding UncheckAllCommand}"
-                        Content="{helpers:Tr Clear}"
+                        Content="{shared:Tr Clear}"
                         Style="{StaticResource FlatButton}" />
                     <Button Command="{Binding UninstallCommand}" Style="{StaticResource AccentButton}">
                         <StackPanel Orientation="Horizontal">
                             <ui:SymbolIcon Margin="0,0,8,0" Symbol="Delete24" />
-                            <TextBlock Text="{helpers:Tr Uninstall}" />
+                            <TextBlock Text="{shared:Tr Uninstall}" />
                         </StackPanel>
                     </Button>
                 </StackPanel>
@@ -2264,7 +2279,7 @@
                         Symbol="CheckmarkCircle24" />
                     <TextBlock VerticalAlignment="Center" FontSize="14">
                         <Run FontWeight="SemiBold" Text="{Binding CheckedCount, Mode=OneWay}" />
-                        <Run Text="{helpers:Tr Stat_Selected}" />
+                        <Run Text="{shared:Tr Stat_Selected}" />
                         <Run Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding CheckedSizeText, Mode=OneWay, StringFormat=· {0}}" />
                     </TextBlock>
                 </StackPanel>

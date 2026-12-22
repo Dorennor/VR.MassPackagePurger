@@ -4,10 +4,11 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:helpers="clr-namespace:VR.MassPackagePurger.UI.Helpers"
+    xmlns:shared="clr-namespace:VR.MassPackagePurger.UI.Shared.Helpers;assembly=VR.MassPackagePurger.UI.Shared"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     xmlns:vm="clr-namespace:VR.MassPackagePurger.ViewModels;assembly=VR.MassPackagePurger.ViewModels"
-    Title="{helpers:Tr Startup_Title}"
+    Title="{shared:Tr Startup_Title}"
     Width="1180"
     Height="720"
     MinWidth="720"
@@ -23,13 +24,13 @@
     mc:Ignorable="d">
     <ui:FluentWindow.Resources>
         <ContextMenu x:Key="RowMenu">
-            <MenuItem Command="{Binding OpenFileLocationCommand}" Header="{helpers:Tr Startup_OpenFile}">
+            <MenuItem Command="{Binding OpenFileLocationCommand}" Header="{shared:Tr Startup_OpenFile}">
                 <MenuItem.Icon>
                     <ui:SymbolIcon Symbol="FolderOpen24" />
                 </MenuItem.Icon>
             </MenuItem>
-            <MenuItem Command="{Binding OpenDefinitionCommand}" Header="{helpers:Tr Startup_OpenDefinition}" />
-            <MenuItem Command="{Binding RunCommandCommand}" Header="{helpers:Tr Startup_Run}">
+            <MenuItem Command="{Binding OpenDefinitionCommand}" Header="{shared:Tr Startup_OpenDefinition}" />
+            <MenuItem Command="{Binding RunCommandCommand}" Header="{shared:Tr Startup_Run}">
                 <MenuItem.Icon>
                     <ui:SymbolIcon Symbol="Play24" />
                 </MenuItem.Icon>
@@ -37,13 +38,13 @@
             <Separator />
             <MenuItem
                 Command="{Binding CopyCommand}"
-                Header="{helpers:Tr Startup_Copy}"
+                Header="{shared:Tr Startup_Copy}"
                 InputGestureText="Ctrl+C">
                 <MenuItem.Icon>
                     <ui:SymbolIcon Symbol="Copy24" />
                 </MenuItem.Icon>
             </MenuItem>
-            <MenuItem Command="{Binding CreateBackupCommand}" Header="{helpers:Tr Startup_Backup}">
+            <MenuItem Command="{Binding CreateBackupCommand}" Header="{shared:Tr Startup_Backup}">
                 <MenuItem.Icon>
                     <ui:SymbolIcon Symbol="Save24" />
                 </MenuItem.Icon>
@@ -51,21 +52,21 @@
             <Separator />
             <MenuItem
                 Command="{Binding MoveToRegistryCommand}"
-                Header="{helpers:Tr Startup_MoveToRegistry}"
+                Header="{shared:Tr Startup_MoveToRegistry}"
                 IsEnabled="{Binding CanMoveToRegistry}" />
             <MenuItem
                 Command="{Binding ToggleAllUsersCommand}"
-                Header="{helpers:Tr Startup_AllUsers}"
+                Header="{shared:Tr Startup_AllUsers}"
                 IsChecked="{Binding SelectionAllUsers, Mode=OneWay}"
                 IsEnabled="{Binding CanSetAllUsers}" />
             <Separator />
             <MenuItem
                 Command="{Binding ToggleSelectionEnabledCommand}"
-                Header="{helpers:Tr Startup_Enabled}"
+                Header="{shared:Tr Startup_Enabled}"
                 IsChecked="{Binding SelectionEnabled, Mode=OneWay}" />
             <MenuItem
                 Command="{Binding DeleteCommand}"
-                Header="{helpers:Tr Startup_Delete}"
+                Header="{shared:Tr Startup_Delete}"
                 InputGestureText="Del">
                 <MenuItem.Icon>
                     <ui:SymbolIcon Foreground="{DynamicResource DangerBrush}" Symbol="Delete24" />
@@ -75,7 +76,7 @@
     </ui:FluentWindow.Resources>
     <DockPanel>
         <ui:TitleBar
-            Title="{helpers:Tr Startup_Title}"
+            Title="{shared:Tr Startup_Title}"
             DockPanel.Dock="Top"
             ShowMinimize="False" />
 
@@ -88,7 +89,7 @@
                 <Button
                     MinWidth="90"
                     Click="OnCloseClick"
-                    Content="{helpers:Tr Close}"
+                    Content="{shared:Tr Close}"
                     DockPanel.Dock="Right"
                     IsCancel="True"
                     Style="{StaticResource AccentButton}" />
@@ -99,17 +100,17 @@
                         Style="{StaticResource FlatButton}">
                         <StackPanel Orientation="Horizontal">
                             <ui:SymbolIcon Margin="0,0,8,0" Symbol="ArrowClockwise24" />
-                            <TextBlock Text="{helpers:Tr Rescan}" />
+                            <TextBlock Text="{shared:Tr Rescan}" />
                         </StackPanel>
                     </Button>
                     <Button
                         Margin="0,0,16,0"
                         Command="{Binding ExportCommand}"
                         Style="{StaticResource FlatButton}"
-                        ToolTip="{helpers:Tr Startup_Export_Tip}">
+                        ToolTip="{shared:Tr Startup_Export_Tip}">
                         <StackPanel Orientation="Horizontal">
                             <ui:SymbolIcon Margin="0,0,8,0" Symbol="ArrowExportLtr24" />
-                            <TextBlock Text="{helpers:Tr Startup_Export}" />
+                            <TextBlock Text="{shared:Tr Startup_Export}" />
                         </StackPanel>
                     </Button>
                     <TextBlock
@@ -146,7 +147,7 @@
                                 VerticalAlignment="Center"
                                 Foreground="{DynamicResource TextFillColorTertiaryBrush}"
                                 IsHitTestVisible="False"
-                                Text="{helpers:Tr Startup_Search}"
+                                Text="{shared:Tr Startup_Search}"
                                 Visibility="{Binding Text, ElementName=SearchBox, Converter={StaticResource EmptyToVisible}}" />
                             <TextBox
                                 x:Name="SearchBox"
@@ -237,7 +238,7 @@
                         <DataGrid.Columns>
                             <DataGridTemplateColumn
                                 Width="70"
-                                Header="{helpers:Tr Startup_On}"
+                                Header="{shared:Tr Startup_On}"
                                 SortMemberPath="IsEnabled">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate DataType="{x:Type vm:StartupItemViewModel}">
@@ -250,7 +251,7 @@
                             </DataGridTemplateColumn>
                             <DataGridTemplateColumn
                                 Width="260"
-                                Header="{helpers:Tr Col_Name}"
+                                Header="{shared:Tr Col_Name}"
                                 SortMemberPath="Name">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate DataType="{x:Type vm:StartupItemViewModel}">
@@ -277,17 +278,17 @@
                                 helpers:ColumnFilter.IsEnabled="True"
                                 Binding="{Binding Publisher}"
                                 ElementStyle="{StaticResource CellTextSecondary}"
-                                Header="{helpers:Tr Col_Publisher}" />
+                                Header="{shared:Tr Col_Publisher}" />
                             <DataGridTextColumn
                                 Width="130"
                                 helpers:ColumnFilter.IsEnabled="True"
                                 Binding="{Binding KindText}"
                                 ElementStyle="{StaticResource CellTextSecondary}"
-                                Header="{helpers:Tr Startup_Kind}" />
+                                Header="{shared:Tr Startup_Kind}" />
                             <DataGridTemplateColumn
                                 Width="190"
                                 helpers:ColumnFilter.IsEnabled="True"
-                                Header="{helpers:Tr Startup_Location}"
+                                Header="{shared:Tr Startup_Location}"
                                 SortMemberPath="Location">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate DataType="{x:Type vm:StartupItemViewModel}">
@@ -305,7 +306,7 @@
                             <DataGridTemplateColumn
                                 Width="Auto"
                                 MinWidth="300"
-                                Header="{helpers:Tr Startup_Command}"
+                                Header="{shared:Tr Startup_Command}"
                                 SortMemberPath="Command">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate DataType="{x:Type vm:StartupItemViewModel}">

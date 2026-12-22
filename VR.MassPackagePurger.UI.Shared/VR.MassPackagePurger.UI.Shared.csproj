@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The look every window of ours shares: theme (Themes/Theme.xaml, ThemeService), app icon, prompts, window helpers. Used by
+    the app and by the helper exes that have a window (Helpers\Automatizer, Helpers\FolderRemoval), so all of them follow
+    the theme, accent and language from Settings.json.
+  -->
+  <PropertyGroup>
+    <UseWPF>true</UseWPF>
+    <!--  LibraryImport (monitor work area) generates unsafe marshalling code.  -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--  Title bar and taskbar icon by theme (Helpers/ThemedAppIcon; sources in tools/IconGen/Svg).  -->
+    <Resource Include="Assets\*.ico" />
+    <Resource Include="Assets\*.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WPF-UI" Version="4.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VR.MassPackagePurger.ViewModels\VR.MassPackagePurger.ViewModels.csproj" />
+  </ItemGroup>
+
+</Project>

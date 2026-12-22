@@ -1,11 +1,12 @@
 using Microsoft.Extensions.DependencyInjection;
 
-using VR.MassPackagePurger.Models;
 using VR.MassPackagePurger.Models.Enums;
+using VR.MassPackagePurger.Models;
 using VR.MassPackagePurger.UI.Helpers;
+using VR.MassPackagePurger.UI.Shared.Helpers;
 using VR.MassPackagePurger.UI.Views;
-using VR.MassPackagePurger.ViewModels;
 using VR.MassPackagePurger.ViewModels.Interfaces;
+using VR.MassPackagePurger.ViewModels;
 
 namespace VR.MassPackagePurger.UI.Services
 {
