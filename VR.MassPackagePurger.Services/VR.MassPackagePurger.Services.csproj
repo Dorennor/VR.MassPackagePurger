@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!--  Everything that works with the BCU core: scanning, uninstalling, leftovers, startup entries, settings storage.  -->
+  <!--  Everything that works with the theme projects: scanning, uninstalling, leftovers, startup entries, settings storage.  -->
   <PropertyGroup>
     <UseWindowsForms>true</UseWindowsForms>
     <!--  LibraryImport (source-generated P/Invoke) needs it.  -->
@@ -22,7 +22,7 @@
     <ProjectReference Include="..\VR.MassPackagePurger.Interfaces\VR.MassPackagePurger.Interfaces.csproj" />
     <ProjectReference Include="..\VR.MassPackagePurger.Models\VR.MassPackagePurger.Models.csproj" />
     <ProjectReference Include="..\Leftovers\VR.MassPackagePurger.Leftovers\VR.MassPackagePurger.Leftovers.csproj" />
-    <ProjectReference Include="..\VR.MassPackagePurger.Core\VR.MassPackagePurger.Core.csproj" />
+    <ProjectReference Include="..\Uninstall\VR.MassPackagePurger.Uninstall\VR.MassPackagePurger.Uninstall.csproj" />
     <ProjectReference Include="..\VR.MassPackagePurger.Core.Tools\VR.MassPackagePurger.Core.Tools.csproj" />
   </ItemGroup>
 

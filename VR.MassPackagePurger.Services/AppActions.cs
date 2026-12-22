@@ -2,8 +2,6 @@ using System.Diagnostics;
 
 using Klocman.Tools;
 
-using UninstallTools.Uninstaller;
-
 using VR.MassPackagePurger.Common.Processes;
 using VR.MassPackagePurger.Interfaces;
 using VR.MassPackagePurger.Models;
@@ -61,10 +59,15 @@ namespace VR.MassPackagePurger.Services
 
         public bool Rename(InstalledApp app, string newName)
         {
-            if (!app.IsRegistered)
+            var name = newName.Trim();
+
+            if (!app.IsRegistered || name.Length == 0 || name.IndexOfAny(Path.GetInvalidPathChars()) >= 0)
                 return false;
 
-            return app.Entry.Rename(newName.Trim());
+            using var key = RegistryTools.OpenRegistryKey(app.RegistryPath, true);
+            key.SetValue("DisplayName", name);
+
+            return true;
         }
 
         public void DeleteRegistryKey(InstalledApp app)

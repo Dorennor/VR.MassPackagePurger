@@ -6,19 +6,18 @@ using System.Threading;
 
 using Microsoft.Win32;
 
-using UninstallTools;
-using UninstallTools.Uninstaller;
-
 using VR.MassPackagePurger.Apps;
+using VR.MassPackagePurger.Common.Processes;
 using VR.MassPackagePurger.Tests.Shared;
+using VR.MassPackagePurger.Uninstall;
 
-namespace VR.MassPackagePurger.Integration.Tests.Core
+namespace VR.MassPackagePurger.Integration.Tests.Uninstall
 {
     /// <summary>
-    /// BCU's whole uninstall task on fake processes: what starts, how exit codes are read, waiting, retry, stopping.
+    /// A whole uninstall run on fake processes: what starts, how exit codes are read, waiting, retry, stopping.
     /// </summary>
     [Parallelizable(ParallelScope.Children)]
-    public class BulkUninstallTaskTests
+    public class UninstallRunTests
     {
         private const string QuietCommand = @"C:\Apps\unins000.exe|/VERYSILENT";
         private const string LoudCommand = @"C:\Apps\unins000.exe|";
@@ -40,7 +39,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
             var runner = new FakeProcessRunner();
             var process = FakeProcess.Exited(0);
             runner.OnStart = _ => process;
-            var entry = CreateEntry("App");
+            var entry = CreateEntry("App", quiet: true);
 
             Run(runner, Quiet(), entry);
 
@@ -48,8 +47,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
             {
                 Assert.That(runner.Commands, Is.EqualTo((string[])[QuietCommand]));
                 Assert.That(process.HasLowPriority, Is.True);
-                Assert.That(entry.CurrentStatus, Is.EqualTo(UninstallStatus.Completed));
-                Assert.That(entry.Finished, Is.True);
+                Assert.That(entry.State, Is.EqualTo(UninstallState.Completed));
             });
         }
 
@@ -76,7 +74,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
             var process = FakeProcess.Exited(0);
             runner.OnStart = _ => process;
 
-            Run(runner, Quiet(), CreateEntry("App", quiet: false));
+            Run(runner, Quiet(), CreateEntry("App"));
 
             Assert.Multiple(() =>
             {
@@ -91,18 +89,18 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
             var runner = new FakeProcessRunner();
             var entry = CreateEntry("App");
 
-            Run(runner, new BulkUninstallConfiguration(false, true, true, false, false), entry);
+            Run(runner, new UninstallRunOptions { Simulate = true }, entry);
 
             Assert.Multiple(() =>
             {
                 Assert.That(runner.Commands, Is.Empty);
-                Assert.That(entry.CurrentStatus, Is.EqualTo(UninstallStatus.Completed));
+                Assert.That(entry.State, Is.EqualTo(UninstallState.Completed));
             });
         }
 
-        [TestCase(UninstallStatus.Protected)]
-        [TestCase(UninstallStatus.Invalid)]
-        public void EntriesThatDoNotWaitAreNeverStarted(UninstallStatus status)
+        [TestCase(UninstallState.Protected)]
+        [TestCase(UninstallState.Invalid)]
+        public void EntriesThatDoNotWaitAreNeverStarted(UninstallState status)
         {
             var runner = new FakeProcessRunner();
             var skipped = CreateEntry("Protected", status: status);
@@ -113,23 +111,25 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
             Assert.Multiple(() =>
             {
                 Assert.That(runner.Commands, Is.EqualTo((string[])[@"C:\Other\unins000.exe|"]));
-                Assert.That(skipped.CurrentStatus, Is.EqualTo(status));
+                Assert.That(skipped.State, Is.EqualTo(status));
             });
         }
 
-        // 1602: cancelled in the MSI dialog; NSIS and simple delete return 1 / 2 on cancel; 1627 is fine for NSIS.
-        [TestCase(UninstallerType.InnoSetup, 0, UninstallStatus.Completed)]
-        [TestCase(UninstallerType.InnoSetup, 1, UninstallStatus.Failed)]
-        [TestCase(UninstallerType.InnoSetup, 5, UninstallStatus.Failed)]
-        [TestCase(UninstallerType.InnoSetup, 1602, UninstallStatus.Failed)]
-        [TestCase(UninstallerType.InnoSetup, -1073741510, UninstallStatus.Skipped)]
-        [TestCase(UninstallerType.Msiexec, 1602, UninstallStatus.Skipped)]
-        [TestCase(UninstallerType.Msiexec, 1603, UninstallStatus.Failed)]
-        [TestCase(UninstallerType.Nsis, 1, UninstallStatus.Skipped)]
-        [TestCase(UninstallerType.Nsis, 2, UninstallStatus.Skipped)]
-        [TestCase(UninstallerType.Nsis, 1627, UninstallStatus.Completed)]
-        [TestCase(UninstallerType.SimpleDelete, 1, UninstallStatus.Skipped)]
-        public void ExitCodeDecidesTheStatus(UninstallerType kind, int exitCode, UninstallStatus expected)
+        // 1602: cancelled in the MSI dialog, 3010 / 1641: removed, Windows has to restart; NSIS and simple delete return 1 / 2 on cancel; 1627 is fine for NSIS.
+        [TestCase(UninstallerType.InnoSetup, 0, UninstallState.Completed)]
+        [TestCase(UninstallerType.InnoSetup, 1, UninstallState.Failed)]
+        [TestCase(UninstallerType.InnoSetup, 5, UninstallState.Failed)]
+        [TestCase(UninstallerType.InnoSetup, 1602, UninstallState.Failed)]
+        [TestCase(UninstallerType.InnoSetup, -1073741510, UninstallState.Skipped)]
+        [TestCase(UninstallerType.Msiexec, 1602, UninstallState.Skipped)]
+        [TestCase(UninstallerType.Msiexec, 1603, UninstallState.Failed)]
+        [TestCase(UninstallerType.Msiexec, 3010, UninstallState.Completed)]
+        [TestCase(UninstallerType.Msiexec, 1641, UninstallState.Completed)]
+        [TestCase(UninstallerType.Nsis, 1, UninstallState.Skipped)]
+        [TestCase(UninstallerType.Nsis, 2, UninstallState.Skipped)]
+        [TestCase(UninstallerType.Nsis, 1627, UninstallState.Completed)]
+        [TestCase(UninstallerType.SimpleDelete, 1, UninstallState.Skipped)]
+        public void ExitCodeDecidesTheStatus(UninstallerType kind, int exitCode, UninstallState expected)
         {
             var runner = new FakeProcessRunner { OnStart = _ => FakeProcess.Exited(exitCode) };
             var entry = CreateEntry("App", kind);
@@ -138,8 +138,8 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
 
             Assert.Multiple(() =>
             {
-                Assert.That(entry.CurrentStatus, Is.EqualTo(expected));
-                Assert.That(entry.CurrentError is null, Is.EqualTo(expected == UninstallStatus.Completed));
+                Assert.That(entry.State, Is.EqualTo(expected));
+                Assert.That(entry.Error is null, Is.EqualTo(expected == UninstallState.Completed));
                 Assert.That(runner.Started, Has.Count.EqualTo(1));
             });
         }
@@ -148,26 +148,26 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         public void FailedQuietRunIsRetriedOnce()
         {
             var runner = new FakeProcessRunner { OnStart = _ => FakeProcess.Exited(77) };
-            var entry = CreateEntry("App");
+            var entry = CreateEntry("App", quiet: true);
 
             Run(runner, Quiet(retry: true), entry);
 
             Assert.Multiple(() =>
             {
                 Assert.That(runner.Commands, Is.EqualTo((string[])[QuietCommand, QuietCommand]));
-                Assert.That(entry.CurrentStatus, Is.EqualTo(UninstallStatus.Failed));
+                Assert.That(entry.State, Is.EqualTo(UninstallState.Failed));
             });
         }
 
         // NSIS returns 0 at once even when nothing was removed: what is left decides (loud: cancelled, quiet: failed).
-        [TestCase(UninstallerType.Nsis, false, true, true, UninstallStatus.Skipped)]
-        [TestCase(UninstallerType.Nsis, true, true, true, UninstallStatus.Failed)]
-        [TestCase(UninstallerType.Nsis, true, false, false, UninstallStatus.Completed)]
-        [TestCase(UninstallerType.Nsis, false, true, false, UninstallStatus.Completed)]
-        [TestCase(UninstallerType.Nsis, false, false, true, UninstallStatus.Completed)]
-        [TestCase(UninstallerType.Nsis, false, false, false, UninstallStatus.Completed)]
-        [TestCase(UninstallerType.InnoSetup, false, true, true, UninstallStatus.Completed)]
-        public void NsisWithEverythingStillInPlaceRemovedNothing(UninstallerType kind, bool quiet, bool keyStays, bool fileStays, UninstallStatus expected)
+        [TestCase(UninstallerType.Nsis, false, true, true, UninstallState.Skipped)]
+        [TestCase(UninstallerType.Nsis, true, true, true, UninstallState.Failed)]
+        [TestCase(UninstallerType.Nsis, true, false, false, UninstallState.Completed)]
+        [TestCase(UninstallerType.Nsis, false, true, false, UninstallState.Completed)]
+        [TestCase(UninstallerType.Nsis, false, false, true, UninstallState.Completed)]
+        [TestCase(UninstallerType.Nsis, false, false, false, UninstallState.Completed)]
+        [TestCase(UninstallerType.InnoSetup, false, true, true, UninstallState.Completed)]
+        public void NsisWithEverythingStillInPlaceRemovedNothing(UninstallerType kind, bool quiet, bool keyStays, bool fileStays, UninstallState expected)
         {
             var id = Guid.NewGuid().ToString("N");
             var keyPath = @"Software\VR.MassPackagePurger.Tests\" + id;
@@ -189,9 +189,9 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
 
                     return FakeProcess.Exited(0);
                 };
-                var entry = CreateEntry("App", kind, uninstaller);
-                entry.UninstallerEntry.IsRegistered = true;
-                entry.UninstallerEntry.RegistryPath = @"HKEY_CURRENT_USER\" + keyPath;
+                var entry = CreateEntry("App", kind, uninstaller, quiet: quiet);
+                entry.App.IsRegistered = true;
+                entry.App.RegistryPath = @"HKEY_CURRENT_USER\" + keyPath;
 
                 var configuration = Loud();
                 var arguments = string.Empty;
@@ -207,7 +207,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
                 Assert.Multiple(() =>
                 {
                     Assert.That(runner.Commands, Is.EqualTo((string[])[uninstaller + "|" + arguments]));
-                    Assert.That(entry.CurrentStatus, Is.EqualTo(expected));
+                    Assert.That(entry.State, Is.EqualTo(expected));
                 });
             }
             finally
@@ -218,11 +218,11 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         }
 
         // MsiExec returns 0 after a change or repair too: the "{product code}" key tells whether the product is gone.
-        [TestCase(false, true, true, UninstallStatus.Skipped)]
-        [TestCase(true, true, true, UninstallStatus.Failed)]
-        [TestCase(false, false, true, UninstallStatus.Completed)]
-        [TestCase(false, true, false, UninstallStatus.Completed)]
-        public void MsiWithItsProductKeyStillThereRemovedNothing(bool quiet, bool keyStays, bool isProductKey, UninstallStatus expected)
+        [TestCase(false, true, true, UninstallState.Skipped)]
+        [TestCase(true, true, true, UninstallState.Failed)]
+        [TestCase(false, false, true, UninstallState.Completed)]
+        [TestCase(false, true, false, UninstallState.Completed)]
+        public void MsiWithItsProductKeyStillThereRemovedNothing(bool quiet, bool keyStays, bool isProductKey, UninstallState expected)
         {
             var code = Guid.NewGuid();
             var keyName = code.ToString("B");
@@ -243,11 +243,11 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
 
                     return FakeProcess.Exited(0);
                 };
-                var entry = CreateEntry("App", UninstallerType.Msiexec);
-                entry.UninstallerEntry.IsRegistered = true;
-                entry.UninstallerEntry.BundleProviderKey = code;
-                entry.UninstallerEntry.RegistryKeyName = keyName;
-                entry.UninstallerEntry.RegistryPath = @"HKEY_CURRENT_USER\" + keyPath;
+                var entry = CreateEntry("App", UninstallerType.Msiexec, quiet: quiet);
+                entry.App.IsRegistered = true;
+                entry.App.BundleProviderKey = code;
+                entry.App.RegistryKeyName = keyName;
+                entry.App.RegistryPath = @"HKEY_CURRENT_USER\" + keyPath;
 
                 var configuration = Loud();
 
@@ -256,7 +256,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
 
                 Run(runner, configuration, entry);
 
-                Assert.That(entry.CurrentStatus, Is.EqualTo(expected));
+                Assert.That(entry.State, Is.EqualTo(expected));
             }
             finally
             {
@@ -275,7 +275,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
             Assert.Multiple(() =>
             {
                 Assert.That(runner.Commands, Is.EqualTo((string[])[LoudCommand]));
-                Assert.That(entry.CurrentStatus, Is.EqualTo(UninstallStatus.Failed));
+                Assert.That(entry.State, Is.EqualTo(UninstallState.Failed));
             });
         }
 
@@ -289,8 +289,8 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
 
             Assert.Multiple(() =>
             {
-                Assert.That(entry.CurrentStatus, Is.EqualTo(UninstallStatus.Failed));
-                Assert.That(entry.CurrentError, Is.TypeOf<FormatException>());
+                Assert.That(entry.State, Is.EqualTo(UninstallState.Failed));
+                Assert.That(entry.Error, Is.Not.Empty);
             });
         }
 
@@ -319,7 +319,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
                 return FakeProcess.Exited(0);
             };
             var entry = CreateEntry("App");
-            entry.UninstallerEntry.InstallLocation = @"C:\Apps\App";
+            entry.App.InstallLocation = @"C:\Apps\App";
 
             AssertWaitsFor(spawned, runner, entry);
             Assert.That(before.HasExited, Is.False, "a process from before the uninstall is not waited for or touched");
@@ -338,20 +338,20 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
 
             task.Start();
             WaitUntil(() => runner.Started.Count == 1);
-            entry.SkipWaiting(true);
-            WaitUntil(() => task.Finished);
+            entry.Kill();
+            WaitUntil(() => task.IsFinished);
 
             Assert.Multiple(() =>
             {
                 Assert.That(parent.WasKilled, Is.True);
                 Assert.That(child.WasKilled, Is.True);
                 Assert.That(unrelated.WasKilled, Is.False);
-                Assert.That(entry.CurrentStatus, Is.EqualTo(UninstallStatus.Skipped));
+                Assert.That(entry.State, Is.EqualTo(UninstallState.Skipped));
             });
         }
 
         [Test]
-        public void AbortSkipsTheWaitingOnesAndKillsNothing()
+        public void StopAfterCurrentWaitsForTheRunningOne()
         {
             var process = new FakeProcess();
             var runner = new FakeProcessRunner { OnStart = _ => process };
@@ -361,14 +361,115 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
 
             task.Start();
             WaitUntil(() => runner.Started.Count == 1);
-            task.Aborted = true;
-            WaitUntil(() => task.Finished);
+            task.StopAfterCurrent();
+            WaitUntil(() => second.State == UninstallState.Skipped);
+            var isFinishedEarly = task.IsFinished;
+            process.Exit(0);
+            WaitUntil(() => task.IsFinished);
 
             Assert.Multiple(() =>
             {
+                Assert.That(isFinishedEarly, Is.False);
                 Assert.That(runner.Started, Has.Count.EqualTo(1));
                 Assert.That(process.WasKilled, Is.False);
-                Assert.That(second.CurrentStatus, Is.EqualTo(UninstallStatus.Skipped));
+                Assert.That(first.State, Is.EqualTo(UninstallState.Completed));
+            });
+        }
+
+        [Test]
+        public void SkippedOneGoesOnAloneAndIsNotKilled()
+        {
+            var process = new FakeProcess();
+            var runner = new FakeProcessRunner { OnStart = _ => process };
+            var entry = CreateEntry("App");
+            using var task = CreateTask(runner, Loud(), entry);
+
+            task.Start();
+            WaitUntil(() => runner.Started.Count == 1);
+            entry.Skip();
+            WaitUntil(() => task.IsFinished);
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(entry.State, Is.EqualTo(UninstallState.Skipped));
+                Assert.That(process.WasKilled, Is.False);
+            });
+        }
+
+        /// <summary>
+        /// BCU started it but counted it as skipped at once.
+        /// </summary>
+        [Test]
+        public void SkippedWhileWaitingThenRunAgainIsReallyWaitedFor()
+        {
+            var busy = new FakeProcess();
+            var again = new FakeProcess();
+            var runner = new FakeProcessRunner();
+            runner.OnStart = _ =>
+            {
+                if (runner.Started.Count == 1)
+                    return busy;
+
+                return again;
+            };
+            var second = CreateEntry("Second");
+            using var task = CreateTask(runner, Loud(), CreateEntry("First"), second);
+
+            task.Start();
+            WaitUntil(() => runner.Started.Count == 1);
+            second.Skip();
+            var isAccepted = second.RunAgain();
+            busy.Exit(0);
+            WaitUntil(() => runner.Started.Count == 2);
+            Thread.Sleep(1300);
+            var stateWhileRunning = second.State;
+            again.Exit(0);
+            WaitUntil(() => task.IsFinished);
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(isAccepted, Is.True);
+                Assert.That(stateWhileRunning, Is.EqualTo(UninstallState.Uninstalling));
+                Assert.That(second.State, Is.EqualTo(UninstallState.Completed));
+            });
+        }
+
+        [Test]
+        public void PausedOneThatIsSkippedNeverStarts()
+        {
+            var runner = new FakeProcessRunner();
+            var entry = CreateEntry("App");
+            using var task = CreateTask(runner, Loud(), entry);
+
+            entry.Pause();
+            task.Start();
+            entry.Skip();
+            entry.Resume();
+            WaitUntil(() => task.IsFinished);
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(runner.Started, Is.Empty);
+                Assert.That(entry.State, Is.EqualTo(UninstallState.Skipped));
+            });
+        }
+
+        [Test]
+        public void RemovedByHandCountsAsCompleted()
+        {
+            var runner = new FakeProcessRunner();
+            var entry = CreateEntry("App");
+            using var task = CreateTask(runner, Loud(), entry);
+
+            entry.Pause();
+            task.Start();
+            entry.MarkRemoved();
+            WaitUntil(() => task.IsFinished);
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(runner.Started, Is.Empty);
+                Assert.That(entry.State, Is.EqualTo(UninstallState.Completed));
             });
         }
 
@@ -391,8 +492,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
             };
             var first = CreateEntry("First", UninstallerType.InnoSetup, publisher: firstPublisher, quiet: quiet);
             var second = CreateEntry("Second", UninstallerType.Nsis, publisher: secondPublisher, quiet: quiet);
-            using var task = CreateTask(runner, Quiet(), first, second);
-            task.ConcurrentUninstallerCount = 2;
+            using var task = CreateTask(runner, new() { MaxAtOnce = 2 }, first, second);
 
             task.Start();
             WaitUntil(() => runner.Started.Count == expectedAtOnce);
@@ -405,7 +505,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
                 lock (processes)
                     processes.ForEach(process => process.Exit(0));
 
-                return task.Finished;
+                return task.IsFinished;
             });
 
             Assert.Multiple(() =>
@@ -415,37 +515,37 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
             });
         }
 
-        private static void AssertWaitsFor(FakeProcess process, FakeProcessRunner runner, BulkUninstallEntry entry)
+        private static void AssertWaitsFor(FakeProcess process, FakeProcessRunner runner, UninstallJob entry)
         {
             using var task = CreateTask(runner, Loud(), entry);
 
             task.Start();
             WaitUntil(() => runner.Started.Count == 1);
             Thread.Sleep(1500);
-            var statusWhileRunning = entry.CurrentStatus;
+            var statusWhileRunning = entry.State;
             process.Exit(0);
-            WaitUntil(() => task.Finished);
+            WaitUntil(() => task.IsFinished);
 
             Assert.Multiple(() =>
             {
-                Assert.That(statusWhileRunning, Is.EqualTo(UninstallStatus.Uninstalling));
-                Assert.That(entry.CurrentStatus, Is.EqualTo(UninstallStatus.Completed));
+                Assert.That(statusWhileRunning, Is.EqualTo(UninstallState.Uninstalling));
+                Assert.That(entry.State, Is.EqualTo(UninstallState.Completed));
                 Assert.That(process.WasKilled, Is.False);
             });
         }
 
-        private static BulkUninstallConfiguration Quiet(bool retry = false)
+        private static UninstallRunOptions Quiet(bool retry = false)
         {
-            return new BulkUninstallConfiguration(false, true, false, false, retry);
+            return new() { RetryFailed = retry };
         }
 
-        private static BulkUninstallConfiguration Loud()
+        private static UninstallRunOptions Loud()
         {
-            return new BulkUninstallConfiguration(false, false, false, false, false);
+            return new();
         }
 
-        private static BulkUninstallEntry CreateEntry(string name, UninstallerType kind = UninstallerType.InnoSetup, string command = @"C:\Apps\unins000.exe",
-            string publisher = "", bool quiet = true, UninstallStatus status = UninstallStatus.Waiting)
+        private static UninstallJob CreateEntry(string name, UninstallerType kind = UninstallerType.InnoSetup, string command = @"C:\Apps\unins000.exe",
+            string publisher = "", bool quiet = false, UninstallState status = UninstallState.Waiting)
         {
             var entry = new AppEntry
             {
@@ -456,19 +556,19 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
                 QuietUninstallString = command + " /VERYSILENT",
             };
 
-            return new BulkUninstallEntry(entry, quiet, status);
+            return new UninstallJob(entry, quiet, status);
         }
 
-        private static BulkUninstallTask CreateTask(FakeProcessRunner runner, BulkUninstallConfiguration configuration, params BulkUninstallEntry[] entries)
+        private static UninstallRun CreateTask(FakeProcessRunner runner, UninstallRunOptions configuration, params UninstallJob[] entries)
         {
-            return UninstallManager.CreateBulkUninstallTask(entries, configuration, runner);
+            return new UninstallRun(entries, configuration, runner, new FakeClickThrough());
         }
 
-        private static void Run(FakeProcessRunner runner, BulkUninstallConfiguration configuration, params BulkUninstallEntry[] entries)
+        private static void Run(FakeProcessRunner runner, UninstallRunOptions configuration, params UninstallJob[] entries)
         {
             using var task = CreateTask(runner, configuration, entries);
             task.Start();
-            WaitUntil(() => task.Finished);
+            WaitUntil(() => task.IsFinished);
         }
 
         private static void WaitUntil(Func<bool> condition)

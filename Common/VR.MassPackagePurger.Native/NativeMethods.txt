@@ -18,6 +18,7 @@ FOLDERID_SavedGames
 FOLDERID_SavedPictures
 FOLDERID_SavedSearches
 FOLDERID_UserProgramFiles
+GetProcessIoCounters
 IPersistFile
 IShellLinkW
 MsiEnumComponents

@@ -92,7 +92,7 @@ namespace VR.MassPackagePurger.UI
             services.AddSingleton<IAppCatalog, AppCatalog>();
             services.AddSingleton<IProtectedPaths, ProtectedPaths>();
             services.AddSingleton<ILeftoverService, LeftoverService>();
-            services.AddSingleton<IUninstallRunner, BcuUninstallRunner>();
+            services.AddSingleton<IUninstallRunner, UninstallRunner>();
             services.AddTransient<IUninstallHooks, UninstallHooks>();
             services.AddSingleton<IUninstallDialogService, UninstallDialogService>();
             services.AddSingleton<ISettingsDialogService, SettingsDialogService>();

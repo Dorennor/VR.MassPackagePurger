@@ -77,7 +77,7 @@ dotnet_diagnostic.IDE0290.severity = none
 
 # Original Bulk Crap Uninstaller code (Documentation/BCU_Origin.md): kept in its own style for now, so the rules above
 # are off there (the build also runs no analyzers for it, see VR.MassPackagePurger.Core.Shared/BcuCode.props).
-[{VR.MassPackagePurger.Core,VR.MassPackagePurger.Core.Tools,VR.MassPackagePurger.Core.Shared,VR.MassPackagePurger.Helpers.*,VR.MassPackagePurger.ThirdParty.*,Helpers/*/VR.MassPackagePurger.Helpers.*.Host}/**.cs]
+[{VR.MassPackagePurger.Core.Tools,VR.MassPackagePurger.Core.Shared,VR.MassPackagePurger.Helpers.*,VR.MassPackagePurger.ThirdParty.*,Helpers/*/VR.MassPackagePurger.Helpers.*.Host}/**.cs]
 dotnet_analyzer_diagnostic.severity = none
 dotnet_style_qualification_for_field = false:none
 dotnet_style_qualification_for_property = false:none

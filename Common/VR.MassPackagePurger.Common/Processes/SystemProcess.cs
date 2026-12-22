@@ -55,6 +55,20 @@ namespace VR.MassPackagePurger.Common.Processes
             return [.. this.process.GetChildProcesses(start).Select(child => new SystemProcess(child))];
         }
 
+        public ProcessUsage? GetUsage()
+        {
+            try
+            {
+                this.process.Refresh();
+
+                return new(this.process.TotalProcessorTime, ProcessTraffic.GetBytes(this.process));
+            }
+            catch (Exception ex) when (ex is InvalidOperationException or Win32Exception)
+            {
+                return null;
+            }
+        }
+
         public void LowerPriority()
         {
             this.process.PriorityClass = ProcessPriorityClass.BelowNormal;

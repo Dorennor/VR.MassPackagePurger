@@ -8,8 +8,6 @@ using System.Reflection;
 
 using Klocman.Localising;
 
-using UninstallTools;
-
 using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Models.Lists;
 

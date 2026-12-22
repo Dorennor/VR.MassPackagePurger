@@ -11,8 +11,6 @@ using Klocman.Localising;
 
 using Microsoft.Win32;
 
-using UninstallTools;
-
 using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Interfaces;
 using VR.MassPackagePurger.Models;

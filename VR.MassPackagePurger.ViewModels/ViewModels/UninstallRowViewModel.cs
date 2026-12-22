@@ -6,6 +6,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 using VR.MassPackagePurger.Models;
 using VR.MassPackagePurger.Models.Enums;
+using VR.MassPackagePurger.Uninstall;
 using VR.MassPackagePurger.ViewModels.Helpers;
 
 namespace VR.MassPackagePurger.ViewModels

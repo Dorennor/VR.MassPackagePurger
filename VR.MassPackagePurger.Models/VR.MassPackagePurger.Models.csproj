@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!--  Data shapes. Some wrap BCU core types (InstalledApp keeps its ApplicationUninstallerEntry), so the core is referenced here.  -->
+  <!--  Data shapes. Some wrap types of the theme projects (InstalledApp keeps its AppEntry), so the core is referenced here.  -->
   <PropertyGroup>
     <!--  The BCU core is built against the Windows Desktop framework (it has a few WinForms helpers).  -->
     <UseWindowsForms>true</UseWindowsForms>
@@ -18,7 +18,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Leftovers\VR.MassPackagePurger.Leftovers\VR.MassPackagePurger.Leftovers.csproj" />
-    <ProjectReference Include="..\VR.MassPackagePurger.Core\VR.MassPackagePurger.Core.csproj" />
+    <ProjectReference Include="..\Uninstall\VR.MassPackagePurger.Uninstall\VR.MassPackagePurger.Uninstall.csproj" />
   </ItemGroup>
 
 </Project>

@@ -47,6 +47,9 @@
   <Folder Name="/Startup/">
     <Project Path="Startup/VR.MassPackagePurger.Startup/VR.MassPackagePurger.Startup.csproj" />
   </Folder>
+  <Folder Name="/Uninstall/">
+    <Project Path="Uninstall/VR.MassPackagePurger.Uninstall/VR.MassPackagePurger.Uninstall.csproj" />
+  </Folder>
   <Folder Name="/Solution Items/">
     <File Path=".editorconfig" />
     <File Path="Directory.Build.props" />
@@ -67,7 +70,6 @@
     <File Path="Licenses/BCU-NOTICE.txt" />
   </Folder>
   <Folder Name="/Core (from BCU)/">
-    <Project Path="VR.MassPackagePurger.Core/VR.MassPackagePurger.Core.csproj" />
     <Project Path="VR.MassPackagePurger.Core.Tools/VR.MassPackagePurger.Core.Tools.csproj" />
     <Project Path="VR.MassPackagePurger.Core.Shared/VR.MassPackagePurger.Core.Shared.shproj" />
   </Folder>

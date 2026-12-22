@@ -63,7 +63,7 @@
   </ItemGroup>
 
   <!--
-    BCU helper exes: the core (VR.MassPackagePurger.Core) starts them from its own folder, so they are built and copied next to our exe
+    Helper exes: the uninstall and scan code starts them from its own folder, so they are built and copied next to our exe
     (Steam, Store apps, Windows updates, Oculus, scripts, click-through automation, folder-only uninstalls).
   -->
   <ItemGroup>

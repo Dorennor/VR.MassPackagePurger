@@ -1,6 +1,7 @@
 using VR.MassPackagePurger.Interfaces;
 using VR.MassPackagePurger.Models;
 using VR.MassPackagePurger.Models.Enums;
+using VR.MassPackagePurger.Uninstall;
 
 namespace VR.MassPackagePurger.Cli
 {

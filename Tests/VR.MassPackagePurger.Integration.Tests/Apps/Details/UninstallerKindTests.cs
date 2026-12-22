@@ -1,7 +1,6 @@
 using System;
 using System.IO;
 using System.Text;
-using UninstallTools;
 
 using VR.MassPackagePurger.Apps.Details.Install;
 using VR.MassPackagePurger.Apps.Details;

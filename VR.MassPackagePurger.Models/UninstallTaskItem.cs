@@ -1,76 +1,43 @@
-using UninstallTools;
-using UninstallTools.Uninstaller;
-
 using VR.MassPackagePurger.Apps;
-using VR.MassPackagePurger.Models.Enums;
+using VR.MassPackagePurger.Uninstall;
 
 namespace VR.MassPackagePurger.Models
 {
     /// <summary>
-    /// One app in an uninstall run, a live view of the BCU task entry behind it.
+    /// One app in an uninstall run, a live view of the job behind it.
     /// </summary>
     public class UninstallTaskItem
     {
-        public UninstallTaskItem(InstalledApp app, BulkUninstallEntry entry)
+        public UninstallTaskItem(InstalledApp app, UninstallJob job)
         {
             this.App = app;
-            this.Entry = entry;
+            this.Job = job;
         }
 
         public InstalledApp App { get; }
 
-        public BulkUninstallEntry Entry { get; }
+        public UninstallJob Job { get; }
 
-        public UninstallState State => Map(this.Entry.CurrentStatus);
+        public UninstallState State => this.Job.State;
 
-        public bool IsQuiet => this.Entry.IsSilentPossible;
+        public bool IsQuiet => this.Job.IsQuiet;
 
-        public string? Error => this.Entry.CurrentError?.Message;
+        public string? Error => this.Job.Error;
 
         /// <summary>
-        /// BCU order number (the Id column).
+        /// Its place in the run (the Id column).
         /// </summary>
-        public int Id => this.Entry.Id;
+        public int Id => this.Job.Number;
 
         /// <summary>
         /// As BCU: waiting, failed or skipped ones that are not running can be run again.
         /// </summary>
-        public bool CanRunAgain => !this.Entry.IsRunning && this.State is UninstallState.Waiting or UninstallState.Failed or UninstallState.Skipped;
+        public bool CanRunAgain => this.State is UninstallState.Waiting or UninstallState.Failed or UninstallState.Skipped;
 
         /// <summary>
-        /// As BCU: anything not finished can be skipped, except a running MSI (msiexec can't be left half-done).
+        /// What waits or runs can be skipped, except a running MSI (msiexec can't be left half-done).
         /// </summary>
-        public bool CanSkip => this.State is UninstallState.Waiting or UninstallState.Uninstalling or UninstallState.Failed or UninstallState.Paused
-            && !(this.Entry.IsRunning && this.Entry.UninstallerEntry.UninstallerKind == UninstallerType.Msiexec);
-
-        internal static UninstallState Map(UninstallStatus status)
-        {
-            switch (status)
-            {
-                case UninstallStatus.Uninstalling:
-                    return UninstallState.Uninstalling;
-
-                case UninstallStatus.Completed:
-                    return UninstallState.Completed;
-
-                case UninstallStatus.Failed:
-                    return UninstallState.Failed;
-
-                case UninstallStatus.Skipped:
-                    return UninstallState.Skipped;
-
-                case UninstallStatus.Protected:
-                    return UninstallState.Protected;
-
-                case UninstallStatus.Invalid:
-                    return UninstallState.Invalid;
-
-                case UninstallStatus.Paused:
-                    return UninstallState.Paused;
-
-                default:
-                    return UninstallState.Waiting;
-            }
-        }
+        public bool CanSkip => this.State is UninstallState.Waiting or UninstallState.Paused
+            || (this.State == UninstallState.Uninstalling && this.Job.App.UninstallerKind != UninstallerType.Msiexec);
     }
 }

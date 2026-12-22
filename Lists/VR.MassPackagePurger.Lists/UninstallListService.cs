@@ -1,5 +1,3 @@
-using UninstallTools;
-
 using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Interfaces;
 using VR.MassPackagePurger.Lists.Matching;

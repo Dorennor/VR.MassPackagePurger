@@ -1,4 +1,5 @@
 using VR.MassPackagePurger.Models.Enums;
+using VR.MassPackagePurger.Uninstall;
 
 namespace VR.MassPackagePurger.Services.Helpers
 {

@@ -1,79 +1,68 @@
-using UninstallTools.Uninstaller;
-
 using VR.MassPackagePurger.Interfaces;
 using VR.MassPackagePurger.Models;
 using VR.MassPackagePurger.Services.Helpers;
+using VR.MassPackagePurger.Uninstall;
 
 namespace VR.MassPackagePurger.Services
 {
-    public class BcuUninstallSession : IUninstallSession
+    public class UninstallSession : IUninstallSession
     {
-        private readonly BulkUninstallTask task;
+        private readonly UninstallRun run;
         private bool isDisposed;
 
-        public BcuUninstallSession(BulkUninstallTask task, IReadOnlyList<UninstallTaskItem> items)
+        public UninstallSession(UninstallRun run, IReadOnlyList<UninstallTaskItem> items)
         {
-            this.task = task;
+            this.run = run;
             this.Items = items;
-            this.task.OnStatusChanged += this.OnTaskStatusChanged;
+            this.run.Changed += this.OnRunChanged;
         }
 
         public event EventHandler? Changed;
 
         public IReadOnlyList<UninstallTaskItem> Items { get; }
 
-        public bool IsFinished => this.task.Finished;
+        public bool IsFinished => this.run.IsFinished;
 
         public void SkipCurrent()
         {
             foreach (var item in this.Items)
             {
-                if (item.Entry.IsRunning)
-                    item.Entry.SkipWaiting(false);
+                if (item.Job.IsRunning)
+                    item.Job.Skip();
             }
         }
 
         public void StopAfterCurrent()
         {
-            this.task.Aborted = true;
+            this.run.StopAfterCurrent();
         }
 
         public void Skip(UninstallTaskItem item)
         {
-            item.Entry.SkipWaiting(false);
+            item.Job.Skip();
         }
 
         public void Terminate(UninstallTaskItem item)
         {
-            item.Entry.SkipWaiting(true);
+            item.Job.Kill();
         }
 
         public bool RunAgain(UninstallTaskItem item)
         {
-            if (this.task.Finished || !item.CanRunAgain)
-                return false;
-
-            item.Entry.Reset();
-            item.Entry.IsSilentPossible = false;
-            this.Changed?.Invoke(this, EventArgs.Empty);
-
-            return true;
+            return !this.run.IsFinished && item.Job.RunAgain();
         }
 
         public void BeginManual(UninstallTaskItem item)
         {
-            item.Entry.Pause();
-            this.Changed?.Invoke(this, EventArgs.Empty);
+            item.Job.Pause();
         }
 
         public void EndManual(UninstallTaskItem item, bool removed)
         {
             if (removed)
-                item.Entry.ForceFinished();
+                item.Job.MarkRemoved();
             else
-                item.Entry.Resume();
-
-            this.Changed?.Invoke(this, EventArgs.Empty);
+                item.Job.Resume();
         }
 
         public IReadOnlyList<InstalledApp> GetLeftoverTargets()
@@ -106,8 +95,8 @@ namespace VR.MassPackagePurger.Services
 
             if (disposing)
             {
-                this.task.OnStatusChanged -= this.OnTaskStatusChanged;
-                this.task.Dispose();
+                this.run.Changed -= this.OnRunChanged;
+                this.run.Dispose();
             }
 
             this.isDisposed = true;
@@ -132,7 +121,7 @@ namespace VR.MassPackagePurger.Services
             }
         }
 
-        private void OnTaskStatusChanged(object? sender, EventArgs e)
+        private void OnRunChanged(object? sender, EventArgs e)
         {
             this.Changed?.Invoke(this, EventArgs.Empty);
         }

@@ -1,7 +1,7 @@
 namespace VR.MassPackagePurger.Models.Settings
 {
     /// <summary>
-    /// Where the scan looks for apps (BCU's "Scanning" settings). Applied to the BCU core before every scan.
+    /// Where the scan looks for apps (BCU's "Scanning" settings). Read before every scan.
     /// </summary>
     public class ScanSettings
     {

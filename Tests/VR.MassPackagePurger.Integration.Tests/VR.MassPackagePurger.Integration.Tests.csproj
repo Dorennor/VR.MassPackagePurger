@@ -25,7 +25,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\VR.MassPackagePurger.Core\VR.MassPackagePurger.Core.csproj" />
+    <ProjectReference Include="..\..\Uninstall\VR.MassPackagePurger.Uninstall\VR.MassPackagePurger.Uninstall.csproj" />
     <ProjectReference Include="..\..\Apps\VR.MassPackagePurger.Apps.Scanning\VR.MassPackagePurger.Apps.Scanning.csproj" />
     <ProjectReference Include="..\..\Apps\VR.MassPackagePurger.Apps.Sources\VR.MassPackagePurger.Apps.Sources.csproj" />
     <ProjectReference Include="..\..\Leftovers\VR.MassPackagePurger.Leftovers\VR.MassPackagePurger.Leftovers.csproj" />

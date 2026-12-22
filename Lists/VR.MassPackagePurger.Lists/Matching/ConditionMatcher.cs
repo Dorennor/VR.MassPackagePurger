@@ -6,8 +6,6 @@
 
 using System.Text.RegularExpressions;
 
-using UninstallTools;
-
 using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Models.Enums;
 using VR.MassPackagePurger.Models.Lists;

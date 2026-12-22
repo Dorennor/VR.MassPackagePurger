@@ -11,7 +11,7 @@
   <ItemGroup>
     <InternalsVisibleTo Include="VR.MassPackagePurger.Apps.Details" />
     <InternalsVisibleTo Include="VR.MassPackagePurger.Apps.Sources" />
-    <InternalsVisibleTo Include="VR.MassPackagePurger.Core" />
+    <InternalsVisibleTo Include="VR.MassPackagePurger.Uninstall" />
     <InternalsVisibleTo Include="VR.MassPackagePurger.Integration.Tests" />
   </ItemGroup>
 

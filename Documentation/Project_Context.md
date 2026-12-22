@@ -28,7 +28,9 @@ analyzers clean. Next (Legacy_Plan.md phase 0): the first run of the end-to-end 
 0.2.6: phase 3 started, uninstall lists are our own project (`Lists/VR.MassPackagePurger.Lists`).
 0.2.7: autostart entries are our own project (`Startup/VR.MassPackagePurger.Startup`).
 0.2.8: so is the leftover search (`Leftovers/VR.MassPackagePurger.Leftovers`).
-0.2.9: so is the app scan (`Apps/*`); the BCU core only runs uninstallers now. Next: phase 3 Uninstall.
+0.2.9: so is the app scan (`Apps/*`); the BCU core only runs uninstallers now.
+0.2.10: uninstalling too (`Uninstall/VR.MassPackagePurger.Uninstall`); the old `Core` project is gone, `Core.Tools` and `Core.Shared` are left.
+Next: Legacy_Plan phases 4-7.
 Also 0.2.9: the click-through helper could take another program for the uninstaller (a process id used again by Windows), hang
 and end that program; only processes younger than their parent count as children now (`ProcessTree`). Its window opens at the
 right edge (user, 2026-12-22: the uninstaller's own window in the middle must stay visible).

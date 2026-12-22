@@ -2,18 +2,16 @@ using System;
 using System.Diagnostics;
 using System.IO;
 
-using UninstallTools;
-using UninstallTools.Uninstaller;
-
 using VR.MassPackagePurger.Apps;
+using VR.MassPackagePurger.Uninstall;
 
-namespace VR.MassPackagePurger.Integration.Tests.Core
+namespace VR.MassPackagePurger.Integration.Tests.Uninstall
 {
     /// <summary>
-    /// The exact process BCU's RunUninstaller would start for an entry (UninstallManager.CreateUninstallStartInfo):
+    /// The exact process that uninstalls an app (UninstallStart.Create):
     /// quiet or loud, window style. Nothing is started.
     /// </summary>
-    public class UninstallStartInfoTests
+    public class UninstallStartTests
     {
         private string root = string.Empty;
 
@@ -33,7 +31,6 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         [Test]
         public void QuietCommandWhenAskedAndAvailable()
         {
-            // A path with spaces must exist (BCU asserts it in debug builds).
             var uninstaller = Path.Combine(Directory.CreateDirectory(Path.Combine(this.root, "Program Files", "App")).FullName, "unins000.exe");
             File.WriteAllText(uninstaller, "MZ");
             var entry = new AppEntry
@@ -43,7 +40,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
                 QuietUninstallString = $"\"{uninstaller}\" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
             };
 
-            var start = UninstallManager.CreateUninstallStartInfo(entry, true);
+            var start = UninstallStart.Create(entry, true);
 
             Assert.Multiple(() =>
             {
@@ -64,7 +61,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
                 QuietUninstallString = "MsiExec.exe /qb /X{a5dffaed-47e1-4864-9165-e3dc908646fa} REBOOT=ReallySuppress /norestart",
             };
 
-            var start = UninstallManager.CreateUninstallStartInfo(entry, false);
+            var start = UninstallStart.Create(entry, false);
 
             Assert.Multiple(() =>
             {
@@ -81,7 +78,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         {
             var entry = new AppEntry { UninstallerKind = UninstallerType.Msiexec, UninstallString = command };
 
-            var start = UninstallManager.CreateUninstallStartInfo(entry, false);
+            var start = UninstallStart.Create(entry, false);
 
             Assert.That(start.Arguments.Trim(), Is.EqualTo(expectedArguments));
         }
@@ -91,7 +88,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         {
             var entry = new AppEntry { UninstallString = @"""C:\App\uninstall.exe"" /remove" };
 
-            var start = UninstallManager.CreateUninstallStartInfo(entry, true);
+            var start = UninstallStart.Create(entry, true);
 
             Assert.That(start.Arguments.Trim(), Is.EqualTo("/remove"));
         }
@@ -108,7 +105,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
                 QuietUninstallString = @"""C:\Tools\helper.exe"" uninstall 123",
             };
 
-            var start = UninstallManager.CreateUninstallStartInfo(entry, true);
+            var start = UninstallStart.Create(entry, true);
 
             Assert.That(start.WindowStyle, Is.EqualTo(ProcessWindowStyle.Minimized));
         }
@@ -118,7 +115,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
         {
             var entry = new AppEntry { UninstallString = @"""C:\App\unins000.exe /S" };
 
-            var start = UninstallManager.CreateUninstallStartInfo(entry, false);
+            var start = UninstallStart.Create(entry, false);
 
             Assert.Multiple(() =>
             {
@@ -127,12 +124,25 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
             });
         }
 
+        /// <summary>
+        /// Windows Installer can remove any product quietly, also one registered without a quiet command.
+        /// </summary>
+        [Test]
+        public void QuietMsiWithoutItsOwnQuietCommandUsesTheProductCode()
+        {
+            var entry = new AppEntry { UninstallerKind = UninstallerType.Msiexec, BundleProviderKey = new("a5dffaed-47e1-4864-9165-e3dc908646fa") };
+
+            var start = UninstallStart.Create(entry, true);
+
+            Assert.That(start.Arguments, Does.Contain("/X{a5dffaed-47e1-4864-9165-e3dc908646fa}").And.Contain("/qb"));
+        }
+
         [Test]
         public void NoCommandMeansNoWayToUninstall()
         {
             var entry = new AppEntry { InstallLocation = @"C:\App" };
 
-            Assert.Throws<NoWayToUninstallException>(() => UninstallManager.CreateUninstallStartInfo(entry, true));
+            Assert.Throws<NoUninstallerException>(() => UninstallStart.Create(entry, true));
         }
 
         [Test]
@@ -147,7 +157,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Core
                 UninstallString = $"\"{uninstaller}\"",
             };
 
-            var start = UninstallManager.CreateUninstallStartInfo(entry, false);
+            var start = UninstallStart.Create(entry, false);
 
             Assert.Multiple(() =>
             {

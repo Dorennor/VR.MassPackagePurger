@@ -70,7 +70,7 @@ namespace VR.MassPackagePurger.Cli
             services.AddSingleton<IAppCatalog, AppCatalog>();
             services.AddSingleton<IProtectedPaths, ProtectedPaths>();
             services.AddSingleton<ILeftoverService, LeftoverService>();
-            services.AddSingleton<IUninstallRunner, BcuUninstallRunner>();
+            services.AddSingleton<IUninstallRunner, UninstallRunner>();
             services.AddLists();
             services.AddAppScan();
             services.AddStartup();

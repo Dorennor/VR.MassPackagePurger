@@ -30,15 +30,16 @@ Without BCU none of this would exist — all credit for the core goes to its aut
 | `Apps/VR.MassPackagePurger.Apps.Scanning` | The app scan: runs the sources, joins their lists, adds details and autostart entries. |
 | `Leftovers/VR.MassPackagePurger.Leftovers` | Leftovers of removed apps: finders, score, backup and removal; folders that belong to no app. |
 | `Startup/VR.MassPackagePurger.Startup` | Autostart entries: Run keys, Startup folders, scheduled tasks, services, browser helpers. |
+| `Uninstall/VR.MassPackagePurger.Uninstall` | Runs uninstallers: one or several at a time, waits for what they start, stuck ones, exit codes. |
 | `VR.MassPackagePurger.Models` | Data shapes: installed apps, leftovers, settings, uninstall lists, search. |
 | `VR.MassPackagePurger.Interfaces` | Service interfaces. |
-| `VR.MassPackagePurger.Services` | Services on the BCU core (catalogue, uninstall runner, leftovers, startup, settings store) and their helpers. |
+| `VR.MassPackagePurger.Services` | Services on the theme projects (catalogue, uninstall runner, leftovers, startup, settings store) and their helpers. |
 | `VR.MassPackagePurger.ViewModels` | View models, presentation models, UI service interfaces and the UI strings (`Resources/Strings*.resx`). |
 | `VR.MassPackagePurger.UI` | WPF app `MassPackagePurger.exe`: windows, controls, WPF services, help pages, icon. |
 | `VR.MassPackagePurger.Cli` | `MPP-console.exe`. |
 | `Tests/VR.MassPackagePurger.Tests` | NUnit unit tests of our code. |
 | `Tests/VR.MassPackagePurger.Integration.Tests` | NUnit tests that pin existing behaviour (BCU code, helpers) with fixtures and fakes, no real uninstalls. |
-| `VR.MassPackagePurger.Core`, `.Core.Tools`, `.Core.Shared` | The original BCU core (UninstallTools, KlocTools, HelperTools): runs uninstallers. |
+| `VR.MassPackagePurger.Core.Tools`, `.Core.Shared` | What is left of the original BCU code: general helpers (KlocTools, HelperTools). |
 | `Helpers/` | Separate programs for Steam, Store apps, Windows Update, Oculus, Windows tweaks, automatic clicking and folder removal: each a library + a thin exe. |
 | `VR.MassPackagePurger.UI.Shared` | The look of every window: theme, icon, prompts. |
 | `Licenses/` | BCU licence and NOTICE. |
@@ -59,7 +60,7 @@ rights at start, like BCU. Output: `VR.MassPackagePurger.UI\bin\<configuration>\
 ## Credits and licences
 
 - **Mass Package Purger** (our code) — Apache License 2.0, the same licence as BCU: [LICENSE](LICENSE).
-- **Bulk Crap Uninstaller** (`VR.MassPackagePurger.Core*`, `VR.MassPackagePurger.Helpers.*`) — Apache License 2.0, © Marcin Szeniak.
+- **Bulk Crap Uninstaller** (`VR.MassPackagePurger.Core.*` and the parts rewritten from it, see [BCU_Origin.md](Documentation/BCU_Origin.md)) — Apache License 2.0, © Marcin Szeniak.
   Licence and NOTICE: `Licenses/`, shipped as `BCU-Licence.txt` / `BCU-NOTICE.txt`. Changed files are listed in
   [Documentation/BCU_Origin.md](Documentation/BCU_Origin.md) and marked in their headers.
 - **es.exe** (Everything command line, bundled by BCU) — MIT, © voidtools.

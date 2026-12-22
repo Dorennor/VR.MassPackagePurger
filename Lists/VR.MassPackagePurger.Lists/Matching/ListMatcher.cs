@@ -4,8 +4,6 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using UninstallTools;
-
 using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Models.Lists;
 

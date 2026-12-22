@@ -8,7 +8,7 @@ namespace VR.MassPackagePurger.Models.Settings
     public class AppSettings
     {
         /// <summary>
-        /// UI language (also used by the BCU core for its progress texts); applied at startup.
+        /// UI language; applied at startup.
         /// </summary>
         public AppLanguage Language { get; set; } = AppLanguage.English;
 

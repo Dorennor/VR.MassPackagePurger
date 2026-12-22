@@ -38,6 +38,11 @@ namespace VR.MassPackagePurger.Tests.Shared
 
         public IReadOnlyList<IRunningProcess> Children { get; init; } = [];
 
+        /// <summary>
+        /// Default: can't be measured.
+        /// </summary>
+        public Func<ProcessUsage?> Usage { get; init; } = () => null;
+
         public bool WasKilled => this.wasKilled;
 
         public bool HasLowPriority { get; private set; }
@@ -61,6 +66,11 @@ namespace VR.MassPackagePurger.Tests.Shared
         public IReadOnlyList<IRunningProcess> GetChildren()
         {
             return this.Children;
+        }
+
+        public ProcessUsage? GetUsage()
+        {
+            return this.Usage();
         }
 
         public void LowerPriority()

@@ -1,5 +1,3 @@
-using UninstallTools;
-
 using VR.MassPackagePurger.Apps;
 
 namespace VR.MassPackagePurger.Services.Helpers

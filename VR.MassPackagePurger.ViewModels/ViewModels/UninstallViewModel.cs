@@ -11,6 +11,7 @@ using VR.MassPackagePurger.Models;
 using VR.MassPackagePurger.Models.Enums;
 using VR.MassPackagePurger.Models.Settings;
 using VR.MassPackagePurger.Services.Helpers;
+using VR.MassPackagePurger.Uninstall;
 using VR.MassPackagePurger.ViewModels.Helpers;
 using VR.MassPackagePurger.ViewModels.Interfaces;
 using VR.MassPackagePurger.ViewModels.Models;

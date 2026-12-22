@@ -1,5 +1,3 @@
-using UninstallTools;
-
 using VR.MassPackagePurger.Apps.Details;
 using VR.MassPackagePurger.Apps.Scanning;
 using VR.MassPackagePurger.Apps;

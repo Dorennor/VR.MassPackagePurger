@@ -1,4 +1,4 @@
-namespace VR.MassPackagePurger.Models.Enums
+namespace VR.MassPackagePurger.Uninstall
 {
     public enum UninstallState
     {

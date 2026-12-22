@@ -37,6 +37,11 @@ namespace VR.MassPackagePurger.Common.Processes
         IReadOnlyList<IRunningProcess> GetChildren();
 
         /// <summary>
+        /// Null when the process is gone or may not be read.
+        /// </summary>
+        ProcessUsage? GetUsage();
+
+        /// <summary>
         /// Lets other programs go first (priority below normal).
         /// </summary>
         void LowerPriority();

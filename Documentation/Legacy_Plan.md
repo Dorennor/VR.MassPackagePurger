@@ -213,7 +213,7 @@ the scan snapshot (phase 0) unchanged unless the change is meant to change it, a
   "Version" number overwrite "VersionString". Fixed on the way: the restore point number was read from the wrong place (packed struct), so a point was never finished
   properly; the "common templates" folder was not protected; MSI components were read once per session (now per scan);
   the fallback for child processes never found any. Not tested: making a restore point for real.
-- [ ] **3. Themes out of Core, one at a time** (small first): Lists → Startup → Leftovers → Apps (Sources, Details) →
+- [x] **3. Themes out of Core, one at a time** (small first): Lists → Startup → Leftovers → Apps (Sources, Details) →
   Uninstall. Each: move into its theme project, our namespaces + conventions, replace WinForms calls with interfaces
   (dialogs come from our UI), tests, BCU_Origin.md updated. `Common` takes the used Core.Tools / Core.Shared parts.
   - [x] Lists (2026-12-22): `Lists/VR.MassPackagePurger.Lists` (`AddLists()`), rewritten on our own list models; `Core/Lists` deleted.
@@ -237,6 +237,10 @@ the scan snapshot (phase 0) unchanged unless the change is meant to change it, a
     `es.exe` deleted; stores are read in-process. Compared read-only on the user's PC (670 entries): identical except the fixes
     (BCU_Origin.md); 3.0 s instead of 3.8 s. Not tested on real installations: Chocolatey, Scoop, Oculus (none here; fakes only).
     To do with phase 4: the list commands of the helper exes (`list`, `/query`, `l /i`) have no reader any more.
+  - [x] Uninstall (2026-12-22): `Uninstall/VR.MassPackagePurger.Uninstall`: `UninstallRun` (which app next, several at a time),
+    `UninstallJob` (one app), and small parts for the command, exit codes, collisions, watched processes, stuck ones and the
+    click-through helper (`IClickThrough`). The project `Core` is deleted. BCU's tests of phase 0 pass on it; fixes in BCU_Origin.md.
+    Kept from BCU, to decide later: a cancelled Inno uninstall is "failed" (same exit code as an error).
 - [ ] **4. Helpers.** Done 2026-12-22: Automatizer and UniversalUninstaller (`Helpers/FolderRemoval`) are libraries + WPF
   windows on `VR.MassPackagePurger.UI.Shared` (theme, prompts, window helpers of the app); ObjectListView deleted; the core
   opens no windows any more, and the scan calls the helpers' logic in-process (0.2.9). Left: drop their list commands.
