@@ -118,7 +118,6 @@
   <data name="Wizard_Removing" xml:space="preserve"><value>Eliminando restos…</value></data>
   <data name="Summary_Done" xml:space="preserve"><value>{0} de {1} desinstaladas</value></data>
   <data name="Summary_Simulation" xml:space="preserve"><value>{0} (simulación: no se eliminó nada de verdad)</value></data>
-  <data name="Summary_Removed" xml:space="preserve"><value>{0} restos eliminados. Los archivos y carpetas están en la Papelera de reciclaje; las entradas del registro se exportaron antes.</value></data>
   <data name="Summary_NoneRemoved" xml:space="preserve"><value>No se eliminó ningún resto.</value></data>
   <data name="Summary_ProtectedSkipped" xml:space="preserve"><value>Protegidos, no ofrecidos: {0}</value></data>
   <data name="Summary_NotRemoved" xml:space="preserve"><value>No eliminados: {0}</value></data>
@@ -871,4 +870,22 @@
   <data name="Set_CheckUpdates" xml:space="preserve"><value>Buscar actualizaciones al iniciar</value></data>
   <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>Pregunta a GitHub por la última versión. No se envía nada sobre sus programas y no se instala nada sin su clic.</value></data>
   <data name="Leftover_Reason_NamedAsProgram" xml:space="preserve"><value>Se llama como uno de los programas de la aplicación</value></data>
+  <data name="Leftovers_Forever" xml:space="preserve"><value>Sin papelera</value></data>
+  <data name="Leftovers_Forever_Tip" xml:space="preserve"><value>No puede ir a la papelera de reciclaje, así que se eliminaría de forma permanente.</value></data>
+  <data name="Leftovers_Forever_Title" xml:space="preserve"><value>¿Eliminar de forma permanente?</value></data>
+  <data name="Leftovers_Forever_Text" xml:space="preserve"><value>Elementos que no pueden ir a la papelera de reciclaje: {0}. Se eliminarán de forma permanente y no se podrán restaurar.</value></data>
+  <data name="Leftovers_Forever_Ok" xml:space="preserve"><value>Eliminar de forma permanente</value></data>
+  <data name="Leftovers_NoRecycleBin" xml:space="preserve"><value>no puede ir a la papelera de reciclaje, así que no se ha tocado</value></data>
+  <data name="Leftovers_StillThere" xml:space="preserve"><value>sigue ahí; puede que un programa lo esté usando</value></data>
+  <data name="Leftovers_Protected" xml:space="preserve"><value>protegido ({0})</value></data>
+  <data name="Summary_RemovedCount" xml:space="preserve"><value>Restos eliminados: {0}.</value></data>
+  <data name="Summary_Recycled" xml:space="preserve"><value>En la papelera de reciclaje: {0}. Vacíela para liberar el espacio.</value></data>
+  <data name="Summary_DeletedForever" xml:space="preserve"><value>Eliminado de forma permanente: {0}.</value></data>
+  <data name="Summary_AppsSize" xml:space="preserve"><value>Tamaño de las aplicaciones desinstaladas: unos {0}.</value></data>
+  <data name="Summary_BackedUp" xml:space="preserve"><value>Antes se hizo una copia de los elementos del Registro.</value></data>
+  <data name="History_Menu" xml:space="preserve"><value>Historial de desinstalaciones...</value></data>
+  <data name="History_Empty" xml:space="preserve"><value>Aún no se ha desinstalado nada.</value></data>
+  <data name="History_Clear" xml:space="preserve"><value>Borrar historial</value></data>
+  <data name="History_Clear_Text" xml:space="preserve"><value>La lista se vaciará. Las copias del Registro se quedan en su carpeta.</value></data>
+  <data name="History_NotRemoved" xml:space="preserve"><value>no eliminado</value></data>
 </root>

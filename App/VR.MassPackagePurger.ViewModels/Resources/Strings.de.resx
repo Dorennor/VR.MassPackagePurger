@@ -118,7 +118,6 @@
   <data name="Wizard_Removing" xml:space="preserve"><value>Reste werden entfernt…</value></data>
   <data name="Summary_Done" xml:space="preserve"><value>{0} von {1} deinstalliert</value></data>
   <data name="Summary_Simulation" xml:space="preserve"><value>{0} (Simulation: Es wurde nichts wirklich entfernt)</value></data>
-  <data name="Summary_Removed" xml:space="preserve"><value>{0} Reste entfernt. Dateien und Ordner sind im Papierkorb; Registrierungseinträge wurden zuerst exportiert.</value></data>
   <data name="Summary_NoneRemoved" xml:space="preserve"><value>Es wurden keine Reste entfernt.</value></data>
   <data name="Summary_ProtectedSkipped" xml:space="preserve"><value>Geschützt, nicht angeboten: {0}</value></data>
   <data name="Summary_NotRemoved" xml:space="preserve"><value>Nicht entfernt: {0}</value></data>
@@ -871,4 +870,22 @@
   <data name="Set_CheckUpdates" xml:space="preserve"><value>Beim Start nach Updates suchen</value></data>
   <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>Fragt GitHub nach der neuesten Version. Über Ihre Programme wird nichts gesendet, und ohne Ihren Klick wird nichts installiert.</value></data>
   <data name="Leftover_Reason_NamedAsProgram" xml:space="preserve"><value>Heißt wie eines der Programme der App</value></data>
+  <data name="Leftovers_Forever" xml:space="preserve"><value>Ohne Papierkorb</value></data>
+  <data name="Leftovers_Forever_Tip" xml:space="preserve"><value>Das kann nicht in den Papierkorb und würde endgültig gelöscht.</value></data>
+  <data name="Leftovers_Forever_Title" xml:space="preserve"><value>Endgültig löschen?</value></data>
+  <data name="Leftovers_Forever_Text" xml:space="preserve"><value>Elemente, die nicht in den Papierkorb können: {0}. Sie werden endgültig gelöscht und lassen sich nicht wiederherstellen.</value></data>
+  <data name="Leftovers_Forever_Ok" xml:space="preserve"><value>Endgültig löschen</value></data>
+  <data name="Leftovers_NoRecycleBin" xml:space="preserve"><value>kann nicht in den Papierkorb und wurde deshalb nicht gelöscht</value></data>
+  <data name="Leftovers_StillThere" xml:space="preserve"><value>ist noch da; vielleicht verwendet es ein Programm</value></data>
+  <data name="Leftovers_Protected" xml:space="preserve"><value>geschützt ({0})</value></data>
+  <data name="Summary_RemovedCount" xml:space="preserve"><value>Entfernte Reste: {0}.</value></data>
+  <data name="Summary_Recycled" xml:space="preserve"><value>Im Papierkorb: {0}. Leeren Sie ihn, um den Platz freizugeben.</value></data>
+  <data name="Summary_DeletedForever" xml:space="preserve"><value>Endgültig gelöscht: {0}.</value></data>
+  <data name="Summary_AppsSize" xml:space="preserve"><value>Größe der deinstallierten Apps: etwa {0}.</value></data>
+  <data name="Summary_BackedUp" xml:space="preserve"><value>Registrierungseinträge wurden vorher gesichert.</value></data>
+  <data name="History_Menu" xml:space="preserve"><value>Deinstallationsverlauf...</value></data>
+  <data name="History_Empty" xml:space="preserve"><value>Es wurde noch nichts deinstalliert.</value></data>
+  <data name="History_Clear" xml:space="preserve"><value>Verlauf löschen</value></data>
+  <data name="History_Clear_Text" xml:space="preserve"><value>Die Liste wird geleert. Registrierungssicherungen bleiben in ihrem Ordner.</value></data>
+  <data name="History_NotRemoved" xml:space="preserve"><value>nicht entfernt</value></data>
 </root>

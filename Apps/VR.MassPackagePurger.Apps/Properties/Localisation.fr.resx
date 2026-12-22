@@ -587,4 +587,5 @@
   <data name="Confidence_DirectlyInsideKnownFolder" xml:space="preserve">
     <value>Situé directement à l'intérieur d'un Dossier Connu</value>
   </data>
+  <data name="UninstallError_StillInstalled" xml:space="preserve"><value>Le programme de désinstallation a signalé une réussite, mais l’application est toujours installée.</value></data>
 </root>

@@ -118,7 +118,6 @@
   <data name="Wizard_Removing" xml:space="preserve"><value>Odebírám zbytky…</value></data>
   <data name="Summary_Done" xml:space="preserve"><value>Odinstalováno {0} z {1}</value></data>
   <data name="Summary_Simulation" xml:space="preserve"><value>{0} (simulace: ve skutečnosti se nic neodebralo)</value></data>
-  <data name="Summary_Removed" xml:space="preserve"><value>Odebrané zbytky: {0}. Soubory a složky jsou v Koši; položky registru byly nejprve exportovány.</value></data>
   <data name="Summary_NoneRemoved" xml:space="preserve"><value>Žádné zbytky nebyly odebrány.</value></data>
   <data name="Summary_ProtectedSkipped" xml:space="preserve"><value>Chráněno, nenabídnuto: {0}</value></data>
   <data name="Summary_NotRemoved" xml:space="preserve"><value>Neodebráno: {0}</value></data>
@@ -871,4 +870,22 @@
   <data name="Set_CheckUpdates" xml:space="preserve"><value>Kontrolovat aktualizace při spuštění</value></data>
   <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>Zeptá se GitHubu na nejnovější verzi. O vašich programech se nic neodesílá a bez vašeho kliknutí se nic nenainstaluje.</value></data>
   <data name="Leftover_Reason_NamedAsProgram" xml:space="preserve"><value>Pojmenováno jako jeden z programů aplikace</value></data>
+  <data name="Leftovers_Forever" xml:space="preserve"><value>Bez koše</value></data>
+  <data name="Leftovers_Forever_Tip" xml:space="preserve"><value>Toto nelze přesunout do koše, takže by se to odstranilo trvale.</value></data>
+  <data name="Leftovers_Forever_Title" xml:space="preserve"><value>Trvale odstranit?</value></data>
+  <data name="Leftovers_Forever_Text" xml:space="preserve"><value>Položky, které nelze přesunout do koše: {0}. Odstraní se trvale a nepůjde je obnovit.</value></data>
+  <data name="Leftovers_Forever_Ok" xml:space="preserve"><value>Trvale odstranit</value></data>
+  <data name="Leftovers_NoRecycleBin" xml:space="preserve"><value>nelze přesunout do koše, proto zůstalo na místě</value></data>
+  <data name="Leftovers_StillThere" xml:space="preserve"><value>stále tam je; možná ho používá nějaký program</value></data>
+  <data name="Leftovers_Protected" xml:space="preserve"><value>chráněno ({0})</value></data>
+  <data name="Summary_RemovedCount" xml:space="preserve"><value>Odstraněné zbytky: {0}.</value></data>
+  <data name="Summary_Recycled" xml:space="preserve"><value>V koši: {0}. Místo uvolníte jeho vysypáním.</value></data>
+  <data name="Summary_DeletedForever" xml:space="preserve"><value>Trvale odstraněno: {0}.</value></data>
+  <data name="Summary_AppsSize" xml:space="preserve"><value>Velikost odinstalovaných aplikací: přibližně {0}.</value></data>
+  <data name="Summary_BackedUp" xml:space="preserve"><value>Položky registru byly předem zálohovány.</value></data>
+  <data name="History_Menu" xml:space="preserve"><value>Historie odinstalací...</value></data>
+  <data name="History_Empty" xml:space="preserve"><value>Zatím nebylo nic odinstalováno.</value></data>
+  <data name="History_Clear" xml:space="preserve"><value>Vymazat historii</value></data>
+  <data name="History_Clear_Text" xml:space="preserve"><value>Seznam se vyprázdní. Zálohy registru zůstanou ve své složce.</value></data>
+  <data name="History_NotRemoved" xml:space="preserve"><value>neodinstalováno</value></data>
 </root>

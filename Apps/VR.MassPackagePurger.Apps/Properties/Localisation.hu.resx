@@ -587,4 +587,5 @@
   <data name="Confidence_DirectlyInsideKnownFolder" xml:space="preserve">
     <value>Egy ismert mappában található</value>
   </data>
+  <data name="UninstallError_StillInstalled" xml:space="preserve"><value>Az eltávolító sikert jelentett, de az alkalmazás még telepítve van.</value></data>
 </root>

@@ -118,7 +118,6 @@
   <data name="Wizard_Removing" xml:space="preserve"><value>Removing leftovers...</value></data>
   <data name="Summary_Done" xml:space="preserve"><value>{0} of {1} uninstalled</value></data>
   <data name="Summary_Simulation" xml:space="preserve"><value>{0} (simulation: nothing was really removed)</value></data>
-  <data name="Summary_Removed" xml:space="preserve"><value>{0} leftovers removed. Files and folders are in the Recycle Bin; registry items were exported first.</value></data>
   <data name="Summary_NoneRemoved" xml:space="preserve"><value>No leftovers were removed.</value></data>
   <data name="Summary_ProtectedSkipped" xml:space="preserve"><value>Protected, not offered: {0}</value></data>
   <data name="Summary_NotRemoved" xml:space="preserve"><value>Not removed: {0}</value></data>
@@ -871,4 +870,22 @@
   <data name="Set_CheckUpdates" xml:space="preserve"><value>Check for updates at start</value></data>
   <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>Asks GitHub for the latest version. Nothing about your apps is sent, and nothing is installed without your click.</value></data>
   <data name="Leftover_Reason_NamedAsProgram" xml:space="preserve"><value>Named like one of the app's programs</value></data>
+  <data name="Leftovers_Forever" xml:space="preserve"><value>No Recycle Bin</value></data>
+  <data name="Leftovers_Forever_Tip" xml:space="preserve"><value>This can't go to the Recycle Bin, so it would be deleted permanently.</value></data>
+  <data name="Leftovers_Forever_Title" xml:space="preserve"><value>Delete permanently?</value></data>
+  <data name="Leftovers_Forever_Text" xml:space="preserve"><value>Items that can't go to the Recycle Bin: {0}. They will be deleted permanently and can't be restored.</value></data>
+  <data name="Leftovers_Forever_Ok" xml:space="preserve"><value>Delete permanently</value></data>
+  <data name="Leftovers_NoRecycleBin" xml:space="preserve"><value>can't go to the Recycle Bin, so it was left alone</value></data>
+  <data name="Leftovers_StillThere" xml:space="preserve"><value>it is still there; a program may be using it</value></data>
+  <data name="Leftovers_Protected" xml:space="preserve"><value>protected ({0})</value></data>
+  <data name="Summary_RemovedCount" xml:space="preserve"><value>Leftovers removed: {0}.</value></data>
+  <data name="Summary_Recycled" xml:space="preserve"><value>In the Recycle Bin: {0}. Empty it to free the space.</value></data>
+  <data name="Summary_DeletedForever" xml:space="preserve"><value>Deleted permanently: {0}.</value></data>
+  <data name="Summary_AppsSize" xml:space="preserve"><value>Size of the uninstalled apps: about {0}.</value></data>
+  <data name="Summary_BackedUp" xml:space="preserve"><value>Registry items were backed up first.</value></data>
+  <data name="History_Menu" xml:space="preserve"><value>Uninstall history...</value></data>
+  <data name="History_Empty" xml:space="preserve"><value>Nothing has been uninstalled yet.</value></data>
+  <data name="History_Clear" xml:space="preserve"><value>Clear history</value></data>
+  <data name="History_Clear_Text" xml:space="preserve"><value>The list will be emptied. Registry backups stay in their folder.</value></data>
+  <data name="History_NotRemoved" xml:space="preserve"><value>not removed</value></data>
 </root>

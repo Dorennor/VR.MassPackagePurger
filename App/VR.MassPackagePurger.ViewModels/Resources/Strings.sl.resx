@@ -118,7 +118,6 @@
   <data name="Wizard_Removing" xml:space="preserve"><value>Odstranjujem ostanke…</value></data>
   <data name="Summary_Done" xml:space="preserve"><value>Odstranjeno {0} od {1}</value></data>
   <data name="Summary_Simulation" xml:space="preserve"><value>{0} (simulacija: v resnici ni bilo nič odstranjeno)</value></data>
-  <data name="Summary_Removed" xml:space="preserve"><value>Odstranjeni ostanki: {0}. Datoteke in mape so v Košu; registrski vnosi so bili najprej izvoženi.</value></data>
   <data name="Summary_NoneRemoved" xml:space="preserve"><value>Noben ostanek ni bil odstranjen.</value></data>
   <data name="Summary_ProtectedSkipped" xml:space="preserve"><value>Zaščiteno, ni ponujeno: {0}</value></data>
   <data name="Summary_NotRemoved" xml:space="preserve"><value>Ni odstranjeno: {0}</value></data>
@@ -871,4 +870,22 @@
   <data name="Set_CheckUpdates" xml:space="preserve"><value>Ob zagonu preveri posodobitve</value></data>
   <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>GitHub vpraša po najnovejši različici. O vaših programih se ne pošlje nič in brez vašega klika se nič ne namesti.</value></data>
   <data name="Leftover_Reason_NamedAsProgram" xml:space="preserve"><value>Poimenovano kot eden od programov aplikacije</value></data>
+  <data name="Leftovers_Forever" xml:space="preserve"><value>Brez koša</value></data>
+  <data name="Leftovers_Forever_Tip" xml:space="preserve"><value>Tega ni mogoče premakniti v koš, zato bi bilo trajno izbrisano.</value></data>
+  <data name="Leftovers_Forever_Title" xml:space="preserve"><value>Trajno izbrisati?</value></data>
+  <data name="Leftovers_Forever_Text" xml:space="preserve"><value>Elementi, ki jih ni mogoče premakniti v koš: {0}. Trajno bodo izbrisani in jih ne bo mogoče obnoviti.</value></data>
+  <data name="Leftovers_Forever_Ok" xml:space="preserve"><value>Trajno izbriši</value></data>
+  <data name="Leftovers_NoRecycleBin" xml:space="preserve"><value>ni mogoče premakniti v koš, zato je ostalo na mestu</value></data>
+  <data name="Leftovers_StillThere" xml:space="preserve"><value>še vedno je tam; morda ga uporablja kak program</value></data>
+  <data name="Leftovers_Protected" xml:space="preserve"><value>zaščiteno ({0})</value></data>
+  <data name="Summary_RemovedCount" xml:space="preserve"><value>Odstranjeni ostanki: {0}.</value></data>
+  <data name="Summary_Recycled" xml:space="preserve"><value>V košu: {0}. Izpraznite ga, da sprostite prostor.</value></data>
+  <data name="Summary_DeletedForever" xml:space="preserve"><value>Trajno izbrisano: {0}.</value></data>
+  <data name="Summary_AppsSize" xml:space="preserve"><value>Velikost odstranjenih programov: približno {0}.</value></data>
+  <data name="Summary_BackedUp" xml:space="preserve"><value>Elementi registra so bili prej varnostno kopirani.</value></data>
+  <data name="History_Menu" xml:space="preserve"><value>Zgodovina odstranitev...</value></data>
+  <data name="History_Empty" xml:space="preserve"><value>Nič še ni bilo odstranjeno.</value></data>
+  <data name="History_Clear" xml:space="preserve"><value>Počisti zgodovino</value></data>
+  <data name="History_Clear_Text" xml:space="preserve"><value>Seznam bo izpraznjen. Varnostne kopije registra ostanejo v svoji mapi.</value></data>
+  <data name="History_NotRemoved" xml:space="preserve"><value>ni odstranjeno</value></data>
 </root>

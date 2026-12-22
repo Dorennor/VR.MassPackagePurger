@@ -303,7 +303,7 @@ namespace VR.MassPackagePurger.Uninstall
 
                 // Nobody can cancel a quiet run, so there it is a failure.
                 case ExitCodeResult.Removed when isQuiet:
-                    return (UninstallState.Failed, "The uninstaller reported success, but the application is still installed.");
+                    return (UninstallState.Failed, Localisation.UninstallError_StillInstalled);
 
                 case ExitCodeResult.Removed:
                 case ExitCodeResult.Cancelled:

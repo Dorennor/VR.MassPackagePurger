@@ -3,9 +3,11 @@ using System.Diagnostics;
 using Microsoft.Extensions.Logging;
 
 using VR.MassPackagePurger.Apps;
+using VR.MassPackagePurger.Apps.Properties;
 using VR.MassPackagePurger.Common.Files;
 using VR.MassPackagePurger.Common.RegistryKeys;
 using VR.MassPackagePurger.Interfaces.Apps;
+using VR.MassPackagePurger.Logging;
 using VR.MassPackagePurger.Models.Apps;
 using VR.MassPackagePurger.Models.Settings;
 
@@ -49,12 +51,29 @@ namespace VR.MassPackagePurger.Services.Apps
 
             var source = this.sources.Single(candidate => candidate.Kind == AppSourceKind.WindowsUpdates);
 
-            return Task.Run<IReadOnlyList<InstalledApp>>(() => [.. source.Read().Select(this.Map)], cancellationToken);
+            return Task.Run(() => this.ReadWindowsUpdates(source), cancellationToken);
         }
 
         public Task<FolderAppsResult> FindInFoldersAsync(IReadOnlyList<InstalledApp> allApps, IReadOnlyList<string> folders)
         {
             return Task.Run(() => this.FindInFolders(allApps, folders));
+        }
+
+        /// <summary>
+        /// The Windows Update service fails in many ways; the rest of the list is still complete then.
+        /// </summary>
+        private IReadOnlyList<InstalledApp> ReadWindowsUpdates(IAppSource source)
+        {
+            try
+            {
+                return [.. source.Read().Select(this.Map)];
+            }
+            catch (Exception ex)
+            {
+                this.logger.LogSkippedPart(Localisation.Progress_AppStores_WinUpdates, ex);
+
+                return [];
+            }
         }
 
         private IReadOnlyList<InstalledApp> Load(IProgress<CatalogProgress>? progress, CancellationToken cancellationToken)

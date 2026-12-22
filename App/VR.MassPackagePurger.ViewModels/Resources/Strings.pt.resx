@@ -118,7 +118,6 @@
   <data name="Wizard_Removing" xml:space="preserve"><value>A remover vestígios…</value></data>
   <data name="Summary_Done" xml:space="preserve"><value>{0} de {1} desinstaladas</value></data>
   <data name="Summary_Simulation" xml:space="preserve"><value>{0} (simulação: nada foi realmente removido)</value></data>
-  <data name="Summary_Removed" xml:space="preserve"><value>{0} vestígios removidos. Os ficheiros e pastas estão na Reciclagem; as entradas do registo foram exportadas antes.</value></data>
   <data name="Summary_NoneRemoved" xml:space="preserve"><value>Nenhum vestígio foi removido.</value></data>
   <data name="Summary_ProtectedSkipped" xml:space="preserve"><value>Protegidos, não propostos: {0}</value></data>
   <data name="Summary_NotRemoved" xml:space="preserve"><value>Não removidos: {0}</value></data>
@@ -871,4 +870,22 @@
   <data name="Set_CheckUpdates" xml:space="preserve"><value>Procurar atualizações ao iniciar</value></data>
   <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>Pergunta ao GitHub qual é a versão mais recente. Nada sobre os seus programas é enviado e nada é instalado sem o seu clique.</value></data>
   <data name="Leftover_Reason_NamedAsProgram" xml:space="preserve"><value>Tem o nome de um dos programas da aplicação</value></data>
+  <data name="Leftovers_Forever" xml:space="preserve"><value>Sem Reciclagem</value></data>
+  <data name="Leftovers_Forever_Tip" xml:space="preserve"><value>Não pode ir para a Reciclagem, por isso seria eliminado permanentemente.</value></data>
+  <data name="Leftovers_Forever_Title" xml:space="preserve"><value>Eliminar permanentemente?</value></data>
+  <data name="Leftovers_Forever_Text" xml:space="preserve"><value>Itens que não podem ir para a Reciclagem: {0}. Serão eliminados permanentemente e não poderão ser restaurados.</value></data>
+  <data name="Leftovers_Forever_Ok" xml:space="preserve"><value>Eliminar permanentemente</value></data>
+  <data name="Leftovers_NoRecycleBin" xml:space="preserve"><value>não pode ir para a Reciclagem, por isso ficou no lugar</value></data>
+  <data name="Leftovers_StillThere" xml:space="preserve"><value>ainda existe; um programa pode estar a usá-lo</value></data>
+  <data name="Leftovers_Protected" xml:space="preserve"><value>protegido ({0})</value></data>
+  <data name="Summary_RemovedCount" xml:space="preserve"><value>Vestígios removidos: {0}.</value></data>
+  <data name="Summary_Recycled" xml:space="preserve"><value>Na Reciclagem: {0}. Esvazie-a para libertar o espaço.</value></data>
+  <data name="Summary_DeletedForever" xml:space="preserve"><value>Eliminado permanentemente: {0}.</value></data>
+  <data name="Summary_AppsSize" xml:space="preserve"><value>Tamanho das aplicações desinstaladas: cerca de {0}.</value></data>
+  <data name="Summary_BackedUp" xml:space="preserve"><value>Os itens do Registo foram guardados antes.</value></data>
+  <data name="History_Menu" xml:space="preserve"><value>Histórico de desinstalações...</value></data>
+  <data name="History_Empty" xml:space="preserve"><value>Ainda nada foi desinstalado.</value></data>
+  <data name="History_Clear" xml:space="preserve"><value>Limpar histórico</value></data>
+  <data name="History_Clear_Text" xml:space="preserve"><value>A lista será esvaziada. As cópias do Registo ficam na respetiva pasta.</value></data>
+  <data name="History_NotRemoved" xml:space="preserve"><value>não removido</value></data>
 </root>

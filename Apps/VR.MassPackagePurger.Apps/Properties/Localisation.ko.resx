@@ -587,4 +587,5 @@
   <data name="Confidence_DirectlyInsideKnownFolder" xml:space="preserve">
     <value>알려진 폴더 안에 직접 위치함</value>
   </data>
+  <data name="UninstallError_StillInstalled" xml:space="preserve"><value>제거 프로그램은 성공했다고 보고했지만 앱이 아직 설치되어 있습니다.</value></data>
 </root>

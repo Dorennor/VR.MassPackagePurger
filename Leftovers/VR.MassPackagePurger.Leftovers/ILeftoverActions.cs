@@ -14,7 +14,8 @@ namespace VR.MassPackagePurger.Leftovers
         /// <summary>
         /// An item that is already gone (with its parent folder or key) is no failure.
         /// </summary>
-        void Remove(Leftover leftover);
+        /// <param name="permanently">Files that can't go to the Recycle Bin are deleted anyway; without it they stay, which is a failure.</param>
+        void Remove(Leftover leftover, bool permanently = false);
 
         /// <summary>
         /// Shows the item in Explorer, Registry Editor or the Windows tool for it.

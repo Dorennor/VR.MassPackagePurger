@@ -590,4 +590,5 @@
   <data name="CustomNote" xml:space="preserve">
     <value>自定义备注</value>
   </data>
+  <data name="UninstallError_StillInstalled" xml:space="preserve"><value>卸载程序报告成功，但应用仍处于安装状态。</value></data>
 </root>

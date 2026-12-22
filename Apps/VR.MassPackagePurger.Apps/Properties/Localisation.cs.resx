@@ -573,4 +573,5 @@
   <data name="Progress_AppStores_Scoop" xml:space="preserve">
     <value>Hledání balíčků Scoop</value>
   </data>
+  <data name="UninstallError_StillInstalled" xml:space="preserve"><value>Odinstalátor ohlásil úspěch, ale aplikace je stále nainstalovaná.</value></data>
 </root>

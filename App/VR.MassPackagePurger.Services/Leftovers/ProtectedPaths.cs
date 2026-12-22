@@ -78,7 +78,7 @@ namespace VR.MassPackagePurger.Services.Leftovers
 
             if (HasVortexMarker(full))
             {
-                reason = "Vortex mod staging or deployment folder";
+                reason = "Vortex";
 
                 return true;
             }

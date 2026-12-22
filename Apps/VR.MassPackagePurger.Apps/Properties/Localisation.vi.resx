@@ -587,4 +587,5 @@
   <data name="Confidence_DirectlyInsideKnownFolder" xml:space="preserve">
     <value>Nằm trực tiếp bên trong một Thư mục Hệ thống (Known Folder)</value>
   </data>
+  <data name="UninstallError_StillInstalled" xml:space="preserve"><value>Trình gỡ cài đặt báo thành công, nhưng ứng dụng vẫn còn được cài.</value></data>
 </root>

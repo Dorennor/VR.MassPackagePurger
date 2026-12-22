@@ -17,6 +17,7 @@ using VR.MassPackagePurger.Models.Apps;
 using VR.MassPackagePurger.Models.Leftovers;
 using VR.MassPackagePurger.Models.Settings;
 using VR.MassPackagePurger.Models.Storage;
+using VR.MassPackagePurger.Native.Shell;
 using VR.MassPackagePurger.Services.Apps;
 
 namespace VR.MassPackagePurger.Services.Leftovers
@@ -92,10 +93,10 @@ namespace VR.MassPackagePurger.Services.Leftovers
             }, cancellationToken);
         }
 
-        public Task<LeftoverRemovalResult> RemoveAsync(IReadOnlyList<LeftoverItem> items, bool backupRegistry, IProgress<CatalogProgress>? progress,
+        public Task<LeftoverRemovalResult> RemoveAsync(IReadOnlyList<LeftoverItem> items, bool backupRegistry, bool permanently, IProgress<CatalogProgress>? progress,
             CancellationToken cancellationToken)
         {
-            return Task.Run(() => this.Remove(items, backupRegistry, progress, cancellationToken), cancellationToken);
+            return Task.Run(() => this.Remove(items, backupRegistry, permanently, progress, cancellationToken), cancellationToken);
         }
 
         public bool TryOpen(LeftoverItem item)
@@ -248,7 +249,7 @@ namespace VR.MassPackagePurger.Services.Leftovers
 
         private LeftoverSearchResult ToResult(IEnumerable<Leftover> found)
         {
-            var items = new List<LeftoverItem>();
+            var kept = new List<Leftover>();
             var skipped = new List<string>();
 
             foreach (var leftover in found)
@@ -263,23 +264,10 @@ namespace VR.MassPackagePurger.Services.Leftovers
                     continue;
                 }
 
-                var category = this.GetText(leftover.Category);
-
-                // Orphans belong to no app: they are grouped by where they were found.
-                var group = leftover.App?.Name ?? category;
-
-                if (leftover is { HoldsGameSaves: true, App: not null })
-                    group = string.Format(CultureInfo.CurrentCulture, this.texts.Get("Leftovers_SavesOf"), group);
-
-                items.Add(new(leftover)
-                {
-                    AppName = group,
-                    Category = category,
-                    Reasons = this.DescribeReasons(leftover.Score),
-                });
+                kept.Add(leftover);
             }
 
-            var sorted = items.OrderBy(item => item.AppName, StringComparer.CurrentCultureIgnoreCase)
+            var sorted = kept.AsParallel().Select(this.CreateItem).AsSequential().OrderBy(item => item.AppName, StringComparer.CurrentCultureIgnoreCase)
                 .ThenByDescending(item => item.Score)
                 .ThenBy(item => item.Location, StringComparer.OrdinalIgnoreCase)
                 .ToList();
@@ -287,7 +275,35 @@ namespace VR.MassPackagePurger.Services.Leftovers
             return new(sorted, skipped);
         }
 
-        private LeftoverRemovalResult Remove(IReadOnlyList<LeftoverItem> items, bool backupRegistry, IProgress<CatalogProgress>? progress,
+        private LeftoverItem CreateItem(Leftover leftover)
+        {
+            var category = this.GetText(leftover.Category);
+            var size = 0L;
+            var isPermanent = false;
+
+            // Orphans belong to no app: they are grouped by where they were found.
+            var group = leftover.App?.Name ?? category;
+
+            if (leftover is { HoldsGameSaves: true, App: not null })
+                group = string.Format(CultureInfo.CurrentCulture, this.texts.Get("Leftovers_SavesOf"), group);
+
+            if (leftover is FileSystemLeftover file)
+            {
+                size = LeftoverSize.Get(file.Item);
+                isPermanent = !RecycleBin.CanHold(file.Location, size);
+            }
+
+            return new(leftover)
+            {
+                AppName = group,
+                Category = category,
+                Reasons = this.DescribeReasons(leftover.Score),
+                Size = size,
+                IsPermanent = isPermanent,
+            };
+        }
+
+        private LeftoverRemovalResult Remove(IReadOnlyList<LeftoverItem> items, bool backupRegistry, bool permanently, IProgress<CatalogProgress>? progress,
             CancellationToken cancellationToken)
         {
             var stamp = this.timeProvider.GetLocalNow().ToString("yyyy-MM-dd_HH-mm-ss", CultureInfo.InvariantCulture);
@@ -295,12 +311,16 @@ namespace VR.MassPackagePurger.Services.Leftovers
             if (!string.IsNullOrWhiteSpace(this.settings.Leftovers.BackupDirectory))
                 backupRoot = this.settings.Leftovers.BackupDirectory;
 
-            var backupDirectory = Path.Combine(backupRoot, stamp);
-            Directory.CreateDirectory(backupDirectory);
+            var backupDirectory = string.Empty;
+
+            if (backupRegistry)
+                backupDirectory = Directory.CreateDirectory(Path.Combine(backupRoot, stamp)).FullName;
 
             var ordered = items.OrderBy(item => GetRemovalOrder(item.Kind)).ToList();
             var failed = new List<string>();
             var removed = 0;
+            var recycledSizes = new List<KeyValuePair<string, long>>();
+            var deletedSizes = new List<KeyValuePair<string, long>>();
 
             for (var index = 0; index < ordered.Count; index++)
             {
@@ -312,7 +332,7 @@ namespace VR.MassPackagePurger.Services.Leftovers
                 // Checked again here: settings may have changed since the search, and a marker may have appeared.
                 if (item.Leftover is FileSystemLeftover && this.protectedPaths.IsProtected(item.Location, out var reason))
                 {
-                    failed.Add($"{item.Location}: protected ({reason})");
+                    failed.Add($"{item.Location}: {string.Format(CultureInfo.CurrentCulture, this.texts.Get("Leftovers_Protected"), reason)}");
 
                     continue;
                 }
@@ -324,10 +344,21 @@ namespace VR.MassPackagePurger.Services.Leftovers
                         this.actions.Backup(item.Leftover, backupDirectory);
 
                     if (!this.settings.Uninstall.Simulate)
-                        this.actions.Remove(item.Leftover);
+                        this.actions.Remove(item.Leftover, permanently && item.IsPermanent);
 
                     removed++;
+
+                    if (item.IsPermanent && !this.settings.Uninstall.Simulate)
+                        deletedSizes.Add(new(item.Location, item.Size));
+                    else if (!this.settings.Uninstall.Simulate)
+                        recycledSizes.Add(new(item.Location, item.Size));
+
                     this.logger.LogInformation("Leftover removed: {Location}, simulated: {IsSimulated}", item.Location, this.settings.Uninstall.Simulate);
+                }
+                catch (LeftoverRemovalException ex)
+                {
+                    this.logger.LogWarning("Leftover not removed: {Reason}", ex.Message);
+                    failed.Add($"{item.Location}: {this.texts.Get("Leftovers_" + ex.Problem)}");
                 }
                 catch (Exception ex) when (ex is not OperationCanceledException)
                 {
@@ -336,7 +367,7 @@ namespace VR.MassPackagePurger.Services.Leftovers
                 }
             }
 
-            return new(removed, failed, backupDirectory);
+            return new(removed, failed, backupDirectory, LeftoverSize.Sum(recycledSizes), LeftoverSize.Sum(deletedSizes));
         }
     }
 }

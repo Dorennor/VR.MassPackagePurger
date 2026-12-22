@@ -118,7 +118,6 @@
   <data name="Wizard_Removing" xml:space="preserve"><value>Видаляю залишки...</value></data>
   <data name="Summary_Done" xml:space="preserve"><value>Видалено {0} з {1}</value></data>
   <data name="Summary_Simulation" xml:space="preserve"><value>{0} (симуляція: насправді нічого не видалено)</value></data>
-  <data name="Summary_Removed" xml:space="preserve"><value>Видалено залишків: {0}. Файли й папки — у Кошику; записи реєстру перед видаленням експортовано.</value></data>
   <data name="Summary_NoneRemoved" xml:space="preserve"><value>Залишки не видалялися.</value></data>
   <data name="Summary_ProtectedSkipped" xml:space="preserve"><value>Захищено, не пропонувалось: {0}</value></data>
   <data name="Summary_NotRemoved" xml:space="preserve"><value>Не видалено: {0}</value></data>
@@ -871,4 +870,22 @@
   <data name="Set_CheckUpdates" xml:space="preserve"><value>Перевіряти оновлення під час запуску</value></data>
   <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>Запитує в GitHub останню версію. Дані про ваші програми не надсилаються, і без вашого кліку нічого не встановлюється.</value></data>
   <data name="Leftover_Reason_NamedAsProgram" xml:space="preserve"><value>Має назву одного з файлів програми</value></data>
+  <data name="Leftovers_Forever" xml:space="preserve"><value>Без Кошика</value></data>
+  <data name="Leftovers_Forever_Tip" xml:space="preserve"><value>Це не можна перемістити в Кошик, тож воно буде видалене назавжди.</value></data>
+  <data name="Leftovers_Forever_Title" xml:space="preserve"><value>Видалити назавжди?</value></data>
+  <data name="Leftovers_Forever_Text" xml:space="preserve"><value>Не можна перемістити в Кошик: {0}. Ці елементи будуть видалені назавжди, відновити їх не вийде.</value></data>
+  <data name="Leftovers_Forever_Ok" xml:space="preserve"><value>Видалити назавжди</value></data>
+  <data name="Leftovers_NoRecycleBin" xml:space="preserve"><value>не можна перемістити в Кошик, тому залишено на місці</value></data>
+  <data name="Leftovers_StillThere" xml:space="preserve"><value>елемент досі на місці; можливо, його використовує якась програма</value></data>
+  <data name="Leftovers_Protected" xml:space="preserve"><value>захищено ({0})</value></data>
+  <data name="Summary_RemovedCount" xml:space="preserve"><value>Видалено залишків: {0}.</value></data>
+  <data name="Summary_Recycled" xml:space="preserve"><value>У Кошику: {0}. Щоб звільнити це місце, очистьте його.</value></data>
+  <data name="Summary_DeletedForever" xml:space="preserve"><value>Видалено назавжди: {0}.</value></data>
+  <data name="Summary_AppsSize" xml:space="preserve"><value>Розмір видалених програм: приблизно {0}.</value></data>
+  <data name="Summary_BackedUp" xml:space="preserve"><value>Записи реєстру перед видаленням збережено.</value></data>
+  <data name="History_Menu" xml:space="preserve"><value>Історія видалень...</value></data>
+  <data name="History_Empty" xml:space="preserve"><value>Ще нічого не видалялося.</value></data>
+  <data name="History_Clear" xml:space="preserve"><value>Очистити історію</value></data>
+  <data name="History_Clear_Text" xml:space="preserve"><value>Список буде очищено. Резервні копії реєстру залишаться у своїй папці.</value></data>
+  <data name="History_NotRemoved" xml:space="preserve"><value>не видалено</value></data>
 </root>

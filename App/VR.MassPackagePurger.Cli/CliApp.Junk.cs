@@ -58,7 +58,7 @@ namespace VR.MassPackagePurger.Cli
                 return Cancelled(output);
 
             var backup = this.ShouldBackUpRegistry(items, options, output);
-            var result = await this.leftovers.RemoveAsync(items, backup, progress, CancellationToken.None);
+            var result = await this.leftovers.RemoveAsync(items, backup, false, progress, CancellationToken.None);
             output.Line($"Removed {result.Removed} of {items.Count} junk items.");
 
             foreach (var failure in result.Failed)

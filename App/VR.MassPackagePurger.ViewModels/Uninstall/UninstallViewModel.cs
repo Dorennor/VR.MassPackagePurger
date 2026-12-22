@@ -1,14 +1,18 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.IO;
 using System.Windows.Data;
 
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
+using Microsoft.Extensions.Logging;
+
 using VR.MassPackagePurger.Interfaces.Apps;
 using VR.MassPackagePurger.Interfaces.Leftovers;
 using VR.MassPackagePurger.Interfaces.Uninstall;
 using VR.MassPackagePurger.Leftovers;
+using VR.MassPackagePurger.Logging;
 using VR.MassPackagePurger.Models.Apps;
 using VR.MassPackagePurger.Models.Leftovers;
 using VR.MassPackagePurger.Models.Settings;
@@ -215,7 +219,7 @@ namespace VR.MassPackagePurger.ViewModels.Uninstall
         public async Task BeginAsync()
         {
             if (this.leftoversOnlySearch is { } search)
-                await this.RunLeftoverSearchAsync(search);
+                await this.ContinueAsync(() => this.RunLeftoverSearchAsync(search));
         }
 
         public void Dispose()
@@ -250,7 +254,12 @@ namespace VR.MassPackagePurger.ViewModels.Uninstall
         /// <summary>
         /// After the confirm step and the running-apps check: restore point, commands, then the uninstallers.
         /// </summary>
-        private async Task BeginUninstallAsync()
+        private Task BeginUninstallAsync()
+        {
+            return this.ContinueAsync(this.PrepareUninstallAsync);
+        }
+
+        private async Task PrepareUninstallAsync()
         {
             this.uiContext = SynchronizationContext.Current;
             this.ChangedAnything = true;
@@ -320,14 +329,34 @@ namespace VR.MassPackagePurger.ViewModels.Uninstall
                 return;
             }
 
+            var permanent = items.Where(item => item.IsPermanent).Select(item => item.Location).ToList();
+
+            if (permanent.Count > 0 && !this.dialogService.Confirm(Loc.Get("Leftovers_Forever_Title"), Loc.Format("Leftovers_Forever_Text", permanent.Count),
+                Loc.Get("Leftovers_Forever_Ok"), string.Join(Environment.NewLine, permanent), dangerous: true, cancelByDefault: true))
+            {
+                this.Step = UninstallStep.Leftovers;
+
+                return;
+            }
+
+            var isBackedUp = this.ShouldBackUpRegistry(items);
             this.ChangedAnything = true;
             this.Step = UninstallStep.Removing;
             this.BusyText = Loc.Get("Wizard_Removing");
             this.BusyDetail = string.Empty;
 
             var progress = new Progress<CatalogProgress>(report => this.BusyDetail = report.Detail ?? string.Empty);
-            var result = await this.leftoverService.RemoveAsync(items, this.ShouldBackUpRegistry(items), progress, CancellationToken.None);
-            this.ShowSummary(result);
+
+            try
+            {
+                this.ShowSummary(await this.leftoverService.RemoveAsync(items, isBackedUp, permanent.Count > 0, progress, CancellationToken.None));
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
+            {
+                // The backup folder is not there: nothing was removed, and the choice stays for another try
+                this.dialogService.ShowError(Loc.Get("Error_Title"), ex.Message);
+                this.Step = UninstallStep.Leftovers;
+            }
         }
 
         [RelayCommand]
@@ -437,7 +466,24 @@ namespace VR.MassPackagePurger.ViewModels.Uninstall
                 this.Rows[index].Update(this.session.Items[index]);
 
             if (this.session.IsFinished && this.Step == UninstallStep.Uninstalling)
-                _ = this.FinishUninstallAsync();
+                _ = this.ContinueAsync(this.FinishUninstallAsync);
+        }
+
+        /// <summary>
+        /// The window can't be closed while it works, so an error must end in the summary and not in a step that never ends.
+        /// </summary>
+        private async Task ContinueAsync(Func<Task> work)
+        {
+            try
+            {
+                await work();
+            }
+            catch (Exception ex)
+            {
+                AppLog.For(typeof(UninstallViewModel)).LogError(ex, "The step {Step} failed", this.Step);
+                this.SummaryDetails.Add(ex.Message);
+                this.ShowSummary(null);
+            }
         }
 
         private async Task FinishUninstallAsync()
@@ -541,11 +587,24 @@ namespace VR.MassPackagePurger.ViewModels.Uninstall
                 this.SummaryTitle = Loc.Format("Summary_Simulation", this.SummaryTitle);
 
             var lines = new List<string>();
+            var appsSize = this.Rows.Where(row => row.State == UninstallState.Completed).Sum(row => row.App.SizeBytes ?? 0);
+
+            if (appsSize > 0)
+                lines.Add(Loc.Format("Summary_AppsSize", SizeFormatter.Format(appsSize)));
 
             if (removal is not null)
             {
-                lines.Add(Loc.Format("Summary_Removed", removal.Removed));
+                lines.Add(Loc.Format("Summary_RemovedCount", removal.Removed));
                 this.BackupDirectory = removal.BackupDirectory;
+
+                if (removal.RecycledBytes > 0)
+                    lines.Add(Loc.Format("Summary_Recycled", SizeFormatter.Format(removal.RecycledBytes)));
+
+                if (removal.DeletedBytes > 0)
+                    lines.Add(Loc.Format("Summary_DeletedForever", SizeFormatter.Format(removal.DeletedBytes)));
+
+                if (removal.BackupDirectory.Length > 0)
+                    lines.Add(Loc.Get("Summary_BackedUp"));
 
                 foreach (var failure in removal.Failed)
                     this.SummaryDetails.Add(Loc.Format("Summary_NotRemoved", failure));

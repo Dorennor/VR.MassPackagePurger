@@ -577,4 +577,5 @@
   <data name="Progress_AppStores_Scoop" xml:space="preserve">
     <value>Iskanje paketov Scoop</value>
   </data>
+  <data name="UninstallError_StillInstalled" xml:space="preserve"><value>Program za odstranjevanje je javil uspeh, vendar je program še vedno nameščen.</value></data>
 </root>

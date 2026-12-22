@@ -573,4 +573,5 @@
   <data name="Progress_AppStores_Scoop" xml:space="preserve">
     <value>جارٍ البحث عن حزم Scoop</value>
   </data>
+  <data name="UninstallError_StillInstalled" xml:space="preserve"><value>أبلغ برنامج إلغاء التثبيت عن النجاح، لكن التطبيق لا يزال مثبتًا.</value></data>
 </root>

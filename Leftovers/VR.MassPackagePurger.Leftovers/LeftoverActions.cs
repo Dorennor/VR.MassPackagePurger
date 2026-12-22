@@ -6,8 +6,6 @@
 
 using System.Diagnostics;
 
-using Microsoft.VisualBasic.FileIO;
-
 using VR.MassPackagePurger.Common.Commands;
 using VR.MassPackagePurger.Common.Paths;
 using VR.MassPackagePurger.Common.Processes;
@@ -59,12 +57,12 @@ namespace VR.MassPackagePurger.Leftovers
             }
         }
 
-        public void Remove(Leftover leftover)
+        public void Remove(Leftover leftover, bool permanently = false)
         {
             switch (leftover)
             {
                 case FileSystemLeftover file:
-                    RemoveFile(file.Item);
+                    RemoveFile(file.Item, permanently);
 
                     break;
 
@@ -136,17 +134,23 @@ namespace VR.MassPackagePurger.Leftovers
             RegistryValueFile.Write(GetFreePath(GetAppFolder(value, directory), value.Location), key, value.ValueName);
         }
 
-        private static void RemoveFile(FileSystemInfo item)
+        private static void RemoveFile(FileSystemInfo item, bool permanently)
         {
             item.Refresh();
 
             if (!Path.Exists(item.FullName))
                 return;
 
-            if (item is DirectoryInfo)
-                FileSystem.DeleteDirectory(item.FullName, UIOption.OnlyErrorDialogs, RecycleOption.SendToRecycleBin, UICancelOption.DoNothing);
-            else
-                FileSystem.DeleteFile(item.FullName, UIOption.OnlyErrorDialogs, RecycleOption.SendToRecycleBin, UICancelOption.DoNothing);
+            var result = FileDeletion.Recycle(item.FullName);
+
+            if (result == DeletionResult.NotRecyclable && permanently)
+                result = FileDeletion.DeletePermanently(item.FullName);
+
+            if (result == DeletionResult.NotRecyclable)
+                throw new LeftoverRemovalException(LeftoverRemovalProblem.NoRecycleBin, item.FullName);
+
+            if (result == DeletionResult.Failed)
+                throw new LeftoverRemovalException(LeftoverRemovalProblem.StillThere, item.FullName);
         }
 
         private static void RemoveKey(string path)

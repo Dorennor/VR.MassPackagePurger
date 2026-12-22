@@ -528,4 +528,5 @@
   <data name="Progress_AppStores_Scoop" xml:space="preserve">
     <value>A procurar pacotes Scoop</value>
   </data>
+  <data name="UninstallError_StillInstalled" xml:space="preserve"><value>O desinstalador comunicou êxito, mas a aplicação continua instalada.</value></data>
 </root>

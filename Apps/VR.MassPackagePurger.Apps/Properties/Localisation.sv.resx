@@ -584,4 +584,5 @@
     <value>Kanske tillhör en annan app med liknande namn</value>
     <comment>For example `AppX Extended` matching `AppX` when it belongs to the AppX application</comment>
   </data>
+  <data name="UninstallError_StillInstalled" xml:space="preserve"><value>Avinstallationsprogrammet rapporterade att det lyckades, men appen är fortfarande installerad.</value></data>
 </root>

@@ -587,4 +587,5 @@
   <data name="Confidence_DirectlyInsideKnownFolder" xml:space="preserve">
     <value>Εντοπίστηκε κατευθείαν μέσα σε Γνωστό Φάκελο</value>
   </data>
+  <data name="UninstallError_StillInstalled" xml:space="preserve"><value>Το πρόγραμμα απεγκατάστασης ανέφερε επιτυχία, αλλά η εφαρμογή είναι ακόμα εγκατεστημένη.</value></data>
 </root>

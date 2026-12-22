@@ -33,6 +33,19 @@ namespace VR.MassPackagePurger.ViewModels.Leftovers
 
         public string Reasons => this.Item.Reasons;
 
+        public bool IsPermanent => this.Item.IsPermanent;
+
+        public string SizeText
+        {
+            get
+            {
+                if (this.Item.Size == 0)
+                    return string.Empty;
+
+                return SizeFormatter.Format(this.Item.Size);
+            }
+        }
+
         public bool IsGameSave => this.Item.IsGameSave;
 
         public LeftoverConfidence Confidence => this.Item.Confidence;

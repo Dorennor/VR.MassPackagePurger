@@ -3,6 +3,8 @@ using VR.MassPackagePurger.Interfaces.Leftovers;
 using VR.MassPackagePurger.Interfaces.Uninstall;
 using VR.MassPackagePurger.Leftovers;
 using VR.MassPackagePurger.Leftovers.Scoring;
+using VR.MassPackagePurger.Models.Apps;
+using VR.MassPackagePurger.Models.Leftovers;
 using VR.MassPackagePurger.Models.Settings;
 using VR.MassPackagePurger.ViewModels;
 using VR.MassPackagePurger.ViewModels.Apps;
@@ -48,6 +50,55 @@ namespace VR.MassPackagePurger.Tests.Leftovers
         }
 
         [Test]
+        public async Task PermanentDeletionIsRefusedByDefault()
+        {
+            var dialogs = InterfaceStub.Create<IDialogService>((nameof(IDialogService.Confirm), false));
+            using var viewModel = Create(dialogs, Row("network", 5, isPermanent: true));
+            viewModel.CheckLikelyLeftoversCommand.Execute(null);
+
+            await viewModel.RemoveLeftoversCommand.ExecuteAsync(null);
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(InterfaceStub.GetCalls(dialogs), Is.EqualTo((string[])[nameof(IDialogService.Confirm)]));
+                Assert.That(viewModel.ChangedAnything, Is.False);
+                Assert.That(viewModel.IsLeftoversStep, Is.True);
+            });
+        }
+
+        [Test]
+        public async Task MissingBackupFolderDoesNotTrapTheWindow()
+        {
+            var dialogs = InterfaceStub.Create<IDialogService>();
+            using var viewModel = Create(dialogs, Row("studio", 5));
+            viewModel.CheckLikelyLeftoversCommand.Execute(null);
+
+            await viewModel.RemoveLeftoversCommand.ExecuteAsync(null);
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(InterfaceStub.GetCalls(dialogs), Is.EqualTo((string[])[nameof(IDialogService.ShowError)]));
+                Assert.That(viewModel.IsLeftoversStep, Is.True);
+                Assert.That(GetChecked(viewModel), Is.EqualTo((string[])["studio"]));
+            });
+        }
+
+        [Test]
+        public async Task FailedSearchEndsInTheSummary()
+        {
+            using var viewModel = Create(InterfaceStub.Create<IDialogService>());
+            viewModel.InitializeOrphanCleanup([], OrphanLocations.ProgramFiles);
+
+            await viewModel.BeginAsync();
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(viewModel.IsDoneStep, Is.True);
+                Assert.That(viewModel.SummaryDetails, Has.Count.EqualTo(1));
+            });
+        }
+
+        [Test]
         public void SavesNeverStartChecked()
         {
             Assert.That(Row("saves", 20, true).IsChecked, Is.False);
@@ -62,11 +113,13 @@ namespace VR.MassPackagePurger.Tests.Leftovers
         {
             var viewModel = new UninstallViewModel(
                 InterfaceStub.Create<IUninstallRunner>(),
-                InterfaceStub.Create<ILeftoverService>(),
+                InterfaceStub.Create<ILeftoverService>(
+                    (nameof(ILeftoverService.RemoveAsync), Task.FromException<LeftoverRemovalResult>(new DirectoryNotFoundException("Q:"))),
+                    (nameof(ILeftoverService.FindOrphansAsync), Task.FromException<LeftoverSearchResult>(new InvalidOperationException("broken")))),
                 InterfaceStub.Create<IShellService>(),
                 new AppSettings(),
                 InterfaceStub.Create<IUninstallHooks>(),
-                InterfaceStub.Create<IProcessInspector>(),
+                InterfaceStub.Create<IProcessInspector>((nameof(IProcessInspector.FindAsync), Task.FromResult<IReadOnlyList<RunningProcess>>([]))),
                 dialogs,
                 InterfaceStub.Create<IShutdownBlocker>(),
                 InterfaceStub.Create<IUninstallDialogService>(),
@@ -82,11 +135,11 @@ namespace VR.MassPackagePurger.Tests.Leftovers
         /// <summary>
         /// Starts unchecked whatever its score, to see what the buttons do.
         /// </summary>
-        private static LeftoverRowViewModel Row(string name, int score, bool holdsSaves = false)
+        private static LeftoverRowViewModel Row(string name, int score, bool holdsSaves = false, bool isPermanent = false)
         {
             var leftover = new FileSystemLeftover(new DirectoryInfo(Path.Combine(@"C:\Made up", name)), null, LeftoverCategory.Files) { HoldsGameSaves = holdsSaves };
             leftover.Score.Add(new ScoreRecord(score, ScoreReason.ExactName));
-            var row = new LeftoverRowViewModel(new(leftover) { AppName = "Studio", Category = "Files", Reasons = string.Empty }, LeftoverConfidence.Good);
+            var row = new LeftoverRowViewModel(new(leftover) { AppName = "Studio", Category = "Files", Reasons = string.Empty, IsPermanent = isPermanent }, LeftoverConfidence.Good);
 
             if (!holdsSaves)
                 row.IsChecked = false;

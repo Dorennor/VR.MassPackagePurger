@@ -118,7 +118,6 @@
   <data name="Wizard_Removing" xml:space="preserve"><value>Suppression des restes…</value></data>
   <data name="Summary_Done" xml:space="preserve"><value>{0} sur {1} désinstallées</value></data>
   <data name="Summary_Simulation" xml:space="preserve"><value>{0} (simulation : rien n'a vraiment été supprimé)</value></data>
-  <data name="Summary_Removed" xml:space="preserve"><value>{0} restes supprimés. Les fichiers et dossiers sont dans la Corbeille ; les entrées de registre ont d'abord été exportées.</value></data>
   <data name="Summary_NoneRemoved" xml:space="preserve"><value>Aucun reste n'a été supprimé.</value></data>
   <data name="Summary_ProtectedSkipped" xml:space="preserve"><value>Protégés, non proposés : {0}</value></data>
   <data name="Summary_NotRemoved" xml:space="preserve"><value>Non supprimés : {0}</value></data>
@@ -871,4 +870,22 @@
   <data name="Set_CheckUpdates" xml:space="preserve"><value>Rechercher des mises à jour au démarrage</value></data>
   <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>Demande à GitHub la dernière version. Rien n'est envoyé sur vos programmes et rien n'est installé sans votre clic.</value></data>
   <data name="Leftover_Reason_NamedAsProgram" xml:space="preserve"><value>Porte le nom d'un des programmes de l'appli</value></data>
+  <data name="Leftovers_Forever" xml:space="preserve"><value>Sans Corbeille</value></data>
+  <data name="Leftovers_Forever_Tip" xml:space="preserve"><value>Cet élément ne peut pas aller dans la Corbeille, il serait donc supprimé définitivement.</value></data>
+  <data name="Leftovers_Forever_Title" xml:space="preserve"><value>Supprimer définitivement ?</value></data>
+  <data name="Leftovers_Forever_Text" xml:space="preserve"><value>Éléments qui ne peuvent pas aller dans la Corbeille : {0}. Ils seront supprimés définitivement et ne pourront pas être restaurés.</value></data>
+  <data name="Leftovers_Forever_Ok" xml:space="preserve"><value>Supprimer définitivement</value></data>
+  <data name="Leftovers_NoRecycleBin" xml:space="preserve"><value>ne peut pas aller dans la Corbeille, donc laissé en place</value></data>
+  <data name="Leftovers_StillThere" xml:space="preserve"><value>toujours présent ; un programme l’utilise peut-être</value></data>
+  <data name="Leftovers_Protected" xml:space="preserve"><value>protégé ({0})</value></data>
+  <data name="Summary_RemovedCount" xml:space="preserve"><value>Restes supprimés : {0}.</value></data>
+  <data name="Summary_Recycled" xml:space="preserve"><value>Dans la Corbeille : {0}. Videz-la pour libérer l’espace.</value></data>
+  <data name="Summary_DeletedForever" xml:space="preserve"><value>Supprimé définitivement : {0}.</value></data>
+  <data name="Summary_AppsSize" xml:space="preserve"><value>Taille des applications désinstallées : environ {0}.</value></data>
+  <data name="Summary_BackedUp" xml:space="preserve"><value>Les éléments du Registre ont d’abord été sauvegardés.</value></data>
+  <data name="History_Menu" xml:space="preserve"><value>Historique des désinstallations...</value></data>
+  <data name="History_Empty" xml:space="preserve"><value>Rien n’a encore été désinstallé.</value></data>
+  <data name="History_Clear" xml:space="preserve"><value>Effacer l’historique</value></data>
+  <data name="History_Clear_Text" xml:space="preserve"><value>La liste sera vidée. Les sauvegardes du Registre restent dans leur dossier.</value></data>
+  <data name="History_NotRemoved" xml:space="preserve"><value>non supprimé</value></data>
 </root>

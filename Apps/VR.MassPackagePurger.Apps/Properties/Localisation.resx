@@ -590,4 +590,5 @@
   <data name="CustomNote" xml:space="preserve">
     <value>Custom Note</value>
   </data>
+  <data name="UninstallError_StillInstalled" xml:space="preserve"><value>The uninstaller reported success, but the app is still installed.</value></data>
 </root>

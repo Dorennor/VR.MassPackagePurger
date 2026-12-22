@@ -24,7 +24,9 @@ namespace VR.MassPackagePurger.Interfaces.Leftovers
         /// <summary>
         /// Deletes the items, exporting registry items to .reg first when <paramref name="backupRegistry"/> is set. Protected paths are checked again right before each deletion.
         /// </summary>
-        Task<LeftoverRemovalResult> RemoveAsync(IReadOnlyList<LeftoverItem> items, bool backupRegistry, IProgress<CatalogProgress>? progress,
+        /// <param name="permanently">Also what can't go to the Recycle Bin; such items stay otherwise.</param>
+        /// <exception cref="IOException">The backup folder can't be created: nothing was removed.</exception>
+        Task<LeftoverRemovalResult> RemoveAsync(IReadOnlyList<LeftoverItem> items, bool backupRegistry, bool permanently, IProgress<CatalogProgress>? progress,
             CancellationToken cancellationToken);
 
         /// <summary>

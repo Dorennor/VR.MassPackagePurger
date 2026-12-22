@@ -35,6 +35,16 @@ namespace VR.MassPackagePurger.Models.Leftovers
         public int Score => this.Leftover.Score.Total;
 
         /// <summary>
+        /// Of a file or folder; 0 for anything else.
+        /// </summary>
+        public long Size { get; init; }
+
+        /// <summary>
+        /// The Recycle Bin can't take it.
+        /// </summary>
+        public bool IsPermanent { get; init; }
+
+        /// <summary>
         /// Why the search thinks this belongs to the app (one reason per line, with its score).
         /// </summary>
         public required string Reasons { get; init; }

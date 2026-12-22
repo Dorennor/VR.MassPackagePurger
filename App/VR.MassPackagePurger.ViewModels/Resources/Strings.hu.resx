@@ -118,7 +118,6 @@
   <data name="Wizard_Removing" xml:space="preserve"><value>Maradványok eltávolítása…</value></data>
   <data name="Summary_Done" xml:space="preserve"><value>{0} / {1} eltávolítva</value></data>
   <data name="Summary_Simulation" xml:space="preserve"><value>{0} (szimuláció: valójában semmi sem lett eltávolítva)</value></data>
-  <data name="Summary_Removed" xml:space="preserve"><value>{0} maradvány eltávolítva. A fájlok és mappák a Lomtárban vannak; a beállításjegyzék elemei előbb exportálva lettek.</value></data>
   <data name="Summary_NoneRemoved" xml:space="preserve"><value>Nem lett maradvány eltávolítva.</value></data>
   <data name="Summary_ProtectedSkipped" xml:space="preserve"><value>Védett, nem ajánlottuk fel: {0}</value></data>
   <data name="Summary_NotRemoved" xml:space="preserve"><value>Nincs eltávolítva: {0}</value></data>
@@ -871,4 +870,22 @@
   <data name="Set_CheckUpdates" xml:space="preserve"><value>Frissítések keresése indításkor</value></data>
   <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>A legújabb verziót kérdezi le a GitHubról. A programjairól semmit sem küld, és kattintás nélkül semmit sem telepít.</value></data>
   <data name="Leftover_Reason_NamedAsProgram" xml:space="preserve"><value>Az alkalmazás egyik programjának nevét viseli</value></data>
+  <data name="Leftovers_Forever" xml:space="preserve"><value>Lomtár nélkül</value></data>
+  <data name="Leftovers_Forever_Tip" xml:space="preserve"><value>Ez nem kerülhet a Lomtárba, ezért véglegesen törlődne.</value></data>
+  <data name="Leftovers_Forever_Title" xml:space="preserve"><value>Végleges törlés?</value></data>
+  <data name="Leftovers_Forever_Text" xml:space="preserve"><value>A Lomtárba nem helyezhető elemek: {0}. Véglegesen törlődnek, és nem állíthatók vissza.</value></data>
+  <data name="Leftovers_Forever_Ok" xml:space="preserve"><value>Végleges törlés</value></data>
+  <data name="Leftovers_NoRecycleBin" xml:space="preserve"><value>nem kerülhet a Lomtárba, ezért a helyén maradt</value></data>
+  <data name="Leftovers_StillThere" xml:space="preserve"><value>még mindig ott van; lehet, hogy egy program használja</value></data>
+  <data name="Leftovers_Protected" xml:space="preserve"><value>védett ({0})</value></data>
+  <data name="Summary_RemovedCount" xml:space="preserve"><value>Eltávolított maradványok: {0}.</value></data>
+  <data name="Summary_Recycled" xml:space="preserve"><value>A Lomtárban: {0}. A hely felszabadításához ürítse ki.</value></data>
+  <data name="Summary_DeletedForever" xml:space="preserve"><value>Véglegesen törölve: {0}.</value></data>
+  <data name="Summary_AppsSize" xml:space="preserve"><value>Az eltávolított alkalmazások mérete: körülbelül {0}.</value></data>
+  <data name="Summary_BackedUp" xml:space="preserve"><value>A beállításjegyzék elemeiről előbb mentés készült.</value></data>
+  <data name="History_Menu" xml:space="preserve"><value>Eltávolítási előzmények...</value></data>
+  <data name="History_Empty" xml:space="preserve"><value>Még semmi sem lett eltávolítva.</value></data>
+  <data name="History_Clear" xml:space="preserve"><value>Előzmények törlése</value></data>
+  <data name="History_Clear_Text" xml:space="preserve"><value>A lista kiürül. A beállításjegyzék mentései a mappájukban maradnak.</value></data>
+  <data name="History_NotRemoved" xml:space="preserve"><value>nincs eltávolítva</value></data>
 </root>

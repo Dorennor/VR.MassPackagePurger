@@ -584,4 +584,5 @@
     <value>Benzer isimli farklı bir uygulamaya ait olabilir</value>
     <comment>For example `AppX Extended` matching `AppX` when it belongs to the AppX application</comment>
   </data>
+  <data name="UninstallError_StillInstalled" xml:space="preserve"><value>Kaldırıcı başarı bildirdi ama uygulama hâlâ yüklü.</value></data>
 </root>

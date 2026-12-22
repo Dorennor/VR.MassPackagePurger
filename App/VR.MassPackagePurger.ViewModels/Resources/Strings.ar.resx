@@ -118,7 +118,6 @@
   <data name="Wizard_Removing" xml:space="preserve"><value>جارٍ إزالة البقايا…</value></data>
   <data name="Summary_Done" xml:space="preserve"><value>أُلغي تثبيت {0} من {1}</value></data>
   <data name="Summary_Simulation" xml:space="preserve"><value>{0} (محاكاة: لم يُزَل أي شيء فعليًا)</value></data>
-  <data name="Summary_Removed" xml:space="preserve"><value>البقايا المزالة: {0}. الملفات والمجلدات في سلة المحذوفات؛ وصُدِّرت عناصر السجل أولًا.</value></data>
   <data name="Summary_NoneRemoved" xml:space="preserve"><value>لم تُزَل أي بقايا.</value></data>
   <data name="Summary_ProtectedSkipped" xml:space="preserve"><value>محمي، لم يُعرض: {0}</value></data>
   <data name="Summary_NotRemoved" xml:space="preserve"><value>لم يُزَل: {0}</value></data>
@@ -871,4 +870,22 @@
   <data name="Set_CheckUpdates" xml:space="preserve"><value>التحقق من التحديثات عند بدء التشغيل</value></data>
   <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>يسأل GitHub عن أحدث إصدار. لا يُرسل أي شيء عن برامجك، ولا يُثبَّت شيء دون نقرتك.</value></data>
   <data name="Leftover_Reason_NamedAsProgram" xml:space="preserve"><value>يحمل اسم أحد برامج التطبيق</value></data>
+  <data name="Leftovers_Forever" xml:space="preserve"><value>بلا سلة محذوفات</value></data>
+  <data name="Leftovers_Forever_Tip" xml:space="preserve"><value>لا يمكن نقل هذا إلى سلة المحذوفات، لذلك سيُحذف نهائيًا.</value></data>
+  <data name="Leftovers_Forever_Title" xml:space="preserve"><value>حذف نهائي؟</value></data>
+  <data name="Leftovers_Forever_Text" xml:space="preserve"><value>عناصر لا يمكن نقلها إلى سلة المحذوفات: {0}. ستُحذف نهائيًا ولا يمكن استعادتها.</value></data>
+  <data name="Leftovers_Forever_Ok" xml:space="preserve"><value>حذف نهائي</value></data>
+  <data name="Leftovers_NoRecycleBin" xml:space="preserve"><value>لا يمكن نقله إلى سلة المحذوفات، لذلك تُرك كما هو</value></data>
+  <data name="Leftovers_StillThere" xml:space="preserve"><value>لا يزال موجودًا؛ ربما يستخدمه أحد البرامج</value></data>
+  <data name="Leftovers_Protected" xml:space="preserve"><value>محمي ({0})</value></data>
+  <data name="Summary_RemovedCount" xml:space="preserve"><value>البقايا المحذوفة: {0}.</value></data>
+  <data name="Summary_Recycled" xml:space="preserve"><value>في سلة المحذوفات: {0}. أفرغها لتحرير المساحة.</value></data>
+  <data name="Summary_DeletedForever" xml:space="preserve"><value>حُذف نهائيًا: {0}.</value></data>
+  <data name="Summary_AppsSize" xml:space="preserve"><value>حجم التطبيقات المزالة: حوالي {0}.</value></data>
+  <data name="Summary_BackedUp" xml:space="preserve"><value>تم نسخ عناصر السجل احتياطيًا أولًا.</value></data>
+  <data name="History_Menu" xml:space="preserve"><value>سجل إلغاء التثبيت...</value></data>
+  <data name="History_Empty" xml:space="preserve"><value>لم تتم إزالة أي شيء بعد.</value></data>
+  <data name="History_Clear" xml:space="preserve"><value>مسح السجل</value></data>
+  <data name="History_Clear_Text" xml:space="preserve"><value>ستُفرغ القائمة. تبقى النسخ الاحتياطية للسجل في مجلدها.</value></data>
+  <data name="History_NotRemoved" xml:space="preserve"><value>لم تتم إزالته</value></data>
 </root>

@@ -118,7 +118,6 @@
   <data name="Wizard_Removing" xml:space="preserve"><value>Kalıntılar kaldırılıyor…</value></data>
   <data name="Summary_Done" xml:space="preserve"><value>{0} / {1} kaldırıldı</value></data>
   <data name="Summary_Simulation" xml:space="preserve"><value>{0} (benzetim: gerçekte hiçbir şey kaldırılmadı)</value></data>
-  <data name="Summary_Removed" xml:space="preserve"><value>{0} kalıntı kaldırıldı. Dosya ve klasörler Geri Dönüşüm Kutusu'nda; kayıt defteri öğeleri önce dışa aktarıldı.</value></data>
   <data name="Summary_NoneRemoved" xml:space="preserve"><value>Hiçbir kalıntı kaldırılmadı.</value></data>
   <data name="Summary_ProtectedSkipped" xml:space="preserve"><value>Korumalı, önerilmedi: {0}</value></data>
   <data name="Summary_NotRemoved" xml:space="preserve"><value>Kaldırılmadı: {0}</value></data>
@@ -871,4 +870,22 @@
   <data name="Set_CheckUpdates" xml:space="preserve"><value>Başlangıçta güncellemeleri denetle</value></data>
   <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>GitHub'a en son sürümü sorar. Programlarınız hakkında hiçbir şey gönderilmez ve siz tıklamadan hiçbir şey kurulmaz.</value></data>
   <data name="Leftover_Reason_NamedAsProgram" xml:space="preserve"><value>Uygulamanın programlarından birinin adını taşıyor</value></data>
+  <data name="Leftovers_Forever" xml:space="preserve"><value>Geri Dönüşüm yok</value></data>
+  <data name="Leftovers_Forever_Tip" xml:space="preserve"><value>Bu, Geri Dönüşüm Kutusu'na gönderilemez, bu yüzden kalıcı olarak silinir.</value></data>
+  <data name="Leftovers_Forever_Title" xml:space="preserve"><value>Kalıcı olarak silinsin mi?</value></data>
+  <data name="Leftovers_Forever_Text" xml:space="preserve"><value>Geri Dönüşüm Kutusu'na gönderilemeyen öğeler: {0}. Kalıcı olarak silinecekler ve geri yüklenemeyecekler.</value></data>
+  <data name="Leftovers_Forever_Ok" xml:space="preserve"><value>Kalıcı olarak sil</value></data>
+  <data name="Leftovers_NoRecycleBin" xml:space="preserve"><value>Geri Dönüşüm Kutusu'na gönderilemez, bu yüzden yerinde bırakıldı</value></data>
+  <data name="Leftovers_StillThere" xml:space="preserve"><value>hâlâ yerinde; bir program kullanıyor olabilir</value></data>
+  <data name="Leftovers_Protected" xml:space="preserve"><value>korumalı ({0})</value></data>
+  <data name="Summary_RemovedCount" xml:space="preserve"><value>Kaldırılan kalıntılar: {0}.</value></data>
+  <data name="Summary_Recycled" xml:space="preserve"><value>Geri Dönüşüm Kutusu’nda: {0}. Yer açmak için boşaltın.</value></data>
+  <data name="Summary_DeletedForever" xml:space="preserve"><value>Kalıcı olarak silindi: {0}.</value></data>
+  <data name="Summary_AppsSize" xml:space="preserve"><value>Kaldırılan uygulamaların boyutu: yaklaşık {0}.</value></data>
+  <data name="Summary_BackedUp" xml:space="preserve"><value>Kayıt defteri öğeleri önce yedeklendi.</value></data>
+  <data name="History_Menu" xml:space="preserve"><value>Kaldırma geçmişi...</value></data>
+  <data name="History_Empty" xml:space="preserve"><value>Henüz hiçbir şey kaldırılmadı.</value></data>
+  <data name="History_Clear" xml:space="preserve"><value>Geçmişi temizle</value></data>
+  <data name="History_Clear_Text" xml:space="preserve"><value>Liste boşaltılacak. Kayıt defteri yedekleri klasöründe kalır.</value></data>
+  <data name="History_NotRemoved" xml:space="preserve"><value>kaldırılmadı</value></data>
 </root>

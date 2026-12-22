@@ -118,7 +118,6 @@
   <data name="Wizard_Removing" xml:space="preserve"><value>Rimozione dei residui…</value></data>
   <data name="Summary_Done" xml:space="preserve"><value>{0} di {1} disinstallate</value></data>
   <data name="Summary_Simulation" xml:space="preserve"><value>{0} (simulazione: nulla è stato davvero rimosso)</value></data>
-  <data name="Summary_Removed" xml:space="preserve"><value>{0} residui rimossi. File e cartelle sono nel Cestino; le voci di registro sono state prima esportate.</value></data>
   <data name="Summary_NoneRemoved" xml:space="preserve"><value>Nessun residuo è stato rimosso.</value></data>
   <data name="Summary_ProtectedSkipped" xml:space="preserve"><value>Protetti, non proposti: {0}</value></data>
   <data name="Summary_NotRemoved" xml:space="preserve"><value>Non rimossi: {0}</value></data>
@@ -871,4 +870,22 @@
   <data name="Set_CheckUpdates" xml:space="preserve"><value>Controlla aggiornamenti all'avvio</value></data>
   <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>Chiede a GitHub l'ultima versione. Non viene inviato nulla sui tuoi programmi e nulla viene installato senza il tuo clic.</value></data>
   <data name="Leftover_Reason_NamedAsProgram" xml:space="preserve"><value>Ha il nome di uno dei programmi dell'app</value></data>
+  <data name="Leftovers_Forever" xml:space="preserve"><value>Senza Cestino</value></data>
+  <data name="Leftovers_Forever_Tip" xml:space="preserve"><value>Non può andare nel Cestino, quindi verrebbe eliminato definitivamente.</value></data>
+  <data name="Leftovers_Forever_Title" xml:space="preserve"><value>Eliminare definitivamente?</value></data>
+  <data name="Leftovers_Forever_Text" xml:space="preserve"><value>Elementi che non possono andare nel Cestino: {0}. Verranno eliminati definitivamente e non potranno essere ripristinati.</value></data>
+  <data name="Leftovers_Forever_Ok" xml:space="preserve"><value>Elimina definitivamente</value></data>
+  <data name="Leftovers_NoRecycleBin" xml:space="preserve"><value>non può andare nel Cestino, quindi è rimasto al suo posto</value></data>
+  <data name="Leftovers_StillThere" xml:space="preserve"><value>è ancora lì; forse un programma lo sta usando</value></data>
+  <data name="Leftovers_Protected" xml:space="preserve"><value>protetto ({0})</value></data>
+  <data name="Summary_RemovedCount" xml:space="preserve"><value>Residui rimossi: {0}.</value></data>
+  <data name="Summary_Recycled" xml:space="preserve"><value>Nel Cestino: {0}. Svuotalo per liberare lo spazio.</value></data>
+  <data name="Summary_DeletedForever" xml:space="preserve"><value>Eliminati definitivamente: {0}.</value></data>
+  <data name="Summary_AppsSize" xml:space="preserve"><value>Dimensione delle app disinstallate: circa {0}.</value></data>
+  <data name="Summary_BackedUp" xml:space="preserve"><value>Prima è stato fatto un backup delle voci del Registro.</value></data>
+  <data name="History_Menu" xml:space="preserve"><value>Cronologia disinstallazioni...</value></data>
+  <data name="History_Empty" xml:space="preserve"><value>Non è stato ancora disinstallato nulla.</value></data>
+  <data name="History_Clear" xml:space="preserve"><value>Cancella cronologia</value></data>
+  <data name="History_Clear_Text" xml:space="preserve"><value>L’elenco verrà svuotato. I backup del Registro restano nella loro cartella.</value></data>
+  <data name="History_NotRemoved" xml:space="preserve"><value>non rimosso</value></data>
 </root>

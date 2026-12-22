@@ -118,7 +118,6 @@
   <data name="Wizard_Removing" xml:space="preserve"><value>Resten verwijderen…</value></data>
   <data name="Summary_Done" xml:space="preserve"><value>{0} van {1} verwijderd</value></data>
   <data name="Summary_Simulation" xml:space="preserve"><value>{0} (simulatie: er is niets echt verwijderd)</value></data>
-  <data name="Summary_Removed" xml:space="preserve"><value>{0} resten verwijderd. Bestanden en mappen staan in de Prullenbak; registeritems zijn eerst geëxporteerd.</value></data>
   <data name="Summary_NoneRemoved" xml:space="preserve"><value>Er zijn geen resten verwijderd.</value></data>
   <data name="Summary_ProtectedSkipped" xml:space="preserve"><value>Beveiligd, niet aangeboden: {0}</value></data>
   <data name="Summary_NotRemoved" xml:space="preserve"><value>Niet verwijderd: {0}</value></data>
@@ -871,4 +870,22 @@
   <data name="Set_CheckUpdates" xml:space="preserve"><value>Bij het starten controleren op updates</value></data>
   <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>Vraagt GitHub naar de nieuwste versie. Er wordt niets over uw programma's verzonden en zonder uw klik wordt niets geïnstalleerd.</value></data>
   <data name="Leftover_Reason_NamedAsProgram" xml:space="preserve"><value>Heet zoals een van de programma's van de app</value></data>
+  <data name="Leftovers_Forever" xml:space="preserve"><value>Geen prullenbak</value></data>
+  <data name="Leftovers_Forever_Tip" xml:space="preserve"><value>Dit kan niet naar de prullenbak en zou dus definitief worden verwijderd.</value></data>
+  <data name="Leftovers_Forever_Title" xml:space="preserve"><value>Definitief verwijderen?</value></data>
+  <data name="Leftovers_Forever_Text" xml:space="preserve"><value>Items die niet naar de prullenbak kunnen: {0}. Ze worden definitief verwijderd en zijn niet te herstellen.</value></data>
+  <data name="Leftovers_Forever_Ok" xml:space="preserve"><value>Definitief verwijderen</value></data>
+  <data name="Leftovers_NoRecycleBin" xml:space="preserve"><value>kan niet naar de prullenbak en is daarom blijven staan</value></data>
+  <data name="Leftovers_StillThere" xml:space="preserve"><value>staat er nog; misschien gebruikt een programma het</value></data>
+  <data name="Leftovers_Protected" xml:space="preserve"><value>beschermd ({0})</value></data>
+  <data name="Summary_RemovedCount" xml:space="preserve"><value>Verwijderde restanten: {0}.</value></data>
+  <data name="Summary_Recycled" xml:space="preserve"><value>In de prullenbak: {0}. Maak hem leeg om de ruimte vrij te maken.</value></data>
+  <data name="Summary_DeletedForever" xml:space="preserve"><value>Definitief verwijderd: {0}.</value></data>
+  <data name="Summary_AppsSize" xml:space="preserve"><value>Grootte van de verwijderde apps: ongeveer {0}.</value></data>
+  <data name="Summary_BackedUp" xml:space="preserve"><value>Van registeritems is eerst een back-up gemaakt.</value></data>
+  <data name="History_Menu" xml:space="preserve"><value>Verwijdergeschiedenis...</value></data>
+  <data name="History_Empty" xml:space="preserve"><value>Er is nog niets verwijderd.</value></data>
+  <data name="History_Clear" xml:space="preserve"><value>Geschiedenis wissen</value></data>
+  <data name="History_Clear_Text" xml:space="preserve"><value>De lijst wordt leeggemaakt. Registerback-ups blijven in hun map.</value></data>
+  <data name="History_NotRemoved" xml:space="preserve"><value>niet verwijderd</value></data>
 </root>

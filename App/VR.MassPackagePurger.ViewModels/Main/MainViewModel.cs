@@ -343,6 +343,12 @@ namespace VR.MassPackagePurger.ViewModels.Main
                 this.UpdateSourceCounts();
                 this.RefreshView();
             }
+            catch
+            {
+                this.IsLoadingUpdates = false;
+
+                throw;
+            }
             finally
             {
                 this.IsLoading = false;
@@ -392,16 +398,7 @@ namespace VR.MassPackagePurger.ViewModels.Main
 
         private async Task AddWindowsUpdatesAsync(Task<IReadOnlyList<InstalledApp>> updatesTask, int scan)
         {
-            IReadOnlyList<InstalledApp> updates = [];
-
-            try
-            {
-                updates = await updatesTask;
-            }
-            catch (Exception ex) when (ex is InvalidOperationException or System.IO.IOException or System.ComponentModel.Win32Exception)
-            {
-                // No update list this time (service unavailable): the rest of the list is still complete.
-            }
+            var updates = await updatesTask;
 
             if (scan != this.scanNumber)
                 return;

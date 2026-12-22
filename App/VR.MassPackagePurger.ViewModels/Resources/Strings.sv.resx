@@ -118,7 +118,6 @@
   <data name="Wizard_Removing" xml:space="preserve"><value>Tar bort rester…</value></data>
   <data name="Summary_Done" xml:space="preserve"><value>{0} av {1} avinstallerade</value></data>
   <data name="Summary_Simulation" xml:space="preserve"><value>{0} (simulering: inget togs bort på riktigt)</value></data>
-  <data name="Summary_Removed" xml:space="preserve"><value>{0} rester borttagna. Filer och mappar finns i Papperskorgen; registerposter exporterades först.</value></data>
   <data name="Summary_NoneRemoved" xml:space="preserve"><value>Inga rester togs bort.</value></data>
   <data name="Summary_ProtectedSkipped" xml:space="preserve"><value>Skyddade, erbjöds inte: {0}</value></data>
   <data name="Summary_NotRemoved" xml:space="preserve"><value>Inte borttagna: {0}</value></data>
@@ -871,4 +870,22 @@
   <data name="Set_CheckUpdates" xml:space="preserve"><value>Sök efter uppdateringar vid start</value></data>
   <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>Frågar GitHub efter den senaste versionen. Inget om dina program skickas och inget installeras utan ditt klick.</value></data>
   <data name="Leftover_Reason_NamedAsProgram" xml:space="preserve"><value>Heter som ett av appens program</value></data>
+  <data name="Leftovers_Forever" xml:space="preserve"><value>Ingen papperskorg</value></data>
+  <data name="Leftovers_Forever_Tip" xml:space="preserve"><value>Det här kan inte läggas i papperskorgen och skulle tas bort permanent.</value></data>
+  <data name="Leftovers_Forever_Title" xml:space="preserve"><value>Ta bort permanent?</value></data>
+  <data name="Leftovers_Forever_Text" xml:space="preserve"><value>Objekt som inte kan läggas i papperskorgen: {0}. De tas bort permanent och kan inte återställas.</value></data>
+  <data name="Leftovers_Forever_Ok" xml:space="preserve"><value>Ta bort permanent</value></data>
+  <data name="Leftovers_NoRecycleBin" xml:space="preserve"><value>kan inte läggas i papperskorgen och lämnades därför kvar</value></data>
+  <data name="Leftovers_StillThere" xml:space="preserve"><value>finns kvar; ett program kanske använder det</value></data>
+  <data name="Leftovers_Protected" xml:space="preserve"><value>skyddat ({0})</value></data>
+  <data name="Summary_RemovedCount" xml:space="preserve"><value>Borttagna rester: {0}.</value></data>
+  <data name="Summary_Recycled" xml:space="preserve"><value>I papperskorgen: {0}. Töm den för att frigöra utrymmet.</value></data>
+  <data name="Summary_DeletedForever" xml:space="preserve"><value>Permanent borttaget: {0}.</value></data>
+  <data name="Summary_AppsSize" xml:space="preserve"><value>Storlek på de avinstallerade apparna: cirka {0}.</value></data>
+  <data name="Summary_BackedUp" xml:space="preserve"><value>Registerposter säkerhetskopierades först.</value></data>
+  <data name="History_Menu" xml:space="preserve"><value>Avinstallationshistorik...</value></data>
+  <data name="History_Empty" xml:space="preserve"><value>Inget har avinstallerats ännu.</value></data>
+  <data name="History_Clear" xml:space="preserve"><value>Rensa historiken</value></data>
+  <data name="History_Clear_Text" xml:space="preserve"><value>Listan töms. Säkerhetskopior av registret finns kvar i sin mapp.</value></data>
+  <data name="History_NotRemoved" xml:space="preserve"><value>inte borttaget</value></data>
 </root>

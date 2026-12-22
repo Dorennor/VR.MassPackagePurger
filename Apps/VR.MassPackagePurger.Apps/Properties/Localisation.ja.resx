@@ -584,4 +584,5 @@
     <value>類似の名前を持つ別のアプリに属している可能性があります。</value>
     <comment>For example `AppX Extended` matching `AppX` when it belongs to the AppX application</comment>
   </data>
+  <data name="UninstallError_StillInstalled" xml:space="preserve"><value>アンインストーラーは成功を報告しましたが、アプリはまだインストールされています。</value></data>
 </root>

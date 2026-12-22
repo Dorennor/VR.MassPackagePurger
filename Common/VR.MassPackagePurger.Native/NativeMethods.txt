@@ -18,8 +18,14 @@ FOLDERID_SavedGames
 FOLDERID_SavedPictures
 FOLDERID_SavedSearches
 FOLDERID_UserProgramFiles
+FileOperation
 GetProcessIoCounters
+GetVolumeNameForVolumeMountPoint
+GetVolumePathName
+IFileOperation
+IFileOperationProgressSink
 IPersistFile
+IShellItem
 IShellLinkW
 MsiEnumComponents
 MsiEnumProducts
@@ -30,6 +36,7 @@ MsiGetProductInfo
 MsiQueryProductState
 Process32First
 Process32Next
+SHCreateItemFromParsingName
 SHGetKnownFolderPath
 SHGetSpecialFolderPath
 SRSetRestorePoint

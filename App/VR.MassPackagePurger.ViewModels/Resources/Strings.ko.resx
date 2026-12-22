@@ -118,7 +118,6 @@
   <data name="Wizard_Removing" xml:space="preserve"><value>잔여 항목을 제거하는 중…</value></data>
   <data name="Summary_Done" xml:space="preserve"><value>{1}개 중 {0}개 제거됨</value></data>
   <data name="Summary_Simulation" xml:space="preserve"><value>{0} (시뮬레이션: 실제로 제거된 것은 없음)</value></data>
-  <data name="Summary_Removed" xml:space="preserve"><value>잔여 항목 {0}개를 제거했습니다. 파일과 폴더는 휴지통에 있으며, 레지스트리 항목은 먼저 내보냈습니다.</value></data>
   <data name="Summary_NoneRemoved" xml:space="preserve"><value>제거된 잔여 항목이 없습니다.</value></data>
   <data name="Summary_ProtectedSkipped" xml:space="preserve"><value>보호되어 제안하지 않음: {0}</value></data>
   <data name="Summary_NotRemoved" xml:space="preserve"><value>제거되지 않음: {0}</value></data>
@@ -871,4 +870,22 @@
   <data name="Set_CheckUpdates" xml:space="preserve"><value>시작할 때 업데이트 확인</value></data>
   <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>GitHub에서 최신 버전을 확인합니다. 앱에 관한 정보는 전송되지 않으며, 클릭하지 않으면 아무것도 설치되지 않습니다.</value></data>
   <data name="Leftover_Reason_NamedAsProgram" xml:space="preserve"><value>앱 프로그램 중 하나와 이름이 같음</value></data>
+  <data name="Leftovers_Forever" xml:space="preserve"><value>휴지통 없음</value></data>
+  <data name="Leftovers_Forever_Tip" xml:space="preserve"><value>휴지통으로 보낼 수 없으므로 영구적으로 삭제됩니다.</value></data>
+  <data name="Leftovers_Forever_Title" xml:space="preserve"><value>영구적으로 삭제할까요?</value></data>
+  <data name="Leftovers_Forever_Text" xml:space="preserve"><value>휴지통으로 보낼 수 없는 항목: {0}. 영구적으로 삭제되며 복원할 수 없습니다.</value></data>
+  <data name="Leftovers_Forever_Ok" xml:space="preserve"><value>영구 삭제</value></data>
+  <data name="Leftovers_NoRecycleBin" xml:space="preserve"><value>휴지통으로 보낼 수 없어 그대로 두었습니다</value></data>
+  <data name="Leftovers_StillThere" xml:space="preserve"><value>아직 남아 있습니다. 프로그램이 사용 중일 수 있습니다</value></data>
+  <data name="Leftovers_Protected" xml:space="preserve"><value>보호됨 ({0})</value></data>
+  <data name="Summary_RemovedCount" xml:space="preserve"><value>제거한 잔여 항목: {0}.</value></data>
+  <data name="Summary_Recycled" xml:space="preserve"><value>휴지통에 있음: {0}. 비우면 공간이 확보됩니다.</value></data>
+  <data name="Summary_DeletedForever" xml:space="preserve"><value>영구 삭제됨: {0}.</value></data>
+  <data name="Summary_AppsSize" xml:space="preserve"><value>제거한 앱의 크기: 약 {0}.</value></data>
+  <data name="Summary_BackedUp" xml:space="preserve"><value>레지스트리 항목은 먼저 백업했습니다.</value></data>
+  <data name="History_Menu" xml:space="preserve"><value>제거 기록...</value></data>
+  <data name="History_Empty" xml:space="preserve"><value>아직 제거한 항목이 없습니다.</value></data>
+  <data name="History_Clear" xml:space="preserve"><value>기록 지우기</value></data>
+  <data name="History_Clear_Text" xml:space="preserve"><value>목록이 비워집니다. 레지스트리 백업은 폴더에 그대로 남습니다.</value></data>
+  <data name="History_NotRemoved" xml:space="preserve"><value>제거되지 않음</value></data>
 </root>

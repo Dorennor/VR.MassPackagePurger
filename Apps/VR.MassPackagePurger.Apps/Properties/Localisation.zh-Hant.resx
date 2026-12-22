@@ -588,4 +588,5 @@
   <data name="Confidence_DirectlyInsideKnownFolder" xml:space="preserve">
     <value>直接從已知的資料夾裡面尋找</value>
   </data>
+  <data name="UninstallError_StillInstalled" xml:space="preserve"><value>解除安裝程式回報成功，但應用程式仍處於安裝狀態。</value></data>
 </root>

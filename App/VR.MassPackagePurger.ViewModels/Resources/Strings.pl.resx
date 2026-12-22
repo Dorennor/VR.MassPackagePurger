@@ -118,7 +118,6 @@
   <data name="Wizard_Removing" xml:space="preserve"><value>Usuwanie pozostałości…</value></data>
   <data name="Summary_Done" xml:space="preserve"><value>Odinstalowano {0} z {1}</value></data>
   <data name="Summary_Simulation" xml:space="preserve"><value>{0} (symulacja: niczego naprawdę nie usunięto)</value></data>
-  <data name="Summary_Removed" xml:space="preserve"><value>Usunięte pozostałości: {0}. Pliki i foldery są w Koszu; wpisy rejestru najpierw wyeksportowano.</value></data>
   <data name="Summary_NoneRemoved" xml:space="preserve"><value>Nie usunięto żadnych pozostałości.</value></data>
   <data name="Summary_ProtectedSkipped" xml:space="preserve"><value>Chronione, niezaproponowane: {0}</value></data>
   <data name="Summary_NotRemoved" xml:space="preserve"><value>Nieusunięte: {0}</value></data>
@@ -871,4 +870,22 @@
   <data name="Set_CheckUpdates" xml:space="preserve"><value>Sprawdzaj aktualizacje przy uruchomieniu</value></data>
   <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>Pyta GitHub o najnowszą wersję. Nic o Twoich programach nie jest wysyłane i nic nie zostanie zainstalowane bez Twojego kliknięcia.</value></data>
   <data name="Leftover_Reason_NamedAsProgram" xml:space="preserve"><value>Nazywa się jak jeden z programów aplikacji</value></data>
+  <data name="Leftovers_Forever" xml:space="preserve"><value>Bez Kosza</value></data>
+  <data name="Leftovers_Forever_Tip" xml:space="preserve"><value>Tego nie można przenieść do Kosza, więc zostanie usunięte trwale.</value></data>
+  <data name="Leftovers_Forever_Title" xml:space="preserve"><value>Usunąć trwale?</value></data>
+  <data name="Leftovers_Forever_Text" xml:space="preserve"><value>Elementy, których nie można przenieść do Kosza: {0}. Zostaną usunięte trwale i nie da się ich przywrócić.</value></data>
+  <data name="Leftovers_Forever_Ok" xml:space="preserve"><value>Usuń trwale</value></data>
+  <data name="Leftovers_NoRecycleBin" xml:space="preserve"><value>nie można przenieść do Kosza, więc pozostawiono na miejscu</value></data>
+  <data name="Leftovers_StillThere" xml:space="preserve"><value>nadal istnieje; może go używać jakiś program</value></data>
+  <data name="Leftovers_Protected" xml:space="preserve"><value>chronione ({0})</value></data>
+  <data name="Summary_RemovedCount" xml:space="preserve"><value>Usunięte pozostałości: {0}.</value></data>
+  <data name="Summary_Recycled" xml:space="preserve"><value>W Koszu: {0}. Opróżnij go, aby zwolnić miejsce.</value></data>
+  <data name="Summary_DeletedForever" xml:space="preserve"><value>Usunięto trwale: {0}.</value></data>
+  <data name="Summary_AppsSize" xml:space="preserve"><value>Rozmiar odinstalowanych aplikacji: około {0}.</value></data>
+  <data name="Summary_BackedUp" xml:space="preserve"><value>Elementy rejestru zostały wcześniej zapisane w kopii.</value></data>
+  <data name="History_Menu" xml:space="preserve"><value>Historia odinstalowań...</value></data>
+  <data name="History_Empty" xml:space="preserve"><value>Nic jeszcze nie odinstalowano.</value></data>
+  <data name="History_Clear" xml:space="preserve"><value>Wyczyść historię</value></data>
+  <data name="History_Clear_Text" xml:space="preserve"><value>Lista zostanie opróżniona. Kopie rejestru pozostaną w swoim folderze.</value></data>
+  <data name="History_NotRemoved" xml:space="preserve"><value>nie usunięto</value></data>
 </root>

@@ -118,7 +118,6 @@
   <data name="Wizard_Removing" xml:space="preserve"><value>Удаление остатков…</value></data>
   <data name="Summary_Done" xml:space="preserve"><value>Удалено {0} из {1}</value></data>
   <data name="Summary_Simulation" xml:space="preserve"><value>{0} (имитация: на самом деле ничего не удалено)</value></data>
-  <data name="Summary_Removed" xml:space="preserve"><value>Удалено остатков: {0}. Файлы и папки в Корзине; записи реестра сначала экспортированы.</value></data>
   <data name="Summary_NoneRemoved" xml:space="preserve"><value>Остатки не удалялись.</value></data>
   <data name="Summary_ProtectedSkipped" xml:space="preserve"><value>Защищено, не предлагалось: {0}</value></data>
   <data name="Summary_NotRemoved" xml:space="preserve"><value>Не удалено: {0}</value></data>
@@ -871,4 +870,22 @@
   <data name="Set_CheckUpdates" xml:space="preserve"><value>Проверять обновления при запуске</value></data>
   <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>Запрашивает у GitHub последнюю версию. Сведения о ваших программах не отправляются, и без вашего щелчка ничего не устанавливается.</value></data>
   <data name="Leftover_Reason_NamedAsProgram" xml:space="preserve"><value>Носит имя одного из файлов программы</value></data>
+  <data name="Leftovers_Forever" xml:space="preserve"><value>Без Корзины</value></data>
+  <data name="Leftovers_Forever_Tip" xml:space="preserve"><value>Это нельзя переместить в Корзину, поэтому оно будет удалено навсегда.</value></data>
+  <data name="Leftovers_Forever_Title" xml:space="preserve"><value>Удалить навсегда?</value></data>
+  <data name="Leftovers_Forever_Text" xml:space="preserve"><value>Нельзя переместить в Корзину: {0}. Эти элементы будут удалены навсегда, восстановить их не получится.</value></data>
+  <data name="Leftovers_Forever_Ok" xml:space="preserve"><value>Удалить навсегда</value></data>
+  <data name="Leftovers_NoRecycleBin" xml:space="preserve"><value>нельзя переместить в Корзину, поэтому оставлено на месте</value></data>
+  <data name="Leftovers_StillThere" xml:space="preserve"><value>элемент всё ещё на месте; возможно, его использует какая-то программа</value></data>
+  <data name="Leftovers_Protected" xml:space="preserve"><value>защищено ({0})</value></data>
+  <data name="Summary_RemovedCount" xml:space="preserve"><value>Удалено остатков: {0}.</value></data>
+  <data name="Summary_Recycled" xml:space="preserve"><value>В Корзине: {0}. Чтобы освободить место, очистите её.</value></data>
+  <data name="Summary_DeletedForever" xml:space="preserve"><value>Удалено навсегда: {0}.</value></data>
+  <data name="Summary_AppsSize" xml:space="preserve"><value>Размер удалённых программ: примерно {0}.</value></data>
+  <data name="Summary_BackedUp" xml:space="preserve"><value>Записи реестра перед удалением сохранены.</value></data>
+  <data name="History_Menu" xml:space="preserve"><value>История удалений...</value></data>
+  <data name="History_Empty" xml:space="preserve"><value>Пока ничего не удалялось.</value></data>
+  <data name="History_Clear" xml:space="preserve"><value>Очистить историю</value></data>
+  <data name="History_Clear_Text" xml:space="preserve"><value>Список будет очищен. Резервные копии реестра останутся в своей папке.</value></data>
+  <data name="History_NotRemoved" xml:space="preserve"><value>не удалено</value></data>
 </root>

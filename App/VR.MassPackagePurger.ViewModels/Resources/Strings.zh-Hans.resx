@@ -118,7 +118,6 @@
   <data name="Wizard_Removing" xml:space="preserve"><value>正在移除残留项…</value></data>
   <data name="Summary_Done" xml:space="preserve"><value>已卸载 {0} 个，共 {1} 个</value></data>
   <data name="Summary_Simulation" xml:space="preserve"><value>{0}（模拟：实际未移除任何内容）</value></data>
-  <data name="Summary_Removed" xml:space="preserve"><value>已移除 {0} 个残留项。文件和文件夹在回收站中；注册表项已先行导出。</value></data>
   <data name="Summary_NoneRemoved" xml:space="preserve"><value>未移除任何残留项。</value></data>
   <data name="Summary_ProtectedSkipped" xml:space="preserve"><value>受保护，未列出：{0}</value></data>
   <data name="Summary_NotRemoved" xml:space="preserve"><value>未移除：{0}</value></data>
@@ -871,4 +870,22 @@
   <data name="Set_CheckUpdates" xml:space="preserve"><value>启动时检查更新</value></data>
   <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>向 GitHub 查询最新版本。不会发送有关您的程序的任何信息，未经您点击不会安装任何内容。</value></data>
   <data name="Leftover_Reason_NamedAsProgram" xml:space="preserve"><value>与应用的某个程序同名</value></data>
+  <data name="Leftovers_Forever" xml:space="preserve"><value>无回收站</value></data>
+  <data name="Leftovers_Forever_Tip" xml:space="preserve"><value>此项无法移到回收站，因此会被永久删除。</value></data>
+  <data name="Leftovers_Forever_Title" xml:space="preserve"><value>永久删除？</value></data>
+  <data name="Leftovers_Forever_Text" xml:space="preserve"><value>无法移到回收站的项目：{0}。它们将被永久删除，无法还原。</value></data>
+  <data name="Leftovers_Forever_Ok" xml:space="preserve"><value>永久删除</value></data>
+  <data name="Leftovers_NoRecycleBin" xml:space="preserve"><value>无法移到回收站，因此保留原处</value></data>
+  <data name="Leftovers_StillThere" xml:space="preserve"><value>仍然存在；可能有程序正在使用</value></data>
+  <data name="Leftovers_Protected" xml:space="preserve"><value>受保护 ({0})</value></data>
+  <data name="Summary_RemovedCount" xml:space="preserve"><value>已删除的残留项：{0}。</value></data>
+  <data name="Summary_Recycled" xml:space="preserve"><value>回收站中：{0}。清空后才会释放空间。</value></data>
+  <data name="Summary_DeletedForever" xml:space="preserve"><value>已永久删除：{0}。</value></data>
+  <data name="Summary_AppsSize" xml:space="preserve"><value>已卸载应用的大小：约 {0}。</value></data>
+  <data name="Summary_BackedUp" xml:space="preserve"><value>注册表项已事先备份。</value></data>
+  <data name="History_Menu" xml:space="preserve"><value>卸载历史...</value></data>
+  <data name="History_Empty" xml:space="preserve"><value>尚未卸载任何内容。</value></data>
+  <data name="History_Clear" xml:space="preserve"><value>清除历史</value></data>
+  <data name="History_Clear_Text" xml:space="preserve"><value>列表将被清空。注册表备份仍保留在其文件夹中。</value></data>
+  <data name="History_NotRemoved" xml:space="preserve"><value>未移除</value></data>
 </root>

@@ -118,7 +118,6 @@
   <data name="Wizard_Removing" xml:space="preserve"><value>Đang xóa phần còn sót…</value></data>
   <data name="Summary_Done" xml:space="preserve"><value>Đã gỡ {0} trên {1}</value></data>
   <data name="Summary_Simulation" xml:space="preserve"><value>{0} (mô phỏng: thực tế không có gì bị gỡ)</value></data>
-  <data name="Summary_Removed" xml:space="preserve"><value>Đã xóa {0} phần còn sót. Tệp và thư mục nằm trong Thùng rác; mục registry đã được xuất trước.</value></data>
   <data name="Summary_NoneRemoved" xml:space="preserve"><value>Không xóa phần còn sót nào.</value></data>
   <data name="Summary_ProtectedSkipped" xml:space="preserve"><value>Được bảo vệ, không đề xuất: {0}</value></data>
   <data name="Summary_NotRemoved" xml:space="preserve"><value>Không xóa: {0}</value></data>
@@ -871,4 +870,22 @@
   <data name="Set_CheckUpdates" xml:space="preserve"><value>Kiểm tra bản cập nhật khi khởi động</value></data>
   <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>Hỏi GitHub về phiên bản mới nhất. Không gửi gì về ứng dụng của bạn và không cài gì nếu bạn không nhấp.</value></data>
   <data name="Leftover_Reason_NamedAsProgram" xml:space="preserve"><value>Trùng tên với một chương trình của ứng dụng</value></data>
+  <data name="Leftovers_Forever" xml:space="preserve"><value>Không có Thùng rác</value></data>
+  <data name="Leftovers_Forever_Tip" xml:space="preserve"><value>Mục này không thể vào Thùng rác nên sẽ bị xóa vĩnh viễn.</value></data>
+  <data name="Leftovers_Forever_Title" xml:space="preserve"><value>Xóa vĩnh viễn?</value></data>
+  <data name="Leftovers_Forever_Text" xml:space="preserve"><value>Số mục không thể vào Thùng rác: {0}. Chúng sẽ bị xóa vĩnh viễn và không thể khôi phục.</value></data>
+  <data name="Leftovers_Forever_Ok" xml:space="preserve"><value>Xóa vĩnh viễn</value></data>
+  <data name="Leftovers_NoRecycleBin" xml:space="preserve"><value>không thể vào Thùng rác nên được giữ nguyên</value></data>
+  <data name="Leftovers_StillThere" xml:space="preserve"><value>vẫn còn đó; có thể một chương trình đang dùng</value></data>
+  <data name="Leftovers_Protected" xml:space="preserve"><value>được bảo vệ ({0})</value></data>
+  <data name="Summary_RemovedCount" xml:space="preserve"><value>Số phần còn sót đã xóa: {0}.</value></data>
+  <data name="Summary_Recycled" xml:space="preserve"><value>Trong Thùng rác: {0}. Hãy dọn sạch để giải phóng dung lượng.</value></data>
+  <data name="Summary_DeletedForever" xml:space="preserve"><value>Đã xóa vĩnh viễn: {0}.</value></data>
+  <data name="Summary_AppsSize" xml:space="preserve"><value>Dung lượng các ứng dụng đã gỡ: khoảng {0}.</value></data>
+  <data name="Summary_BackedUp" xml:space="preserve"><value>Các mục registry đã được sao lưu trước.</value></data>
+  <data name="History_Menu" xml:space="preserve"><value>Lịch sử gỡ cài đặt...</value></data>
+  <data name="History_Empty" xml:space="preserve"><value>Chưa gỡ cài đặt gì.</value></data>
+  <data name="History_Clear" xml:space="preserve"><value>Xóa lịch sử</value></data>
+  <data name="History_Clear_Text" xml:space="preserve"><value>Danh sách sẽ được làm trống. Bản sao lưu registry vẫn ở trong thư mục.</value></data>
+  <data name="History_NotRemoved" xml:space="preserve"><value>chưa gỡ</value></data>
 </root>

@@ -118,7 +118,6 @@
   <data name="Wizard_Removing" xml:space="preserve"><value>残留物を削除中…</value></data>
   <data name="Summary_Done" xml:space="preserve"><value>{1} 個中 {0} 個をアンインストールしました</value></data>
   <data name="Summary_Simulation" xml:space="preserve"><value>{0} (シミュレーション: 実際には何も削除されていません)</value></data>
-  <data name="Summary_Removed" xml:space="preserve"><value>{0} 個の残留物を削除しました。ファイルとフォルダーはごみ箱にあり、レジストリ項目は先にエクスポート済みです。</value></data>
   <data name="Summary_NoneRemoved" xml:space="preserve"><value>残留物は削除されませんでした。</value></data>
   <data name="Summary_ProtectedSkipped" xml:space="preserve"><value>保護のため対象外: {0}</value></data>
   <data name="Summary_NotRemoved" xml:space="preserve"><value>未削除: {0}</value></data>
@@ -871,4 +870,22 @@
   <data name="Set_CheckUpdates" xml:space="preserve"><value>起動時に更新を確認する</value></data>
   <data name="Set_CheckUpdates_Desc" xml:space="preserve"><value>GitHub に最新バージョンを問い合わせます。アプリに関する情報は送信されず、クリックしない限り何もインストールされません。</value></data>
   <data name="Leftover_Reason_NamedAsProgram" xml:space="preserve"><value>アプリのプログラムの 1 つと同じ名前です</value></data>
+  <data name="Leftovers_Forever" xml:space="preserve"><value>ごみ箱なし</value></data>
+  <data name="Leftovers_Forever_Tip" xml:space="preserve"><value>ごみ箱に移動できないため、完全に削除されます。</value></data>
+  <data name="Leftovers_Forever_Title" xml:space="preserve"><value>完全に削除しますか？</value></data>
+  <data name="Leftovers_Forever_Text" xml:space="preserve"><value>ごみ箱に移動できない項目: {0}。完全に削除され、元に戻せません。</value></data>
+  <data name="Leftovers_Forever_Ok" xml:space="preserve"><value>完全に削除</value></data>
+  <data name="Leftovers_NoRecycleBin" xml:space="preserve"><value>ごみ箱に移動できないため、そのまま残しました</value></data>
+  <data name="Leftovers_StillThere" xml:space="preserve"><value>まだ残っています。プログラムが使用中の可能性があります</value></data>
+  <data name="Leftovers_Protected" xml:space="preserve"><value>保護されています ({0})</value></data>
+  <data name="Summary_RemovedCount" xml:space="preserve"><value>削除した残留項目: {0}。</value></data>
+  <data name="Summary_Recycled" xml:space="preserve"><value>ごみ箱内: {0}。空にすると領域が解放されます。</value></data>
+  <data name="Summary_DeletedForever" xml:space="preserve"><value>完全に削除: {0}。</value></data>
+  <data name="Summary_AppsSize" xml:space="preserve"><value>アンインストールしたアプリのサイズ: 約 {0}。</value></data>
+  <data name="Summary_BackedUp" xml:space="preserve"><value>レジストリ項目は事前にバックアップしました。</value></data>
+  <data name="History_Menu" xml:space="preserve"><value>アンインストール履歴...</value></data>
+  <data name="History_Empty" xml:space="preserve"><value>まだ何もアンインストールされていません。</value></data>
+  <data name="History_Clear" xml:space="preserve"><value>履歴を消去</value></data>
+  <data name="History_Clear_Text" xml:space="preserve"><value>一覧を空にします。レジストリのバックアップはフォルダーに残ります。</value></data>
+  <data name="History_NotRemoved" xml:space="preserve"><value>削除されませんでした</value></data>
 </root>

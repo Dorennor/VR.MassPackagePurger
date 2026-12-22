@@ -581,4 +581,5 @@
     <value>Может принадлежать другому приложению с похожим названием</value>
     <comment>For example `AppX Extended` matching `AppX` when it belongs to the AppX application</comment>
   </data>
+  <data name="UninstallError_StillInstalled" xml:space="preserve"><value>Деинсталлятор сообщил об успехе, но программа всё ещё установлена.</value></data>
 </root>

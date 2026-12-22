@@ -3,6 +3,7 @@ using Microsoft.Win32;
 using VR.MassPackagePurger.Common.Commands;
 using VR.MassPackagePurger.Common.Processes;
 using VR.MassPackagePurger.Leftovers;
+using VR.MassPackagePurger.Native.Shell;
 using VR.MassPackagePurger.Startup;
 using VR.MassPackagePurger.Tests.Shared;
 
@@ -117,6 +118,44 @@ namespace VR.MassPackagePurger.Integration.Tests.Leftovers
                     Assert.DoesNotThrow(() => this.actions.Remove(leftover), leftover.Location);
                 }
             });
+        }
+
+        /// <summary>
+        /// A network path has no Recycle Bin.
+        /// </summary>
+        [Test]
+        public void WhatTheRecycleBinCannotTakeIsDeletedOnlyWhenAsked()
+        {
+            var file = this.place.AddFile(@"Studio\a.txt");
+            var folder = $@"\\localhost\{file[0]}${Path.GetDirectoryName(file)![2..]}";
+
+            if (!Directory.Exists(folder))
+                Assert.Ignore("The administrative share is not available.");
+
+            var leftover = new FileSystemLeftover(new DirectoryInfo(folder), App, LeftoverCategory.Files);
+
+            var error = Assert.Throws<LeftoverRemovalException>(() => this.actions.Remove(leftover));
+            var wasKept = File.Exists(file);
+            this.actions.Remove(leftover, true);
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(error!.Problem, Is.EqualTo(LeftoverRemovalProblem.NoRecycleBin));
+                Assert.That(wasKept, Is.True);
+                Assert.That(File.Exists(file), Is.False);
+                Assert.That(RecycleBin.CanHold(folder, 1), Is.False);
+            });
+        }
+
+        [Test]
+        public void FileInUseIsNoSuccess()
+        {
+            var file = this.place.AddFile("a.txt");
+            using var user = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.None);
+
+            var error = Assert.Throws<LeftoverRemovalException>(() => this.actions.Remove(new FileSystemLeftover(new FileInfo(file), App, LeftoverCategory.Files)));
+
+            Assert.That(error!.Problem, Is.EqualTo(LeftoverRemovalProblem.StillThere));
         }
 
         [Test]

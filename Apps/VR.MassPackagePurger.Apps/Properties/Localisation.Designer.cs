@@ -763,6 +763,15 @@ namespace VR.MassPackagePurger.Apps.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The uninstaller reported success, but the app is still installed..
+        /// </summary>
+        public static string UninstallError_StillInstalled {
+            get {
+                return ResourceManager.GetString("UninstallError_StillInstalled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Modify path.
         /// </summary>
         public static string ModifyPath {
