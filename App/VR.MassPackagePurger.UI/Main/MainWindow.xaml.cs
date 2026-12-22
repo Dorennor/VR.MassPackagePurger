@@ -72,7 +72,7 @@ namespace VR.MassPackagePurger.UI.Main
             this.ApplyTheme();
             this.viewModel.LoadStartupList(Environment.GetCommandLineArgs().Skip(1));
             var updateCheck = this.viewModel.Updates.CheckAtStartAsync();
-            await this.viewModel.ReloadCommand.ExecuteAsync(null);
+            await (this.viewModel.ReloadCommand.ExecutionTask ?? this.viewModel.ReloadCommand.ExecuteAsync(null));
             await updateCheck;
         }
 

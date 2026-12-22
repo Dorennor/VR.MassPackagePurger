@@ -1,8 +1,8 @@
 ﻿; Mass Package Purger - Inno Setup script.
 ; Built by installer\Build-Installer.ps1:  ISCC /DAppVersion=X.Y.Z /DSourceDir=<publish folder> /DOutputDir=<folder> MassPackagePurger.iss
 ;
-; .NET is inside the program folder, nothing else has to be installed. The app keeps Settings.json, Backups\ and Logs\ next to
-; its exe: updates replace only the program files, and uninstalling leaves those three where they are. The app always runs as
+; .NET is inside the program folder, nothing else has to be installed. The app keeps Settings.json, History.json, Backups\ and Logs\ next to
+; its exe: updates replace only the program files, and uninstalling leaves those four where they are. The app always runs as
 ; administrator, so setup asks for it too.
 
 #ifndef AppVersion
@@ -72,7 +72,7 @@ Name: "tr"; MessagesFile: "compiler:Languages\Turkish.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 
 [Files]
-Source: "{#SourceDir}\*"; DestDir: "{app}"; Excludes: "Settings.json,\Logs\*,\Backups\*,\Cache\*"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#SourceDir}\*"; DestDir: "{app}"; Excludes: "Settings.json,History.json,\Logs\*,\Backups\*,\Cache\*"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{autoprograms}\{#ShortName}"; Filename: "{app}\{#AppExe}"; WorkingDir: "{app}"; AppUserModelID: "Dorennor.MassPackagePurger"

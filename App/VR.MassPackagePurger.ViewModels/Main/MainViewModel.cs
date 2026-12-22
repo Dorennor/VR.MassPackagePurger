@@ -16,6 +16,7 @@ using VR.MassPackagePurger.Models.Storage;
 using VR.MassPackagePurger.Services.Apps;
 using VR.MassPackagePurger.Services.Filtering;
 using VR.MassPackagePurger.ViewModels.Apps;
+using VR.MassPackagePurger.ViewModels.History;
 using VR.MassPackagePurger.ViewModels.Leftovers;
 using VR.MassPackagePurger.ViewModels.Settings;
 using VR.MassPackagePurger.ViewModels.Startup;
@@ -30,6 +31,7 @@ namespace VR.MassPackagePurger.ViewModels.Main
         private readonly ISettingsStore settingsStore;
         private readonly IShellService shellService;
         private readonly IUninstallDialogService uninstallDialogService;
+        private readonly IHistoryDialogService historyDialogService;
         private readonly ISettingsDialogService settingsDialogService;
         private readonly IAppActions appActions;
         private readonly IDialogService dialogService;
@@ -47,6 +49,7 @@ namespace VR.MassPackagePurger.ViewModels.Main
         private readonly TimeProvider timeProvider;
         private bool isRestoringFilters;
         private int scanNumber;
+        private CheckedApps checkedBefore = new([], []);
         private bool isApplyingRange;
         private readonly AppLanguage startupLanguage;
 
@@ -164,6 +167,7 @@ namespace VR.MassPackagePurger.ViewModels.Main
             AppSettings settings,
             IShellService shellService,
             IUninstallDialogService uninstallDialogService,
+            IHistoryDialogService historyDialogService,
             ISettingsDialogService settingsDialogService,
             IAppActions appActions,
             IDialogService dialogService,
@@ -186,6 +190,7 @@ namespace VR.MassPackagePurger.ViewModels.Main
             this.Settings = settings;
             this.shellService = shellService;
             this.uninstallDialogService = uninstallDialogService;
+            this.historyDialogService = historyDialogService;
             this.settingsDialogService = settingsDialogService;
             this.appActions = appActions;
             this.dialogService = dialogService;
@@ -310,6 +315,18 @@ namespace VR.MassPackagePurger.ViewModels.Main
             this.settingsStore.Save(this.Settings);
         }
 
+        private void AddApps(IReadOnlyList<InstalledApp> apps)
+        {
+            var checkedApps = this.checkedBefore.FindIn(apps);
+
+            foreach (var app in apps)
+            {
+                var item = this.CreateItem(app);
+                item.IsChecked = checkedApps.Contains(app);
+                this.Apps.Add(item);
+            }
+        }
+
         [RelayCommand]
         private async Task ReloadAsync()
         {
@@ -333,11 +350,10 @@ namespace VR.MassPackagePurger.ViewModels.Main
                 var progress = new Progress<CatalogProgress>(this.OnProgress);
                 var apps = await this.appCatalog.LoadAsync(progress, CancellationToken.None);
 
+                this.checkedBefore = new(this.Apps.Where(app => app.IsChecked).Select(app => app.App), this.AllApps);
                 this.SelectedApp = null;
                 this.Apps.Clear();
-
-                foreach (var app in apps)
-                    this.Apps.Add(this.CreateItem(app));
+                this.AddApps(apps);
 
                 this.UpdateSizeRatios();
                 this.UpdateSourceCounts();
@@ -406,8 +422,7 @@ namespace VR.MassPackagePurger.ViewModels.Main
             // One by one, without a refresh: that rebuilds the list, and its rows move under the mouse while the user checks them.
             this.CommitListEdit();
 
-            foreach (var app in updates)
-                this.Apps.Add(this.CreateItem(app));
+            this.AddApps(updates);
 
             this.IsLoadingUpdates = false;
             this.UpdateSourceCounts();

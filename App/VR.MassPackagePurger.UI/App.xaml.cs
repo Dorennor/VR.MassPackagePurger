@@ -7,6 +7,7 @@ using VR.MassPackagePurger.Apps.Scanning;
 using VR.MassPackagePurger.Common.Processes;
 using VR.MassPackagePurger.Interfaces;
 using VR.MassPackagePurger.Interfaces.Apps;
+using VR.MassPackagePurger.Interfaces.History;
 using VR.MassPackagePurger.Interfaces.Leftovers;
 using VR.MassPackagePurger.Interfaces.Settings;
 using VR.MassPackagePurger.Interfaces.Startup;
@@ -19,6 +20,7 @@ using VR.MassPackagePurger.Models.Settings;
 using VR.MassPackagePurger.Models.Storage;
 using VR.MassPackagePurger.Services;
 using VR.MassPackagePurger.Services.Apps;
+using VR.MassPackagePurger.Services.History;
 using VR.MassPackagePurger.Services.Leftovers;
 using VR.MassPackagePurger.Services.Settings;
 using VR.MassPackagePurger.Services.Startup;
@@ -26,6 +28,7 @@ using VR.MassPackagePurger.Services.Uninstall;
 using VR.MassPackagePurger.Services.Updates;
 using VR.MassPackagePurger.Startup;
 using VR.MassPackagePurger.UI.Apps;
+using VR.MassPackagePurger.UI.History;
 using VR.MassPackagePurger.UI.Leftovers;
 using VR.MassPackagePurger.UI.Main;
 using VR.MassPackagePurger.UI.Settings;
@@ -35,6 +38,7 @@ using VR.MassPackagePurger.UI.Startup;
 using VR.MassPackagePurger.UI.Uninstall;
 using VR.MassPackagePurger.ViewModels;
 using VR.MassPackagePurger.ViewModels.Apps;
+using VR.MassPackagePurger.ViewModels.History;
 using VR.MassPackagePurger.ViewModels.Leftovers;
 using VR.MassPackagePurger.ViewModels.Main;
 using VR.MassPackagePurger.ViewModels.Settings;
@@ -69,6 +73,8 @@ namespace VR.MassPackagePurger.UI
                 this.ShutdownMode = ShutdownMode.OnMainWindowClose;
             }
 
+            // The scan works while the window is built, which takes most of a second; the window waits for it
+            _ = this.serviceProvider.GetRequiredService<MainViewModel>().ReloadCommand.ExecuteAsync(null);
             this.MainWindow = this.serviceProvider.GetRequiredService<MainWindow>();
             this.MainWindow.Show();
         }
@@ -104,6 +110,9 @@ namespace VR.MassPackagePurger.UI
             services.AddSingleton<ISystemTools, SystemTools>();
             services.AddSingleton<IStartupService, StartupService>();
             services.AddSingleton<IStartupManagerDialogService, StartupManagerDialogService>();
+            services.AddSingleton<IHistoryStore, JsonHistoryStore>();
+            services.AddSingleton<IHistoryDialogService, HistoryDialogService>();
+            services.AddTransient<HistoryViewModel>();
             services.AddSingleton<ITargetDialogService, TargetDialogService>();
             services.AddSingleton<IOrphanScopeDialogService, OrphanScopeDialogService>();
             services.AddSingleton<ITextProvider, LocTextProvider>();

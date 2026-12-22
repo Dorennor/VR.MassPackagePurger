@@ -1,4 +1,5 @@
 using VR.MassPackagePurger.Interfaces.Apps;
+using VR.MassPackagePurger.Interfaces.History;
 using VR.MassPackagePurger.Interfaces.Leftovers;
 using VR.MassPackagePurger.Interfaces.Uninstall;
 using VR.MassPackagePurger.Leftovers;
@@ -124,7 +125,9 @@ namespace VR.MassPackagePurger.Tests.Leftovers
                 InterfaceStub.Create<IShutdownBlocker>(),
                 InterfaceStub.Create<IUninstallDialogService>(),
                 InterfaceStub.Create<IPropertiesDialogService>(),
-                InterfaceStub.Create<IPowerService>());
+                InterfaceStub.Create<IPowerService>(),
+                InterfaceStub.Create<IHistoryStore>(),
+                TimeProvider.System);
 
             foreach (var row in rows)
                 viewModel.Leftovers.Add(row);

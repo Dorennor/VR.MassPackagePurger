@@ -32,6 +32,11 @@ namespace VR.MassPackagePurger.Native.Installer
         /// </summary>
         private const int MinPathLength = 4;
 
+        /// <summary>
+        /// More readers only wait for each other: the registry is slower with 24 of them than with 4.
+        /// </summary>
+        private const int MaxReaders = 4;
+
         private const int IdBufferLength = 39;
         private const int PathBufferLength = 1024;
 
@@ -144,7 +149,7 @@ namespace VR.MassPackagePurger.Native.Installer
                 if (records.IsEmpty)
                     return null;
 
-                return [.. records.GroupBy(record => record.Component).Select(ChooseOwner)];
+                return [.. records.GroupBy(record => record.Component).AsParallel().Select(ChooseOwner)];
             }
             catch (Exception ex) when (ex is SecurityException or UnauthorizedAccessException or IOException or AggregateException)
             {
@@ -166,6 +171,7 @@ namespace VR.MassPackagePurger.Native.Installer
 
             Parallel.ForEach(
                 Partitioner.Create(components.GetSubKeyNames(), true),
+                new ParallelOptions { MaxDegreeOfParallelism = MaxReaders },
                 () => machine.OpenSubKey(path),
                 (name, _, parent) =>
                 {

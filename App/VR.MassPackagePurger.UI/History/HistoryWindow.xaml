@@ -1,0 +1,109 @@
+<ui:FluentWindow
+    x:Class="VR.MassPackagePurger.UI.History.HistoryWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:helpers="clr-namespace:VR.MassPackagePurger.UI.Shared.Helpers;assembly=VR.MassPackagePurger.UI.Shared"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:vmHistory="clr-namespace:VR.MassPackagePurger.ViewModels.History;assembly=VR.MassPackagePurger.ViewModels"
+    Title="{Binding Title, Mode=OneTime}"
+    Width="760"
+    Height="560"
+    MinWidth="480"
+    MinHeight="320"
+    d:DataContext="{d:DesignInstance Type=vmHistory:HistoryViewModel}"
+    Background="{DynamicResource AppBackgroundBrush}"
+    ExtendsContentIntoTitleBar="True"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    ShowInTaskbar="False"
+    WindowBackdropType="None"
+    WindowCornerPreference="Round"
+    WindowStartupLocation="CenterOwner"
+    mc:Ignorable="d">
+    <DockPanel>
+        <ui:TitleBar
+            Title="{Binding Title, Mode=OneTime}"
+            DockPanel.Dock="Top"
+            ShowMinimize="False" />
+
+        <Border
+            Padding="20,12"
+            BorderBrush="{DynamicResource SurfaceBorderBrush}"
+            BorderThickness="0,1,0,0"
+            DockPanel.Dock="Bottom">
+            <DockPanel LastChildFill="False">
+                <Button
+                    Command="{Binding ClearCommand}"
+                    Content="{helpers:Tr History_Clear}"
+                    Style="{StaticResource FlatButton}" />
+                <Button
+                    MinWidth="90"
+                    Content="{helpers:Tr Close}"
+                    DockPanel.Dock="Right"
+                    IsCancel="True"
+                    IsDefault="True"
+                    Style="{StaticResource AccentButton}" />
+            </DockPanel>
+        </Border>
+
+        <Grid>
+            <TextBlock
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                Text="{helpers:Tr History_Empty}"
+                Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibility}}" />
+            <ScrollViewer Padding="20,8,20,8" VerticalScrollBarVisibility="Auto">
+                <ItemsControl ItemsSource="{Binding Entries}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type vmHistory:HistoryEntryViewModel}">
+                            <Border
+                                Margin="0,0,0,8"
+                                Padding="16,12"
+                                Background="{DynamicResource SurfaceBrush}"
+                                BorderBrush="{DynamicResource SurfaceBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="6">
+                                <DockPanel>
+                                    <Button
+                                        Margin="16,0,0,0"
+                                        VerticalAlignment="Center"
+                                        Command="{Binding DataContext.OpenBackupCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                        CommandParameter="{Binding}"
+                                        DockPanel.Dock="Right"
+                                        Style="{StaticResource FlatButton}"
+                                        ToolTip="{Binding BackupDirectory}"
+                                        Visibility="{Binding HasBackup, Converter={StaticResource BoolToVisibility}}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <ui:SymbolIcon Margin="0,0,8,0" Symbol="FolderOpen24" />
+                                            <TextBlock Text="{helpers:Tr OpenBackupFolder}" />
+                                        </StackPanel>
+                                    </Button>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock
+                                            FontSize="12"
+                                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                            Text="{Binding DateText}" />
+                                        <TextBlock
+                                            Margin="0,4,0,0"
+                                            FontWeight="SemiBold"
+                                            Text="{Binding AppsText}"
+                                            TextWrapping="Wrap" />
+                                        <TextBlock
+                                            Margin="0,4,0,0"
+                                            FontSize="12"
+                                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                            Text="{Binding Details}"
+                                            TextWrapping="Wrap"
+                                            Visibility="{Binding Details, Converter={StaticResource EmptyToCollapsed}}" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Grid>
+    </DockPanel>
+</ui:FluentWindow>

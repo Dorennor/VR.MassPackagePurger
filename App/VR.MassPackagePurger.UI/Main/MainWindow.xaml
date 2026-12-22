@@ -543,6 +543,11 @@
                         <ui:SymbolIcon Symbol="Rocket24" />
                     </MenuItem.Icon>
                 </MenuItem>
+                <MenuItem Command="{Binding OpenHistoryCommand}" Header="{shared:Tr History_Menu}">
+                    <MenuItem.Icon>
+                        <ui:SymbolIcon Symbol="ClipboardTextLtr24" />
+                    </MenuItem.Icon>
+                </MenuItem>
                 <Separator />
                 <MenuItem Command="{Binding FindOrphanedFoldersCommand}" Header="{shared:Tr Orphan_Menu}">
                     <MenuItem.Icon>
@@ -1586,7 +1591,7 @@
                                     x:Name="SearchBox"
                                     KeyDown="OnSearchKeyDown"
                                     Style="{StaticResource BareTextBox}"
-                                    Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+                                    Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged, Delay=150}" />
                             </Grid>
                         </DockPanel>
                     </Border>

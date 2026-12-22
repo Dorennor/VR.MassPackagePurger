@@ -40,6 +40,12 @@ namespace VR.MassPackagePurger.ViewModels.Main
         }
 
         [RelayCommand]
+        private void OpenHistory()
+        {
+            this.historyDialogService.Show();
+        }
+
+        [RelayCommand]
         private async Task CreateRestorePointAsync()
         {
             this.IsCreatingRestorePoint = true;

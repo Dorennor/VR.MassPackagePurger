@@ -295,7 +295,7 @@ New-Item -ItemType Directory $work | Out-Null
 
 try {
     # A copy, so the user's settings, logs and backups next to the real exe stay as they are.
-    robocopy (Join-Path $repo "App\VR.MassPackagePurger.UI\bin\$Configuration\$framework\win-x64") (Join-Path $work 'app') /E /XD Logs Backups /XF Settings.json /NFL /NDL /NJH /NJS /NP | Out-Null
+    robocopy (Join-Path $repo "App\VR.MassPackagePurger.UI\bin\$Configuration\$framework\win-x64") (Join-Path $work 'app') /E /XD Logs Backups /XF Settings.json History.json /NFL /NDL /NJH /NJS /NP | Out-Null
 
     # Not needed here, and on a fresh machine the Windows Update service can take minutes.
     [IO.File]::WriteAllText((Join-Path $work 'app\Settings.json'), '{ "SetupDone": true, "Scan": { "WindowsUpdates": false } }')

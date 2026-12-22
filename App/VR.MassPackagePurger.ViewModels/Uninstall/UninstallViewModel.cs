@@ -9,11 +9,13 @@ using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
 
 using VR.MassPackagePurger.Interfaces.Apps;
+using VR.MassPackagePurger.Interfaces.History;
 using VR.MassPackagePurger.Interfaces.Leftovers;
 using VR.MassPackagePurger.Interfaces.Uninstall;
 using VR.MassPackagePurger.Leftovers;
 using VR.MassPackagePurger.Logging;
 using VR.MassPackagePurger.Models.Apps;
+using VR.MassPackagePurger.Models.History;
 using VR.MassPackagePurger.Models.Leftovers;
 using VR.MassPackagePurger.Models.Settings;
 using VR.MassPackagePurger.Models.Uninstall;
@@ -45,6 +47,9 @@ namespace VR.MassPackagePurger.ViewModels.Uninstall
         private IReadOnlyList<InstalledApp> allApps = [];
         private IUninstallSession? session;
         private SynchronizationContext? uiContext;
+        private readonly IHistoryStore history;
+        private readonly TimeProvider timeProvider;
+        private bool isInHistory;
         private bool isDisposed;
 
         /// <summary>
@@ -94,8 +99,10 @@ namespace VR.MassPackagePurger.ViewModels.Uninstall
         public UninstallViewModel(IUninstallRunner runner, ILeftoverService leftoverService, IShellService shellService,
             AppSettings settings, IUninstallHooks hooks, IProcessInspector processInspector,
             IDialogService dialogService, IShutdownBlocker shutdownBlocker, IUninstallDialogService uninstallDialogService,
-            IPropertiesDialogService propertiesDialogService, IPowerService powerService)
+            IPropertiesDialogService propertiesDialogService, IPowerService powerService, IHistoryStore history, TimeProvider timeProvider)
         {
+            this.history = history;
+            this.timeProvider = timeProvider;
             this.uninstallDialogService = uninstallDialogService;
             this.propertiesDialogService = propertiesDialogService;
             this.powerService = powerService;
@@ -241,6 +248,7 @@ namespace VR.MassPackagePurger.ViewModels.Uninstall
 
             if (disposing)
             {
+                this.AddToHistory(null);
                 this.processTimer.Stop();
                 this.StopSleepCountdown();
                 this.keepAwake?.Dispose();
@@ -589,7 +597,7 @@ namespace VR.MassPackagePurger.ViewModels.Uninstall
             var lines = new List<string>();
             var appsSize = this.Rows.Where(row => row.State == UninstallState.Completed).Sum(row => row.App.SizeBytes ?? 0);
 
-            if (appsSize > 0)
+            if (appsSize > 0 && !this.IsSimulation)
                 lines.Add(Loc.Format("Summary_AppsSize", SizeFormatter.Format(appsSize)));
 
             if (removal is not null)
@@ -623,6 +631,35 @@ namespace VR.MassPackagePurger.ViewModels.Uninstall
 
             this.SummaryText = string.Join(Environment.NewLine, lines);
             this.Step = UninstallStep.Done;
+            this.AddToHistory(removal);
+        }
+
+        /// <summary>
+        /// Also when the window closes before the summary; a run that did nothing is left out.
+        /// </summary>
+        private void AddToHistory(LeftoverRemovalResult? removal)
+        {
+            var hasRun = this.Rows.Any(row => row.State is UninstallState.Completed or UninstallState.Failed);
+            var hasRemoved = removal is { Removed: > 0 };
+
+            if (this.isInHistory || this.IsSimulation || (!hasRun && !hasRemoved))
+                return;
+
+            this.isInHistory = true;
+
+            var apps = this.Rows
+                .Where(row => this.IsLeftoversOnly || row.State is UninstallState.Completed or UninstallState.Failed)
+                .Select(row => new HistoryApp(row.App.Name, row.App.Version, this.IsLeftoversOnly || row.State == UninstallState.Completed));
+
+            this.history.Add(new()
+            {
+                Date = this.timeProvider.GetLocalNow(),
+                Apps = [.. apps],
+                AppsBytes = this.Rows.Where(row => row.State == UninstallState.Completed).Sum(row => row.App.SizeBytes ?? 0),
+                LeftoversRemoved = removal?.Removed ?? 0,
+                LeftoversBytes = (removal?.RecycledBytes ?? 0) + (removal?.DeletedBytes ?? 0),
+                BackupDirectory = removal?.BackupDirectory ?? string.Empty,
+            });
         }
     }
 }

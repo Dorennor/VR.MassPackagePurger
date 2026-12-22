@@ -10,6 +10,7 @@ namespace VR.MassPackagePurger.Models.Storage
             this.BaseDirectory = baseDirectory;
             this.SettingsFilePath = Path.Combine(baseDirectory, "Settings.json");
             this.OldSettingsFilePath = Path.Combine(baseDirectory, "Settings.old.json");
+            this.HistoryFilePath = Path.Combine(baseDirectory, "History.json");
             this.BackupsDirectory = Path.Combine(baseDirectory, "Backups");
             this.LogsDirectory = Path.Combine(baseDirectory, "Logs");
             this.SaveListPath = Path.Combine(baseDirectory, "Cache", "GameSaves.yaml");
@@ -25,6 +26,8 @@ namespace VR.MassPackagePurger.Models.Storage
         /// The last settings file that could not be read completely, as it was.
         /// </summary>
         public string OldSettingsFilePath { get; }
+
+        public string HistoryFilePath { get; }
 
         /// <summary>
         /// Registry exports and copies of removed leftovers, one folder per removal.
