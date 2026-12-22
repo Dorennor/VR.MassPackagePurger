@@ -38,12 +38,9 @@ namespace VR.MassPackagePurger.ViewModels.History
                     parts.Add(Loc.Format("Summary_AppsSize", SizeFormatter.Format(this.entry.AppsBytes)));
 
                 if (this.entry.LeftoversRemoved > 0)
-                    parts.Add(Loc.Format("Summary_RemovedCount", this.entry.LeftoversRemoved));
+                    parts.Add(Loc.Format("Summary_RemovedCount", this.GetLeftoversText()));
 
-                if (this.entry.LeftoversBytes > 0)
-                    parts.Add(SizeFormatter.Format(this.entry.LeftoversBytes));
-
-                return string.Join("  ·  ", parts.Select(part => part.TrimEnd('.', '。')));
+                return string.Join(Environment.NewLine, parts.Select(part => part.TrimEnd('.', '。')));
             }
         }
 
@@ -53,6 +50,16 @@ namespace VR.MassPackagePurger.ViewModels.History
         public bool HasBackup { get; }
 
         public string BackupDirectory => this.entry.BackupDirectory;
+
+        private string GetLeftoversText()
+        {
+            var count = this.entry.LeftoversRemoved.ToString(CultureInfo.CurrentCulture);
+
+            if (this.entry.LeftoversBytes == 0)
+                return count;
+
+            return $"{count} ({SizeFormatter.Format(this.entry.LeftoversBytes)})";
+        }
 
         private static string Describe(HistoryApp app)
         {

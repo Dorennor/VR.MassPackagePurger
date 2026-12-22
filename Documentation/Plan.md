@@ -57,7 +57,7 @@ Main window (WPF-UI FluentWindow, own solid "graphite" palette instead of Mica, 
 - [~] Leftovers page (flat list grouped by app, confidence pill, reasons, preselect Good+; categories/game saves todo): tree grouped by app and category (Program / Settings / Game saves / Cache / Registry / Shortcuts / Startup / Tasks),
       confidence + "why" for each item, preselect Good+, game saves never preselected.
 - [x] **Leftover search runs for every selected app whose files/registry are gone, regardless of task status** (fixes the Ixion case).
-- [~] Backups before deleting (done: .reg export + Recycle Bin; todo: zip mode, history/restore): registry → .reg export, files → zip (or Recycle Bin, setting); history page with restore.
+- [~] Backups before deleting (done: .reg export + Recycle Bin, history window with the backup folders; todo: zip mode, restore from the window): registry → .reg export, files → zip (or Recycle Bin, setting); history page with restore.
 - [~] Protected paths (problem 2) (done: built-ins + user list + Vortex markers, enforced at delete; todo: UI, Steam/Epic/GOG libraries, "never suggest"): global list, never shown and never deleted; built-in presets
       (Vortex staging + AppData, MO2, Steam/Epic/GOG libraries, Ludusavi backups, OneDrive/Google Drive roots), user entries;
       enforced again at delete time. "Never suggest this" action on any leftover item.

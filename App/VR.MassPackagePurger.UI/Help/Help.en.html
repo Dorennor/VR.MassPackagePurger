@@ -142,7 +142,7 @@
             <li><b>Confirm</b>: the list in the order the uninstallers will run (sorted intelligently by default — drag the handle or right-click to change it). Untick an app to leave it out, choose quiet or with its own window per app, create a restore point. Related programs (updates, add-ons) are offered below.</li>
             <li><b>Running programs</b>: if files of the programs are in use, the wizard lists the processes and goes on once they are closed.</li>
             <li><b>Uninstalling</b>: one after another (or several at once, see Settings). Right-click a row to skip it, terminate a hung uninstaller, run it again with its window, remove it manually, open its folder or see its properties. <i>Put the PC to sleep when done</i> sleeps after a 30-second countdown you can cancel.</li>
-            <li><b>Leftovers</b>: files, folders and registry entries the programs left behind, with a confidence for each. Only the likely ones are ticked; double-click opens one, right-click copies or exports the list. Registry entries are backed up to a .reg file first (Settings), files go to the Recycle Bin. Game saves are listed separately and never ticked automatically; the public list that recognizes them is downloaded about once a week (Settings).</li>
+            <li><b>Leftovers</b>: files, folders and registry entries the programs left behind, with a confidence for each. Only the likely ones are ticked; double-click opens one, right-click copies or exports the list. Registry entries are backed up to a .reg file first (Settings), files go to the Recycle Bin. Game saves are listed separately and never ticked automatically; the public list that recognizes them is downloaded about once a week (Settings). What the Recycle Bin can't take (network drives, very large folders) is marked and deleted only after a warning.</li>
         </ol>
         <div class="card note">Programs that show their own uninstaller window are run one at a time, so their windows never mix. Quiet uninstallers can run in parallel.</div>
 
@@ -152,6 +152,7 @@
             <li><b>Uninstall from directory</b> and <b>Find orphaned folders</b> (BCU “Clean up Program Files”): find programs in a folder, or folders that no program owns (also data folders, game saves and Steam libraries).</li>
             <li><b>Uninstall manually</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Del</kbd>): for a broken uninstaller — only the leftovers are searched and removed.</li>
             <li><b>Startup manager</b>: everything that starts with Windows (registry, startup folders, services, scheduled tasks), with on/off switches and column filters.</li>
+            <li><b>Uninstall history</b>: what was uninstalled and when, how much space it took, and the registry backup of each run.</li>
             <li><b>Copy to clipboard → Advanced…</b>: a pattern with <i>{Property}</i> placeholders, filled in for each selected program.</li>
             <li><b>File → Export</b>: data of the selected programs (BCU XML, JSON, CSV), a batch uninstall script, a PowerShell script for Store apps.</li>
             <li>Disk Cleanup, Microsoft's uninstall troubleshooter and its "Show or hide updates" tool, .NET 3.5, a restore point, Programs and Features and System Recovery are one click away in <i>Tools</i>.</li>

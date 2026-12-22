@@ -216,7 +216,7 @@ Advanced operations:
   [x] Uninstall from directory, [x] Troubleshoot uninstallation problems (BCU's .diagcab in Resources\, Tools menu; plus our "Show or hide updates" wushowhide.diagcab),
   [x] Start Disk Cleanup (cleanmgr), [x] Install .NET 3.5 (DISM enable NetFx3, asks first), [x] Create a new restore point (frequency set to 0 only while it is made, then restored — BCU leaves it at 0),
   [x] Open "Programs and Features", [x] Open "System Recovery", [x] Settings (Ctrl+P).
-- Help: [x] Open help (F1; local Help/Help.en|uk.html like BCU_manual.html), [x] Start setup wizard, [-] Check for updates, [-] Submit feedback, [x] Reset settings,
+- Help: [x] Open help (F1; local Help/Help.en|uk.html like BCU_manual.html), [x] Start setup wizard, [x] Check for updates (GitHub releases), [-] Submit feedback, [x] Reset settings,
   [x] Uninstall this app (Inno unins000.exe), [x] About (version, licences), [x] Open debug window
   → ours: open logs folder.
 

@@ -58,6 +58,16 @@ and an installer with exactly that name.
 
 `Settings.json`: a value that can't be read gets its default, the rest stays (`SettingsReader`); the file as it was is kept as `Settings.old.json`.
 
+Since 0.6.0 (2026-12-23):
+- Deleting files goes through `FileDeletion` (IFileOperation, `Common/VR.MassPackagePurger.Native/Shell`), not the VB `FileSystem` class: that one deletes
+  permanently without a word when the Recycle Bin can't take an item. `Recycle` stops such an item in `DeletionSink`; it is deleted only
+  after the user confirms. `RecycleBin.CanHold` foresees it for the badge in the list. The console never deletes permanently.
+- A leftover counts as removed only when it no longer exists.
+- Every step of the uninstall window runs through `ContinueAsync`: an error ends in the summary, because the window can't be closed while it works.
+- `App.OnStartup` starts the scan before the window is built. MSI components are read by 4 workers: 24 were slower.
+- `CheckedApps` restores checks after a scan, by full identity only (key, name, source, folder, uninstall command, no twins). Never by position.
+- `History.json` next to the exe: one entry per run of the uninstall window (not simulations, not the console).
+
 Versions:
 - 0.5.0: leftovers named after the app's programs or kept by the Godot and Ren'Py engines are found; a "Launcher" of another publisher is no longer offered as "unsure". Windows Installer records of products installed for all users are found.
 - 0.4.0: updates from inside the app; one unreadable value no longer resets all settings.
