@@ -17,10 +17,10 @@ namespace VR.MassPackagePurger.ViewModels.Main
         private string sizeToText = string.Empty;
 
         [ObservableProperty]
-        private string sizeFromUnit = "MB";
+        private string sizeFromUnit = SizeFormatter.Units[2];
 
         [ObservableProperty]
-        private string sizeToUnit = "GB";
+        private string sizeToUnit = SizeFormatter.Units[3];
 
         [ObservableProperty]
         private bool isSizeFromInvalid;
@@ -28,7 +28,7 @@ namespace VR.MassPackagePurger.ViewModels.Main
         [ObservableProperty]
         private bool isSizeToInvalid;
 
-        public IReadOnlyList<string> SizeUnits => SizeParser.UnitNames;
+        public IReadOnlyList<string> SizeUnits { get; } = SizeFormatter.Units;
 
         private long? exactSizeMin;
         private long? exactSizeMax;
@@ -117,10 +117,12 @@ namespace VR.MassPackagePurger.ViewModels.Main
         /// </summary>
         private static (string Text, string Unit) SplitBound(long? bytes, string unit)
         {
-            if (bytes is { } value)
-                return SizeParser.Split(value);
+            if (bytes is not { } value)
+                return (string.Empty, unit);
 
-            return (string.Empty, unit);
+            var (number, index) = SizeParser.Split(value);
+
+            return (number, SizeFormatter.Units[index]);
         }
     }
 }

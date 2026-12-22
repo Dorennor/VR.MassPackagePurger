@@ -888,4 +888,5 @@
   <data name="History_Clear" xml:space="preserve"><value>履歴を消去</value></data>
   <data name="History_Clear_Text" xml:space="preserve"><value>一覧を空にします。レジストリのバックアップはフォルダーに残ります。</value></data>
   <data name="History_NotRemoved" xml:space="preserve"><value>削除されませんでした</value></data>
+  <data name="Size_Units" xml:space="preserve"><value>B KB MB GB TB</value></data>
 </root>

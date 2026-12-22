@@ -888,4 +888,5 @@
   <data name="History_Clear" xml:space="preserve"><value>Очистити історію</value></data>
   <data name="History_Clear_Text" xml:space="preserve"><value>Список буде очищено. Резервні копії реєстру залишаться у своїй папці.</value></data>
   <data name="History_NotRemoved" xml:space="preserve"><value>не видалено</value></data>
+  <data name="Size_Units" xml:space="preserve"><value>Б КБ МБ ГБ ТБ</value></data>
 </root>

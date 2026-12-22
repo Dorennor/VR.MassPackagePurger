@@ -888,4 +888,5 @@
   <data name="History_Clear" xml:space="preserve"><value>Limpar histórico</value></data>
   <data name="History_Clear_Text" xml:space="preserve"><value>A lista será esvaziada. As cópias do Registo ficam na respetiva pasta.</value></data>
   <data name="History_NotRemoved" xml:space="preserve"><value>não removido</value></data>
+  <data name="Size_Units" xml:space="preserve"><value>B KB MB GB TB</value></data>
 </root>

@@ -90,6 +90,12 @@ namespace VR.MassPackagePurger.ViewModels.Uninstall
         [ObservableProperty]
         private string summaryTitle = string.Empty;
 
+        /// <summary>
+        /// Something was not removed or a step failed: no green check mark then.
+        /// </summary>
+        [ObservableProperty]
+        private bool hasProblems;
+
         [ObservableProperty]
         private string summaryText = string.Empty;
 
@@ -489,6 +495,7 @@ namespace VR.MassPackagePurger.ViewModels.Uninstall
             catch (Exception ex)
             {
                 AppLog.For(typeof(UninstallViewModel)).LogError(ex, "The step {Step} failed", this.Step);
+                this.HasProblems = true;
                 this.SummaryDetails.Add(ex.Message);
                 this.ShowSummary(null);
             }
@@ -593,6 +600,9 @@ namespace VR.MassPackagePurger.ViewModels.Uninstall
 
             if (this.IsSimulation)
                 this.SummaryTitle = Loc.Format("Summary_Simulation", this.SummaryTitle);
+
+            if (failed.Count > 0 || removal is { Failed.Count: > 0 })
+                this.HasProblems = true;
 
             var lines = new List<string>();
             var appsSize = this.Rows.Where(row => row.State == UninstallState.Completed).Sum(row => row.App.SizeBytes ?? 0);

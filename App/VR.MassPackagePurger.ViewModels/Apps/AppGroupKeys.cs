@@ -4,7 +4,7 @@ using System.IO;
 namespace VR.MassPackagePurger.ViewModels.Apps
 {
     /// <summary>
-    /// Group names for <see cref="AppGroupDescription"/>: the first character for names (like BCU), size ranges, install
+    /// Group names for <see cref="AppGroupDescription"/>: the first letter for names, one "#" for everything else, size ranges, install
     /// month, otherwise the column's own text.
     /// </summary>
     public static class AppGroupKeys
@@ -56,7 +56,7 @@ namespace VR.MassPackagePurger.ViewModels.Apps
         {
             var text = name.TrimStart();
 
-            if (text.Length == 0)
+            if (text.Length == 0 || !char.IsLetter(text[0]))
                 return "#";
 
             return char.ToUpper(text[0], CultureInfo.CurrentCulture).ToString();

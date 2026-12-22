@@ -8,6 +8,9 @@ namespace VR.MassPackagePurger.Services.Filtering
     /// </summary>
     public static partial class SizeParser
     {
+        private const int Step = 1024;
+        private const int MaxIndex = 4;
+
         private static readonly Dictionary<string, long> Units = new(StringComparer.OrdinalIgnoreCase)
         {
             ["b"] = 1,
@@ -21,6 +24,11 @@ namespace VR.MassPackagePurger.Services.Filtering
             ["gb"] = 1024L * 1024 * 1024,
             ["g"] = 1024L * 1024 * 1024,
             ["гб"] = 1024L * 1024 * 1024,
+            ["o"] = 1,
+            ["ko"] = 1024,
+            ["mo"] = 1024L * 1024,
+            ["go"] = 1024L * 1024 * 1024,
+            ["to"] = 1024L * 1024 * 1024 * 1024,
             ["tb"] = 1024L * 1024 * 1024 * 1024,
             ["t"] = 1024L * 1024 * 1024 * 1024,
             ["тб"] = 1024L * 1024 * 1024 * 1024,
@@ -29,11 +37,6 @@ namespace VR.MassPackagePurger.Services.Filtering
         /// <summary>
         /// True with the bytes for a valid size; true with null for an empty text (no limit); false for anything else.
         /// </summary>
-        /// <summary>
-        /// Units offered next to the size fields.
-        /// </summary>
-        public static IReadOnlyList<string> UnitNames { get; } = ["B", "KB", "MB", "GB", "TB"];
-
         public static bool TryParse(string? text, out long? bytes)
         {
             return TryParse(text, "MB", out bytes);
@@ -71,21 +74,21 @@ namespace VR.MassPackagePurger.Services.Filtering
         }
 
         /// <summary>
-        /// Splits a size into a short number and the biggest unit that keeps it at 1 or more: 1610612736 → ("1.5", "GB").
+        /// Splits a size into a short number and the biggest unit that keeps it at 1 or more: 1610612736 → ("1.5", 3). The unit is
+        /// its place from bytes (0) to terabytes (4).
         /// </summary>
-        public static (string Number, string Unit) Split(long bytes)
+        public static (string Number, int Unit) Split(long bytes)
         {
-            var unit = "B";
+            var unit = 0;
+            double value = bytes;
 
-            foreach (var name in UnitNames)
+            while (value >= Step && unit < MaxIndex)
             {
-                if (bytes >= Units[name])
-                    unit = name;
+                value /= Step;
+                unit++;
             }
 
-            var value = Math.Round((double)bytes / Units[unit], 2);
-
-            return (value.ToString("0.##", CultureInfo.CurrentCulture), unit);
+            return (Math.Round(value, 2).ToString("0.##", CultureInfo.CurrentCulture), unit);
         }
 
         [GeneratedRegex(@"^(?<number>\d+(?:[.,]\d+)?)\s*(?<unit>[a-zа-яіїєґ]*)$", RegexOptions.IgnoreCase)]

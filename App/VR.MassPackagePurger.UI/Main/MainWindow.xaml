@@ -640,7 +640,7 @@
         <DockPanel
             x:Name="HeaderBar"
             Grid.Row="2"
-            Margin="20,0,20,16">
+            Margin="24,0,24,16">
             <!--  Toolbar (BCU's icon strip): main actions with text, the rest icon-only with a tooltip.  -->
             <StackPanel
                 x:Name="HeaderToolbar"
@@ -820,7 +820,7 @@
             </StackPanel>
         </DockPanel>
 
-        <Grid Grid.Row="3" Margin="20,4,20,20">
+        <Grid Grid.Row="3" Margin="24,4,24,24">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition x:Name="FilterColumn" Width="230" />
                 <ColumnDefinition x:Name="FilterSplitterColumn" Width="12" />
@@ -1727,6 +1727,21 @@
                             -->
                             <DataGrid.GroupStyle>
                                 <GroupStyle>
+                                    <GroupStyle.ContainerStyle>
+                                        <Style TargetType="GroupItem">
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <!--  The standard one moves the rows 5 px away from their column headers.  -->
+                                                    <ControlTemplate TargetType="GroupItem">
+                                                        <StackPanel>
+                                                            <ContentPresenter x:Name="PART_Header" />
+                                                            <ItemsPresenter x:Name="ItemsPresenter" />
+                                                        </StackPanel>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </GroupStyle.ContainerStyle>
                                     <GroupStyle.HeaderTemplate>
                                         <DataTemplate>
                                             <StackPanel Margin="12,12,0,4" Orientation="Horizontal">
@@ -1906,9 +1921,12 @@
                                     SortMemberPath="SizeBytes">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate DataType="{x:Type vmApps:AppItemViewModel}">
-                                            <StackPanel Margin="0,0,10,0" VerticalAlignment="Center">
+                                            <StackPanel
+                                                Margin="0,0,10,0"
+                                                VerticalAlignment="Center"
+                                                Visibility="{Binding SizeText, Converter={StaticResource EmptyToCollapsed}}">
                                                 <TextBlock
-                                                    HorizontalAlignment="Left"
+                                                    HorizontalAlignment="Right"
                                                     FlowDirection="LeftToRight"
                                                     Text="{Binding SizeText}" />
                                                 <!--  Relative size bar (square-root scale).  -->

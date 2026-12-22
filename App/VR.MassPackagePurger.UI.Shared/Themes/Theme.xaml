@@ -29,6 +29,7 @@
     <SolidColorBrush x:Key="RowSelectedBrush" Color="#242A34" />
     <SolidColorBrush x:Key="DangerBrush" Color="#F25F5C" />
     <SolidColorBrush x:Key="SuccessBrush" Color="#3BB273" />
+    <SolidColorBrush x:Key="WarningBrush" Color="#E0A030" />
 
     <!--  Accent tints; unfrozen so they follow accent changes.  -->
     <SolidColorBrush

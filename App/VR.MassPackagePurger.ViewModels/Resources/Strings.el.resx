@@ -888,4 +888,5 @@
   <data name="History_Clear" xml:space="preserve"><value>Εκκαθάριση ιστορικού</value></data>
   <data name="History_Clear_Text" xml:space="preserve"><value>Η λίστα θα αδειάσει. Τα αντίγραφα του μητρώου μένουν στον φάκελό τους.</value></data>
   <data name="History_NotRemoved" xml:space="preserve"><value>δεν αφαιρέθηκε</value></data>
+  <data name="Size_Units" xml:space="preserve"><value>B KB MB GB TB</value></data>
 </root>

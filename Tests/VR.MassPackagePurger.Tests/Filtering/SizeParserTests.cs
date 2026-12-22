@@ -50,7 +50,7 @@ namespace VR.MassPackagePurger.Tests.Filtering
             using (Assert.EnterMultipleScope())
             {
                 Assert.That(double.Parse(number, System.Globalization.CultureInfo.CurrentCulture), Is.EqualTo(1.5));
-                Assert.That(unit, Is.EqualTo("GB"));
+                Assert.That(unit, Is.EqualTo(3));
             }
         }
 

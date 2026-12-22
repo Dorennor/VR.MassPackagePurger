@@ -888,4 +888,5 @@
   <data name="History_Clear" xml:space="preserve"><value>Rensa historiken</value></data>
   <data name="History_Clear_Text" xml:space="preserve"><value>Listan töms. Säkerhetskopior av registret finns kvar i sin mapp.</value></data>
   <data name="History_NotRemoved" xml:space="preserve"><value>inte borttaget</value></data>
+  <data name="Size_Units" xml:space="preserve"><value>B KB MB GB TB</value></data>
 </root>

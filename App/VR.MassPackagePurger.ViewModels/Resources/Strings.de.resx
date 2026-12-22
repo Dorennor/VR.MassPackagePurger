@@ -888,4 +888,5 @@
   <data name="History_Clear" xml:space="preserve"><value>Verlauf löschen</value></data>
   <data name="History_Clear_Text" xml:space="preserve"><value>Die Liste wird geleert. Registrierungssicherungen bleiben in ihrem Ordner.</value></data>
   <data name="History_NotRemoved" xml:space="preserve"><value>nicht entfernt</value></data>
+  <data name="Size_Units" xml:space="preserve"><value>B KB MB GB TB</value></data>
 </root>

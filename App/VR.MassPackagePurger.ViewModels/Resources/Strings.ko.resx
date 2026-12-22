@@ -888,4 +888,5 @@
   <data name="History_Clear" xml:space="preserve"><value>기록 지우기</value></data>
   <data name="History_Clear_Text" xml:space="preserve"><value>목록이 비워집니다. 레지스트리 백업은 폴더에 그대로 남습니다.</value></data>
   <data name="History_NotRemoved" xml:space="preserve"><value>제거되지 않음</value></data>
+  <data name="Size_Units" xml:space="preserve"><value>B KB MB GB TB</value></data>
 </root>

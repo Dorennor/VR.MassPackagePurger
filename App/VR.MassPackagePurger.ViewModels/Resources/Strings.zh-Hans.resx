@@ -888,4 +888,5 @@
   <data name="History_Clear" xml:space="preserve"><value>清除历史</value></data>
   <data name="History_Clear_Text" xml:space="preserve"><value>列表将被清空。注册表备份仍保留在其文件夹中。</value></data>
   <data name="History_NotRemoved" xml:space="preserve"><value>未移除</value></data>
+  <data name="Size_Units" xml:space="preserve"><value>B KB MB GB TB</value></data>
 </root>

@@ -20,6 +20,16 @@ namespace VR.MassPackagePurger.UI.Shared.Services
             [AccentPreset.Amber] = Color.FromRgb(0xF5, 0x9E, 0x0B),
         };
 
+        /// <summary>
+        /// WPF-UI paints these controls in another shade of the accent than buttons.
+        /// </summary>
+        private static readonly string[] AccentKeys =
+        [
+            "CheckBoxCheckBackgroundFillChecked", "ToggleSwitchFillOn", "ToggleSwitchStrokeOn", "ProgressRingForegroundThemeBrush", "ProgressBarForeground",
+            "ComboBoxItemPillFillBrush", "ListViewItemPillFillBrush", "SliderThumbBackground", "TextControlFocusedBorderBrush", "RadioButtonOuterEllipseCheckedStroke",
+            "InfoBarInformationalSeverityIconBackground",
+        ];
+
         private Window? watchedWindow;
         private AccentPreset accent = AccentPreset.Teal;
         private bool colorBlind;
@@ -181,11 +191,21 @@ namespace VR.MassPackagePurger.UI.Shared.Services
             if (!Accents.TryGetValue(this.accent, out var color))
             {
                 ApplicationAccentColorManager.ApplySystemAccent();
+                UseOneAccent();
 
                 return;
             }
 
             ApplicationAccentColorManager.Apply(color, theme, false);
+            UseOneAccent();
+        }
+
+        private static void UseOneAccent()
+        {
+            var resources = Application.Current.Resources;
+
+            foreach (var key in AccentKeys)
+                resources[key] = resources["AccentFillColorDefaultBrush"];
         }
     }
 }

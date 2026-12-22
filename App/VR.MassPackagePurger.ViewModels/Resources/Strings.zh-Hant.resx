@@ -888,4 +888,5 @@
   <data name="History_Clear" xml:space="preserve"><value>清除歷程記錄</value></data>
   <data name="History_Clear_Text" xml:space="preserve"><value>清單將被清空。登錄備份仍保留在其資料夾中。</value></data>
   <data name="History_NotRemoved" xml:space="preserve"><value>未移除</value></data>
+  <data name="Size_Units" xml:space="preserve"><value>B KB MB GB TB</value></data>
 </root>

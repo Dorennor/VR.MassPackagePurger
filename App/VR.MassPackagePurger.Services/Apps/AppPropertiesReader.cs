@@ -22,6 +22,7 @@ namespace VR.MassPackagePurger.Services.Apps
     /// </summary>
     public class AppPropertiesReader : IAppPropertiesReader
     {
+        private const string DateFormat = "yyyy-MM-dd HH:mm";
         public PropertyPageResult Read(InstalledApp app, PropertyPage page)
         {
             try
@@ -175,8 +176,8 @@ namespace VR.MassPackagePurger.Services.Apps
                 new("Signer", certificate.GetNameInfo(X509NameType.SimpleName, false)),
                 new("Trusted", valid.ToYesNo()),
                 new("IssuedBy", certificate.GetNameInfo(X509NameType.SimpleName, true)),
-                new("ValidFrom", certificate.NotBefore.ToString("g", CultureInfo.CurrentCulture)),
-                new("ValidTo", certificate.NotAfter.ToString("g", CultureInfo.CurrentCulture)),
+                new("ValidFrom", certificate.NotBefore.ToString(DateFormat, CultureInfo.InvariantCulture)),
+                new("ValidTo", certificate.NotAfter.ToString(DateFormat, CultureInfo.InvariantCulture)),
                 new("Subject", certificate.Subject),
                 new("Issuer", certificate.Issuer),
                 new("SerialNumber", certificate.SerialNumber),

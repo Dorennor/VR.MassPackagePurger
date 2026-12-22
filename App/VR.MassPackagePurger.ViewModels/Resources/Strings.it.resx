@@ -888,4 +888,5 @@
   <data name="History_Clear" xml:space="preserve"><value>Cancella cronologia</value></data>
   <data name="History_Clear_Text" xml:space="preserve"><value>L’elenco verrà svuotato. I backup del Registro restano nella loro cartella.</value></data>
   <data name="History_NotRemoved" xml:space="preserve"><value>non rimosso</value></data>
+  <data name="Size_Units" xml:space="preserve"><value>B KB MB GB TB</value></data>
 </root>

@@ -888,4 +888,5 @@
   <data name="History_Clear" xml:space="preserve"><value>Geschiedenis wissen</value></data>
   <data name="History_Clear_Text" xml:space="preserve"><value>De lijst wordt leeggemaakt. Registerback-ups blijven in hun map.</value></data>
   <data name="History_NotRemoved" xml:space="preserve"><value>niet verwijderd</value></data>
+  <data name="Size_Units" xml:space="preserve"><value>B KB MB GB TB</value></data>
 </root>

@@ -888,4 +888,5 @@
   <data name="History_Clear" xml:space="preserve"><value>Vymazat historii</value></data>
   <data name="History_Clear_Text" xml:space="preserve"><value>Seznam se vyprázdní. Zálohy registru zůstanou ve své složce.</value></data>
   <data name="History_NotRemoved" xml:space="preserve"><value>neodinstalováno</value></data>
+  <data name="Size_Units" xml:space="preserve"><value>B KB MB GB TB</value></data>
 </root>

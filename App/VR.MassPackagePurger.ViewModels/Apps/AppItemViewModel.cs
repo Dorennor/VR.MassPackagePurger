@@ -107,6 +107,10 @@ namespace VR.MassPackagePurger.ViewModels.Apps
 
         public string Version => this.App.Version;
 
+        public string SourceAndSize => JoinKnown(this.SourceName, this.SizeText);
+
+        public string PublisherAndSize => JoinKnown(this.Publisher, this.SizeText);
+
         public DateTime? InstallDate => this.App.InstallDate;
 
         /// <summary>
@@ -119,10 +123,7 @@ namespace VR.MassPackagePurger.ViewModels.Apps
                 if (this.App.InstallDate is not { } date)
                     return string.Empty;
 
-                if (this.App.InstallDateHasTime)
-                    return date.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
-
-                return date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+                return DateFormatter.Format(date, this.App.InstallDateHasTime);
             }
         }
 
@@ -256,14 +257,17 @@ namespace VR.MassPackagePurger.ViewModels.Apps
             return Loc.Get("Unknown");
         }
 
+        private static string JoinKnown(params string[] parts)
+        {
+            return string.Join(" · ", parts.Where(part => part.Length > 0));
+        }
+
         private static string GetInstallDateDetails(InstalledApp app)
         {
             if (app.InstallDate is not { } date)
                 return Loc.Get("Unknown");
 
-            var text = date.ToString("d", CultureInfo.CurrentCulture);
-            if (app.InstallDateHasTime)
-                text = date.ToString("g", CultureInfo.CurrentCulture);
+            var text = DateFormatter.Format(date, app.InstallDateHasTime);
 
             if (app.InstallDateSource == InstallDateSource.FileTime)
                 return Loc.Format("DateFromFiles", text);

@@ -888,4 +888,5 @@
   <data name="History_Clear" xml:space="preserve"><value>Effacer l’historique</value></data>
   <data name="History_Clear_Text" xml:space="preserve"><value>La liste sera vidée. Les sauvegardes du Registre restent dans leur dossier.</value></data>
   <data name="History_NotRemoved" xml:space="preserve"><value>non supprimé</value></data>
+  <data name="Size_Units" xml:space="preserve"><value>o Ko Mo Go To</value></data>
 </root>

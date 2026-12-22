@@ -15,7 +15,7 @@ namespace VR.MassPackagePurger.ViewModels.History
             this.HasBackup = entry.BackupDirectory.Length > 0 && Directory.Exists(entry.BackupDirectory);
         }
 
-        public string DateText => this.entry.Date.LocalDateTime.ToString("g", CultureInfo.CurrentCulture);
+        public string DateText => DateFormatter.Format(this.entry.Date.LocalDateTime, true);
 
         public string AppsText
         {

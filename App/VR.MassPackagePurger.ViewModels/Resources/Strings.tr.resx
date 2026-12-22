@@ -888,4 +888,5 @@
   <data name="History_Clear" xml:space="preserve"><value>Geçmişi temizle</value></data>
   <data name="History_Clear_Text" xml:space="preserve"><value>Liste boşaltılacak. Kayıt defteri yedekleri klasöründe kalır.</value></data>
   <data name="History_NotRemoved" xml:space="preserve"><value>kaldırılmadı</value></data>
+  <data name="Size_Units" xml:space="preserve"><value>B KB MB GB TB</value></data>
 </root>

@@ -888,4 +888,5 @@
   <data name="History_Clear" xml:space="preserve"><value>Xóa lịch sử</value></data>
   <data name="History_Clear_Text" xml:space="preserve"><value>Danh sách sẽ được làm trống. Bản sao lưu registry vẫn ở trong thư mục.</value></data>
   <data name="History_NotRemoved" xml:space="preserve"><value>chưa gỡ</value></data>
+  <data name="Size_Units" xml:space="preserve"><value>B KB MB GB TB</value></data>
 </root>

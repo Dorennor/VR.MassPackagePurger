@@ -888,4 +888,5 @@
   <data name="History_Clear" xml:space="preserve"><value>Počisti zgodovino</value></data>
   <data name="History_Clear_Text" xml:space="preserve"><value>Seznam bo izpraznjen. Varnostne kopije registra ostanejo v svoji mapi.</value></data>
   <data name="History_NotRemoved" xml:space="preserve"><value>ni odstranjeno</value></data>
+  <data name="Size_Units" xml:space="preserve"><value>B KB MB GB TB</value></data>
 </root>

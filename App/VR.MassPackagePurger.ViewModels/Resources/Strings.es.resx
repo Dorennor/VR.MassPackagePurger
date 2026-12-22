@@ -888,4 +888,5 @@
   <data name="History_Clear" xml:space="preserve"><value>Borrar historial</value></data>
   <data name="History_Clear_Text" xml:space="preserve"><value>La lista se vaciará. Las copias del Registro se quedan en su carpeta.</value></data>
   <data name="History_NotRemoved" xml:space="preserve"><value>no eliminado</value></data>
+  <data name="Size_Units" xml:space="preserve"><value>B KB MB GB TB</value></data>
 </root>
