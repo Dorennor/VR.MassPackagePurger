@@ -14,9 +14,9 @@ using FlaUI.Core;
 using Microsoft.Extensions.Logging;
 
 using VR.MassPackagePurger.Interfaces;
+using VR.MassPackagePurger.Interfaces.Uninstall;
 using VR.MassPackagePurger.Logging;
-using VR.MassPackagePurger.Models;
-using VR.MassPackagePurger.Models.Enums;
+using VR.MassPackagePurger.Models.Uninstall;
 
 namespace VR.MassPackagePurger.Helpers.Automatizer
 {

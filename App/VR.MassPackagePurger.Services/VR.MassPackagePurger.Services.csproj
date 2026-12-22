@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--  Everything that works with the theme projects: scanning, uninstalling, leftovers, startup entries, settings storage.  -->
+  <PropertyGroup>
+    <!--  LibraryImport (source-generated P/Invoke) needs it.  -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="VR.MassPackagePurger.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Apps\VR.MassPackagePurger.Apps.Scanning\VR.MassPackagePurger.Apps.Scanning.csproj" />
+    <ProjectReference Include="..\..\Common\VR.MassPackagePurger.Common\VR.MassPackagePurger.Common.csproj" />
+    <ProjectReference Include="..\VR.MassPackagePurger.Interfaces\VR.MassPackagePurger.Interfaces.csproj" />
+    <ProjectReference Include="..\VR.MassPackagePurger.Models\VR.MassPackagePurger.Models.csproj" />
+    <ProjectReference Include="..\..\Leftovers\VR.MassPackagePurger.Leftovers\VR.MassPackagePurger.Leftovers.csproj" />
+    <ProjectReference Include="..\..\Uninstall\VR.MassPackagePurger.Uninstall\VR.MassPackagePurger.Uninstall.csproj" />
+  </ItemGroup>
+
+</Project>

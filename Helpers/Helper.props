@@ -7,7 +7,7 @@
     <OutputType>Exe</OutputType>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>
-    <ApplicationManifest>$(MSBuildThisFileDirectory)..\VR.MassPackagePurger.UI\app.manifest</ApplicationManifest>
+    <ApplicationManifest>$(MSBuildThisFileDirectory)..\App\VR.MassPackagePurger.UI\app.manifest</ApplicationManifest>
   </PropertyGroup>
 
   <ItemGroup>

@@ -1,0 +1,110 @@
+<ui:FluentWindow
+    x:Class="VR.MassPackagePurger.UI.Apps.TargetWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:helpers="clr-namespace:VR.MassPackagePurger.UI.Shared.Helpers;assembly=VR.MassPackagePurger.UI.Shared"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    Title="{helpers:Tr Target_Title}"
+    Width="520"
+    AllowDrop="True"
+    Background="{DynamicResource AppBackgroundBrush}"
+    DragOver="OnDragOver"
+    Drop="OnDrop"
+    ExtendsContentIntoTitleBar="True"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    ResizeMode="NoResize"
+    ShowInTaskbar="False"
+    SizeToContent="Height"
+    WindowBackdropType="None"
+    WindowCornerPreference="Round"
+    WindowStartupLocation="CenterOwner">
+    <DockPanel>
+        <ui:TitleBar
+            Title="{helpers:Tr Target_Title}"
+            DockPanel.Dock="Top"
+            ShowMaximize="False"
+            ShowMinimize="False" />
+
+        <Border
+            Padding="20,12"
+            BorderBrush="{DynamicResource SurfaceBorderBrush}"
+            BorderThickness="0,1,0,0"
+            DockPanel.Dock="Bottom">
+            <Button
+                MinWidth="90"
+                HorizontalAlignment="Right"
+                Click="OnCancelClick"
+                Content="{helpers:Tr Cancel}"
+                IsCancel="True"
+                Style="{StaticResource FlatButton}" />
+        </Border>
+
+        <StackPanel Margin="20,4,20,18">
+            <TextBlock
+                Margin="0,0,0,14"
+                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                Text="{helpers:Tr Target_Intro}"
+                TextWrapping="Wrap" />
+
+            <!--  Crosshair: press, drag onto a window, release (BCU window targeter).  -->
+            <Border
+                x:Name="Crosshair"
+                Padding="16"
+                Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource SurfaceBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Cursor="Cross"
+                MouseLeftButtonDown="OnCrosshairDown"
+                MouseLeftButtonUp="OnCrosshairUp"
+                MouseMove="OnCrosshairMove">
+                <DockPanel>
+                    <ui:SymbolIcon
+                        Margin="0,0,16,0"
+                        DockPanel.Dock="Left"
+                        FontSize="40"
+                        Foreground="{DynamicResource AccentFillColorDefaultBrush}"
+                        Symbol="Target24" />
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock FontWeight="SemiBold" Text="{helpers:Tr Target_Drag}" />
+                        <TextBlock
+                            x:Name="HoverText"
+                            Margin="0,2,0,0"
+                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                            Text="{helpers:Tr Target_DragHint}"
+                            TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <UniformGrid Margin="0,10,0,0" Columns="2">
+                <Button
+                    Margin="0,0,5,0"
+                    HorizontalAlignment="Stretch"
+                    Click="OnPickFileClick"
+                    Style="{StaticResource FlatButton}">
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon Margin="0,0,8,0" Symbol="Document24" />
+                        <TextBlock Text="{helpers:Tr Target_PickFile}" />
+                    </StackPanel>
+                </Button>
+                <Button
+                    Margin="5,0,0,0"
+                    HorizontalAlignment="Stretch"
+                    Click="OnPickFolderClick"
+                    Style="{StaticResource FlatButton}">
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon Margin="0,0,8,0" Symbol="Folder24" />
+                        <TextBlock Text="{helpers:Tr Target_PickFolder}" />
+                    </StackPanel>
+                </Button>
+            </UniformGrid>
+
+            <TextBlock
+                Margin="0,12,0,0"
+                HorizontalAlignment="Center"
+                Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                Text="{helpers:Tr Target_DropHint}" />
+        </StackPanel>
+    </DockPanel>
+</ui:FluentWindow>

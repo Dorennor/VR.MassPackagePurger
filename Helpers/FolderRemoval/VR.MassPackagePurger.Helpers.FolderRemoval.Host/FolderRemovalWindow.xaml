@@ -4,7 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:helpers="clr-namespace:VR.MassPackagePurger.UI.Shared.Helpers;assembly=VR.MassPackagePurger.UI.Shared"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
-    xmlns:viewModels="clr-namespace:VR.MassPackagePurger.ViewModels;assembly=VR.MassPackagePurger.ViewModels"
+    xmlns:vmApps="clr-namespace:VR.MassPackagePurger.ViewModels.Apps;assembly=VR.MassPackagePurger.ViewModels"
     Title="{Binding Title, Mode=OneWay}"
     Width="680"
     Height="600"
@@ -171,7 +171,7 @@
                             </Style>
                         </TreeView.ItemContainerStyle>
                         <TreeView.ItemTemplate>
-                            <HierarchicalDataTemplate DataType="{x:Type viewModels:FolderEntryViewModel}" ItemsSource="{Binding Children}">
+                            <HierarchicalDataTemplate DataType="{x:Type vmApps:FolderEntryViewModel}" ItemsSource="{Binding Children}">
                                 <DockPanel Background="Transparent" ToolTip="{Binding Path}">
                                     <DockPanel.ContextMenu>
                                         <ContextMenu>

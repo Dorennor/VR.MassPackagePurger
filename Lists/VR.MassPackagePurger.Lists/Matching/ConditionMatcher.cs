@@ -7,7 +7,7 @@
 using System.Text.RegularExpressions;
 
 using VR.MassPackagePurger.Apps;
-using VR.MassPackagePurger.Models.Enums;
+using VR.MassPackagePurger.Models.Filtering;
 using VR.MassPackagePurger.Models.Lists;
 
 namespace VR.MassPackagePurger.Lists.Matching

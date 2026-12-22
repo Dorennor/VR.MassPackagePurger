@@ -1,7 +1,7 @@
 using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Lists.Matching;
 using VR.MassPackagePurger.Lists.Storage;
-using VR.MassPackagePurger.Models.Enums;
+using VR.MassPackagePurger.Models.Filtering;
 using VR.MassPackagePurger.Models.Lists;
 
 namespace VR.MassPackagePurger.Integration.Tests.Lists

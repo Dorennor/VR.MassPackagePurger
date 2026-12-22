@@ -1,4 +1,13 @@
 <Solution>
+  <Folder Name="/App/">
+    <Project Path="App/VR.MassPackagePurger.Models/VR.MassPackagePurger.Models.csproj" />
+    <Project Path="App/VR.MassPackagePurger.Interfaces/VR.MassPackagePurger.Interfaces.csproj" />
+    <Project Path="App/VR.MassPackagePurger.Services/VR.MassPackagePurger.Services.csproj" />
+    <Project Path="App/VR.MassPackagePurger.ViewModels/VR.MassPackagePurger.ViewModels.csproj" />
+    <Project Path="App/VR.MassPackagePurger.UI.Shared/VR.MassPackagePurger.UI.Shared.csproj" />
+    <Project Path="App/VR.MassPackagePurger.UI/VR.MassPackagePurger.UI.csproj" />
+    <Project Path="App/VR.MassPackagePurger.Cli/VR.MassPackagePurger.Cli.csproj" />
+  </Folder>
   <Folder Name="/Apps/">
     <Project Path="Apps/VR.MassPackagePurger.Apps/VR.MassPackagePurger.Apps.csproj" />
     <Project Path="Apps/VR.MassPackagePurger.Apps.Details/VR.MassPackagePurger.Apps.Details.csproj" />
@@ -72,13 +81,6 @@
     <File Path="Licenses/BCU-Licence.txt" />
     <File Path="Licenses/BCU-NOTICE.txt" />
   </Folder>
-  <Project Path="VR.MassPackagePurger.Models/VR.MassPackagePurger.Models.csproj" />
-  <Project Path="VR.MassPackagePurger.Interfaces/VR.MassPackagePurger.Interfaces.csproj" />
-  <Project Path="VR.MassPackagePurger.Services/VR.MassPackagePurger.Services.csproj" />
-  <Project Path="VR.MassPackagePurger.ViewModels/VR.MassPackagePurger.ViewModels.csproj" />
-  <Project Path="VR.MassPackagePurger.UI.Shared/VR.MassPackagePurger.UI.Shared.csproj" />
-  <Project Path="VR.MassPackagePurger.UI/VR.MassPackagePurger.UI.csproj" />
-  <Project Path="VR.MassPackagePurger.Cli/VR.MassPackagePurger.Cli.csproj" />
   <Folder Name="/Tests/">
     <Project Path="Tests/UninstallTestApp/VR.MassPackagePurger.UninstallTestApp.csproj" />
     <Project Path="Tests/VR.MassPackagePurger.Tests/VR.MassPackagePurger.Tests.csproj" />

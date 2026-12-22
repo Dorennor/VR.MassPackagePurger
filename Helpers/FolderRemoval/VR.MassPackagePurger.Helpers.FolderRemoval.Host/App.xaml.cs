@@ -4,15 +4,13 @@ using System.Windows;
 using Microsoft.Extensions.Logging;
 
 using VR.MassPackagePurger.Logging;
-using VR.MassPackagePurger.Models;
 using VR.MassPackagePurger.Models.Settings;
 using VR.MassPackagePurger.Models.Storage;
-using VR.MassPackagePurger.Services;
+using VR.MassPackagePurger.Services.Leftovers;
 using VR.MassPackagePurger.UI.Shared.Helpers;
 using VR.MassPackagePurger.UI.Shared.Services;
 using VR.MassPackagePurger.ViewModels;
-using VR.MassPackagePurger.ViewModels.Helpers;
-using VR.MassPackagePurger.ViewModels.Models;
+using VR.MassPackagePurger.ViewModels.Leftovers;
 
 namespace VR.MassPackagePurger.Helpers.FolderRemoval.Host
 {

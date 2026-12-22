@@ -30,7 +30,10 @@ analyzers clean. Next (Legacy_Plan.md phase 0): the first run of the end-to-end 
 0.2.8: so is the leftover search (`Leftovers/VR.MassPackagePurger.Leftovers`).
 0.2.9: so is the app scan (`Apps/*`); the BCU core only runs uninstallers now.
 0.2.10: uninstalling too (`Uninstall/VR.MassPackagePurger.Uninstall`); the old `Core` project is gone, `Core.Tools` and `Core.Shared` are left.
-0.2.11: they are gone too, rewritten in `Common`; no BCU project and no Windows Forms are left. Next: Legacy_Plan phase 7.
+0.2.11: they are gone too, rewritten in `Common`; no BCU project and no Windows Forms are left. All phases of Legacy_Plan are done with 0.2.13.
+0.2.13: Legacy_Plan phase 7. Our own projects are in `App/`, sorted by theme inside (`Apps`, `Filtering`, `Uninstall`, `Leftovers`, `Startup`,
+`Lists`, `Settings`; `Main` for the main window); the namespace follows the folder. Also fixed: the install date of an app without one
+was read before its uninstaller was found, so it was always the folder's.
 0.2.12: one log, `Logs\MassPackagePurger.log`, for the app, the console and the helpers (over 2 MB it becomes `.old.log`).
 Also 0.2.9: the click-through helper could take another program for the uninstaller (a process id used again by Windows), hang
 and end that program; only processes younger than their parent count as children now (`ProcessTree`). Its window opens at the
@@ -98,7 +101,7 @@ data, parallel merge scoring and the NSIS byte search; Windows updates load sepa
 
 Small known issues: "Оновлення Windows" is cut in the filter pane (Ukrainian); size units stay MB/GB in Ukrainian.
 
-Working notes: strings live in VR.MassPackagePurger.ViewModels/Resources/Strings(.uk).resx (XAML `{helpers:Tr Key}`, code
+Working notes: strings live in App/VR.MassPackagePurger.ViewModels/Resources/Strings(.uk).resx (XAML `{helpers:Tr Key}`, code
 `Loc.Get/Format`); column layout keys = attached `helpers:ColumnLayout.Key`. Screenshots for checks: copy the output
 folder to a temp folder with `{"SetupDone": true}` Settings.json, run it there, CopyFromScreen. Close only the app
 instance you started.
@@ -115,12 +118,12 @@ dotnet test VR.MassPackagePurger.slnx
   small shared tools (commands, paths, registry keys, texts), used by all. New code starts processes through `IProcessRunner`, never `Process.Start`.
 - `Common/VR.MassPackagePurger.Logging` — the log. Services get `ILogger<T>` injected; static classes and data objects use `AppLog.For(typeof(X))`.
   A failed part of a scan or search goes to `LogSkippedPart`, which also shows it to the user.
-- `VR.MassPackagePurger.Models` → `Interfaces` → `Services` → `ViewModels` (WPF library: ICollectionView grouping, brushes,
+- `App/VR.MassPackagePurger.Models` → `Interfaces` → `Services` → `ViewModels` (WPF library: ICollectionView grouping, brushes,
   WPF-UI symbols) → `UI` (WinExe "Mass Package Purger", self-contained win-x64, NOT single-file: the core finds its helper
-  exes next to itself). The UI project references the BCU helper exe projects so they are built and copied next to it,
-  plus `VR.MassPackagePurger.Cli` (MPP-console.exe). Models reference `Apps` (InstalledApp wraps its AppEntry).
+  exes next to itself). The UI project references the helper exe projects so they are built and copied next to it,
+  plus `App/VR.MassPackagePurger.Cli` (MPP-console.exe). Models reference `Apps` (InstalledApp wraps its AppEntry).
 - `Tests/VR.MassPackagePurger.Tests` — NUnit unit tests of our code; references Services, ViewModels and Cli.
-- `Tests/VR.MassPackagePurger.Integration.Tests` — NUnit tests pinning existing behaviour (BCU core, helper libraries) with
+- `Tests/VR.MassPackagePurger.Integration.Tests` — NUnit tests pinning existing behaviour (theme projects, helper libraries) with
   temp-folder fixtures and fakes; no real uninstalls (user 2026-12-18: keep them in this separate project).
 - `Helpers/<name>/` — a helper split into a library (our conventions, testable) + a `.Host` exe (BCU file name); Steam
   first (Legacy_Plan.md).

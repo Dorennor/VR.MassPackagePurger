@@ -1,9 +1,9 @@
 using VR.MassPackagePurger.Apps;
-using VR.MassPackagePurger.Interfaces;
+using VR.MassPackagePurger.Interfaces.Lists;
 using VR.MassPackagePurger.Lists.Matching;
 using VR.MassPackagePurger.Lists.Storage;
-using VR.MassPackagePurger.Models;
-using VR.MassPackagePurger.Models.Enums;
+using VR.MassPackagePurger.Models.Apps;
+using VR.MassPackagePurger.Models.Filtering;
 using VR.MassPackagePurger.Models.Lists;
 using VR.MassPackagePurger.Models.Settings;
 using VR.MassPackagePurger.Models.Storage;

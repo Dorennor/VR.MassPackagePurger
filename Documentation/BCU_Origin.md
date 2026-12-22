@@ -21,7 +21,7 @@ No original BCU project is left (since 0.2.11): what we use was rewritten in our
 | `Helpers/WindowsUpdate/VR.MassPackagePurger.Helpers.WindowsUpdate` + `.Host` | `WinUpdateHelper` | `VR.MassPackagePurger.Helpers.WindowsUpdate.dll` + `WinUpdateHelper.exe` | Windows updates. Logic in the library (our conventions, testable through `IWindowsUpdateAgent`), the exe is only its command line. |
 | `Helpers/Automatizer/VR.MassPackagePurger.Helpers.Automatizer` + `.Host` | `UninstallerAutomatizer` | `VR.MassPackagePurger.Helpers.Automatizer.dll` + `UninstallerAutomatizer.exe` | Clicks through NSIS uninstallers that have no quiet mode. The exe is our own WPF window. |
 | `Helpers/FolderRemoval/VR.MassPackagePurger.Helpers.FolderRemoval` + `.Host` | `UniversalUninstaller` | `VR.MassPackagePurger.Helpers.FolderRemoval.dll` + `UniversalUninstaller.exe` | Deletes the folder of an app without an uninstaller. The exe is our own WPF window. |
-| `VR.MassPackagePurger.UI/Resources/MicrosoftProgram_Install_and_Uninstall.meta.diagcab` | `BulkCrapUninstaller/Resources/...` | `Resources\...` | Microsoft "Program Install and Uninstall" troubleshooter (Tools menu), as in BCU. |
+| `App/VR.MassPackagePurger.UI/Resources/MicrosoftProgram_Install_and_Uninstall.meta.diagcab` | `BulkCrapUninstaller/Resources/...` | `Resources\...` | Microsoft "Program Install and Uninstall" troubleshooter (Tools menu), as in BCU. |
 
 The helper exes keep their original file names: the uninstall commands of the scan, also those in exported lists, name them.
 

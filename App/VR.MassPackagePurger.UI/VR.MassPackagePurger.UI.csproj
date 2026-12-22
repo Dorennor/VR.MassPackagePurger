@@ -1,0 +1,79 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <ApplicationIcon>..\VR.MassPackagePurger.UI.Shared\Assets\AppIcon.ico</ApplicationIcon>
+    <OutputType>WinExe</OutputType>
+    <!-- LibraryImport (window targeting) generates unsafe marshalling code. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>VR.MassPackagePurger.UI</RootNamespace>
+    <!--
+      Short exe name like BCU's BCUninstaller.exe, so shortcuts read "MassPackagePurger" (an apostrophe is not even allowed here:
+      WPF rejects it in an assembly name). The full name is the file description (Task Manager, file properties).
+    -->
+    <AssemblyName>MassPackagePurger</AssemblyName>
+    <AssemblyTitle>Mass Package Purger</AssemblyTitle>
+    <!--
+      Always self-contained win-x64: the BCU helper exes copied next to ours are self-contained too and share these runtime files.
+      Not single-file: BCU looks for its helpers in the folder of UninstallTools.dll.
+    -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+  </PropertyGroup>
+
+  <!--  Uninstalling and leftover removal (HKLM, Program Files) need admin rights: Windows asks (UAC) at start, like BCU.  -->
+  <PropertyGroup>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <PublishReadyToRun>true</PublishReadyToRun>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="VR.MassPackagePurger.Tests" />
+  </ItemGroup>
+
+  <!--  Help → Open help (F1): local pages, like BCU's BCU_manual.html.  -->
+  <ItemGroup>
+    <Content Include="Help\*.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\..\NOTICE" Link="NOTICE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!--  Apache-2.0 section 4: the original's licence and NOTICE travel with every copy.  -->
+    <!--  Microsoft "Program Install and Uninstall" troubleshooter, shipped with BCU in the same place (Tools menu).  -->
+    <None Include="Resources\MicrosoftProgram_Install_and_Uninstall.meta.diagcab" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!--  Microsoft "Show or hide updates" (wushowhide), signed by Microsoft; our addition (Tools menu).  -->
+    <None Include="Resources\wushowhide.diagcab" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\..\LICENSE" Link="LICENSE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\..\Licenses\BCU-Licence.txt" Link="BCU-Licence.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\..\Licenses\BCU-NOTICE.txt" Link="BCU-NOTICE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.14" />
+    <PackageReference Include="WPF-UI" Version="4.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VR.MassPackagePurger.UI.Shared\VR.MassPackagePurger.UI.Shared.csproj" />
+    <ProjectReference Include="..\VR.MassPackagePurger.ViewModels\VR.MassPackagePurger.ViewModels.csproj" />
+    <ProjectReference Include="..\VR.MassPackagePurger.Services\VR.MassPackagePurger.Services.csproj" />
+    <ProjectReference Include="..\..\Lists\VR.MassPackagePurger.Lists\VR.MassPackagePurger.Lists.csproj" />
+    <!--  MPP-console.exe next to ours (same folder: same Settings.json and BCU helpers).  -->
+    <ProjectReference Include="..\VR.MassPackagePurger.Cli\VR.MassPackagePurger.Cli.csproj" />
+  </ItemGroup>
+
+  <!--
+    Helper exes: the uninstall and scan code starts them from its own folder, so they are built and copied next to our exe
+    (Steam, Store apps, Windows updates, Oculus, scripts, click-through automation, folder-only uninstalls).
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\Helpers\Automatizer\VR.MassPackagePurger.Helpers.Automatizer.Host\VR.MassPackagePurger.Helpers.Automatizer.Host.csproj" />
+    <ProjectReference Include="..\..\Helpers\FolderRemoval\VR.MassPackagePurger.Helpers.FolderRemoval.Host\VR.MassPackagePurger.Helpers.FolderRemoval.Host.csproj" />
+    <ProjectReference Include="..\..\Helpers\Oculus\VR.MassPackagePurger.Helpers.Oculus.Host\VR.MassPackagePurger.Helpers.Oculus.Host.csproj" />
+    <ProjectReference Include="..\..\Helpers\Script\VR.MassPackagePurger.Helpers.Script.Host\VR.MassPackagePurger.Helpers.Script.Host.csproj" />
+    <ProjectReference Include="..\..\Helpers\Steam\VR.MassPackagePurger.Helpers.Steam.Host\VR.MassPackagePurger.Helpers.Steam.Host.csproj" />
+    <ProjectReference Include="..\..\Helpers\StoreApps\VR.MassPackagePurger.Helpers.StoreApps.Host\VR.MassPackagePurger.Helpers.StoreApps.Host.csproj" />
+    <ProjectReference Include="..\..\Helpers\WindowsUpdate\VR.MassPackagePurger.Helpers.WindowsUpdate.Host\VR.MassPackagePurger.Helpers.WindowsUpdate.Host.csproj" />
+  </ItemGroup>
+
+</Project>

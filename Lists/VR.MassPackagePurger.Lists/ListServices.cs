@@ -1,6 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 
-using VR.MassPackagePurger.Interfaces;
+using VR.MassPackagePurger.Interfaces.Lists;
 
 namespace VR.MassPackagePurger.Lists
 {

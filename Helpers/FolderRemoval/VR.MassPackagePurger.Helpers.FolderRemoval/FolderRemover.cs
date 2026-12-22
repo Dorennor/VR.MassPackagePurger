@@ -5,8 +5,9 @@
     window; it no longer follows junctions and symbolic links, and one locked file does not stop the rest.
 */
 
-using VR.MassPackagePurger.Interfaces;
-using VR.MassPackagePurger.Models;
+using VR.MassPackagePurger.Interfaces.Leftovers;
+using VR.MassPackagePurger.Models.Apps;
+using VR.MassPackagePurger.Models.Leftovers;
 
 namespace VR.MassPackagePurger.Helpers.FolderRemoval
 {

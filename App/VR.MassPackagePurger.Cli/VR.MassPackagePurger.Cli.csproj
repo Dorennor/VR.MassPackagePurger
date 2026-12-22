@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    MPP-console (BCU-console twin): the same verbs, switches and return codes as BCU's console app, on our core (our settings, protected
+    folders and leftover rules). Shipped next to the main exe and reads the same Settings.json; never writes it.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>VR.MassPackagePurger.Cli</RootNamespace>
+    <AssemblyName>MPP-console</AssemblyName>
+    <ApplicationIcon>..\VR.MassPackagePurger.UI.Shared\Assets\AppIcon.ico</ApplicationIcon>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="VR.MassPackagePurger.Tests" />
+  </ItemGroup>
+
+  <!--  Core asks for a few texts (leftover reasons): the English strings of the main app.  -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\VR.MassPackagePurger.ViewModels\Resources\Strings.resx" LogicalName="VR.MassPackagePurger.Cli.Strings.resources" Link="Resources\Strings.resx" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.14" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VR.MassPackagePurger.Services\VR.MassPackagePurger.Services.csproj" />
+    <ProjectReference Include="..\..\Lists\VR.MassPackagePurger.Lists\VR.MassPackagePurger.Lists.csproj" />
+  </ItemGroup>
+
+</Project>

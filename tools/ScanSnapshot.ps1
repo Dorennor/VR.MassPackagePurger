@@ -26,7 +26,7 @@ param(
     [Parameter(Position = 2)]
     [string] $OtherName,
 
-    [string] $Console = (Join-Path $PSScriptRoot '..\VR.MassPackagePurger.UI\bin\Debug\net10.0-windows10.0.18362.0\win-x64\MPP-console.exe')
+    [string] $Console = (Join-Path $PSScriptRoot '..\App\VR.MassPackagePurger.UI\bin\Debug\net10.0-windows10.0.18362.0\win-x64\MPP-console.exe')
 )
 
 $ErrorActionPreference = 'Stop'

@@ -9,8 +9,8 @@
     <!--  The core starts it by this name (as BCU does).  -->
     <AssemblyName>UniversalUninstaller</AssemblyName>
     <AssemblyTitle>Mass Package Purger: folder removal</AssemblyTitle>
-    <ApplicationIcon>..\..\..\VR.MassPackagePurger.UI.Shared\Assets\AppIcon.ico</ApplicationIcon>
-    <ApplicationManifest>..\..\..\VR.MassPackagePurger.UI\app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\..\..\App\VR.MassPackagePurger.UI.Shared\Assets\AppIcon.ico</ApplicationIcon>
+    <ApplicationManifest>..\..\..\App\VR.MassPackagePurger.UI\app.manifest</ApplicationManifest>
     <!--  Runs from the app's folder and shares its runtime files.  -->
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>
@@ -18,7 +18,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\VR.MassPackagePurger.Helpers.FolderRemoval\VR.MassPackagePurger.Helpers.FolderRemoval.csproj" />
-    <ProjectReference Include="..\..\..\VR.MassPackagePurger.UI.Shared\VR.MassPackagePurger.UI.Shared.csproj" />
+    <ProjectReference Include="..\..\..\App\VR.MassPackagePurger.UI.Shared\VR.MassPackagePurger.UI.Shared.csproj" />
   </ItemGroup>
 
 </Project>

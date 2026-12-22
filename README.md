@@ -32,16 +32,17 @@ Without BCU none of this would exist — all credit for the core goes to its aut
 | `Leftovers/VR.MassPackagePurger.Leftovers` | Leftovers of removed apps: finders, score, backup and removal; folders that belong to no app. |
 | `Startup/VR.MassPackagePurger.Startup` | Autostart entries: Run keys, Startup folders, scheduled tasks, services, browser helpers. |
 | `Uninstall/VR.MassPackagePurger.Uninstall` | Runs uninstallers: one or several at a time, waits for what they start, stuck ones, exit codes. |
-| `VR.MassPackagePurger.Models` | Data shapes: installed apps, leftovers, settings, uninstall lists, search. |
-| `VR.MassPackagePurger.Interfaces` | Service interfaces. |
-| `VR.MassPackagePurger.Services` | Services on the theme projects (catalogue, uninstall runner, leftovers, startup, settings store) and their helpers. |
-| `VR.MassPackagePurger.ViewModels` | View models, presentation models, UI service interfaces and the UI strings (`Resources/Strings*.resx`). |
-| `VR.MassPackagePurger.UI` | WPF app `MassPackagePurger.exe`: windows, controls, WPF services, help pages, icon. |
-| `VR.MassPackagePurger.Cli` | `MPP-console.exe`. |
+| `App/` | The program itself. Inside each project the folders are themes: apps, filtering, uninstall, leftovers, startup, lists, settings. |
+| `App/VR.MassPackagePurger.Models` | Data shapes: installed apps, leftovers, settings, uninstall lists, search. |
+| `App/VR.MassPackagePurger.Interfaces` | Service interfaces. |
+| `App/VR.MassPackagePurger.Services` | Services on the theme projects (catalogue, uninstall runner, leftovers, startup, settings store) and their helpers. |
+| `App/VR.MassPackagePurger.ViewModels` | View models, presentation models, UI service interfaces and the UI strings (`Resources/Strings*.resx`). |
+| `App/VR.MassPackagePurger.UI` | WPF app `MassPackagePurger.exe`: windows, controls, WPF services, help pages, icon. |
+| `App/VR.MassPackagePurger.Cli` | `MPP-console.exe`. |
 | `Tests/VR.MassPackagePurger.Tests` | NUnit unit tests of our code. |
-| `Tests/VR.MassPackagePurger.Integration.Tests` | NUnit tests that pin existing behaviour (BCU code, helpers) with fixtures and fakes, no real uninstalls. |
+| `Tests/VR.MassPackagePurger.Integration.Tests` | NUnit tests that pin existing behaviour (theme projects, helpers) with fixtures and fakes, no real uninstalls. |
 | `Helpers/` | Separate programs for Steam, Store apps, Windows Update, Oculus, Windows tweaks, automatic clicking and folder removal: each a library + a thin exe. |
-| `VR.MassPackagePurger.UI.Shared` | The look of every window: theme, icon, prompts. |
+| `App/VR.MassPackagePurger.UI.Shared` | The look of every window: theme, icon, prompts. |
 | `Licenses/` | BCU licence and NOTICE. |
 | `Documentation/` | Project context, BCU feature checklist, origin of the BCU code ([BCU_Origin.md](Documentation/BCU_Origin.md)), plan, analysis. |
 | `tools/IconGen` | Renders the app icon. |
@@ -55,7 +56,7 @@ dotnet test VR.MassPackagePurger.slnx
 ```
 
 .NET 10 SDK on Windows; nothing else (plain `dotnet build` is enough). The app asks for administrator
-rights at start, like BCU. Output: `VR.MassPackagePurger.UI\bin\<configuration>\net10.0-windows10.0.18362.0\win-x64\`.
+rights at start, like BCU. Output: `App\VR.MassPackagePurger.UI\bin\<configuration>\net10.0-windows10.0.18362.0\win-x64\`.
 
 ## Credits and licences
 

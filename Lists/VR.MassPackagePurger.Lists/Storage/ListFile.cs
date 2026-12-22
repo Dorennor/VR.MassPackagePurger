@@ -9,7 +9,7 @@ using System.Xml;
 using System.Xml.Serialization;
 
 using VR.MassPackagePurger.Lists.Matching;
-using VR.MassPackagePurger.Models.Enums;
+using VR.MassPackagePurger.Models.Filtering;
 using VR.MassPackagePurger.Models.Lists;
 
 namespace VR.MassPackagePurger.Lists.Storage

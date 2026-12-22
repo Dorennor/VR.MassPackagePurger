@@ -2,7 +2,7 @@ using System.Collections.Specialized;
 using System.Windows;
 
 using VR.MassPackagePurger.UI.Shared.Helpers;
-using VR.MassPackagePurger.ViewModels;
+using VR.MassPackagePurger.ViewModels.Uninstall;
 
 namespace VR.MassPackagePurger.Helpers.Automatizer.Host
 {

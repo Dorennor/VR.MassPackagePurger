@@ -19,7 +19,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\VR.MassPackagePurger.Interfaces\VR.MassPackagePurger.Interfaces.csproj" />
+    <ProjectReference Include="..\..\..\App\VR.MassPackagePurger.Interfaces\VR.MassPackagePurger.Interfaces.csproj" />
     <ProjectReference Include="..\..\..\Common\VR.MassPackagePurger.Common\VR.MassPackagePurger.Common.csproj" />
   </ItemGroup>
 

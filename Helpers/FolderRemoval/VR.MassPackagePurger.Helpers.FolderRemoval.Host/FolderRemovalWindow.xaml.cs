@@ -1,7 +1,7 @@
 using System.ComponentModel;
 
 using VR.MassPackagePurger.UI.Shared.Helpers;
-using VR.MassPackagePurger.ViewModels;
+using VR.MassPackagePurger.ViewModels.Leftovers;
 
 namespace VR.MassPackagePurger.Helpers.FolderRemoval.Host
 {

@@ -1,0 +1,335 @@
+<ui:FluentWindow
+    x:Class="VR.MassPackagePurger.UI.Startup.StartupManagerWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:shared="clr-namespace:VR.MassPackagePurger.UI.Shared.Helpers;assembly=VR.MassPackagePurger.UI.Shared"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:uiFiltering="clr-namespace:VR.MassPackagePurger.UI.Filtering"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:vmStartup="clr-namespace:VR.MassPackagePurger.ViewModels.Startup;assembly=VR.MassPackagePurger.ViewModels"
+    Title="{shared:Tr Startup_Title}"
+    Width="1180"
+    Height="720"
+    MinWidth="720"
+    MinHeight="420"
+    d:DataContext="{d:DesignInstance Type=vmStartup:StartupManagerViewModel}"
+    Background="{DynamicResource AppBackgroundBrush}"
+    ExtendsContentIntoTitleBar="True"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    ShowInTaskbar="False"
+    WindowBackdropType="None"
+    WindowCornerPreference="Round"
+    WindowStartupLocation="CenterOwner"
+    mc:Ignorable="d">
+    <ui:FluentWindow.Resources>
+        <ContextMenu x:Key="RowMenu">
+            <MenuItem Command="{Binding OpenFileLocationCommand}" Header="{shared:Tr Startup_OpenFile}">
+                <MenuItem.Icon>
+                    <ui:SymbolIcon Symbol="FolderOpen24" />
+                </MenuItem.Icon>
+            </MenuItem>
+            <MenuItem Command="{Binding OpenDefinitionCommand}" Header="{shared:Tr Startup_OpenDefinition}" />
+            <MenuItem Command="{Binding RunCommandCommand}" Header="{shared:Tr Startup_Run}">
+                <MenuItem.Icon>
+                    <ui:SymbolIcon Symbol="Play24" />
+                </MenuItem.Icon>
+            </MenuItem>
+            <Separator />
+            <MenuItem
+                Command="{Binding CopyCommand}"
+                Header="{shared:Tr Startup_Copy}"
+                InputGestureText="Ctrl+C">
+                <MenuItem.Icon>
+                    <ui:SymbolIcon Symbol="Copy24" />
+                </MenuItem.Icon>
+            </MenuItem>
+            <MenuItem Command="{Binding CreateBackupCommand}" Header="{shared:Tr Startup_Backup}">
+                <MenuItem.Icon>
+                    <ui:SymbolIcon Symbol="Save24" />
+                </MenuItem.Icon>
+            </MenuItem>
+            <Separator />
+            <MenuItem
+                Command="{Binding MoveToRegistryCommand}"
+                Header="{shared:Tr Startup_MoveToRegistry}"
+                IsEnabled="{Binding CanMoveToRegistry}" />
+            <MenuItem
+                Command="{Binding ToggleAllUsersCommand}"
+                Header="{shared:Tr Startup_AllUsers}"
+                IsChecked="{Binding SelectionAllUsers, Mode=OneWay}"
+                IsEnabled="{Binding CanSetAllUsers}" />
+            <Separator />
+            <MenuItem
+                Command="{Binding ToggleSelectionEnabledCommand}"
+                Header="{shared:Tr Startup_Enabled}"
+                IsChecked="{Binding SelectionEnabled, Mode=OneWay}" />
+            <MenuItem
+                Command="{Binding DeleteCommand}"
+                Header="{shared:Tr Startup_Delete}"
+                InputGestureText="Del">
+                <MenuItem.Icon>
+                    <ui:SymbolIcon Foreground="{DynamicResource DangerBrush}" Symbol="Delete24" />
+                </MenuItem.Icon>
+            </MenuItem>
+        </ContextMenu>
+    </ui:FluentWindow.Resources>
+    <DockPanel>
+        <ui:TitleBar
+            Title="{shared:Tr Startup_Title}"
+            DockPanel.Dock="Top"
+            ShowMinimize="False" />
+
+        <Border
+            Padding="20,12"
+            BorderBrush="{DynamicResource SurfaceBorderBrush}"
+            BorderThickness="0,1,0,0"
+            DockPanel.Dock="Bottom">
+            <DockPanel>
+                <Button
+                    MinWidth="90"
+                    Click="OnCloseClick"
+                    Content="{shared:Tr Close}"
+                    DockPanel.Dock="Right"
+                    IsCancel="True"
+                    Style="{StaticResource AccentButton}" />
+                <StackPanel Orientation="Horizontal">
+                    <Button
+                        Margin="0,0,8,0"
+                        Command="{Binding RefreshCommand}"
+                        Style="{StaticResource FlatButton}">
+                        <StackPanel Orientation="Horizontal">
+                            <ui:SymbolIcon Margin="0,0,8,0" Symbol="ArrowClockwise24" />
+                            <TextBlock Text="{shared:Tr Rescan}" />
+                        </StackPanel>
+                    </Button>
+                    <Button
+                        Margin="0,0,16,0"
+                        Command="{Binding ExportCommand}"
+                        Style="{StaticResource FlatButton}"
+                        ToolTip="{shared:Tr Startup_Export_Tip}">
+                        <StackPanel Orientation="Horizontal">
+                            <ui:SymbolIcon Margin="0,0,8,0" Symbol="ArrowExportLtr24" />
+                            <TextBlock Text="{shared:Tr Startup_Export}" />
+                        </StackPanel>
+                    </Button>
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                        Text="{Binding CountText}" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <DockPanel Margin="16,4,16,16">
+            <DockPanel Margin="0,0,0,10" DockPanel.Dock="Top">
+                <ListBox
+                    VerticalAlignment="Center"
+                    DisplayMemberPath="Label"
+                    DockPanel.Dock="Left"
+                    ItemsSource="{Binding KindOptions}"
+                    SelectedItem="{Binding SelectedKind}"
+                    Style="{StaticResource ChipList}" />
+                <Border
+                    MaxWidth="420"
+                    Margin="12,0,0,6"
+                    HorizontalAlignment="Right"
+                    Style="{StaticResource SearchFrame}">
+                    <DockPanel>
+                        <ui:SymbolIcon
+                            Margin="10,0,8,0"
+                            DockPanel.Dock="Left"
+                            FontSize="16"
+                            Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                            Symbol="Search24" />
+                        <Grid>
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                                IsHitTestVisible="False"
+                                Text="{shared:Tr Startup_Search}"
+                                Visibility="{Binding Text, ElementName=SearchBox, Converter={StaticResource EmptyToVisible}}" />
+                            <TextBox
+                                x:Name="SearchBox"
+                                Width="300"
+                                Style="{StaticResource BareTextBox}"
+                                Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+                        </Grid>
+                    </DockPanel>
+                </Border>
+            </DockPanel>
+
+            <Border Padding="0,4" Style="{StaticResource PaneCard}">
+                <Grid>
+                    <DataGrid
+                        x:Name="EntriesGrid"
+                        AutoGenerateColumns="False"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        CanUserAddRows="False"
+                        CanUserDeleteRows="False"
+                        ColumnHeaderStyle="{StaticResource FlatColumnHeader}"
+                        ContextMenu="{StaticResource RowMenu}"
+                        GridLinesVisibility="None"
+                        HeadersVisibility="Column"
+                        IsReadOnly="True"
+                        ItemsSource="{Binding ItemsView}"
+                        MouseDoubleClick="OnRowDoubleClick"
+                        RowHeight="40"
+                        SelectionChanged="OnSelectionChanged"
+                        SelectionMode="Extended"
+                        SelectionUnit="FullRow">
+                        <DataGrid.Resources>
+                            <Style BasedOn="{StaticResource ListScrollBar}" TargetType="ScrollBar" />
+                        </DataGrid.Resources>
+                        <DataGrid.InputBindings>
+                            <KeyBinding Key="Delete" Command="{Binding DeleteCommand}" />
+                            <KeyBinding
+                                Key="C"
+                                Command="{Binding CopyCommand}"
+                                Modifiers="Control" />
+                        </DataGrid.InputBindings>
+                        <DataGrid.CellStyle>
+                            <Style TargetType="DataGridCell">
+                                <Setter Property="Background" Value="Transparent" />
+                                <Setter Property="BorderThickness" Value="0" />
+                                <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+                                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="DataGridCell">
+                                            <ContentPresenter VerticalAlignment="Center" SnapsToDevicePixels="True" />
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DataGrid.CellStyle>
+                        <DataGrid.RowStyle>
+                            <Style TargetType="DataGridRow">
+                                <Setter Property="Background" Value="Transparent" />
+                                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="DataGridRow">
+                                            <Grid>
+                                                <Border
+                                                    Margin="6,1"
+                                                    Background="{TemplateBinding Background}"
+                                                    CornerRadius="4" />
+                                                <DataGridCellsPresenter ItemsPanel="{TemplateBinding ItemsPanel}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                            </Grid>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="{DynamicResource RowHoverBrush}" />
+                                    </Trigger>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="{DynamicResource RowSelectedBrush}" />
+                                    </Trigger>
+                                    <!--  Disabled entries are dimmed, as greyed text in BCU.  -->
+                                    <DataTrigger Binding="{Binding IsEnabled}" Value="False">
+                                        <Setter Property="Opacity" Value="0.55" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.RowStyle>
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn
+                                Width="70"
+                                Header="{shared:Tr Startup_On}"
+                                SortMemberPath="IsEnabled">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate DataType="{x:Type vmStartup:StartupItemViewModel}">
+                                        <ui:ToggleSwitch
+                                            Margin="12,0,0,0"
+                                            VerticalAlignment="Center"
+                                            IsChecked="{Binding IsEnabled, UpdateSourceTrigger=PropertyChanged}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn
+                                Width="260"
+                                Header="{shared:Tr Col_Name}"
+                                SortMemberPath="Name">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate DataType="{x:Type vmStartup:StartupItemViewModel}">
+                                        <DockPanel Margin="8,0">
+                                            <Image
+                                                Width="18"
+                                                Height="18"
+                                                Margin="0,0,10,0"
+                                                VerticalAlignment="Center"
+                                                DockPanel.Dock="Left"
+                                                Source="{Binding Icon}" />
+                                            <TextBlock
+                                                VerticalAlignment="Center"
+                                                FontWeight="SemiBold"
+                                                Text="{Binding Name}"
+                                                TextTrimming="CharacterEllipsis"
+                                                ToolTip="{Binding Name}" />
+                                        </DockPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn
+                                Width="170"
+                                uiFiltering:ColumnFilter.IsEnabled="True"
+                                Binding="{Binding Publisher}"
+                                ElementStyle="{StaticResource CellTextSecondary}"
+                                Header="{shared:Tr Col_Publisher}" />
+                            <DataGridTextColumn
+                                Width="130"
+                                uiFiltering:ColumnFilter.IsEnabled="True"
+                                Binding="{Binding KindText}"
+                                ElementStyle="{StaticResource CellTextSecondary}"
+                                Header="{shared:Tr Startup_Kind}" />
+                            <DataGridTemplateColumn
+                                Width="190"
+                                uiFiltering:ColumnFilter.IsEnabled="True"
+                                Header="{shared:Tr Startup_Location}"
+                                SortMemberPath="Location">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate DataType="{x:Type vmStartup:StartupItemViewModel}">
+                                        <TextBlock
+                                            Margin="8,0"
+                                            VerticalAlignment="Center"
+                                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                            Text="{Binding Location}"
+                                            TextTrimming="CharacterEllipsis"
+                                            ToolTip="{Binding LocationPath}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <!--  As wide as the longest command; the wide scroll bar below reaches the rest.  -->
+                            <DataGridTemplateColumn
+                                Width="Auto"
+                                MinWidth="300"
+                                Header="{shared:Tr Startup_Command}"
+                                SortMemberPath="Command">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate DataType="{x:Type vmStartup:StartupItemViewModel}">
+                                        <TextBlock
+                                            Margin="8,0"
+                                            VerticalAlignment="Center"
+                                            FontFamily="Cascadia Mono, Consolas"
+                                            FontSize="12"
+                                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                            Text="{Binding Command}"
+                                            ToolTip="{Binding Command}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <ui:ProgressRing
+                        Width="32"
+                        Height="32"
+                        IsIndeterminate="True"
+                        Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibility}}" />
+                </Grid>
+            </Border>
+        </DockPanel>
+    </DockPanel>
+</ui:FluentWindow>

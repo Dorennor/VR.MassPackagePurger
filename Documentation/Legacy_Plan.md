@@ -249,9 +249,8 @@ the scan snapshot (phase 0) unchanged unless the change is meant to change it, a
   the texts of a real registry and with a whole scan (672 entries, identical). The "Core (from BCU)" folder is gone.
 - [x] **6. Logging (2026-12-22, 0.2.12).** `Common/VR.MassPackagePurger.Logging`: Microsoft.Extensions.Logging with one file for all our
   programs. `Trace` and `ErrorReports` are gone; `LogSkippedPart` also tells the user (status bar, console).
-- [ ] **7. Our own projects by theme.** Check Models / Interfaces / Services (and ViewModels folders): move each theme's
-  models / interfaces / services next to the theme projects above, keep
-  ViewModels / UI as one project each with theme folders. Decide per theme; small themes stay folders, not projects.
+- [x] **7. Our own projects by theme (2026-12-22, 0.2.13).** Models, Interfaces, Services, ViewModels, UI, UI.Shared and Cli moved
+  to `App/`. They stay one project each (Services has only about 3,000 lines); inside, the folders and namespaces are themes.
 
 **End state (user, 2026-12-22): no "Core (from BCU)" folder.** Everything in it is moved, rewritten or deleted; a new
 `Core` may exist, but only with processed code.

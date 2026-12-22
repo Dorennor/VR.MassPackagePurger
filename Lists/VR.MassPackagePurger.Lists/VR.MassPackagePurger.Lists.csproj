@@ -10,8 +10,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\VR.MassPackagePurger.Interfaces\VR.MassPackagePurger.Interfaces.csproj" />
-    <ProjectReference Include="..\..\VR.MassPackagePurger.Models\VR.MassPackagePurger.Models.csproj" />
+    <ProjectReference Include="..\..\App\VR.MassPackagePurger.Interfaces\VR.MassPackagePurger.Interfaces.csproj" />
+    <ProjectReference Include="..\..\App\VR.MassPackagePurger.Models\VR.MassPackagePurger.Models.csproj" />
   </ItemGroup>
 
 </Project>
