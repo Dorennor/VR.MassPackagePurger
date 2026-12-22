@@ -16,7 +16,7 @@ fork of BCU + upstream PRs in a separate repo (following the author's docs/stand
 
 ## Current status and next steps (resume here)
 
-**Resume here (2026-12-23, 0.6.0).** No BCU project is left; the code is ours, by theme (README "Solution layout"). The smarter
+**Resume here (2026-12-23, 0.6.1).** No BCU project is left; the code is ours, by theme (README "Solution layout"). The smarter
 leftover analysis (Plan.md stage 3b), in-app updates and the value-by-value settings reading are built; the user tested uninstalls many
 times (2026-12-22). Left, only if the user wants it: learned weights for the leftover ratings.
 
@@ -72,6 +72,7 @@ Since 0.6.0 (2026-12-23):
 - `History.json` next to the exe: one entry per run of the uninstall window (not simulations, not the console).
 
 Versions:
+- 0.6.1: Store apps have their own icons (all logo scales, external packages); our helpers no longer give an app their icon.
 - 0.6.0: a warning before anything is deleted permanently, uninstall history, checks kept after a rescan, faster start, new main window layout, treemap shown by default.
 - 0.5.0: leftovers named after the app's programs or kept by the Godot and Ren'Py engines are found; a "Launcher" of another publisher is no longer offered as "unsure". Windows Installer records of products installed for all users are found.
 - 0.4.0: updates from inside the app; one unreadable value no longer resets all settings.
