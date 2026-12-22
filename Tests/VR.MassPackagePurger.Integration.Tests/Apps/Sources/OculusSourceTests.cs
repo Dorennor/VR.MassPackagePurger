@@ -1,3 +1,5 @@
+using Microsoft.Extensions.Logging.Abstractions;
+
 using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Apps.Sources.Oculus;
 using VR.MassPackagePurger.Integration.Tests.Helpers.Oculus;
@@ -23,7 +25,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Apps.Sources
                 var environment = new FakeOculusEnvironment();
                 environment.LibraryPaths.Add(library);
 
-                var app = new OculusSource(environment, new HelperPrograms(@"C:\Mpp")).Read().Single();
+                var app = new OculusSource(environment, new HelperPrograms(@"C:\Mpp"), NullLogger<OculusSource>.Instance).Read().Single();
 
                 Assert.Multiple(() =>
                 {

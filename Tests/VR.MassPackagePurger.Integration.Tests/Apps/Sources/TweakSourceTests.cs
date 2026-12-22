@@ -1,3 +1,5 @@
+using Microsoft.Extensions.Logging.Abstractions;
+
 using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Apps.Sources.Tweaks;
 using VR.MassPackagePurger.Helpers.Script;
@@ -17,7 +19,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Apps.Sources
                 new("Tweak-Broken", "Broken", "Contoso", _ => throw new InvalidOperationException(), (_, _) => { }),
             ];
 
-            var app = new TweakSource(new FakeTweakRegistry(), tweaks, new HelperPrograms(@"C:\Mpp")).Read().Single();
+            var app = new TweakSource(new FakeTweakRegistry(), tweaks, new HelperPrograms(@"C:\Mpp"), NullLogger<TweakSource>.Instance).Read().Single();
 
             Assert.Multiple(() =>
             {

@@ -1,8 +1,9 @@
+using Microsoft.Extensions.Logging;
 
 using VR.MassPackagePurger.Common.Commands;
-using VR.MassPackagePurger.Common.Errors;
 using VR.MassPackagePurger.Common.Processes;
 using VR.MassPackagePurger.Interfaces;
+using VR.MassPackagePurger.Logging;
 using VR.MassPackagePurger.Models;
 using VR.MassPackagePurger.Startup;
 using VR.MassPackagePurger.Startup.RunEntries;
@@ -14,9 +15,11 @@ namespace VR.MassPackagePurger.Services
         private readonly IProcessRunner processes;
         private readonly IReadOnlyList<IStartupSource> sources;
         private readonly IStartupDefinitions definitions;
+        private readonly ILogger<StartupService> logger;
 
-        public StartupService(IProcessRunner processes, IEnumerable<IStartupSource> sources, IStartupDefinitions definitions)
+        public StartupService(IProcessRunner processes, IEnumerable<IStartupSource> sources, IStartupDefinitions definitions, ILogger<StartupService> logger)
         {
+            this.logger = logger;
             this.processes = processes;
             this.sources = [.. sources];
             this.definitions = definitions;
@@ -26,7 +29,7 @@ namespace VR.MassPackagePurger.Services
         {
             return Task.Run<IReadOnlyList<StartupItem>>(() =>
             {
-                var items = this.sources.SelectMany(Read)
+                var items = this.sources.SelectMany(this.Read)
                     .Select(entry => new StartupItem(entry))
                     .OrderBy(item => item.Name, StringComparer.CurrentCultureIgnoreCase)
                     .ToList();
@@ -80,7 +83,7 @@ namespace VR.MassPackagePurger.Services
         /// <summary>
         /// One source that can't be read must not hide the others.
         /// </summary>
-        private static IReadOnlyList<StartupEntry> Read(IStartupSource source)
+        private IReadOnlyList<StartupEntry> Read(IStartupSource source)
         {
             try
             {
@@ -88,7 +91,7 @@ namespace VR.MassPackagePurger.Services
             }
             catch (Exception ex)
             {
-                ErrorReports.Report(source.Kind.ToString(), ex);
+                this.logger.LogSkippedPart(source.Kind.ToString(), ex);
 
                 return [];
             }

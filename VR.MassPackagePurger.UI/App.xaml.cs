@@ -1,22 +1,24 @@
 using System.Windows;
 
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 
 using VR.MassPackagePurger.Apps.Scanning;
 using VR.MassPackagePurger.Common.Processes;
 using VR.MassPackagePurger.Interfaces;
 using VR.MassPackagePurger.Leftovers;
+using VR.MassPackagePurger.Lists;
+using VR.MassPackagePurger.Logging;
 using VR.MassPackagePurger.Models.Settings;
 using VR.MassPackagePurger.Models.Storage;
-using VR.MassPackagePurger.Lists;
 using VR.MassPackagePurger.Services;
 using VR.MassPackagePurger.Startup;
 using VR.MassPackagePurger.UI.Helpers;
 using VR.MassPackagePurger.UI.Services;
 using VR.MassPackagePurger.UI.Shared.Helpers;
 using VR.MassPackagePurger.UI.Shared.Services;
-using VR.MassPackagePurger.ViewModels.Interfaces;
 using VR.MassPackagePurger.ViewModels;
+using VR.MassPackagePurger.ViewModels.Interfaces;
 
 namespace VR.MassPackagePurger.UI
 {
@@ -32,6 +34,7 @@ namespace VR.MassPackagePurger.UI
             var services = new ServiceCollection();
             ConfigureServices(services);
             this.serviceProvider = services.BuildServiceProvider();
+            AppLog.Use(this.serviceProvider.GetRequiredService<ILoggerFactory>());
             var settings = this.serviceProvider.GetRequiredService<AppSettings>();
             AppLanguages.Apply(settings.Language);
 
@@ -50,6 +53,7 @@ namespace VR.MassPackagePurger.UI
 
         protected override void OnExit(ExitEventArgs e)
         {
+            AppLog.Stop();
             this.serviceProvider?.Dispose();
             base.OnExit(e);
         }
@@ -57,6 +61,7 @@ namespace VR.MassPackagePurger.UI
         private static void ConfigureServices(IServiceCollection services)
         {
             services.AddSingleton(TimeProvider.System);
+            services.AddAppLogging(new AppPaths(AppContext.BaseDirectory).LogsDirectory);
             services.AddSingleton<IProcessRunner, SystemProcessRunner>();
             services.AddSingleton(new AppPaths(AppContext.BaseDirectory));
             services.AddSingleton<ISettingsStore, JsonSettingsStore>();
@@ -88,7 +93,9 @@ namespace VR.MassPackagePurger.UI
             services.AddTransient<CopyPatternViewModel>();
             services.AddSingleton<IFileTimes, FileTimes>();
             services.AddSingleton<IInstallDateResolver, InstallDateResolver>();
-            services.AddSingleton<IProblemLog, ProblemLog>();
+            services.AddSingleton<ProblemLog>();
+            services.AddSingleton<IProblemLog>(provider => provider.GetRequiredService<ProblemLog>());
+            services.AddSingleton<ILoggerProvider>(provider => new SkippedPartProvider(provider.GetRequiredService<ProblemLog>().Add));
             services.AddSingleton<IAppCatalog, AppCatalog>();
             services.AddSingleton<IProtectedPaths, ProtectedPaths>();
             services.AddSingleton<ILeftoverService, LeftoverService>();

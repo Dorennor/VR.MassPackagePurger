@@ -1,10 +1,12 @@
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
+
 using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Apps.Scanning;
-using VR.MassPackagePurger.Common.Errors;
+using VR.MassPackagePurger.Logging;
 
 namespace VR.MassPackagePurger.Integration.Tests.Apps.Scanning
 {
-    [NonParallelizable]
     public class AppScannerTests
     {
         private static readonly AppScanOptions SourcesOnly = new() { Registry = false, Folders = false, Sources = [AppSourceKind.Steam, AppSourceKind.Scoop] };
@@ -12,29 +14,23 @@ namespace VR.MassPackagePurger.Integration.Tests.Apps.Scanning
         [Test]
         public void FailedSourceIsReportedAndTheOthersCount()
         {
-            var reports = new List<ErrorReport>();
-            EventHandler<ErrorReport> listener = (_, report) => reports.Add(report);
-            ErrorReports.Reported += listener;
+            var reports = new List<string>();
+            using var loggers = LoggerFactory.Create(builder => builder.AddProvider(new SkippedPartProvider((part, error) => reports.Add(error.Message))));
+            IAppSource[] sources =
+            [
+                new FakeAppSource(AppSourceKind.Scoop, () => throw new IOException("broken")),
+                new FakeAppSource(AppSourceKind.Steam, () => [new() { RawDisplayName = "Game", UninstallString = "steam.exe" }]),
+            ];
+            var scanner = new AppScanner(sources, [], new HelperPrograms(@"C:\Mpp"), loggers.CreateLogger<AppScanner>());
 
-            try
+            var apps = scanner.Scan(SourcesOnly, null, CancellationToken.None);
+
+            Assert.Multiple(() =>
             {
-                var scanner = Create(
-                    new FakeAppSource(AppSourceKind.Scoop, () => throw new IOException("broken")),
-                    new FakeAppSource(AppSourceKind.Steam, () => [new() { RawDisplayName = "Game", UninstallString = "steam.exe" }]));
-
-                var apps = scanner.Scan(SourcesOnly, null, CancellationToken.None);
-
-                Assert.Multiple(() =>
-                {
-                    Assert.That(apps.Select(app => app.DisplayName), Is.EqualTo((string[])["Game"]));
-                    Assert.That(apps[0].IsValid, Is.True);
-                    Assert.That(reports.Single().Exception.Message, Is.EqualTo("broken"));
-                });
-            }
-            finally
-            {
-                ErrorReports.Reported -= listener;
-            }
+                Assert.That(apps.Select(app => app.DisplayName), Is.EqualTo((string[])["Game"]));
+                Assert.That(apps[0].IsValid, Is.True);
+                Assert.That(reports, Is.EqualTo((string[])["broken"]));
+            });
         }
 
         [Test]
@@ -70,7 +66,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Apps.Scanning
 
         private static AppScanner Create(params IAppSource[] sources)
         {
-            return new(sources, [], new HelperPrograms(@"C:\Mpp"));
+            return new(sources, [], new HelperPrograms(@"C:\Mpp"), NullLogger<AppScanner>.Instance);
         }
     }
 }

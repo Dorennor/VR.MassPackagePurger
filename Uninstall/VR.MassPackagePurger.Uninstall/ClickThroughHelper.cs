@@ -9,6 +9,8 @@ using System.Diagnostics;
 using System.Globalization;
 using System.IO.Pipes;
 
+using Microsoft.Extensions.Logging;
+
 using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Common.Processes;
 
@@ -25,11 +27,13 @@ namespace VR.MassPackagePurger.Uninstall
         private readonly HelperPrograms helpers;
         private readonly IProcessRunner processes;
         private readonly Lock gate = new();
+        private readonly ILogger<ClickThroughHelper> logger;
         private IRunningProcess? helper;
         private StreamWriter? writer;
 
-        public ClickThroughHelper(HelperPrograms helpers, IProcessRunner processes)
+        public ClickThroughHelper(HelperPrograms helpers, IProcessRunner processes, ILogger<ClickThroughHelper> logger)
         {
+            this.logger = logger;
             this.helpers = helpers;
             this.processes = processes;
         }
@@ -49,7 +53,7 @@ namespace VR.MassPackagePurger.Uninstall
             }
             catch (Exception ex) when (ex is IOException or TimeoutException or Win32Exception or InvalidOperationException or UnauthorizedAccessException)
             {
-                Trace.WriteLine("Windows of quiet uninstallers are not clicked through: " + ex);
+                this.logger.LogWarning(ex, "Windows of quiet uninstallers are not clicked through");
                 pipe.Dispose();
                 this.Stop();
             }
@@ -80,7 +84,7 @@ namespace VR.MassPackagePurger.Uninstall
             }
             catch (Exception ex) when (ex is InvalidOperationException or Win32Exception)
             {
-                Trace.WriteLine(ex);
+                this.logger.LogWarning(ex, "The click-through helper could not be ended");
             }
 
             this.helper?.Dispose();
@@ -108,7 +112,7 @@ namespace VR.MassPackagePurger.Uninstall
             }
             catch (IOException ex)
             {
-                Trace.WriteLine(ex);
+                this.logger.LogDebug("The click-through helper was gone: {Reason}", ex.Message);
             }
 
             this.writer = null;

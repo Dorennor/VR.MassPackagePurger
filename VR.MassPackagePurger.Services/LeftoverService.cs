@@ -3,6 +3,8 @@ using System.Globalization;
 using System.Security;
 using System.Text;
 
+using Microsoft.Extensions.Logging;
+
 using VR.MassPackagePurger.Interfaces;
 using VR.MassPackagePurger.Leftovers;
 using VR.MassPackagePurger.Leftovers.Scoring;
@@ -25,10 +27,12 @@ namespace VR.MassPackagePurger.Services
         private readonly AppSettings settings;
         private readonly TimeProvider timeProvider;
         private readonly ITextProvider texts;
+        private readonly ILogger<LeftoverService> logger;
 
         public LeftoverService(ILeftoverSearch search, ILeftoverActions actions, IProtectedPaths protectedPaths, AppPaths appPaths, AppSettings settings,
-            TimeProvider timeProvider, ITextProvider texts)
+            TimeProvider timeProvider, ITextProvider texts, ILogger<LeftoverService> logger)
         {
+            this.logger = logger;
             this.search = search;
             this.actions = actions;
             this.texts = texts;
@@ -71,6 +75,8 @@ namespace VR.MassPackagePurger.Services
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException or Win32Exception or SecurityException)
             {
+                this.logger.LogWarning(ex, "{Location} can't be opened", item.Location);
+
                 return false;
             }
         }
@@ -218,9 +224,11 @@ namespace VR.MassPackagePurger.Services
                         this.actions.Remove(item.Leftover);
 
                     removed++;
+                    this.logger.LogInformation("Leftover removed: {Location}, simulated: {IsSimulated}", item.Location, this.settings.Uninstall.Simulate);
                 }
                 catch (Exception ex) when (ex is not OperationCanceledException)
                 {
+                    this.logger.LogWarning(ex, "Leftover not removed: {Location}", item.Location);
                     failed.Add($"{item.Location}: {ex.Message}");
                 }
             }

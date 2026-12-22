@@ -4,10 +4,12 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using System.Diagnostics;
 using System.Security;
 
+using Microsoft.Extensions.Logging;
 using Microsoft.Win32;
+
+using VR.MassPackagePurger.Logging;
 
 namespace VR.MassPackagePurger.Common.RegistryKeys
 {
@@ -37,7 +39,7 @@ namespace VR.MassPackagePurger.Common.RegistryKeys
             }
             catch (Exception ex) when (ex is UnauthorizedAccessException or SecurityException or IOException)
             {
-                Debug.WriteLine(ex);
+                AppLog.For(typeof(RegistryPath)).LogDebug("{Key} can't be opened: {Reason}", path, ex.Message);
 
                 return null;
             }

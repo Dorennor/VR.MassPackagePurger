@@ -14,8 +14,11 @@ using FlaUI.Core.Input;
 using FlaUI.Core.WindowsAPI;
 using FlaUI.UIA3;
 
+using Microsoft.Extensions.Logging;
+
 using VR.MassPackagePurger.Common.Commands;
 using VR.MassPackagePurger.Interfaces;
+using VR.MassPackagePurger.Logging;
 using VR.MassPackagePurger.Native.Processes;
 
 namespace VR.MassPackagePurger.Helpers.Automatizer
@@ -344,7 +347,7 @@ namespace VR.MassPackagePurger.Helpers.Automatizer
             catch (Exception ex)
             {
                 // The window closed in the meantime.
-                Trace.WriteLine(ex);
+                AppLog.For(typeof(WindowAutomation)).LogDebug("A window could not be moved: {Reason}", ex.Message);
             }
         }
 

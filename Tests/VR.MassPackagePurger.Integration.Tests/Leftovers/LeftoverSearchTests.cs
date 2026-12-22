@@ -1,4 +1,6 @@
 
+using Microsoft.Extensions.Logging.Abstractions;
+
 using VR.MassPackagePurger.Common.Commands;
 using VR.MassPackagePurger.Integration.Tests.Startup;
 using VR.MassPackagePurger.Leftovers;
@@ -57,7 +59,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Leftovers
                 ProductName = "Studio 7f3a",
                 CleanupCommands = [new ProgramCommand("choco.exe", "uninstall studio -n")],
             };
-            var search = new LeftoverSearch([new VR.MassPackagePurger.Leftovers.Finders.CleanupCommandFinder()]);
+            var search = new LeftoverSearch([new VR.MassPackagePurger.Leftovers.Finders.CleanupCommandFinder()], NullLogger<LeftoverSearch>.Instance);
 
             var found = search.Find([app], [], [], null, CancellationToken.None);
 

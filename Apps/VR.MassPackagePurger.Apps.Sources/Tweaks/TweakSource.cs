@@ -4,8 +4,9 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using System.Diagnostics;
 using System.Drawing;
+
+using Microsoft.Extensions.Logging;
 
 using VR.MassPackagePurger.Helpers.Script;
 
@@ -19,9 +20,11 @@ namespace VR.MassPackagePurger.Apps.Sources.Tweaks
         private readonly ITweakRegistry registry;
         private readonly IReadOnlyList<Tweak> tweaks;
         private readonly HelperPrograms helpers;
+        private readonly ILogger<TweakSource> logger;
 
-        public TweakSource(ITweakRegistry registry, IReadOnlyList<Tweak> tweaks, HelperPrograms helpers)
+        public TweakSource(ITweakRegistry registry, IReadOnlyList<Tweak> tweaks, HelperPrograms helpers, ILogger<TweakSource> logger)
         {
+            this.logger = logger;
             this.registry = registry;
             this.tweaks = tweaks;
             this.helpers = helpers;
@@ -43,7 +46,7 @@ namespace VR.MassPackagePurger.Apps.Sources.Tweaks
             catch (Exception ex)
             {
                 // Each tweak brings its own check; one that fails must not hide the others
-                Trace.WriteLine($"{tweak.Id} skipped: {ex}");
+                this.logger.LogWarning(ex, "{Tweak} skipped", tweak.Id);
 
                 return false;
             }

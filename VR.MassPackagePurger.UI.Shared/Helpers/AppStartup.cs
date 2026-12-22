@@ -1,6 +1,9 @@
 using System.Windows;
 using System.Windows.Threading;
 
+using Microsoft.Extensions.Logging;
+
+using VR.MassPackagePurger.Logging;
 using VR.MassPackagePurger.Models.Settings;
 using VR.MassPackagePurger.Models.Storage;
 using VR.MassPackagePurger.Services;
@@ -29,6 +32,7 @@ namespace VR.MassPackagePurger.UI.Shared.Helpers
         /// </summary>
         public static AppSettings ApplySettings()
         {
+            AppLogging.StartForHelper();
             var settings = new JsonSettingsStore(new AppPaths(AppContext.BaseDirectory)).Load();
             AppLanguages.Apply(settings.Language);
             new ThemeService().Preview(settings.Theme, settings.Accent);
@@ -38,6 +42,7 @@ namespace VR.MassPackagePurger.UI.Shared.Helpers
 
         private static void OnUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
         {
+            AppLog.For(typeof(AppStartup)).LogCritical(e.Exception, "An error nobody handled");
             new DialogService().ShowError(Loc.Get("Error_Title"), e.Exception.Message, e.Exception.ToString());
             e.Handled = true;
 

@@ -6,13 +6,16 @@
 
 using System.Text;
 
+using Microsoft.Extensions.Logging;
+
+using VR.MassPackagePurger.Logging;
 using VR.MassPackagePurger.Native.Errors;
 
 namespace VR.MassPackagePurger.Common.Helpers
 {
     /// <summary>
     /// What the helper programs have in common: they uninstall one thing, tell how it went with their exit code, and keep
-    /// what went wrong in the app's Logs folder.
+    /// what went wrong in the app's log.
     /// </summary>
     public static class HelperProgram
     {
@@ -20,6 +23,7 @@ namespace VR.MassPackagePurger.Common.Helpers
         public static int Run(IReadOnlyList<string> args, Action<HelperCommand> uninstall)
         {
             Console.OutputEncoding = Encoding.Unicode;
+            AppLogging.StartForHelper();
 
             try
             {
@@ -42,17 +46,7 @@ namespace VR.MassPackagePurger.Common.Helpers
 
         public static void Log(Exception error)
         {
-            try
-            {
-                var folder = Directory.CreateDirectory(Path.Combine(AppContext.BaseDirectory, "Logs"));
-                var name = Path.GetFileNameWithoutExtension(Environment.ProcessPath) + ".log";
-
-                File.AppendAllText(Path.Combine(folder.FullName, name), $"{DateTime.Now:u} {error}{Environment.NewLine}");
-            }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-            {
-                Console.WriteLine("The log could not be written: " + ex.Message);
-            }
+            AppLog.For(typeof(HelperProgram)).LogError(error, "The helper program had a problem");
         }
 
         private static int GetExitCode(Exception error)

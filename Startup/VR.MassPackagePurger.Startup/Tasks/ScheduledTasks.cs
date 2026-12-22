@@ -1,6 +1,6 @@
-using System.Diagnostics;
 using System.Runtime.InteropServices;
 
+using Microsoft.Extensions.Logging;
 using Microsoft.Win32.TaskScheduler;
 
 using Task = Microsoft.Win32.TaskScheduler.Task;
@@ -9,6 +9,13 @@ namespace VR.MassPackagePurger.Startup.Tasks
 {
     public class ScheduledTasks : IScheduledTasks
     {
+        private readonly ILogger<ScheduledTasks> logger;
+
+        public ScheduledTasks(ILogger<ScheduledTasks> logger)
+        {
+            this.logger = logger;
+        }
+
         public IReadOnlyList<ScheduledTask> GetRootTasks()
         {
             using var service = new TaskService();
@@ -18,7 +25,7 @@ namespace VR.MassPackagePurger.Startup.Tasks
             {
                 using (task)
                 {
-                    if (TryRead(task) is { } read)
+                    if (this.TryRead(task) is { } read)
                         tasks.Add(read);
                 }
             }
@@ -34,7 +41,7 @@ namespace VR.MassPackagePurger.Startup.Tasks
             if (task is null)
                 return null;
 
-            return TryRead(task);
+            return this.TryRead(task);
         }
 
         public void SetEnabled(string path, bool enabled)
@@ -59,7 +66,7 @@ namespace VR.MassPackagePurger.Startup.Tasks
         /// <summary>
         /// Null for a task that can't be read (damaged, or not visible to this user).
         /// </summary>
-        private static ScheduledTask? TryRead(Task task)
+        private ScheduledTask? TryRead(Task task)
         {
             try
             {
@@ -67,7 +74,7 @@ namespace VR.MassPackagePurger.Startup.Tasks
             }
             catch (Exception ex) when (ex is COMException or IOException or InvalidCastException or UnauthorizedAccessException)
             {
-                Trace.WriteLine($"A scheduled task could not be read: {ex.Message}");
+                this.logger.LogWarning("A scheduled task can't be read: {Reason}", ex.Message);
 
                 return null;
             }

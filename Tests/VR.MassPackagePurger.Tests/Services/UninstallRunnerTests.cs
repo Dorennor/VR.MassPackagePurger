@@ -1,3 +1,5 @@
+using Microsoft.Extensions.Logging.Abstractions;
+
 using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Models;
 using VR.MassPackagePurger.Models.Settings;
@@ -43,7 +45,7 @@ namespace VR.MassPackagePurger.Tests.Services
 
                 return FakeProcess.Exited(77);
             };
-            using var session = new UninstallRunner(settings, processes).Start([new(CreateApp("One"), true), new(CreateApp("Two"), true)]);
+            using var session = new UninstallRunner(settings, processes, NullLoggerFactory.Instance).Start([new(CreateApp("One"), true), new(CreateApp("Two"), true)]);
 
             // The first one failed and the second one keeps the run open.
             WaitUntil(() => processes.Started.Count == 2);
@@ -93,7 +95,7 @@ namespace VR.MassPackagePurger.Tests.Services
             // The stall check only slows this down; it is not the subject here.
             settings.Uninstall.KillStuckQuiet = false;
             var processes = new FakeProcessRunner();
-            using var session = new UninstallRunner(settings, processes).Start(requests);
+            using var session = new UninstallRunner(settings, processes, NullLoggerFactory.Instance).Start(requests);
 
             WaitUntil(() => session.IsFinished);
 

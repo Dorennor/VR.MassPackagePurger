@@ -4,8 +4,9 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using System.Diagnostics;
 using System.Globalization;
+
+using Microsoft.Extensions.Logging;
 
 using VR.MassPackagePurger.Apps.Details;
 using VR.MassPackagePurger.Helpers.Oculus;
@@ -16,9 +17,11 @@ namespace VR.MassPackagePurger.Apps.Sources.Oculus
     {
         private readonly OculusManager manager;
         private readonly HelperPrograms helpers;
+        private readonly ILogger<OculusSource> logger;
 
-        public OculusSource(IOculusEnvironment environment, HelperPrograms helpers)
+        public OculusSource(IOculusEnvironment environment, HelperPrograms helpers, ILogger<OculusSource> logger)
         {
+            this.logger = logger;
             this.manager = new(environment, TextWriter.Null);
             this.helpers = helpers;
         }
@@ -27,7 +30,7 @@ namespace VR.MassPackagePurger.Apps.Sources.Oculus
 
         public IReadOnlyList<AppEntry> Read()
         {
-            var found = this.manager.QueryApps(exception => Trace.WriteLine("Oculus app skipped: " + exception));
+            var found = this.manager.QueryApps(exception => this.logger.LogWarning(exception, "Oculus app skipped"));
 
             return [.. found.Where(app => !string.IsNullOrEmpty(app.CanonicalName)).Select(this.Create)];
         }

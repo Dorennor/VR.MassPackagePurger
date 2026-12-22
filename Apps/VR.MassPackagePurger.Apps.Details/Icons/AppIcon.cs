@@ -4,9 +4,11 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using System.Diagnostics;
 using System.Drawing;
 
+using Microsoft.Extensions.Logging;
+
+using VR.MassPackagePurger.Logging;
 using VR.MassPackagePurger.Native.Shell;
 
 namespace VR.MassPackagePurger.Apps.Details.Icons
@@ -25,7 +27,7 @@ namespace VR.MassPackagePurger.Apps.Details.Icons
             catch (Exception ex)
             {
                 // Windows and GDI+ answer a file they can't read with many exception types
-                Trace.WriteLine($"No icon from {file}: {ex.Message}");
+                AppLog.For(typeof(AppIcon)).LogDebug("No icon from {File}: {Reason}", file, ex.Message);
 
                 return null;
             }

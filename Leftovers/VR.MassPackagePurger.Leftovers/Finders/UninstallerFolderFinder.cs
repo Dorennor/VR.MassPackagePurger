@@ -4,12 +4,14 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using System.Diagnostics;
 using System.Security;
+
+using Microsoft.Extensions.Logging;
 
 using VR.MassPackagePurger.Common.Paths;
 using VR.MassPackagePurger.Leftovers.Scoring;
 using VR.MassPackagePurger.Leftovers.Search;
+using VR.MassPackagePurger.Logging;
 
 namespace VR.MassPackagePurger.Leftovers.Finders
 {
@@ -55,7 +57,7 @@ namespace VR.MassPackagePurger.Leftovers.Finders
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or SecurityException)
             {
-                Trace.WriteLine($"{location}: {ex.Message}");
+                AppLog.For(typeof(UninstallerFolderFinder)).LogDebug("{Folder} can't be searched: {Reason}", location, ex.Message);
 
                 return [];
             }

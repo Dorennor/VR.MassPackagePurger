@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 
 using VR.MassPackagePurger.Startup.BrowserHelpers;
 using VR.MassPackagePurger.Startup.RunEntries;
@@ -13,9 +14,10 @@ namespace VR.MassPackagePurger.Startup
         {
             services.AddSingleton<IScheduledTasks, ScheduledTasks>();
             services.AddSingleton<IServiceManager, ServiceManager>();
-            services.AddSingleton<IStartupSource>(new RunEntrySource(RunLocation.All));
+            services.AddSingleton<IStartupSource>(provider => new RunEntrySource(RunLocation.All, provider.GetRequiredService<ILogger<RunEntrySource>>()));
             services.AddSingleton<IStartupSource, TaskEntrySource>();
-            services.AddSingleton<IStartupSource>(new BrowserHelperSource(BrowserHelperLocation.All));
+            services.AddSingleton<IStartupSource>(provider =>
+                new BrowserHelperSource(BrowserHelperLocation.All, provider.GetRequiredService<ILogger<BrowserHelperSource>>()));
             services.AddSingleton<IStartupSource, ServiceEntrySource>();
 
             return services.AddSingleton<IStartupDefinitions, StartupDefinitions>();

@@ -4,11 +4,12 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using System.Diagnostics;
+using Microsoft.Extensions.Logging;
 
 using VR.MassPackagePurger.Apps.Details;
 using VR.MassPackagePurger.Common.Commands;
 using VR.MassPackagePurger.Common.Paths;
+using VR.MassPackagePurger.Logging;
 using VR.MassPackagePurger.Native.Shell;
 
 namespace VR.MassPackagePurger.Apps.Sources.Folders
@@ -205,7 +206,7 @@ namespace VR.MassPackagePurger.Apps.Sources.Folders
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                Trace.WriteLine($"{parent.FullName} can't be searched: {ex.Message}");
+                AppLog.For(typeof(AppFolders)).LogDebug("{Folder} can't be searched: {Reason}", parent.FullName, ex.Message);
 
                 return [];
             }

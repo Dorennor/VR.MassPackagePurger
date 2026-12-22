@@ -1,3 +1,5 @@
+using Microsoft.Extensions.Logging;
+
 using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Common.Processes;
 using VR.MassPackagePurger.Interfaces;
@@ -14,11 +16,13 @@ namespace VR.MassPackagePurger.Services
     {
         private readonly AppSettings settings;
         private readonly IProcessRunner processes;
+        private readonly ILoggerFactory loggers;
 
-        public UninstallRunner(AppSettings settings, IProcessRunner processes)
+        public UninstallRunner(AppSettings settings, IProcessRunner processes, ILoggerFactory loggers)
         {
             this.settings = settings;
             this.processes = processes;
+            this.loggers = loggers;
         }
 
         public IUninstallSession Start(IReadOnlyList<UninstallRequest> requests)
@@ -54,8 +58,9 @@ namespace VR.MassPackagePurger.Services
                 OneLoudAtATime = options.OneLoudAtATime,
                 MaxAtOnce = maxAtOnce,
             };
-            var clickThrough = new ClickThroughHelper(HelperPrograms.OfThisApp, this.processes);
-            var run = new UninstallRun([.. items.Select(item => item.Job)], runOptions, this.processes, clickThrough);
+            var clickThrough = new ClickThroughHelper(HelperPrograms.OfThisApp, this.processes, this.loggers.CreateLogger<ClickThroughHelper>());
+            var jobs = items.Select(item => item.Job).ToList();
+            var run = new UninstallRun(jobs, runOptions, this.processes, clickThrough, this.loggers.CreateLogger<UninstallRun>());
             var session = new UninstallSession(run, items);
             run.Start();
 

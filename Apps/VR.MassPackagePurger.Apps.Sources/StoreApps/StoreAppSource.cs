@@ -4,8 +4,9 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using System.Diagnostics;
 using System.Drawing;
+
+using Microsoft.Extensions.Logging;
 
 using VR.MassPackagePurger.Common.Files;
 using VR.MassPackagePurger.Helpers.StoreApps;
@@ -20,9 +21,11 @@ namespace VR.MassPackagePurger.Apps.Sources.StoreApps
     {
         private readonly StoreAppReader reader;
         private readonly HelperPrograms helpers;
+        private readonly ILogger<StoreAppSource> logger;
 
-        public StoreAppSource(IPackageCatalog catalog, IResourceStrings resources, HelperPrograms helpers)
+        public StoreAppSource(IPackageCatalog catalog, IResourceStrings resources, HelperPrograms helpers, ILogger<StoreAppSource> logger)
         {
+            this.logger = logger;
             this.reader = new(catalog, resources);
             this.helpers = helpers;
         }
@@ -31,7 +34,7 @@ namespace VR.MassPackagePurger.Apps.Sources.StoreApps
 
         public IReadOnlyList<AppEntry> Read()
         {
-            var packages = this.reader.ReadApps(exception => Trace.WriteLine("Store app skipped: " + exception));
+            var packages = this.reader.ReadApps(exception => this.logger.LogWarning(exception, "Store app skipped"));
 
             return [.. packages.Where(package => Directory.Exists(package.InstalledLocation)).Select(this.Create)];
         }
@@ -61,12 +64,12 @@ namespace VR.MassPackagePurger.Apps.Sources.StoreApps
                     || package.InstalledLocation.StartsWith(WindowsFolders.WindowsDirectory + '\\', StringComparison.OrdinalIgnoreCase),
             };
 
-            AddIcon(app, package.Logo);
+            this.AddIcon(app, package.Logo);
 
             return app;
         }
 
-        private static void AddIcon(AppEntry app, string? logo)
+        private void AddIcon(AppEntry app, string? logo)
         {
             if (!File.Exists(logo))
                 return;
@@ -80,7 +83,7 @@ namespace VR.MassPackagePurger.Apps.Sources.StoreApps
             catch (Exception ex)
             {
                 // GDI+ answers a picture it can't read with many exception types
-                Trace.WriteLine($"No icon from {logo}: {ex.Message}");
+                this.logger.LogDebug("No icon from {File}: {Reason}", logo, ex.Message);
             }
         }
     }

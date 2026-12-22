@@ -7,12 +7,14 @@
 using System.Diagnostics;
 using System.Globalization;
 
+using Microsoft.Extensions.Logging;
+
 using VR.MassPackagePurger.Apps.Details;
 using VR.MassPackagePurger.Apps.Matching;
 using VR.MassPackagePurger.Apps.Properties;
 using VR.MassPackagePurger.Apps.Sources.Folders;
 using VR.MassPackagePurger.Apps.Sources.Registry;
-using VR.MassPackagePurger.Common.Errors;
+using VR.MassPackagePurger.Logging;
 using VR.MassPackagePurger.Native.Installer;
 using VR.MassPackagePurger.Startup;
 
@@ -26,9 +28,11 @@ namespace VR.MassPackagePurger.Apps.Scanning
         private readonly IReadOnlyList<IAppSource> sources;
         private readonly IReadOnlyList<IStartupSource> startupSources;
         private readonly HelperPrograms helpers;
+        private readonly ILogger<AppScanner> logger;
 
-        public AppScanner(IEnumerable<IAppSource> sources, IEnumerable<IStartupSource> startupSources, HelperPrograms helpers)
+        public AppScanner(IEnumerable<IAppSource> sources, IEnumerable<IStartupSource> startupSources, HelperPrograms helpers, ILogger<AppScanner> logger)
         {
+            this.logger = logger;
             this.sources = [.. sources];
             this.startupSources = [.. startupSources];
             this.helpers = helpers;
@@ -36,7 +40,7 @@ namespace VR.MassPackagePurger.Apps.Scanning
 
         public IReadOnlyList<AppEntry> Scan(AppScanOptions options, IProgress<AppScanProgress>? progress, CancellationToken cancellationToken)
         {
-            var steps = new ScanProgress(progress, cancellationToken);
+            var steps = new ScanProgress(progress, this.logger, cancellationToken);
             var programFolders = new ProgramFolders(options.ProgramFolders);
             var details = new AppDetails(options, programFolders, this.helpers);
 
@@ -112,7 +116,7 @@ namespace VR.MassPackagePurger.Apps.Scanning
         {
             var lists = this.sources
                 .Where(source => options.Sources.Contains(source.Kind))
-                .Select(source => Task.Run(() => ReadSource(source), cancellationToken))
+                .Select(source => Task.Run(() => this.ReadSource(source), cancellationToken))
                 .ToList();
             var apps = new List<AppEntry>();
 
@@ -122,7 +126,7 @@ namespace VR.MassPackagePurger.Apps.Scanning
             return apps;
         }
 
-        private static IReadOnlyList<AppEntry> ReadSource(IAppSource source)
+        private IReadOnlyList<AppEntry> ReadSource(IAppSource source)
         {
             var watch = Stopwatch.StartNew();
 
@@ -132,13 +136,13 @@ namespace VR.MassPackagePurger.Apps.Scanning
             }
             catch (Exception ex)
             {
-                ErrorReports.Report(GetName(source.Kind), ex);
+                this.logger.LogSkippedPart(GetName(source.Kind), ex);
 
                 return [];
             }
             finally
             {
-                Trace.WriteLine($"[Performance] {source.Kind}: {watch.ElapsedMilliseconds} ms");
+                this.logger.LogDebug("[Timing] Source {Source} took {Milliseconds} ms", source.Kind, watch.ElapsedMilliseconds);
             }
         }
 
@@ -157,7 +161,7 @@ namespace VR.MassPackagePurger.Apps.Scanning
                 }
                 catch (Exception ex)
                 {
-                    ErrorReports.Report(name, ex);
+                    this.logger.LogSkippedPart(name, ex);
                 }
             }
 

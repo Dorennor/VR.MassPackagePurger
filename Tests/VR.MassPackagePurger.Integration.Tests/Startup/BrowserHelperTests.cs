@@ -1,3 +1,5 @@
+using Microsoft.Extensions.Logging.Abstractions;
+
 using VR.MassPackagePurger.Startup;
 using VR.MassPackagePurger.Startup.BrowserHelpers;
 
@@ -14,7 +16,8 @@ namespace VR.MassPackagePurger.Integration.Tests.Startup
         public void SetUp()
         {
             this.place = new StartupTestPlace();
-            this.source = new([new("Test", this.place.KeyName("Helpers"), [this.place.KeyName("Classes32"), this.place.KeyName("Classes")])]);
+            var location = new BrowserHelperLocation("Test", this.place.KeyName("Helpers"), [this.place.KeyName("Classes32"), this.place.KeyName("Classes")]);
+            this.source = new([location], NullLogger<BrowserHelperSource>.Instance);
         }
 
         [TearDown]

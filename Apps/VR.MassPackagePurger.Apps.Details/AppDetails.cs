@@ -4,12 +4,13 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using System.Diagnostics;
+using Microsoft.Extensions.Logging;
 
 using VR.MassPackagePurger.Apps.Details.Commands;
 using VR.MassPackagePurger.Apps.Details.Icons;
 using VR.MassPackagePurger.Apps.Details.Install;
 using VR.MassPackagePurger.Apps.Details.Programs;
+using VR.MassPackagePurger.Logging;
 
 namespace VR.MassPackagePurger.Apps.Details
 {
@@ -86,7 +87,7 @@ namespace VR.MassPackagePurger.Apps.Details
                 catch (Exception ex)
                 {
                     // Files and registry data of any app: whatever is wrong with them must not end the scan
-                    Trace.WriteLine($"{next.GetType().Name} failed for {app.DisplayName}: {ex}");
+                    AppLog.For(typeof(AppDetails)).LogWarning(ex, "{Detail} failed for {App}", next.GetType().Name, app.DisplayName);
                 }
             }
         }

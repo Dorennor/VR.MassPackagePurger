@@ -4,11 +4,12 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using System.Diagnostics;
+using Microsoft.Extensions.Logging;
 
 using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Apps.Properties;
 using VR.MassPackagePurger.Common.Processes;
+using VR.MassPackagePurger.Logging;
 
 namespace VR.MassPackagePurger.Uninstall
 {
@@ -189,8 +190,10 @@ namespace VR.MassPackagePurger.Uninstall
 
         private void Work(IProcessRunner processes, IClickThrough clickThrough, UninstallRunOptions options)
         {
+            var logger = AppLog.For(typeof(UninstallJob));
             var state = UninstallState.Failed;
             string? error;
+            logger.LogInformation("Uninstalling {App}, quiet: {IsQuiet}, simulated: {IsSimulated}", this.App.DisplayName, this.IsQuiet, options.Simulate);
 
             try
             {
@@ -199,9 +202,11 @@ namespace VR.MassPackagePurger.Uninstall
             catch (Exception ex)
             {
                 // One broken uninstaller must not end the program or the run.
-                Trace.WriteLine($"Uninstalling {this.App.DisplayName}: {ex}");
+                logger.LogError(ex, "Uninstalling {App} failed", this.App.DisplayName);
                 error = ex.Message;
             }
+
+            logger.LogInformation("Uninstalling {App} ended: {State} {Error}", this.App.DisplayName, state, error);
 
             lock (this.gate)
             {

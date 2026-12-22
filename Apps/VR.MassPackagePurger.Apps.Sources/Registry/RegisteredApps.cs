@@ -4,16 +4,17 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using System.Diagnostics;
 using System.Globalization;
 using System.Security;
 
+using Microsoft.Extensions.Logging;
 using Microsoft.Win32;
 
 using VR.MassPackagePurger.Apps.Details.Install;
 using VR.MassPackagePurger.Common.Files;
 using VR.MassPackagePurger.Common.RegistryKeys;
 using VR.MassPackagePurger.Common.Text;
+using VR.MassPackagePurger.Logging;
 
 namespace VR.MassPackagePurger.Apps.Sources.Registry
 {
@@ -59,7 +60,7 @@ namespace VR.MassPackagePurger.Apps.Sources.Registry
             }
             catch (Exception ex) when (ex is SecurityException or UnauthorizedAccessException or IOException)
             {
-                Trace.WriteLine($"{place.Path} can't be read: {ex.Message}");
+                AppLog.For(typeof(RegisteredApps)).LogWarning("{Key} can't be read: {Reason}", place.Path, ex.Message);
 
                 return [];
             }
@@ -79,7 +80,7 @@ namespace VR.MassPackagePurger.Apps.Sources.Registry
             catch (Exception ex)
             {
                 // Any program can write anything here; one bad key must not hide the others
-                Trace.WriteLine($"{parent.Name}\\{name} skipped: {ex}");
+                AppLog.For(typeof(RegisteredApps)).LogWarning(ex, "{Key}\\{Name} skipped", parent.Name, name);
 
                 return null;
             }

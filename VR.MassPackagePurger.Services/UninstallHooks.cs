@@ -2,6 +2,8 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
 
+using Microsoft.Extensions.Logging;
+
 using VR.MassPackagePurger.Common.Commands;
 using VR.MassPackagePurger.Common.Processes;
 using VR.MassPackagePurger.Interfaces;
@@ -12,10 +14,12 @@ namespace VR.MassPackagePurger.Services
     public class UninstallHooks : IUninstallHooks
     {
         private readonly IProcessRunner processes;
+        private readonly ILogger<UninstallHooks> logger;
         private long restorePointId = long.MinValue;
 
-        public UninstallHooks(IProcessRunner processes)
+        public UninstallHooks(IProcessRunner processes, ILogger<UninstallHooks> logger)
         {
+            this.logger = logger;
             this.processes = processes;
         }
 
@@ -56,7 +60,7 @@ namespace VR.MassPackagePurger.Services
             }
             catch (Win32Exception ex)
             {
-                Trace.WriteLine($"Finishing the restore point failed: {ex.Message}");
+                this.logger.LogWarning(ex, "Finishing the restore point failed");
             }
         }
 

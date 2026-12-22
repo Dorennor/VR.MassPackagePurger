@@ -7,6 +7,7 @@
   </Folder>
   <Folder Name="/Common/">
     <Project Path="Common/VR.MassPackagePurger.Common/VR.MassPackagePurger.Common.csproj" />
+    <Project Path="Common/VR.MassPackagePurger.Logging/VR.MassPackagePurger.Logging.csproj" />
     <Project Path="Common/VR.MassPackagePurger.Native/VR.MassPackagePurger.Native.csproj" />
   </Folder>
   <Folder Name="/Helpers/">

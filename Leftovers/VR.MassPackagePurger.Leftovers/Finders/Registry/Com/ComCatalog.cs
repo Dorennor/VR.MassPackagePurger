@@ -4,14 +4,15 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using System.Diagnostics;
 using System.Security;
 
+using Microsoft.Extensions.Logging;
 using Microsoft.Win32;
 
 using VR.MassPackagePurger.Common.Paths;
 using VR.MassPackagePurger.Common.RegistryKeys;
 using VR.MassPackagePurger.Leftovers.Search;
+using VR.MassPackagePurger.Logging;
 using VR.MassPackagePurger.Native.Shell;
 
 namespace VR.MassPackagePurger.Leftovers.Finders.Registry.Com
@@ -67,7 +68,7 @@ namespace VR.MassPackagePurger.Leftovers.Finders.Registry.Com
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or SecurityException)
                 {
-                    Trace.WriteLine($"{parentPath}\\{name}: {ex.Message}");
+                    AppLog.For(typeof(ComCatalog)).LogDebug("{Key}\\{Name} can't be read: {Reason}", parentPath, name, ex.Message);
                 }
             }
         }

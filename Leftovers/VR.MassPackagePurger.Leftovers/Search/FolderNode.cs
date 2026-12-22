@@ -4,9 +4,11 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using System.Diagnostics;
 using System.Security;
 
+using Microsoft.Extensions.Logging;
+
+using VR.MassPackagePurger.Logging;
 using VR.MassPackagePurger.Native.Shell;
 
 namespace VR.MassPackagePurger.Leftovers.Search
@@ -55,7 +57,7 @@ namespace VR.MassPackagePurger.Leftovers.Search
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or SecurityException)
             {
-                Trace.WriteLine($"{this.Folder.FullName}: {ex.Message}");
+                AppLog.For(typeof(FolderNode)).LogDebug("{Folder} can't be searched: {Reason}", this.Folder.FullName, ex.Message);
 
                 return [];
             }

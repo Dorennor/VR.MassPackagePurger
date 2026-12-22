@@ -6,17 +6,21 @@
 
 using System.Security;
 
-using VR.MassPackagePurger.Common.Errors;
+using Microsoft.Extensions.Logging;
+
 using VR.MassPackagePurger.Common.RegistryKeys;
+using VR.MassPackagePurger.Logging;
 
 namespace VR.MassPackagePurger.Startup.RunEntries
 {
     public class RunEntrySource : IStartupSource
     {
         private readonly IReadOnlyList<RunLocation> locations;
+        private readonly ILogger<RunEntrySource> logger;
 
-        public RunEntrySource(IReadOnlyList<RunLocation> locations)
+        public RunEntrySource(IReadOnlyList<RunLocation> locations, ILogger<RunEntrySource> logger)
         {
+            this.logger = logger;
             this.locations = locations;
         }
 
@@ -37,7 +41,7 @@ namespace VR.MassPackagePurger.Startup.RunEntries
                 }
                 catch (Exception ex) when (ex is SecurityException or UnauthorizedAccessException or IOException)
                 {
-                    ErrorReports.Report(location.Path, ex);
+                    this.logger.LogSkippedPart(location.Path, ex);
                 }
             }
 

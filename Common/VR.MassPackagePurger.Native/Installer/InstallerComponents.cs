@@ -8,11 +8,14 @@ using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Security;
 
+using Microsoft.Extensions.Logging;
 using Microsoft.Win32;
 
 using Windows.Win32;
 using Windows.Win32.Foundation;
 using Windows.Win32.System.ApplicationInstallationAndServicing;
+
+using VR.MassPackagePurger.Logging;
 
 namespace VR.MassPackagePurger.Native.Installer
 {
@@ -114,7 +117,7 @@ namespace VR.MassPackagePurger.Native.Installer
         {
             var watch = Stopwatch.StartNew();
             var records = TryReadRegistry() ?? ReadFromApi();
-            Trace.WriteLine($"[Performance] Read {records.Count} MSI components in {watch.Elapsed.TotalSeconds:F2} seconds");
+            AppLog.For(typeof(InstallerComponents)).LogDebug("[Timing] {Count} MSI components took {Milliseconds} ms", records.Count, watch.ElapsedMilliseconds);
 
             return new InstallerComponents(records);
         }
@@ -145,7 +148,7 @@ namespace VR.MassPackagePurger.Native.Installer
             }
             catch (Exception ex) when (ex is SecurityException or UnauthorizedAccessException or IOException or AggregateException)
             {
-                Trace.WriteLine($"Reading MSI components from the registry failed, using the MSI API: {ex.Message}");
+                AppLog.For(typeof(InstallerComponents)).LogWarning("MSI components can't be read from the registry, using the MSI API: {Reason}", ex.Message);
 
                 return null;
             }

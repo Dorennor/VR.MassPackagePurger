@@ -1,3 +1,5 @@
+using Microsoft.Extensions.Logging.Abstractions;
+
 using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Apps.Sources.StoreApps;
 using VR.MassPackagePurger.Helpers.StoreApps;
@@ -57,7 +59,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Apps.Sources
             var catalog = new FakePackageCatalog();
             catalog.Packages.Add(new StorePackage(FullName, "Contoso.Photos", "Photo Studio", "Contoso", installedPath, installedPath, "Folder", false));
 
-            return new StoreAppSource(catalog, new FakeResourceStrings(), new HelperPrograms(@"C:\Mpp")).Read();
+            return new StoreAppSource(catalog, new FakeResourceStrings(), new HelperPrograms(@"C:\Mpp"), NullLogger<StoreAppSource>.Instance).Read();
         }
     }
 }

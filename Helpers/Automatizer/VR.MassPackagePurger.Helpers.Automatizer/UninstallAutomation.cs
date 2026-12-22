@@ -11,7 +11,10 @@ using System.IO.Pipes;
 
 using FlaUI.Core;
 
+using Microsoft.Extensions.Logging;
+
 using VR.MassPackagePurger.Interfaces;
+using VR.MassPackagePurger.Logging;
 using VR.MassPackagePurger.Models;
 using VR.MassPackagePurger.Models.Enums;
 
@@ -148,7 +151,7 @@ namespace VR.MassPackagePurger.Helpers.Automatizer
             catch (Exception ex)
             {
                 // One uninstaller that can't be clicked through; the core still watches it and the daemon goes on.
-                Trace.WriteLine(ex);
+                AppLog.For(typeof(UninstallAutomation)).LogWarning(ex, "Process {ProcessId} can't be clicked through", processId);
                 this.Report(AutomationUpdateKind.Progress, string.Format(this.texts.Get("Automation_Failed"), ex.Message));
             }
         }

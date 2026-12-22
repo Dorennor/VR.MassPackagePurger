@@ -6,17 +6,21 @@
 
 using System.Security;
 
-using VR.MassPackagePurger.Common.Errors;
+using Microsoft.Extensions.Logging;
+
 using VR.MassPackagePurger.Common.RegistryKeys;
+using VR.MassPackagePurger.Logging;
 
 namespace VR.MassPackagePurger.Startup.BrowserHelpers
 {
     public class BrowserHelperSource : IStartupSource
     {
         private readonly IReadOnlyList<BrowserHelperLocation> locations;
+        private readonly ILogger<BrowserHelperSource> logger;
 
-        public BrowserHelperSource(IReadOnlyList<BrowserHelperLocation> locations)
+        public BrowserHelperSource(IReadOnlyList<BrowserHelperLocation> locations, ILogger<BrowserHelperSource> logger)
         {
+            this.logger = logger;
             this.locations = locations;
         }
 
@@ -35,7 +39,7 @@ namespace VR.MassPackagePurger.Startup.BrowserHelpers
                 }
                 catch (Exception ex) when (ex is SecurityException or UnauthorizedAccessException or IOException)
                 {
-                    ErrorReports.Report(location.Path, ex);
+                    this.logger.LogSkippedPart(location.Path, ex);
                 }
             }
 

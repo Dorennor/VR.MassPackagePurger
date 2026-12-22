@@ -4,10 +4,12 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using System.Diagnostics;
 using System.Text.RegularExpressions;
 
+using Microsoft.Extensions.Logging;
+
 using VR.MassPackagePurger.Common.Commands;
+using VR.MassPackagePurger.Logging;
 
 namespace VR.MassPackagePurger.Apps.Details.Install
 {
@@ -69,7 +71,7 @@ namespace VR.MassPackagePurger.Apps.Details.Install
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                Trace.WriteLine($"{file} can't be read: {ex.Message}");
+                AppLog.For(typeof(UninstallerKind)).LogDebug("{File} can't be read: {Reason}", file, ex.Message);
             }
 
             return UninstallerType.Unknown;

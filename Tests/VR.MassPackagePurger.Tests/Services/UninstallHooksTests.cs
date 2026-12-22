@@ -1,5 +1,7 @@
 using System.ComponentModel;
 
+using Microsoft.Extensions.Logging.Abstractions;
+
 using VR.MassPackagePurger.Services;
 using VR.MassPackagePurger.Tests.Shared;
 
@@ -16,7 +18,7 @@ namespace VR.MassPackagePurger.Tests.Services
             var process = FakeProcess.Exited(0);
             var runner = new FakeProcessRunner { OnStart = _ => process };
 
-            var failed = await new UninstallHooks(runner).RunCommandsAsync("C:\\Tools\\first.exe /a\r\n\r\n  C:\\Tools\\second.exe  \n");
+            var failed = await new UninstallHooks(runner, NullLogger<UninstallHooks>.Instance).RunCommandsAsync("C:\\Tools\\first.exe /a\r\n\r\n  C:\\Tools\\second.exe  \n");
 
             Assert.Multiple(() =>
             {
@@ -38,7 +40,7 @@ namespace VR.MassPackagePurger.Tests.Services
                 return null;
             };
 
-            var failed = await new UninstallHooks(runner).RunCommandsAsync("C:\\Tools\\missing.exe\nC:\\Tools\\next.exe");
+            var failed = await new UninstallHooks(runner, NullLogger<UninstallHooks>.Instance).RunCommandsAsync("C:\\Tools\\missing.exe\nC:\\Tools\\next.exe");
 
             Assert.Multiple(() =>
             {

@@ -6,6 +6,8 @@ using System.Threading;
 
 using Microsoft.Win32;
 
+using Microsoft.Extensions.Logging.Abstractions;
+
 using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Common.Processes;
 using VR.MassPackagePurger.Tests.Shared;
@@ -561,7 +563,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Uninstall
 
         private static UninstallRun CreateTask(FakeProcessRunner runner, UninstallRunOptions configuration, params UninstallJob[] entries)
         {
-            return new UninstallRun(entries, configuration, runner, new FakeClickThrough());
+            return new UninstallRun(entries, configuration, runner, new FakeClickThrough(), NullLogger<UninstallRun>.Instance);
         }
 
         private static void Run(FakeProcessRunner runner, UninstallRunOptions configuration, params UninstallJob[] entries)

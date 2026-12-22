@@ -1,17 +1,20 @@
-using VR.MassPackagePurger.Common.Errors;
+using Microsoft.Extensions.Logging;
+
+using VR.MassPackagePurger.Logging;
 using VR.MassPackagePurger.Services;
 
 namespace VR.MassPackagePurger.Tests.Services
 {
-    [NonParallelizable]
     public class ProblemLogTests
     {
         [Test]
-        public void Reported_IsListedOnce_UntilCleared()
+        public void SkippedPart_IsListedOnce_UntilCleared()
         {
-            using var log = new ProblemLog();
-            ErrorReports.Report("Steam", new IOException("broken"));
-            ErrorReports.Report("Steam", new IOException("broken"));
+            var log = new ProblemLog();
+            using var loggers = LoggerFactory.Create(builder => builder.AddProvider(new SkippedPartProvider(log.Add)));
+            var logger = loggers.CreateLogger("Test");
+            logger.LogSkippedPart("Steam", new IOException("broken"));
+            logger.LogSkippedPart("Steam", new IOException("broken"));
 
             Assert.That(log.Problems, Is.EqualTo((string[])["Steam: broken"]));
 
@@ -21,11 +24,11 @@ namespace VR.MassPackagePurger.Tests.Services
         }
 
         [Test]
-        public void Disposed_ListensNoMore()
+        public void OtherErrors_AreOnlyInTheFile()
         {
             var log = new ProblemLog();
-            log.Dispose();
-            ErrorReports.Report("Steam", new IOException("broken"));
+            using var loggers = LoggerFactory.Create(builder => builder.AddProvider(new SkippedPartProvider(log.Add)));
+            loggers.CreateLogger("Test").LogError(new IOException("broken"), "Uninstalling {App} failed", "One");
 
             Assert.That(log.Problems, Is.Empty);
         }

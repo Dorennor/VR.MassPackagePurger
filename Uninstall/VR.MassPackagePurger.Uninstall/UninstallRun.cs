@@ -4,7 +4,7 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using System.Diagnostics;
+using Microsoft.Extensions.Logging;
 
 using VR.MassPackagePurger.Common.Processes;
 
@@ -21,11 +21,14 @@ namespace VR.MassPackagePurger.Uninstall
         private readonly IClickThrough clickThrough;
         private readonly UninstallRunOptions options;
         private readonly AutoResetEvent wake = new(false);
+        private readonly ILogger<UninstallRun> logger;
         private volatile bool isStopping;
         private volatile bool isFinished;
 
-        public UninstallRun(IReadOnlyList<UninstallJob> jobs, UninstallRunOptions options, IProcessRunner processes, IClickThrough clickThrough)
+        public UninstallRun(IReadOnlyList<UninstallJob> jobs, UninstallRunOptions options, IProcessRunner processes, IClickThrough clickThrough,
+            ILogger<UninstallRun> logger)
         {
+            this.logger = logger;
             this.Jobs = jobs;
             this.options = options;
             this.processes = processes;
@@ -91,7 +94,7 @@ namespace VR.MassPackagePurger.Uninstall
             catch (Exception ex)
             {
                 // Without this the whole program would end.
-                Trace.WriteLine("The uninstall run ended early: " + ex);
+                this.logger.LogError(ex, "The uninstall run ended early");
                 this.SkipWaiting();
             }
             finally

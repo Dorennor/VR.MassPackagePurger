@@ -6,12 +6,14 @@
 
 using System.Security;
 
-using VR.MassPackagePurger.Common.Errors;
+using Microsoft.Extensions.Logging;
+
 using VR.MassPackagePurger.Common.Paths;
 using VR.MassPackagePurger.Common.RegistryKeys;
 using VR.MassPackagePurger.Leftovers.Finders;
 using VR.MassPackagePurger.Leftovers.Orphans;
 using VR.MassPackagePurger.Leftovers.Search;
+using VR.MassPackagePurger.Logging;
 using VR.MassPackagePurger.Native.Shell;
 
 namespace VR.MassPackagePurger.Leftovers
@@ -19,9 +21,11 @@ namespace VR.MassPackagePurger.Leftovers
     internal sealed class LeftoverSearch : ILeftoverSearch
     {
         private readonly IReadOnlyList<ILeftoverFinder> finders;
+        private readonly ILogger<LeftoverSearch> logger;
 
-        public LeftoverSearch(IEnumerable<ILeftoverFinder> finders)
+        public LeftoverSearch(IEnumerable<ILeftoverFinder> finders, ILogger<LeftoverSearch> logger)
         {
+            this.logger = logger;
             this.finders = [.. finders];
         }
 
@@ -50,7 +54,7 @@ namespace VR.MassPackagePurger.Leftovers
                     catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or SecurityException or ArgumentException or InvalidOperationException)
                     {
                         // One finder that fails must not end the search
-                        ErrorReports.Report($"{finder.Category}, {removed[j].Name}", ex);
+                        this.logger.LogSkippedPart($"{finder.Category}, {removed[j].Name}", ex);
                     }
                 }
             }

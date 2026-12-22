@@ -4,12 +4,13 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using System.Diagnostics;
 using System.Security;
 
+using Microsoft.Extensions.Logging;
 using Microsoft.Win32;
 
 using VR.MassPackagePurger.Common.RegistryKeys;
+using VR.MassPackagePurger.Logging;
 
 namespace VR.MassPackagePurger.Startup.RunEntries
 {
@@ -33,7 +34,7 @@ namespace VR.MassPackagePurger.Startup.RunEntries
             }
             catch (Exception ex) when (ex is SecurityException or UnauthorizedAccessException or IOException)
             {
-                Trace.WriteLine($"Autostart state of {entryName} could not be read: {ex.Message}");
+                AppLog.For(typeof(StartupApproval)).LogWarning("Autostart state of {Entry} can't be read: {Reason}", entryName, ex.Message);
 
                 return true;
             }

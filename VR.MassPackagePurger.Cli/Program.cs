@@ -1,14 +1,15 @@
 using System.Text;
 
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 
 using VR.MassPackagePurger.Apps.Scanning;
-using VR.MassPackagePurger.Common.Errors;
 using VR.MassPackagePurger.Common.Processes;
 using VR.MassPackagePurger.Interfaces;
 using VR.MassPackagePurger.Leftovers;
-using VR.MassPackagePurger.Models.Storage;
 using VR.MassPackagePurger.Lists;
+using VR.MassPackagePurger.Logging;
+using VR.MassPackagePurger.Models.Storage;
 using VR.MassPackagePurger.Services;
 using VR.MassPackagePurger.Startup;
 
@@ -38,16 +39,18 @@ namespace VR.MassPackagePurger.Cli
                 return CliExitCodes.Success;
             }
 
+            using var services = CreateServices();
+            AppLog.Use(services.GetRequiredService<ILoggerFactory>());
+
             try
             {
-                ErrorReports.Reported += (_, report) => Console.Error.WriteLine($"Skipped {report.Context}: {report.Exception.Message}");
-                using var services = CreateServices();
                 var app = services.GetRequiredService<CliApp>();
 
                 return await app.RunAsync(options);
             }
             catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or InvalidDataException or InvalidOperationException)
             {
+                AppLog.For(typeof(Program)).LogError(exception, "The command failed");
                 Console.Error.WriteLine("Error: " + exception.Message);
 
                 return CliExitCodes.Error;
@@ -58,6 +61,9 @@ namespace VR.MassPackagePurger.Cli
         {
             var services = new ServiceCollection();
             services.AddSingleton(TimeProvider.System);
+            services.AddAppLogging(new AppPaths(AppContext.BaseDirectory).LogsDirectory);
+            services.AddSingleton<ILoggerProvider>(
+                new SkippedPartProvider((part, exception) => Console.Error.WriteLine($"Skipped {part}: {exception.Message}")));
             services.AddSingleton<IProcessRunner, SystemProcessRunner>();
             services.AddSingleton(new AppPaths(AppContext.BaseDirectory));
             services.AddSingleton<ISettingsStore, JsonSettingsStore>();

@@ -1,13 +1,14 @@
 using System.Diagnostics;
 using System.Reflection;
 
+using Microsoft.Extensions.Logging;
+
 using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Common.Files;
 using VR.MassPackagePurger.Common.RegistryKeys;
 using VR.MassPackagePurger.Interfaces;
 using VR.MassPackagePurger.Models;
 using VR.MassPackagePurger.Models.Settings;
-using VR.MassPackagePurger.Models.Storage;
 using VR.MassPackagePurger.Services.Helpers;
 using VR.MassPackagePurger.Startup;
 
@@ -23,15 +24,16 @@ namespace VR.MassPackagePurger.Services
         private readonly IAppScanner scanner;
         private readonly IReadOnlyList<IAppSource> sources;
         private readonly IInstallDateResolver installDateResolver;
-        private readonly AppPaths appPaths;
         private readonly AppSettings settings;
+        private readonly ILogger<AppCatalog> logger;
 
-        public AppCatalog(IAppScanner scanner, IEnumerable<IAppSource> sources, IInstallDateResolver installDateResolver, AppPaths appPaths, AppSettings settings)
+        public AppCatalog(IAppScanner scanner, IEnumerable<IAppSource> sources, IInstallDateResolver installDateResolver, AppSettings settings,
+            ILogger<AppCatalog> logger)
         {
+            this.logger = logger;
             this.scanner = scanner;
             this.sources = [.. sources];
             this.installDateResolver = installDateResolver;
-            this.appPaths = appPaths;
             this.settings = settings;
         }
 
@@ -60,24 +62,11 @@ namespace VR.MassPackagePurger.Services
 
         private IReadOnlyList<InstalledApp> Load(IProgress<CatalogProgress>? progress, CancellationToken cancellationToken)
         {
-            // The scan writes its times and what it had to skip to Trace; Logs\scan.log keeps the last one
-            Directory.CreateDirectory(this.appPaths.LogsDirectory);
-            using var log = new TextWriterTraceListener(Path.Combine(this.appPaths.LogsDirectory, "scan.log"));
-            Trace.Listeners.Add(log);
             var watch = Stopwatch.StartNew();
+            var entries = this.scanner.Scan(this.CreateOptions(), new ScanProgressRelay(progress), cancellationToken);
+            this.logger.LogInformation("[Timing] The scan found {Count} entries in {Milliseconds} ms", entries.Count, watch.ElapsedMilliseconds);
 
-            try
-            {
-                var entries = this.scanner.Scan(this.CreateOptions(), new ScanProgressRelay(progress), cancellationToken);
-                Trace.WriteLine($"[Timing] Scan: {watch.ElapsedMilliseconds} ms, {entries.Count} entries");
-
-                return [.. entries.Select(this.Map)];
-            }
-            finally
-            {
-                Trace.Flush();
-                Trace.Listeners.Remove(log);
-            }
+            return [.. entries.Select(this.Map)];
         }
 
         private AppScanOptions CreateOptions()

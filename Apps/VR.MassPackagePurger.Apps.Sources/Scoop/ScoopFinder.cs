@@ -4,11 +4,13 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using System.Diagnostics;
 using System.Text.Json;
+
+using Microsoft.Extensions.Logging;
 
 using VR.MassPackagePurger.Apps.Sources.Scoop.Json;
 using VR.MassPackagePurger.Common.Paths;
+using VR.MassPackagePurger.Logging;
 using VR.MassPackagePurger.Native.Shell;
 
 namespace VR.MassPackagePurger.Apps.Sources.Scoop
@@ -83,7 +85,7 @@ namespace VR.MassPackagePurger.Apps.Sources.Scoop
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
             {
-                Trace.WriteLine($"Scoop's {path} can't be read: {ex.Message}");
+                AppLog.For(typeof(ScoopFinder)).LogWarning("{File} can't be read: {Reason}", path, ex.Message);
 
                 return null;
             }

@@ -247,7 +247,8 @@ the scan snapshot (phase 0) unchanged unless the change is meant to change it, a
   `HelperProgram` / `HelperCommand`.
 - [x] **5. No WinForms left (2026-12-22, 0.2.11).** `Core.Tools` and `Core.Shared` rewritten in `Common`, compared with the old code on
   the texts of a real registry and with a whole scan (672 entries, identical). The "Core (from BCU)" folder is gone.
-- [ ] **6. Logging.** LogWriter is gone (0.2.11). Left: Microsoft.Extensions.Logging instead of `Trace` and the static `ErrorReports`.
+- [x] **6. Logging (2026-12-22, 0.2.12).** `Common/VR.MassPackagePurger.Logging`: Microsoft.Extensions.Logging with one file for all our
+  programs. `Trace` and `ErrorReports` are gone; `LogSkippedPart` also tells the user (status bar, console).
 - [ ] **7. Our own projects by theme.** Check Models / Interfaces / Services (and ViewModels folders): move each theme's
   models / interfaces / services next to the theme projects above, keep
   ViewModels / UI as one project each with theme folders. Decide per theme; small themes stay folders, not projects.

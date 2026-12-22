@@ -1,17 +1,11 @@
-using VR.MassPackagePurger.Common.Errors;
 using VR.MassPackagePurger.Interfaces;
 
 namespace VR.MassPackagePurger.Services
 {
-    public sealed class ProblemLog : IProblemLog, IDisposable
+    public sealed class ProblemLog : IProblemLog
     {
         private readonly Lock problemsLock = new();
         private readonly List<string> problems = [];
-
-        public ProblemLog()
-        {
-            ErrorReports.Reported += this.OnReported;
-        }
 
         public event EventHandler? Changed;
 
@@ -32,14 +26,12 @@ namespace VR.MassPackagePurger.Services
             this.Changed?.Invoke(this, EventArgs.Empty);
         }
 
-        public void Dispose()
+        /// <summary>
+        /// Called by the log (<see cref="Logging.SkippedPartProvider"/>).
+        /// </summary>
+        public void Add(string part, Exception exception)
         {
-            ErrorReports.Reported -= this.OnReported;
-        }
-
-        private void OnReported(object? sender, ErrorReport report)
-        {
-            var problem = $"{report.Context}: {report.Exception.Message}";
+            var problem = $"{part}: {exception.Message}";
 
             lock (this.problemsLock)
             {

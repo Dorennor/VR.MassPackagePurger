@@ -1,5 +1,7 @@
 using Microsoft.Win32;
 
+using Microsoft.Extensions.Logging.Abstractions;
+
 using VR.MassPackagePurger.Startup.RunEntries;
 
 namespace VR.MassPackagePurger.Integration.Tests.Startup
@@ -55,7 +57,7 @@ namespace VR.MassPackagePurger.Integration.Tests.Startup
 
         public IReadOnlyList<RunEntry> Read()
         {
-            return [.. new RunEntrySource([this.UserRun, this.CommonRun, this.UserFolder, this.CommonFolder]).Read().Cast<RunEntry>()];
+            return [.. new RunEntrySource([this.UserRun, this.CommonRun, this.UserFolder, this.CommonFolder], NullLogger<RunEntrySource>.Instance).Read().Cast<RunEntry>()];
         }
 
         public void Dispose()

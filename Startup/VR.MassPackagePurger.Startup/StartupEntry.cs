@@ -6,9 +6,12 @@
 
 using System.Diagnostics;
 
+using Microsoft.Extensions.Logging;
+
 using VR.MassPackagePurger.Common.Commands;
 using VR.MassPackagePurger.Common.Paths;
 using VR.MassPackagePurger.Common.Text;
+using VR.MassPackagePurger.Logging;
 
 namespace VR.MassPackagePurger.Startup
 {
@@ -126,7 +129,7 @@ namespace VR.MassPackagePurger.Startup
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                Trace.WriteLine($"No version information of {this.CommandFilePath}: {ex.Message}");
+                AppLog.For(typeof(StartupEntry)).LogDebug("No version information of {File}: {Reason}", this.CommandFilePath, ex.Message);
             }
         }
     }

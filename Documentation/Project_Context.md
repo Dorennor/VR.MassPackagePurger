@@ -30,7 +30,8 @@ analyzers clean. Next (Legacy_Plan.md phase 0): the first run of the end-to-end 
 0.2.8: so is the leftover search (`Leftovers/VR.MassPackagePurger.Leftovers`).
 0.2.9: so is the app scan (`Apps/*`); the BCU core only runs uninstallers now.
 0.2.10: uninstalling too (`Uninstall/VR.MassPackagePurger.Uninstall`); the old `Core` project is gone, `Core.Tools` and `Core.Shared` are left.
-0.2.11: they are gone too, rewritten in `Common`; no BCU project and no Windows Forms are left. Next: Legacy_Plan phases 6-7.
+0.2.11: they are gone too, rewritten in `Common`; no BCU project and no Windows Forms are left. Next: Legacy_Plan phase 7.
+0.2.12: one log, `Logs\MassPackagePurger.log`, for the app, the console and the helpers (over 2 MB it becomes `.old.log`).
 Also 0.2.9: the click-through helper could take another program for the uninstaller (a process id used again by Windows), hang
 and end that program; only processes younger than their parent count as children now (`ProcessTree`). Its window opens at the
 right edge (user, 2026-12-22: the uninstaller's own window in the middle must stay visible).
@@ -91,8 +92,8 @@ User rules for this project:
 - Side by side with the installed original BCU 6.3 (D:\Programs\BCUninstaller): nothing shared (own names, own folder,
   no associations; the core's temp registry export file is unique per call).
 
-Scan speed (measured on the user's PC, 24 cores, ~660 entries; `Logs\scan.log` next to the exe has per-step `[Timing]`
-and per-info-adder `[Performance]` lines): BCU scan ≈ 5.4 s (was ≈ 9.9 s) after the MSI lookup from Installer registry
+Scan speed (measured on the user's PC, 24 cores, ~660 entries; `Logs\MassPackagePurger.log` next to the exe has `[Timing]`
+lines per step and source): BCU scan ≈ 5.4 s (was ≈ 9.9 s) after the MSI lookup from Installer registry
 data, parallel merge scoring and the NSIS byte search; Windows updates load separately and join the list later.
 
 Small known issues: "Оновлення Windows" is cut in the filter pane (Ukrainian); size units stay MB/GB in Ukrainian.
@@ -112,6 +113,8 @@ dotnet test VR.MassPackagePurger.slnx
 - Code rewritten from BCU (base upstream 30da6093, v6.3) says so in its header; see Documentation/BCU_Origin.md.
 - `Common/VR.MassPackagePurger.Common` — ports to the outside world with their Windows adapters (processes) and the
   small shared tools (commands, paths, registry keys, texts), used by all. New code starts processes through `IProcessRunner`, never `Process.Start`.
+- `Common/VR.MassPackagePurger.Logging` — the log. Services get `ILogger<T>` injected; static classes and data objects use `AppLog.For(typeof(X))`.
+  A failed part of a scan or search goes to `LogSkippedPart`, which also shows it to the user.
 - `VR.MassPackagePurger.Models` → `Interfaces` → `Services` → `ViewModels` (WPF library: ICollectionView grouping, brushes,
   WPF-UI symbols) → `UI` (WinExe "Mass Package Purger", self-contained win-x64, NOT single-file: the core finds its helper
   exes next to itself). The UI project references the BCU helper exe projects so they are built and copied next to it,

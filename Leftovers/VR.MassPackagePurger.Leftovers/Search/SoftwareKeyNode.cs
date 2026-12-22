@@ -4,13 +4,14 @@
     Rewritten in 2026 by Dorennor for Mass Package Purger.
 */
 
-using System.Diagnostics;
 using System.Security;
 
+using Microsoft.Extensions.Logging;
 using Microsoft.Win32;
 
 using VR.MassPackagePurger.Common.Paths;
 using VR.MassPackagePurger.Common.RegistryKeys;
+using VR.MassPackagePurger.Logging;
 
 namespace VR.MassPackagePurger.Leftovers.Search
 {
@@ -142,7 +143,7 @@ namespace VR.MassPackagePurger.Leftovers.Search
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or SecurityException)
             {
-                Trace.WriteLine($"{this.Path}: {ex.Message}");
+                AppLog.For(typeof(SoftwareKeyNode)).LogDebug("{Key} can't be read: {Reason}", this.Path, ex.Message);
             }
         }
     }

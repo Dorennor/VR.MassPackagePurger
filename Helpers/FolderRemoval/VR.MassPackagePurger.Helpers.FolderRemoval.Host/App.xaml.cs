@@ -1,7 +1,9 @@
-using System.Diagnostics;
 using System.IO;
 using System.Windows;
 
+using Microsoft.Extensions.Logging;
+
+using VR.MassPackagePurger.Logging;
 using VR.MassPackagePurger.Models;
 using VR.MassPackagePurger.Models.Settings;
 using VR.MassPackagePurger.Models.Storage;
@@ -68,7 +70,7 @@ namespace VR.MassPackagePurger.Helpers.FolderRemoval.Host
             var failures = this.remover.Delete([folder]);
 
             foreach (var failure in failures)
-                Trace.WriteLine($"{failure.Path}: {failure.Reason}");
+                AppLog.For(typeof(App)).LogError("{Path} was not deleted: {Reason}", failure.Path, failure.Reason);
 
             var exitCode = RemovalExitCodes.Success;
 

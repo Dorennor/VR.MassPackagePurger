@@ -1,11 +1,20 @@
 using System.Diagnostics;
 using System.Text;
 
+using Microsoft.Extensions.Logging;
+
 namespace VR.MassPackagePurger.Common.Processes
 {
     public sealed class SystemProcessOutput : IProcessOutput
     {
         private static readonly TimeSpan Timeout = TimeSpan.FromMinutes(2);
+
+        private readonly ILogger<SystemProcessOutput> logger;
+
+        public SystemProcessOutput(ILogger<SystemProcessOutput> logger)
+        {
+            this.logger = logger;
+        }
 
         public string Read(string fileName, string arguments)
         {
@@ -27,7 +36,7 @@ namespace VR.MassPackagePurger.Common.Processes
                 throw new TimeoutException($"{fileName} {arguments} did not finish in {Timeout.TotalMinutes} minutes.");
             }
 
-            Trace.WriteLine($"[Performance] Running command {fileName} {arguments} took {stopwatch.ElapsedMilliseconds}ms");
+            this.logger.LogDebug("[Timing] {Program} {Arguments} took {Milliseconds} ms", fileName, arguments, stopwatch.ElapsedMilliseconds);
 
             return output.Result;
         }
