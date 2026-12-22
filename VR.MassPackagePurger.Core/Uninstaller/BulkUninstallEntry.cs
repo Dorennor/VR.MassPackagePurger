@@ -3,7 +3,7 @@
     Apache License Version 2.0
     Modified in 2026 by Dorennor for Mass Package Purger (a fork): processes are started, listed and watched through
     IProcessRunner / IRunningProcess, so tests can run it without starting anything; an NSIS or MSI uninstall that removed nothing
-    is recognised by what is still installed; quiet or loud is decided per entry, not for the whole task; Windows is called through VR.MassPackagePurger.Native.
+    is recognised by what is still installed; quiet or loud is decided per entry, not for the whole task; Windows is called through VR.MassPackagePurger.Native; the app model and its texts come from VR.MassPackagePurger.Apps.
 */
 
 using System;
@@ -18,8 +18,6 @@ using Klocman.Extensions;
 using Klocman.IO;
 using Klocman.Tools;
 
-using UninstallTools.Factory;
-using UninstallTools.Properties;
 
 using VR.MassPackagePurger.Common.Processes;
 using VR.MassPackagePurger.Native.Installer;
@@ -135,7 +133,7 @@ namespace UninstallTools.Uninstaller
                         : UninstallerEntry.UninstallString;
 
                     // Always reenumerate products in case any were uninstalled
-                    if (ApplicationEntryTools.PathPointsToMsiExec(uninstallString) &&
+                    if (UninstallCommand.IsWindowsInstaller(uninstallString) &&
                         InstallerProducts.GetAll().All(g => !g.Equals(UninstallerEntry.BundleProviderKey)))
                     {
                         CurrentStatus = UninstallStatus.Completed;

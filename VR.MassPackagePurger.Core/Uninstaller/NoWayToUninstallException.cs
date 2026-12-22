@@ -1,10 +1,9 @@
 ﻿/*
-    Modified in 2026 by Dorennor for Mass Package Purger (a fork): a plain Exception.
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): a plain Exception; the app model, its texts and helpers come from VR.MassPackagePurger.Apps.
 */
 
 using System;
 
-using UninstallTools.Properties;
 
 namespace UninstallTools.Uninstaller;
 

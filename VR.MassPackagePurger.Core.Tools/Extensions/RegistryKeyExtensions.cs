@@ -15,13 +15,6 @@ namespace Klocman.Extensions
 {
     public static class RegistryKeyExtensions
     {
-        /// <summary>
-        ///     Get only the name of this key, instead of the whole path
-        /// </summary>
-        public static string GetKeyName(this RegistryKey obj)
-        {
-            return obj.Name.Substring(obj.Name.LastIndexOf('\\') + 1);
-        }
 
         public static IEnumerable<string> TryGetValueNames(this RegistryKey key)
         {

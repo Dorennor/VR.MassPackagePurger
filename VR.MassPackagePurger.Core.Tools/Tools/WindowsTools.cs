@@ -26,7 +26,6 @@ namespace Klocman.Tools
 {
     public static class WindowsTools
     {
-        public static Version Windows7 => new(6, 1);
 
         private static readonly IEnumerable<string> LibraryTypes = new[]
         {

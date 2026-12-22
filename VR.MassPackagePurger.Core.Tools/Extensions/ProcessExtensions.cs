@@ -1,7 +1,7 @@
 ﻿/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
-    Modified in 2026 by Dorennor for Mass Package Purger (a fork): child processes come from a system snapshot (VR.MassPackagePurger.Native) instead of WMI.
+    Modified in 2026 by Dorennor for Mass Package Purger (a fork): child processes come from a system snapshot (VR.MassPackagePurger.Native) instead of WMI, only those younger than their parent.
 */
 
 using System;
@@ -21,8 +21,16 @@ namespace Klocman.Extensions
         {
             if (process == null) throw new ArgumentNullException(nameof(process));
 
+            return ProcessTree.GetStartTime(process) is { } startedAt ? process.GetChildProcesses(startedAt) : [];
+        }
+
+        /// <summary>
+        ///     For a process that may have ended since: its start time can't be read any more then.
+        /// </summary>
+        public static IEnumerable<Process> GetChildProcesses(this Process process, DateTime startedAt)
+        {
             var results = new List<Process>();
-            foreach (var id in ProcessTree.GetChildIds(process.Id))
+            foreach (var id in ProcessTree.GetChildIds(process.Id, startedAt))
             {
                 try
                 {

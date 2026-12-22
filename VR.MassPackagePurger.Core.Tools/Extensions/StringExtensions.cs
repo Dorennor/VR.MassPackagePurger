@@ -65,14 +65,6 @@ namespace Klocman.Extensions
         #region Methods
 
         /// <summary>
-        ///     Split string on newlines
-        /// </summary>
-        public static string[] SplitNewlines(this string value, StringSplitOptions options)
-        {
-            return value.Split(new[] { "\r\n", "\n" }, options);
-        }
-
-        /// <summary>
         ///     Append supplied string to this string and return the result.
         /// </summary>
         public static string Append(this string value, string append)
@@ -88,25 +80,6 @@ namespace Klocman.Extensions
             return String.Concat(value, String.Concat(append)); // value + append;
         }
 
-        /// <summary>
-        ///     Append supplied string to the base string if expression is true and return the result.
-        /// </summary>
-        /// <param name="value"></param>
-        /// <param name="expression">Appension will happen only if expression is equal to true</param>
-        /// <param name="append">Strings to append, if more than one is supplied they will be concetrated using string.Concat</param>
-        /// <returns>Base string with or without the appended extra string</returns>
-        public static string AppendIf(this string value, bool expression, params string[] append)
-        {
-            return expression ? String.Concat(value, String.Concat(append)) : value;
-        }
-
-        public static StringBuilder AppendIf(this StringBuilder value, bool expression, string append)
-        {
-            if (expression)
-                value.Append(append);
-            return value;
-        }
-
         /// <exception cref="ArgumentException">
         ///     <paramref name="comparisonType" /> is not a valid
         ///     <see cref="T:System.StringComparison" /> value.
@@ -118,18 +91,6 @@ namespace Klocman.Extensions
                 throw new ArgumentNullException(nameof(value));
 
             return value.Contains(str, comparisonType);
-        }
-
-        /// <summary>
-        ///     Check if base string contains all of the supplied strings.
-        /// </summary>
-        /// <param name="s"></param>
-        /// <param name="items">Items to be compared to the base string</param>
-        /// <param name="comparisonType">Rules of the comparison</param>
-        /// <returns>True if any of the items were found in the base string, else false</returns>
-        public static bool ContainsAll(this string s, IEnumerable<string> items, StringComparison comparisonType)
-        {
-            return items.All(item => s.Contains(item, comparisonType));
         }
 
         /// <summary>

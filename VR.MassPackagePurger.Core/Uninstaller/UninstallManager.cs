@@ -3,7 +3,7 @@
     Apache License Version 2.0
     Modified in 2026 by Dorennor for Mass Package Purger (a fork): the uninstaller's start info is built by
     CreateUninstallStartInfo, so tests can check the exact command without starting anything; processes are started through
-    IProcessRunner; NSIS uninstallers always run as they are (no temp copy, no safe mode); an MSI registered with "change" (/I) is uninstalled with /X.
+    IProcessRunner; NSIS uninstallers always run as they are (no temp copy, no safe mode); an MSI registered with "change" (/I) is uninstalled with /X; msiexec commands come from VR.MassPackagePurger.Apps.
 */
 
 using System;
@@ -16,7 +16,6 @@ using System.Threading;
 using Klocman.Extensions;
 using Klocman.Tools;
 
-using UninstallTools.Factory;
 
 using VR.MassPackagePurger.Common.Processes;
 
@@ -34,9 +33,9 @@ namespace UninstallTools.Uninstaller
             if (string.IsNullOrEmpty(newName) || newName.ContainsAny(StringTools.InvalidPathChars))
                 return false;
 
-            using (var key = entry.OpenRegKey(true))
+            using (var key = RegistryTools.OpenRegistryKey(entry.RegistryPath, true))
             {
-                key.SetValue(RegistryFactory.RegistryNameDisplayName, newName);
+                key.SetValue("DisplayName", newName);
             }
             return true;
         }
@@ -245,13 +244,13 @@ namespace UninstallTools.Uninstaller
             switch (mode)
             {
                 case MsiUninstallModes.InstallModify:
-                    return $@"MsiExec.exe /I{bundleProviderKey:B}";
+                    return MsiCommands.GetModify(bundleProviderKey);
 
                 case MsiUninstallModes.QuietUninstall:
-                    return $@"MsiExec.exe /qb /X{bundleProviderKey:B} REBOOT=ReallySuppress /norestart";
+                    return MsiCommands.GetQuietUninstall(bundleProviderKey);
 
                 case MsiUninstallModes.Uninstall:
-                    return $@"MsiExec.exe /X{bundleProviderKey:B}";
+                    return MsiCommands.GetUninstall(bundleProviderKey);
 
                 default:
                     throw new ArgumentOutOfRangeException(nameof(mode), mode, @"Unknown mode");

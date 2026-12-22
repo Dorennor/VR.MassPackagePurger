@@ -25,30 +25,6 @@ namespace Klocman.Extensions
         }
 
         /// <summary>
-        ///     Usually faster than calling Count() and comparing, at worst it's about the same.
-        ///     It enumerates at most (count + 1) elements from the collection.
-        /// </summary>
-        /// <param name="collection">Collection to count against</param>
-        /// <param name="count">Count to compare to.</param>
-        public static bool CountEquals<T>(this IEnumerable<T> collection, int count)
-        {
-            if (collection is ICollection<T> col)
-                return col.Count == count;
-
-            using (var enumerator = collection.GetEnumerator())
-            {
-                var i = 0;
-                while (enumerator.MoveNext())
-                {
-                    i++;
-                    if (i > count)
-                        return false;
-                }
-                return i == count;
-            }
-        }
-
-        /// <summary>
         /// Run distinct using the specified equality comparator
         /// </summary>
         public static IEnumerable<TSource> Distinct<TSource>(this IEnumerable<TSource> source,
@@ -60,23 +36,6 @@ namespace Klocman.Extensions
                 if (seenItems.Any(x => equalityComparator(item, x))) continue;
 
                 seenItems.Add(item);
-                yield return item;
-            }
-        }
-
-        /// <summary>
-        ///     Run the specified action on all members of the collection as they are enumerated.
-        ///     Action will be executed for each enumeration over the element (lazy evaluation).
-        /// </summary>
-        /// <typeparam name="T">Type that is being iterated over</typeparam>
-        /// <param name="collection">Base enumerable</param>
-        /// <param name="action">Action to run on all of the enumerated members</param>
-        /// <returns>Enumerator</returns>
-        public static IEnumerable<T> DoForEach<T>(this IEnumerable<T> collection, Action<T> action)
-        {
-            foreach (var item in collection)
-            {
-                action(item);
                 yield return item;
             }
         }

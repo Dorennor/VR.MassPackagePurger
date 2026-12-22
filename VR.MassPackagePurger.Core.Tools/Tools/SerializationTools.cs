@@ -42,25 +42,6 @@ namespace Klocman.Tools
             return output?.ToString() ?? input;
         }
 
-        public static T DeserializeFromXml<T>(string fullFilename)
-        {
-            var serializer = new XmlSerializer(typeof(T));
-            using (var reader = new StreamReader(fullFilename))
-            {
-                var deserialized = serializer.Deserialize(reader.BaseStream);
-                return (T)deserialized;
-            }
-        }
-
-        public static void SerializeToXml<T>(string fullFilename, T input, XmlAttributeOverrides attributeOverrides = null)
-        {
-            var serializer = new XmlSerializer(typeof(T), attributeOverrides);
-            using (var writer = new StreamWriter(fullFilename))
-            {
-                serializer.Serialize(writer.BaseStream, input);
-            }
-        }
-
         private static bool IsValidXmlCharacter(Rune value)
         {
             return value.Value == 0x9 ||

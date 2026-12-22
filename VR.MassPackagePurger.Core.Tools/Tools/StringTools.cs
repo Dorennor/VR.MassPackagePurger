@@ -92,8 +92,6 @@ namespace Klocman.Tools
 
         public static IEnumerable<char> InvalidPathChars => Path.GetInvalidPathChars();
 
-        public static IEnumerable<string> NewLineChars => new[] { Environment.NewLine, "\n", "\r" };
-
         /// <summary>
         ///     Get a unique name based on the supplied baseName. If baseName is found in the otherItems enumerable it is postfixed
         ///     by a number.

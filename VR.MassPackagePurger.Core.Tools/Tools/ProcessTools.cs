@@ -23,38 +23,6 @@ namespace Klocman.Tools
 {
     public static class ProcessTools
     {
-        public static bool Is64BitProcess => IntPtr.Size == 8;
-
-        /// <summary>
-        ///     Get IDs of all child processes
-        /// </summary>
-        public static IEnumerable<int> GetChildProcesses(int pid)
-        {
-            try
-            {
-                using (var searcher = new ManagementObjectSearcher("Select * From Win32_Process Where ParentProcessID=" + pid))
-                {
-                    var moc = searcher.Get();
-                    var childProcesses = moc.Cast<ManagementObject>().Select(mo => Convert.ToInt32(mo["ProcessID"])).ToList();
-                    return childProcesses;
-                }
-            }
-            catch
-            {
-                Process processById;
-                try
-                {
-                    processById = Process.GetProcessById(pid);
-                }
-                catch (Exception a)
-                {
-                    Console.WriteLine(a);
-                    return Enumerable.Empty<int>();
-                }
-                return processById.GetChildProcesses().Select(x => x.Id);
-            }
-        }
-
         /// <exception cref="ArgumentException">processName</exception>
         /// <exception cref="InvalidOperationException">
         ///     There are problems accessing the performance counter API's used to get
