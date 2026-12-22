@@ -16,14 +16,14 @@ fork of BCU + upstream PRs in a separate repo (following the author's docs/stand
 
 ## Current status and next steps (resume here)
 
-**Resume here (2026-12-18).** Legacy plan phase 0: all five simple helpers split into `Helpers/<Name>/` library +
+**Resume here (2026-12-22).** Legacy plan phase 0: all five simple helpers split into `Helpers/<Name>/` library +
 thin `.Host` exe with tests (Steam, Windows Update, Store apps, Oculus, Script); pure-logic tests of the core done
-(filters / uninstall lists, path and string tools, export, similar names, MSI / modify). Tests: 295 integration + 165
-unit, build + analyzers clean, scan snapshot 671 = baseline. Next (Legacy_Plan.md phase 0): IProcessRunner seams
-(AppActions, UninstallHooks, BulkUninstallTask; BCU code, separate commits); then CI build/test workflow (ask the user
-before enabling CI). Automatizer and UniversalUninstaller wait for phase 4. Known: Script tweaks now really change
-settings (BCU opened keys read-only); Oculus removal still matches names by "contains" (pinned risk). A design brief for
-the UI designer friend is being written to Documentation/DesignBrief/ (agent, 2026-12-18).
+(filters / uninstall lists, path and string tools, export, similar names, MSI / modify); process seam `IProcessRunner`
+(new `Common` project), whole uninstall tasks tested on fake processes. Tests: 323 integration + 178 unit, build +
+analyzers clean. Next (Legacy_Plan.md phase 0): CI build/test workflow (ask the user before enabling CI), then phase 1.
+Open question for the user: fix the swapped safe mode of the first try / retry (Legacy_Plan.md, "Found while testing"). Automatizer and UniversalUninstaller wait for phase 4. Known: Script tweaks now really change
+settings (BCU opened keys read-only); Oculus removal still matches names by "contains" (pinned risk). The design brief
+for the UI designer friend is in Documentation/DesignBrief/.
 
 
 2026-12-17 restructure: solution `VR.MassPackagePurger.slnx`, projects split like Universal Backup Tool (see README "Solution
@@ -94,6 +94,8 @@ dotnet test VR.MassPackagePurger.slnx
   project + `BcuCode.props`: their settings, imported last in each of their csproj; analyzers off), `.Helpers.*` (exes
   keep BCU file names: the core starts them by name), `.ThirdParty.ObjectListView`; base upstream 30da6093 (v6.3).
   `.editorconfig` has a section turning our rules off for them. See Documentation/BCU_Origin.md.
+- `Common/VR.MassPackagePurger.Common` — ports to the outside world with their Windows adapters (processes so far), used by
+  Core and Services. New code starts processes through `IProcessRunner`, never `Process.Start`.
 - `VR.MassPackagePurger.Models` → `Interfaces` → `Services` → `ViewModels` (WPF library: ICollectionView grouping, brushes,
   WPF-UI symbols) → `UI` (WinExe "Mass Package Purger", self-contained win-x64, NOT single-file: the core finds its helper
   exes next to itself). The UI project references the BCU helper exe projects so they are built and copied next to it,

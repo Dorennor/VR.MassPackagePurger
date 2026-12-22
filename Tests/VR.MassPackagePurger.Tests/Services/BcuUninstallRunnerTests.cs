@@ -1,0 +1,80 @@
+using UninstallTools;
+
+using VR.MassPackagePurger.Models;
+using VR.MassPackagePurger.Models.Settings;
+using VR.MassPackagePurger.Services;
+using VR.MassPackagePurger.Tests.Shared;
+
+namespace VR.MassPackagePurger.Tests.Services
+{
+    /// <summary>
+    /// From the user's requests and settings to the commands that would run.
+    /// </summary>
+    public class BcuUninstallRunnerTests
+    {
+        [Test]
+        public void QuietOnlyWhereAskedAndAvailable()
+        {
+            var commands = Run(new AppSettings(), new(CreateApp("One"), true), new(CreateApp("Two", hasQuiet: false), true));
+
+            Assert.That(commands, Is.EquivalentTo((string[])[@"C:\Apps\One.exe|/S", @"C:\Apps\Two.exe|"]));
+        }
+
+        [TestCase(false, 0)]
+        [TestCase(true, 1)]
+        public void ProtectedAppRunsOnlyWhenProtectionIsIgnored(bool ignoreProtection, int expectedStarts)
+        {
+            var settings = new AppSettings();
+            settings.Uninstall.IgnoreBcuProtection = ignoreProtection;
+            var app = CreateApp("Protected");
+            app.Entry.IsProtected = true;
+
+            Assert.That(Run(settings, new UninstallRequest(app, true)), Has.Count.EqualTo(expectedStarts));
+        }
+
+        [Test]
+        public void InvalidAppIsNotStarted()
+        {
+            var app = CreateApp("Broken");
+            app.Entry.IsValid = false;
+
+            Assert.That(Run(new AppSettings(), new UninstallRequest(app, true)), Is.Empty);
+        }
+
+        [Test]
+        public void SimulationStartsNothing()
+        {
+            var settings = new AppSettings();
+            settings.Uninstall.Simulate = true;
+
+            Assert.That(Run(settings, new UninstallRequest(CreateApp("App"), true)), Is.Empty);
+        }
+
+        private static IReadOnlyList<string> Run(AppSettings settings, params UninstallRequest[] requests)
+        {
+            // The stall check reads real performance counters; it is not the subject here.
+            settings.Uninstall.KillStuckQuiet = false;
+            var processes = new FakeProcessRunner();
+            using var session = new BcuUninstallRunner(settings, processes).Start(requests);
+
+            Assert.That(SpinWait.SpinUntil(() => session.IsFinished, TimeSpan.FromSeconds(15)), Is.True, "timed out");
+
+            return processes.Commands;
+        }
+
+        private static InstalledApp CreateApp(string name, bool hasQuiet = true)
+        {
+            var entry = new ApplicationUninstallerEntry
+            {
+                IsValid = true,
+                UninstallerKind = UninstallerType.InnoSetup,
+                UninstallString = $@"C:\Apps\{name}.exe",
+            };
+
+            if (hasQuiet)
+                entry.QuietUninstallString = $@"C:\Apps\{name}.exe /S";
+
+            return new InstalledApp(entry) { Name = name };
+        }
+    }
+}

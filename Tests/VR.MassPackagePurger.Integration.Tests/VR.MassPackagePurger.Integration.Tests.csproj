@@ -32,6 +32,11 @@
     <ProjectReference Include="..\..\Helpers\WindowsUpdate\VR.MassPackagePurger.Helpers.WindowsUpdate\VR.MassPackagePurger.Helpers.WindowsUpdate.csproj" />
   </ItemGroup>
 
+  <!--  Fakes used by both test projects.  -->
+  <ItemGroup>
+    <Compile Include="..\Shared\*.cs" LinkBase="Shared" />
+  </ItemGroup>
+
   <ItemGroup>
     <Using Include="NUnit.Framework" />
   </ItemGroup>

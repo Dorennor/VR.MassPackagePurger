@@ -21,6 +21,7 @@ Without BCU none of this would exist — all credit for the core goes to its aut
 
 | Project | Contents |
 | --- | --- |
+| `Common/VR.MassPackagePurger.Common` | Interfaces to the outside world and their Windows adapters (starting and watching processes), used by the core and the services. |
 | `VR.MassPackagePurger.Models` | Data shapes: installed apps, leftovers, settings, uninstall lists, search. |
 | `VR.MassPackagePurger.Interfaces` | Service interfaces. |
 | `VR.MassPackagePurger.Services` | Services on the BCU core (catalogue, uninstall runner, leftovers, startup, settings store) and their helpers. |

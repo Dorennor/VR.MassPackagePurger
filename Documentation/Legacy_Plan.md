@@ -159,7 +159,13 @@ the scan snapshot (phase 0) unchanged unless the change is meant to change it, a
   - [ ] Helpers testable without real uninstalls: Steam done (fake library: `libraryfolders.vdf`, `appmanifest_*.acf`,
     workshop / downloading folders; Steam process kill and registry lookup behind seams), then Windows Update (WUA
     behind an interface), Store, Oculus, Script. This pulls phase 4's "logic library + thin exe" forward per helper.
-  - [ ] Seams of the testing section, layer 2 (IProcessRunner: AppActions, UninstallHooks, BulkUninstallTask, helpers).
+  - [x] Process seam (2026-12-22): `Common/VR.MassPackagePurger.Common` starts with `IProcessRunner` / `IRunningProcess`
+    and the Windows adapter `SystemProcessRunner`. Through it: BulkUninstallTask / BulkUninstallEntry / RunUninstaller
+    (BCU), AppActions, UninstallHooks, SystemTools, StartupService. Whole uninstall tasks run on fakes
+    (`Tests/Shared`). Not through it: UninstallUsingMsi / Modify in UninstallManager (nobody calls them, delete in
+    phase 1), the scan's own tools (Scoop, Chocolatey, es.exe; phase 3), ProcessInspector, UI shell links. Not tested:
+    the stall check (reads real performance counters) and the automatizer pipe.
+  - [ ] Other seams of layer 2 (file system, registry) come with the themes that need them (phase 3).
   - [ ] CI: a build + test workflow; then the end-to-end workflow (layer 5) with our test installers.
   - [x] Windows Update helper (2026-12-18): `Helpers/WindowsUpdate` library + `.Host` exe, WUA behind
     `IWindowsUpdateAgent`; `list` output byte-identical to before; 22 tests on a fake agent. Fixed on the way: the busy
@@ -178,6 +184,9 @@ the scan snapshot (phase 0) unchanged unless the change is meant to change it, a
     `list` output byte-identical; 37 tests (every tweak on an in-memory registry, ids equal to BCU's formula, command
     line, the real adapter only under an own HKCU test key). Fixed: value tweaks opened their keys read-only and never
     worked in BCU. HKLM tweaks (This PC folders, store policies) still need admin rights, as before.
+  - Found while testing (behaviour pinned, not fixed): BulkUninstallEntry passes `_canRetry` as `safeMode`, so the first
+    try runs in safe mode and the retry does not, the reverse of what RunUninstaller documents. Effect: a loud NSIS
+    uninstaller runs directly first, and from the temp copy (the one with a reliable exit code) only on the retry.
   - Found while testing (fix in phase 3, behaviour pinned until then): a loud NSIS uninstall copies the uninstaller to
     %TEMP% even in a simulated (dry) run; the copy is never deleted.
 - [ ] **1. Quick wins (no moves).**
