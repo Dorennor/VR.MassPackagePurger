@@ -19,6 +19,7 @@ namespace VR.MassPackagePurger.UI.Startup
             this.DataContext = viewModel;
             this.InitializeComponent();
             HorizontalWheel.Attach(this);
+            FastWheel.Attach(this.EntriesGrid);
             ColumnFilterPopup.Attach(this.EntriesGrid, viewModel);
             this.Loaded += async (_, _) => await viewModel.RefreshCommand.ExecuteAsync(null);
         }

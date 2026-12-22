@@ -4,7 +4,7 @@
     <TargetFramework>net10.0-windows10.0.18362.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>0.6.2</Version>
+    <Version>0.6.3</Version>
     <Authors>Dorennor</Authors>
     <Product>Mass Package Purger</Product>
   </PropertyGroup>

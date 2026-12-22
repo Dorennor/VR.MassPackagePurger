@@ -44,7 +44,14 @@ namespace VR.MassPackagePurger.UI.Helpers
 
             // The viewer moves only with the next frame, so turns before it add up here
             var from = this.target ?? viewer.VerticalOffset;
-            var distance = this.speed.GetNotches(e.Delta, e.Timestamp) * SystemParameters.WheelScrollLines * LineHeight;
+            var distance = this.speed.GetNotches(e.Delta, e.Timestamp) * SystemParameters.WheelScrollLines;
+
+            // Some lists count their offset in rows
+            if (viewer.CanContentScroll && VirtualizingPanel.GetScrollUnit((DependencyObject)sender) == ScrollUnit.Item)
+                distance = Math.Round(distance);
+            else
+                distance *= LineHeight;
+
             var to = Math.Clamp(from + distance, 0, viewer.ScrollableHeight);
             e.Handled = true;
 

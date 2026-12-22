@@ -18,6 +18,7 @@ namespace VR.MassPackagePurger.UI.Uninstall
             this.DataContext = viewModel;
             this.InitializeComponent();
             HorizontalWheel.Attach(this);
+            FastWheel.Attach(this.LeftoverList);
 
             viewModel.CloseRequested += this.OnCloseRequested;
             this.Closing += this.OnClosing;

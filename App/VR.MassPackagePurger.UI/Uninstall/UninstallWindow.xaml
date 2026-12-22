@@ -683,6 +683,7 @@
                     Text="{helpers:Tr DoubleClickHint}" />
             </DockPanel>
             <ListView
+                x:Name="LeftoverList"
                 Background="Transparent"
                 BorderThickness="0"
                 Foreground="{DynamicResource TextFillColorPrimaryBrush}"
