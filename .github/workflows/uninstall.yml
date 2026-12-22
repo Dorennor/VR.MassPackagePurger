@@ -1,10 +1,7 @@
 name: Real uninstall test
 
+# Not on push: every failed run sends the owner a notification. The same checks run locally before a push.
 on:
-  push:
-    branches: [master]
-    paths-ignore: ['Documentation/**', '**.md']
-  pull_request:
   workflow_dispatch:
 
 permissions:

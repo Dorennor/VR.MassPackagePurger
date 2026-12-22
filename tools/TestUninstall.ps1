@@ -147,7 +147,8 @@ function Invoke-Uninstall([string] $product, [string] $switches, [string] $Click
     $console = [Diagnostics.Process]::Start($start)
     $lines = New-Object Collections.Generic.List[string]
     $next = $console.StandardOutput.ReadLineAsync()
-    $deadline = (Get-Date).AddSeconds(180)
+    # The first scan on a fresh GitHub machine alone takes 2.5 minutes or more.
+    $deadline = (Get-Date).AddSeconds(420)
 
     while ($true) {
         if ((Get-Date) -gt $deadline) { $console.Kill(); Get-UninstallerProcesses | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }; throw "Timed out. Output:`n$($lines -join "`n")" }

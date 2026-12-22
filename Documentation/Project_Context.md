@@ -27,7 +27,7 @@ sizes stay left to right (style `CellText`).
 
 How it is tested: unit tests, tests with fakes, a scan compared with an older version (`tools/ScanSnapshot.ps1`), and
 `tools/TestUninstall.ps1`: real uninstalls of our own test app (Inno, NSIS, MSI; portable compilers must be in PATH), also on GitHub
-(`uninstall.yml`). Never tested for real: Windows Update and Oculus uninstalls.
+(`uninstall.yml`, started by hand only: no workflow runs on push, user 2026-12-22). Never tested for real: Windows Update and Oculus uninstalls.
 
 Versions:
 - 0.2.16: the help page in all 23 languages.
