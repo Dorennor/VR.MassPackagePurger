@@ -54,7 +54,12 @@
             Title="{helpers:Tr Setup_Title}"
             DockPanel.Dock="Top"
             ShowMaximize="False"
-            ShowMinimize="False" />
+            ShowMinimize="False">
+            <ui:TitleBar.Icon>
+                <!--  Source set by ThemedAppIcon (light / dark variant).  -->
+                <ui:ImageIcon x:Name="TitleBarIcon" Width="16" Height="16" />
+            </ui:TitleBar.Icon>
+        </ui:TitleBar>
 
         <Border
             Padding="24,12"

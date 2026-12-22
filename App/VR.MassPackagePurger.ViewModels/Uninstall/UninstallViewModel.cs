@@ -329,10 +329,13 @@ namespace VR.MassPackagePurger.ViewModels.Uninstall
             this.ShowSummary(null);
         }
 
+        /// <summary>
+        /// Without the unlikely ones: they mostly belong to other apps, so each needs its own click.
+        /// </summary>
         [RelayCommand]
         private void CheckAllLeftovers()
         {
-            foreach (var row in this.LeftoversView.Cast<LeftoverRowViewModel>())
+            foreach (var row in this.LeftoversView.Cast<LeftoverRowViewModel>().Where(row => row.Confidence > LeftoverConfidence.Bad))
                 row.IsChecked = true;
         }
 

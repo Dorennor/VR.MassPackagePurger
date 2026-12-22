@@ -46,6 +46,17 @@ namespace VR.MassPackagePurger.Integration.Tests.Leftovers
         }
 
         [Test]
+        public void LooseNamesInTheKeyOfAnInstalledAppAreItsOwn()
+        {
+            this.place.SetValue(@"A\Fabrikam\Painter\Studio Pro Import", "Setting", "1");
+            this.place.SetValue(@"A\Fabrikam\Removed\Studio Pro Import", "Setting", "1");
+
+            var found = this.place.Find(new SoftwareKeyFinder([this.place.KeyName("A")]), Studio, TestApps.Create("Painter", "Fabrikam"));
+
+            Assert.That(this.GetNames(found), Is.EquivalentTo((string[])[@"A\Fabrikam\Removed\Studio Pro Import"]));
+        }
+
+        [Test]
         public void SameKeyInTheOtherRootBelongsToTheAppToo()
         {
             // The second root lies inside the first, as Wow6432Node does

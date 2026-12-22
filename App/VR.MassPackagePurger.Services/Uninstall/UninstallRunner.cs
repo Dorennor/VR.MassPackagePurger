@@ -43,6 +43,12 @@ namespace VR.MassPackagePurger.Services.Uninstall
                 items.Add(new(app, new UninstallJob(entry, wantQuiet && entry.QuietUninstallPossible, state)));
             }
 
+            var logger = this.loggers.CreateLogger<UninstallRunner>();
+
+            // The whole confirmed list, also what is skipped: a job only logs itself once it runs.
+            foreach (var item in items)
+                logger.LogInformation("Confirmed: {App} ({Key}), {State}", item.App.Name, item.App.Key, item.State);
+
             // Several at a time when allowed, but never two that show their own windows.
             var maxAtOnce = 1;
 

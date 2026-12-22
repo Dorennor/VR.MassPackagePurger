@@ -684,6 +684,7 @@
                 ItemsSource="{Binding LeftoversView}"
                 MouseDoubleClick="OnLeftoverDoubleClick"
                 SelectedItem="{Binding SelectedLeftover}"
+                ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                 SelectionMode="Extended"
                 VirtualizingPanel.IsVirtualizingWhenGrouping="True"
                 VirtualizingPanel.ScrollUnit="Pixel">
@@ -736,13 +737,28 @@
                 </ListView.GroupStyle>
                 <ListView.ItemTemplate>
                     <DataTemplate DataType="{x:Type vmLeftovers:LeftoverRowViewModel}">
-                        <DockPanel Margin="0,3" ToolTip="{Binding Reasons}">
+                        <!--  Right margin: the scroll bar lies over the list.  -->
+                        <DockPanel Margin="0,3,18,3" ToolTip="{Binding Reasons}">
                             <CheckBox
                                 Margin="0,0,6,0"
                                 VerticalAlignment="Center"
                                 DockPanel.Dock="Left"
                                 IsChecked="{Binding IsChecked}"
                                 Style="{StaticResource RowCheck}" />
+                            <!--  Before the path, so it is in view however long the path is.  -->
+                            <Border
+                                MinWidth="84"
+                                Margin="0,0,10,0"
+                                BorderBrush="{Binding ConfidenceBrush}"
+                                DockPanel.Dock="Left"
+                                Style="{StaticResource Pill}">
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    FontSize="12"
+                                    FontWeight="SemiBold"
+                                    Foreground="{Binding ConfidenceBrush}"
+                                    Text="{Binding ConfidenceText}" />
+                            </Border>
                             <ui:SymbolIcon
                                 Margin="0,0,10,0"
                                 VerticalAlignment="Center"
@@ -750,23 +766,12 @@
                                 FontSize="18"
                                 Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                 Symbol="{Binding KindSymbol}" />
-                            <Border
-                                Margin="10,0,0,0"
-                                BorderBrush="{Binding ConfidenceBrush}"
-                                DockPanel.Dock="Right"
-                                Style="{StaticResource Pill}">
-                                <TextBlock
-                                    FontSize="12"
-                                    FontWeight="SemiBold"
-                                    Foreground="{Binding ConfidenceBrush}"
-                                    Text="{Binding ConfidenceText}" />
-                            </Border>
                             <StackPanel>
-                                <TextBlock HorizontalAlignment="Left" FlowDirection="LeftToRight" Text="{Binding Location}" TextTrimming="CharacterEllipsis" />
+                                <TextBlock HorizontalAlignment="Left" FlowDirection="LeftToRight" Text="{Binding Location}" TextWrapping="Wrap" />
                                 <TextBlock
                                     FontSize="12"
                                     Foreground="{DynamicResource TextFillColorTertiaryBrush}"
-                                    TextTrimming="CharacterEllipsis">
+                                    TextWrapping="Wrap">
                                     <Run Text="{Binding Category, Mode=OneWay}" />
                                     <Run Text="·" />
                                     <Run Text="{Binding Reasons, Mode=OneWay}" />

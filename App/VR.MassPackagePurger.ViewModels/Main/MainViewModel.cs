@@ -395,12 +395,15 @@ namespace VR.MassPackagePurger.ViewModels.Main
             if (scan != this.scanNumber)
                 return;
 
+            // One by one, without a refresh: that rebuilds the list, and its rows move under the mouse while the user checks them.
+            this.CommitListEdit();
+
             foreach (var app in updates)
                 this.Apps.Add(this.CreateItem(app));
 
             this.IsLoadingUpdates = false;
             this.UpdateSourceCounts();
-            this.RefreshView();
+            this.UpdateShown();
         }
 
         [RelayCommand]
@@ -935,6 +938,13 @@ namespace VR.MassPackagePurger.ViewModels.Main
 
         private void RefreshView()
         {
+            this.CommitListEdit();
+            this.AppsView.Refresh();
+            this.UpdateShown();
+        }
+
+        private void CommitListEdit()
+        {
             // A row left in edit mode by the grid (e.g. after a click on its check box) blocks Refresh.
             if (this.AppsView is IEditableCollectionView editable)
             {
@@ -944,9 +954,10 @@ namespace VR.MassPackagePurger.ViewModels.Main
                 if (editable.IsEditingItem)
                     editable.CommitEdit();
             }
+        }
 
-            this.AppsView.Refresh();
-
+        private void UpdateShown()
+        {
             var shown = this.AppsView.Cast<AppItemViewModel>().ToList();
             this.ShownCount = shown.Count;
             this.ShownApps = shown;

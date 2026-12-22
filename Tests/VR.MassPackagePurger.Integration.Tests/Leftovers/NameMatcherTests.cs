@@ -11,6 +11,13 @@ namespace VR.MassPackagePurger.Integration.Tests.Leftovers
         [TestCase("Some App Pro", "Contoso", "SOME_APP_PRO", 0)]
         [TestCase("Contoso Photo Studio", "Contoso", "Photo Studio", 0)]
         [TestCase("Visual Studio Code", "Microsoft Corporation", "Visual Studio Code Insiders", 2)]
+        [TestCase("Visual Studio Code", "Microsoft Corporation", "VisualStudioCodeInsiders", null)]
+        [TestCase("Ixion", "Bulwark Studios", "IxionSaves", 2)]
+        // Part of a word, or a word every app may use: Firefox and Mp3tag have such keys too
+        [TestCase("BCUninstaller", "Marcin Szeniak", "Installer", null)]
+        [TestCase("BCUninstaller", "Marcin Szeniak", "Install", null)]
+        [TestCase("Contoso Installer", "Fabrikam", "Installer", null)]
+        [TestCase("GitHub Desktop", "GitHub, Inc.", "Desktop", null)]
         // Too short to mean anything
         [TestCase("7-Zip", "Igor Pavlov", "7z", null)]
         [TestCase("Firefox", "Mozilla", "Discord", null)]
