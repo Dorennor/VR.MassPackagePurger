@@ -186,8 +186,10 @@
                 </Setter>
             </Style>
 
-            <!--  List cells.  -->
+            <!--  List cells. Names, paths and sizes read from left to right in Arabic too, on the side where the row starts.  -->
             <Style x:Key="CellText" TargetType="TextBlock">
+                <Setter Property="FlowDirection" Value="LeftToRight" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
                 <Setter Property="VerticalAlignment" Value="Center" />
                 <Setter Property="TextTrimming" Value="CharacterEllipsis" />
             </Style>

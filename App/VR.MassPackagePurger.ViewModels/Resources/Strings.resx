@@ -163,7 +163,7 @@
   <data name="Set_Oculus" xml:space="preserve"><value>Oculus / Meta apps</value></data>
   <data name="Set_Oculus_Desc" xml:space="preserve"><value>Only when the Oculus app is installed.</value></data>
   <data name="Set_PreDefined" xml:space="preserve"><value>Built-in uninstallers and tweaks</value></data>
-  <data name="Set_PreDefined_Desc" xml:space="preserve"><value>Things without their own uninstaller that the core knows how to remove (e.g. Windows tweaks).</value></data>
+  <data name="Set_PreDefined_Desc" xml:space="preserve"><value>Things without their own uninstaller that the app knows how to remove (e.g. Windows tweaks).</value></data>
   <data name="Set_Drives" xml:space="preserve"><value>Program folders without an uninstaller</value></data>
   <data name="Set_Drives_Desc" xml:space="preserve"><value>Looks through program folders for apps that are not registered anywhere (shown as &quot;Orphaned&quot;).</value></data>
   <data name="Set_AutoFolders" xml:space="preserve"><value>Find program folders automatically</value></data>
@@ -197,7 +197,7 @@
   <data name="Set_PreventSleep" xml:space="preserve"><value>Keep the PC awake while uninstalling</value></data>
   <data name="Set_PreventSleep_Desc" xml:space="preserve"><value>Sleep is blocked until the last uninstaller is done.</value></data>
   <data name="Set_IgnoreProtection" xml:space="preserve"><value>Allow uninstalling protected system entries</value></data>
-  <data name="Set_IgnoreProtection_Desc" xml:space="preserve"><value>The core marks some Windows components as protected and skips them. Turn on only if you know what you remove.</value></data>
+  <data name="Set_IgnoreProtection_Desc" xml:space="preserve"><value>Some Windows components are marked as protected and skipped. Turn on only if you know what you remove.</value></data>
   <data name="Set_Simulate" xml:space="preserve"><value>Simulation (nothing is removed)</value></data>
   <data name="Set_Simulate_Desc" xml:space="preserve"><value>Goes through the whole uninstall and leftover flow without running uninstallers or deleting anything.</value></data>
   <data name="Set_SearchAfter" xml:space="preserve"><value>Look for leftovers after uninstalling</value></data>
@@ -259,7 +259,7 @@
   <data name="DoubleClick_Nothing" xml:space="preserve"><value>Do nothing</value></data>
   <data name="InvertChecks" xml:space="preserve"><value>Invert checks of shown apps</value></data>
   <data name="Action_ErrorTitle" xml:space="preserve"><value>Something went wrong</value></data>
-  <data name="Action_Protected" xml:space="preserve"><value>&quot;{0}&quot; is protected (marked as not removable). Turn off BCU protection in Settings → Uninstall to change it.</value></data>
+  <data name="Action_Protected" xml:space="preserve"><value>"{0}" is protected (marked as not removable). To change it, allow uninstalling protected entries in Settings → Uninstalling.</value></data>
   <data name="Search_Title" xml:space="preserve"><value>Search online</value></data>
   <data name="Search_Confirm" xml:space="preserve"><value>Open {0} search pages on {1}?</value></data>
   <data name="Search_Open" xml:space="preserve"><value>Open</value></data>
@@ -349,11 +349,11 @@
   <data name="Autostart_Enabled" xml:space="preserve"><value>on</value></data>
   <data name="Autostart_Disabled" xml:space="preserve"><value>off</value></data>
   <data name="Notice_UninstallerMissing" xml:space="preserve"><value>The uninstaller file is missing. A normal uninstall will fail; use manual uninstall (leftover removal) instead.</value></data>
-  <data name="Notice_Protected" xml:space="preserve"><value>Protected: the app marked itself as not removable (NoRemove). It is skipped unless BCU protection is turned off in Settings.</value></data>
+  <data name="Notice_Protected" xml:space="preserve"><value>Protected: the app marked itself as not removable (NoRemove). It is skipped unless uninstalling protected entries is allowed in Settings.</value></data>
   <data name="Notice_Orphaned" xml:space="preserve"><value>Orphaned folder: files of an app that is no longer registered. Removing it deletes the folder.</value></data>
   <data name="Notice_SystemComponent" xml:space="preserve"><value>System component: Windows hides it from &quot;Programs and Features&quot;; usually a part of another app.</value></data>
   <data name="Notice_Update" xml:space="preserve"><value>An update of another app; removing it rolls that app back.</value></data>
-  <data name="Notice_Tweak" xml:space="preserve"><value>A Windows tweak from BCU: &quot;uninstalling&quot; it changes a Windows setting back.</value></data>
+  <data name="Notice_Tweak" xml:space="preserve"><value>A Windows tweak: "uninstalling" it changes a Windows setting.</value></data>
   <data name="Prop_Title" xml:space="preserve"><value>Properties</value></data>
   <data name="Prop_TabOverview" xml:space="preserve"><value>Overview</value></data>
   <data name="Prop_TabUninstaller" xml:space="preserve"><value>Uninstaller file</value></data>
@@ -569,7 +569,7 @@
   <data name="Leftover_Cat_AppDataLocalLow" xml:space="preserve"><value>AppData\LocalLow</value></data>
   <data name="Leftover_Cat_GameSaves" xml:space="preserve"><value>Game saves (Saved Games, My Games)</value></data>
   <data name="Leftover_Cat_SteamLibraries" xml:space="preserve"><value>Steam libraries</value></data>
-  <data name="Orphan_Note_ProgramFiles" xml:space="preserve"><value>Program folders with no installed program (as in BCU).</value></data>
+  <data name="Orphan_Note_ProgramFiles" xml:space="preserve"><value>Program folders with no installed program.</value></data>
   <data name="Orphan_Note_ProgramData" xml:space="preserve"><value>Shared data of programs. Only empty folders are checked for removal.</value></data>
   <data name="Orphan_Note_AppDataRoaming" xml:space="preserve"><value>Your program settings. Only empty folders are checked; review the rest.</value></data>
   <data name="Orphan_Note_AppDataLocal" xml:space="preserve"><value>Caches and local data. Only empty folders are checked; review the rest.</value></data>
@@ -601,7 +601,7 @@
   <data name="Wizard_LoudNotice" xml:space="preserve"><value>Without a quiet uninstaller: {0}. Their own uninstall windows will open; you can leave them out and remove them later.</value></data>
   <data name="Wizard_LeaveOutLoud" xml:space="preserve"><value>Leave them out</value></data>
   <data name="Set_IntelligentSort" xml:space="preserve"><value>Smart uninstall order</value></data>
-  <data name="Set_IntelligentSort_Desc" xml:space="preserve"><value>Programs with their own windows first, big ones and MSI early, updates and simple folder deletes last (as BCU).</value></data>
+  <data name="Set_IntelligentSort_Desc" xml:space="preserve"><value>Programs with their own windows first, big ones and MSI early, updates and simple folder deletes last.</value></data>
   <data name="Ask_Always" xml:space="preserve"><value>Always</value></data>
   <data name="Ask_Ask" xml:space="preserve"><value>Ask each time</value></data>
   <data name="Ask_Never" xml:space="preserve"><value>Never</value></data>
@@ -726,7 +726,7 @@
   <data name="Setup_ListTitle" xml:space="preserve"><value>What the list shows</value></data>
   <data name="Setup_ListText" xml:space="preserve"><value>Some entries are hidden by default because removing them can break Windows or other apps. Show them only if you know what they are.</value></data>
   <data name="Setup_IgnoreProtection" xml:space="preserve"><value>Allow uninstalling protected apps</value></data>
-  <data name="Setup_IgnoreProtection_Desc" xml:space="preserve"><value>BCU protects drivers, runtimes and Windows parts from uninstalling. Turn this on only if you need to remove one of them.</value></data>
+  <data name="Setup_IgnoreProtection_Desc" xml:space="preserve"><value>Drivers, runtimes and Windows parts are protected from uninstalling. Turn this on only if you need to remove one of them.</value></data>
   <data name="Setup_ViewTitle" xml:space="preserve"><value>How the list looks</value></data>
   <data name="Setup_ViewText" xml:space="preserve"><value>Check boxes or plain selection, groups, and which apps get coloured names.</value></data>
   <data name="Setup_DoneText" xml:space="preserve"><value>That&apos;s it. Finish starts the scan.</value></data>

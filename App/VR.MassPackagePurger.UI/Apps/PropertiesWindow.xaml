@@ -83,6 +83,8 @@
                                 DockPanel.Dock="Left"
                                 Source="{Binding Icon}" />
                             <TextBlock
+                                HorizontalAlignment="Left"
+                                FlowDirection="LeftToRight"
                                 VerticalAlignment="Center"
                                 Text="{Binding Name}"
                                 TextTrimming="CharacterEllipsis"
@@ -108,7 +110,7 @@
                         FontWeight="SemiBold"
                         Text="{Binding SelectedApp.Name}"
                         TextTrimming="CharacterEllipsis" />
-                    <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding SelectedApp.Publisher}" />
+                    <TextBlock HorizontalAlignment="Left" FlowDirection="LeftToRight" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding SelectedApp.Publisher}" />
                 </StackPanel>
             </DockPanel>
 
@@ -156,6 +158,8 @@
                                 Header="{helpers:Tr Prop_Value}">
                                 <DataGridTextColumn.ElementStyle>
                                     <Style TargetType="TextBlock">
+                                        <Setter Property="FlowDirection" Value="LeftToRight" />
+                                        <Setter Property="HorizontalAlignment" Value="Left" />
                                         <Setter Property="Margin" Value="12,6" />
                                         <Setter Property="TextWrapping" Value="Wrap" />
                                     </Style>

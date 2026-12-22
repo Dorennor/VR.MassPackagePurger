@@ -2,7 +2,7 @@
 
 By Dorennor. A personal rework of [Bulk Crap Uninstaller](https://github.com/Klocman/Bulk-Crap-Uninstaller) (BCU) by Marcin Szeniak:
 its scanning, uninstalling and leftover search, rewritten step by step in our own code, with a new WPF interface (Fluent style,
-English and Ukrainian). Without BCU none of this would exist: the ideas, the rules and much of the knowledge in it are the work
+in 23 languages). Without BCU none of this would exist: the ideas, the rules and much of the knowledge in it are the work
 of its author and contributors.
 
 > **Status: test rework for personal use.** It is not an official BCU release and not a finished product. Real

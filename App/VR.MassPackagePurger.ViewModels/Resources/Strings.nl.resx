@@ -1,0 +1,837 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>  <data name="Rescan" xml:space="preserve"><value>Opnieuw zoeken</value></data>
+  <data name="Rescan_Tip" xml:space="preserve"><value>Opnieuw naar geïnstalleerde apps zoeken (F5)</value></data>
+  <data name="Appearance" xml:space="preserve"><value>Uiterlijk</value></data>
+  <data name="Theme" xml:space="preserve"><value>THEMA</value></data>
+  <data name="Accent" xml:space="preserve"><value>ACCENT</value></data>
+  <data name="Panes" xml:space="preserve"><value>DEELVENSTERS</value></data>
+  <data name="Language" xml:space="preserve"><value>TAAL</value></data>
+  <data name="RestartToApply" xml:space="preserve"><value>De nieuwe taal geldt na een herstart.</value></data>
+  <data name="Restart" xml:space="preserve"><value>Nu herstarten</value></data>
+  <data name="Pane_Filters" xml:space="preserve"><value>Filters</value></data>
+  <data name="Pane_Details" xml:space="preserve"><value>Details</value></data>
+  <data name="Stat_AppsShown" xml:space="preserve"><value>apps getoond</value></data>
+  <data name="Stat_DiskSpace" xml:space="preserve"><value>schijfruimte</value></data>
+  <data name="Stat_Selected" xml:space="preserve"><value>geselecteerd</value></data>
+  <data name="Sources" xml:space="preserve"><value>BRONNEN</value></data>
+  <data name="Reset" xml:space="preserve"><value>Herstellen</value></data>
+  <data name="SizeHeader" xml:space="preserve"><value>GROOTTE</value></data>
+  <data name="InstalledHeader" xml:space="preserve"><value>GEÏNSTALLEERD</value></data>
+  <data name="AlsoShow" xml:space="preserve"><value>OOK TONEN</value></data>
+  <data name="SystemComponents" xml:space="preserve"><value>Systeemonderdelen</value></data>
+  <data name="Updates" xml:space="preserve"><value>Updates</value></data>
+  <data name="ProtectedApps" xml:space="preserve"><value>Beveiligde apps</value></data>
+  <data name="From" xml:space="preserve"><value>Van</value></data>
+  <data name="To" xml:space="preserve"><value>Tot</value></data>
+  <data name="NoLimit" xml:space="preserve"><value>geen limiet</value></data>
+  <data name="CheckAllShown" xml:space="preserve"><value>Alle getoonde apps aanvinken</value></data>
+  <data name="UncheckAll" xml:space="preserve"><value>Alles uitvinken</value></data>
+  <data name="Columns_Tip" xml:space="preserve"><value>Kolommen kiezen (of rechtsklik op een kolomkop)</value></data>
+  <data name="Search_Placeholder" xml:space="preserve"><value>Zoeken op naam, uitgever of map</value></data>
+  <data name="ClearSearch_Tip" xml:space="preserve"><value>Wissen (Esc)</value></data>
+  <data name="Col_Name" xml:space="preserve"><value>Naam</value></data>
+  <data name="Col_Publisher" xml:space="preserve"><value>Uitgever</value></data>
+  <data name="Col_Version" xml:space="preserve"><value>Versie</value></data>
+  <data name="Col_Installed" xml:space="preserve"><value>Geïnstalleerd</value></data>
+  <data name="Col_Size" xml:space="preserve"><value>Grootte</value></data>
+  <data name="Col_Source" xml:space="preserve"><value>Bron</value></data>
+  <data name="Col_InstallFolder" xml:space="preserve"><value>Installatiemap</value></data>
+  <data name="Col_UninstallCommand" xml:space="preserve"><value>Verwijderopdracht</value></data>
+  <data name="Col_QuietUninstallCommand" xml:space="preserve"><value>Stille verwijderopdracht</value></data>
+  <data name="Col_RegistryKey" xml:space="preserve"><value>Registersleutel</value></data>
+  <data name="Details_Empty" xml:space="preserve"><value>Selecteer een app om de details te zien</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>Map openen</value></data>
+  <data name="Registry" xml:space="preserve"><value>Register</value></data>
+  <data name="QuietWhenPossible" xml:space="preserve"><value>Stil indien mogelijk</value></data>
+  <data name="Quiet_Tip" xml:space="preserve"><value>De stille modus van het verwijderprogramma gebruiken als die er is</value></data>
+  <data name="Clear" xml:space="preserve"><value>Wissen</value></data>
+  <data name="Uninstall" xml:space="preserve"><value>De-installeren</value></data>
+  <data name="Loading" xml:space="preserve"><value>Geïnstalleerde apps zoeken…</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Onbekend</value></data>
+  <data name="DateFromFiles" xml:space="preserve"><value>{0} (uit bestandsdatums: de app gaf geen of een onmogelijke datum op)</value></data>
+  <data name="Custom" xml:space="preserve"><value>Aangepast</value></data>
+  <data name="Size_Any" xml:space="preserve"><value>Elke grootte</value></data>
+  <data name="Size_Over100Mb" xml:space="preserve"><value>Meer dan 100 MB</value></data>
+  <data name="Size_Over1Gb" xml:space="preserve"><value>Meer dan 1 GB</value></data>
+  <data name="Size_Over10Gb" xml:space="preserve"><value>Meer dan 10 GB</value></data>
+  <data name="Size_Unknown" xml:space="preserve"><value>Onbekende grootte</value></data>
+  <data name="Date_Any" xml:space="preserve"><value>Altijd</value></data>
+  <data name="Date_Last7Days" xml:space="preserve"><value>Laatste 7 dagen</value></data>
+  <data name="Date_Last30Days" xml:space="preserve"><value>Laatste 30 dagen</value></data>
+  <data name="Date_LastYear" xml:space="preserve"><value>Afgelopen jaar</value></data>
+  <data name="Date_OlderThanYear" xml:space="preserve"><value>Ouder dan een jaar</value></data>
+  <data name="Date_Unknown" xml:space="preserve"><value>Onbekende datum</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Zoals Windows</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Donker</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Licht</value></data>
+  <data name="Accent_Teal" xml:space="preserve"><value>Blauwgroen</value></data>
+  <data name="Accent_Violet" xml:space="preserve"><value>Violet</value></data>
+  <data name="Accent_Coral" xml:space="preserve"><value>Koraal</value></data>
+  <data name="Accent_Blue" xml:space="preserve"><value>Blauw</value></data>
+  <data name="Accent_Amber" xml:space="preserve"><value>Amber</value></data>
+  <data name="Accent_Windows" xml:space="preserve"><value>Windows-accent</value></data>
+  <data name="Source_Registry" xml:space="preserve"><value>Installatieprogramma</value></data>
+  <data name="Source_Msi" xml:space="preserve"><value>MSI</value></data>
+  <data name="Source_Store" xml:space="preserve"><value>Store</value></data>
+  <data name="Source_WindowsFeature" xml:space="preserve"><value>Windows-onderdeel</value></data>
+  <data name="Source_WindowsUpdate" xml:space="preserve"><value>Windows-update</value></data>
+  <data name="Source_Orphan" xml:space="preserve"><value>Verweesde map</value></data>
+  <data name="Source_Unknown" xml:space="preserve"><value>Overig</value></data>
+  <data name="State_Uninstalling" xml:space="preserve"><value>Wordt verwijderd…</value></data>
+  <data name="State_Completed" xml:space="preserve"><value>Klaar</value></data>
+  <data name="State_Failed" xml:space="preserve"><value>Mislukt</value></data>
+  <data name="State_Skipped" xml:space="preserve"><value>Overgeslagen</value></data>
+  <data name="State_Protected" xml:space="preserve"><value>Beveiligd, overgeslagen</value></data>
+  <data name="State_Invalid" xml:space="preserve"><value>Al verdwenen</value></data>
+  <data name="State_Paused" xml:space="preserve"><value>Gepauzeerd</value></data>
+  <data name="State_Waiting" xml:space="preserve"><value>Wacht</value></data>
+  <data name="Confidence_VeryGood" xml:space="preserve"><value>Heel zeker</value></data>
+  <data name="Confidence_Good" xml:space="preserve"><value>Zeker</value></data>
+  <data name="Confidence_Questionable" xml:space="preserve"><value>Onzeker</value></data>
+  <data name="Confidence_Bad" xml:space="preserve"><value>Onwaarschijnlijk</value></data>
+  <data name="Wizard_TitleOne" xml:space="preserve"><value>{0} de-installeren</value></data>
+  <data name="Wizard_TitleMany" xml:space="preserve"><value>{0} apps de-installeren</value></data>
+  <data name="Wizard_ReadyTitle" xml:space="preserve"><value>Klaar om te de-installeren</value></data>
+  <data name="Wizard_ReadyText" xml:space="preserve"><value>De verwijderprogramma's draaien na elkaar. Daarna worden de resten van de verwijderde apps gezocht en kiest u wat er weg mag.</value></data>
+  <data name="Wizard_SimTitle" xml:space="preserve"><value>Simulatiemodus</value></data>
+  <data name="Wizard_SimText" xml:space="preserve"><value>Er wordt niets verwijderd: verwijderprogramma's worden niet gestart en resten niet gewist.</value></data>
+  <data name="Wizard_ProtTitle" xml:space="preserve"><value>Beveiligde apps worden overgeslagen</value></data>
+  <data name="Wizard_ProtText" xml:space="preserve"><value>Sommige geselecteerde apps zijn door hun installatieprogramma als niet verwijderbaar gemarkeerd.</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Annuleren</value></data>
+  <data name="Wizard_UninstallingTitle" xml:space="preserve"><value>Wordt verwijderd…</value></data>
+  <data name="Wizard_UninstallingText" xml:space="preserve"><value>Beantwoord de vensters van de verwijderprogramma's. Hangt er een of hebt u het gesloten, sla het dan over.</value></data>
+  <data name="SkipCurrent" xml:space="preserve"><value>Huidige overslaan</value></data>
+  <data name="StopAfterCurrent" xml:space="preserve"><value>Stoppen na de huidige</value></data>
+  <data name="Wizard_LeftoversTitle" xml:space="preserve"><value>Resten gevonden</value></data>
+  <data name="Wizard_LeftoversText" xml:space="preserve"><value>Aangevinkt is waar het zoeken zeker van is. Bestanden en mappen gaan naar de Prullenbak; registeritems worden eerst naar een .reg-back-up geëxporteerd.</value></data>
+  <data name="ShowUnlikely" xml:space="preserve"><value>Onwaarschijnlijke resultaten tonen</value></data>
+  <data name="KeepAll" xml:space="preserve"><value>Alles behouden</value></data>
+  <data name="RemoveItems" xml:space="preserve"><value>{0} items verwijderen</value></data>
+  <data name="DoubleClickHint" xml:space="preserve"><value>Dubbelklik op een item om het te openen.</value></data>
+  <data name="OpenBackupFolder" xml:space="preserve"><value>Back-upmap openen</value></data>
+  <data name="Close" xml:space="preserve"><value>Sluiten</value></data>
+  <data name="Wizard_Searching" xml:space="preserve"><value>Resten zoeken…</value></data>
+  <data name="Wizard_Removing" xml:space="preserve"><value>Resten verwijderen…</value></data>
+  <data name="Summary_Done" xml:space="preserve"><value>{0} van {1} verwijderd</value></data>
+  <data name="Summary_Simulation" xml:space="preserve"><value>{0} (simulatie: er is niets echt verwijderd)</value></data>
+  <data name="Summary_Removed" xml:space="preserve"><value>{0} resten verwijderd. Bestanden en mappen staan in de Prullenbak; registeritems zijn eerst geëxporteerd.</value></data>
+  <data name="Summary_NoneRemoved" xml:space="preserve"><value>Er zijn geen resten verwijderd.</value></data>
+  <data name="Summary_ProtectedSkipped" xml:space="preserve"><value>Beveiligd, niet aangeboden: {0}</value></data>
+  <data name="Summary_NotRemoved" xml:space="preserve"><value>Niet verwijderd: {0}</value></data>
+  <data name="Summary_Failed" xml:space="preserve"><value>Mislukt: {0} {1}</value></data>
+  <data name="Wizard_WaitStep" xml:space="preserve"><value>Wacht tot deze stap klaar is (of sla het huidige verwijderprogramma over).</value></data>
+  <data name="Error_Title" xml:space="preserve"><value>Mass Package Purger — fout</value></data>
+  <data name="UpdatesLoading" xml:space="preserve"><value>Windows-updates worden nog geladen (de Windows Update-service kan traag zijn)</value></data>
+  <data name="Settings" xml:space="preserve"><value>Instellingen</value></data>
+  <data name="Settings_Tip" xml:space="preserve"><value>Instellingen: zoekbronnen, de-installatie, resten, beveiligde mappen</value></data>
+  <data name="Save" xml:space="preserve"><value>Opslaan</value></data>
+  <data name="Browse" xml:space="preserve"><value>Bladeren…</value></data>
+  <data name="Remove" xml:space="preserve"><value>Verwijderen</value></data>
+  <data name="ResetDefaults" xml:space="preserve"><value>Standaardwaarden herstellen</value></data>
+  <data name="Set_TabScan" xml:space="preserve"><value>Zoeken naar apps</value></data>
+  <data name="Set_TabUninstall" xml:space="preserve"><value>De-installatie</value></data>
+  <data name="Set_TabLeftovers" xml:space="preserve"><value>Resten</value></data>
+  <data name="Set_TabProtection" xml:space="preserve"><value>Beveiligde mappen</value></data>
+  <data name="Set_TabCommands" xml:space="preserve"><value>Opdrachten</value></data>
+  <data name="Set_GroupSources" xml:space="preserve"><value>WAAR NAAR APPS ZOEKEN</value></data>
+  <data name="Set_GroupFolders" xml:space="preserve"><value>PROGRAMMAMAPPEN</value></data>
+  <data name="Set_GroupQuiet" xml:space="preserve"><value>STILLE MODUS</value></data>
+  <data name="Set_GroupParallel" xml:space="preserve"><value>MEERDERE TEGELIJK</value></data>
+  <data name="Set_GroupSafety" xml:space="preserve"><value>VEILIGHEID</value></data>
+  <data name="Set_GroupSearch" xml:space="preserve"><value>ZOEKEN</value></data>
+  <data name="Set_GroupBackup" xml:space="preserve"><value>BACK-UP</value></data>
+  <data name="Set_GroupBuiltIn" xml:space="preserve"><value>INGEBOUWD</value></data>
+  <data name="Set_GroupOwn" xml:space="preserve"><value>UW MAPPEN</value></data>
+  <data name="Set_Registry" xml:space="preserve"><value>Geïnstalleerde programma's (register)</value></data>
+  <data name="Set_Registry_Desc" xml:space="preserve"><value>Programma's uit "Geïnstalleerde apps" van Windows. Bijna altijd nodig.</value></data>
+  <data name="Set_Store" xml:space="preserve"><value>Microsoft Store-apps</value></data>
+  <data name="Set_Store_Desc" xml:space="preserve"><value>Apps uit de Store (UWP / MSIX).</value></data>
+  <data name="Set_Steam" xml:space="preserve"><value>Steam-spellen</value></data>
+  <data name="Set_Steam_Desc" xml:space="preserve"><value>Spellen uit alle Steam-bibliotheken.</value></data>
+  <data name="Set_Features" xml:space="preserve"><value>Windows-onderdelen</value></data>
+  <data name="Set_Features_Desc" xml:space="preserve"><value>Optionele onderdelen van Windows (zichtbaar met het filter "Systeem").</value></data>
+  <data name="Set_Updates" xml:space="preserve"><value>Windows-updates</value></data>
+  <data name="Set_Updates_Desc" xml:space="preserve"><value>Geïnstalleerde KB-updates. De Windows Update-service kan traag zijn; ze komen in de lijst zodra ze klaar zijn.</value></data>
+  <data name="Set_Chocolatey" xml:space="preserve"><value>Chocolatey-pakketten</value></data>
+  <data name="Set_Chocolatey_Desc" xml:space="preserve"><value>Alleen als Chocolatey is geïnstalleerd.</value></data>
+  <data name="Set_Scoop" xml:space="preserve"><value>Scoop-apps</value></data>
+  <data name="Set_Scoop_Desc" xml:space="preserve"><value>Alleen als Scoop is geïnstalleerd.</value></data>
+  <data name="Set_Oculus" xml:space="preserve"><value>Oculus- / Meta-apps</value></data>
+  <data name="Set_Oculus_Desc" xml:space="preserve"><value>Alleen als de Oculus-app is geïnstalleerd.</value></data>
+  <data name="Set_PreDefined" xml:space="preserve"><value>Ingebouwde verwijderprogramma's en tweaks</value></data>
+  <data name="Set_PreDefined_Desc" xml:space="preserve"><value>Zaken zonder eigen verwijderprogramma die de app kan verwijderen (bijv. Windows-tweaks).</value></data>
+  <data name="Set_Drives" xml:space="preserve"><value>Programmamappen zonder verwijderprogramma</value></data>
+  <data name="Set_Drives_Desc" xml:space="preserve"><value>Zoekt in programmamappen naar apps die nergens geregistreerd zijn (getoond als "Verweesd").</value></data>
+  <data name="Set_AutoFolders" xml:space="preserve"><value>Programmamappen automatisch vinden</value></data>
+  <data name="Set_AutoFolders_Desc" xml:space="preserve"><value>Controleert naast Program Files ook mappen waar geïnstalleerde apps staan (bijv. D:\Games).</value></data>
+  <data name="Set_Removable" xml:space="preserve"><value>Verwisselbare stations meenemen</value></data>
+  <data name="Set_Removable_Desc" xml:space="preserve"><value>Ook op USB-stations en geheugenkaarten zoeken.</value></data>
+  <data name="Set_AddProgramFolder" xml:space="preserve"><value>Programmamap toevoegen</value></data>
+  <data name="Set_PreferQuiet" xml:space="preserve"><value>Stil indien mogelijk</value></data>
+  <data name="Set_PreferQuiet_Desc" xml:space="preserve"><value>Standaard voor het de-installatievenster: verwijderprogramma's zonder hun vensters uitvoeren als ze dat ondersteunen.</value></data>
+  <data name="Set_RetryQuiet" xml:space="preserve"><value>Een mislukte stille de-installatie normaal herhalen</value></data>
+  <data name="Set_RetryQuiet_Desc" xml:space="preserve"><value>Als de stille modus mislukt, het verwijderprogramma nog eens met zijn venster starten.</value></data>
+  <data name="Set_KillStuck" xml:space="preserve"><value>Vastgelopen stille verwijderprogramma's stoppen</value></data>
+  <data name="Set_KillStuck_Desc" xml:space="preserve"><value>Een stil verwijderprogramma dat lang niets doet, wordt gesloten.</value></data>
+  <data name="Set_ClickThrough" xml:space="preserve"><value>Automatisch door verwijderprogramma's klikken</value></data>
+  <data name="Set_ClickThrough_Desc" xml:space="preserve"><value>Voor verwijderprogramma's zonder stille modus: drukt voor u op "Volgende / De-installeren / Voltooien". Sluit andere apps die de klikken zouden kunnen krijgen.</value></data>
+  <data name="Set_KillClickThrough" xml:space="preserve"><value>Automatisch klikken stoppen als het vastloopt</value></data>
+  <data name="Set_KillClickThrough_Desc" xml:space="preserve"><value>Sluit het verwijderprogramma als de automatische klikken niet verder kunnen.</value></data>
+  <data name="Set_Daemon" xml:space="preserve"><value>Eén gedeelde klikhulp gebruiken</value></data>
+  <data name="Set_Daemon_Desc" xml:space="preserve"><value>Sneller bij veel apps. Gebruik niet tegelijk het automatisch klikken van Bulk Crap Uninstaller.</value></data>
+  <data name="Set_Concurrent" xml:space="preserve"><value>Meerdere verwijderprogramma's tegelijk uitvoeren</value></data>
+  <data name="Set_Concurrent_Desc" xml:space="preserve"><value>Alleen verwijderprogramma's die elkaar niet in de weg zitten draaien samen (verschillende mappen, hoogstens één MSI).</value></data>
+  <data name="Set_MaxConcurrent" xml:space="preserve"><value>Hoogstens tegelijk</value></data>
+  <data name="Set_MaxConcurrent_Desc" xml:space="preserve"><value>Hoeveel verwijderprogramma's tegelijk mogen draaien.</value></data>
+  <data name="Set_OneLoud" xml:space="preserve"><value>Slechts één verwijderprogramma met venster tegelijk</value></data>
+  <data name="Set_OneLoud_Desc" xml:space="preserve"><value>Twee vensters tegelijk zijn verwarrend en kunnen om de klikken vechten.</value></data>
+  <data name="Set_RestorePoint" xml:space="preserve"><value>Systeemherstelpunt</value></data>
+  <data name="Set_RestorePoint_Desc" xml:space="preserve"><value>Vóór het de-installeren. "Vragen" toont een schakelaar in het de-installatievenster. Windows maakt er hoogstens één per 24 uur.</value></data>
+  <data name="RestorePoint_Ask" xml:space="preserve"><value>Vragen</value></data>
+  <data name="RestorePoint_Always" xml:space="preserve"><value>Altijd</value></data>
+  <data name="RestorePoint_Never" xml:space="preserve"><value>Nooit</value></data>
+  <data name="Set_PreventSleep" xml:space="preserve"><value>De pc wakker houden tijdens het de-installeren</value></data>
+  <data name="Set_PreventSleep_Desc" xml:space="preserve"><value>De slaapstand is geblokkeerd tot het laatste verwijderprogramma klaar is.</value></data>
+  <data name="Set_IgnoreProtection" xml:space="preserve"><value>De-installeren van beveiligde systeemitems toestaan</value></data>
+  <data name="Set_IgnoreProtection_Desc" xml:space="preserve"><value>Sommige Windows-onderdelen zijn als beveiligd gemarkeerd en worden overgeslagen. Zet dit alleen aan als u weet wat u verwijdert.</value></data>
+  <data name="Set_Simulate" xml:space="preserve"><value>Simulatie (er wordt niets verwijderd)</value></data>
+  <data name="Set_Simulate_Desc" xml:space="preserve"><value>Doorloopt de hele de-installatie en de resten zonder iets te starten of te wissen.</value></data>
+  <data name="Set_SearchAfter" xml:space="preserve"><value>Na het de-installeren naar resten zoeken</value></data>
+  <data name="Set_SearchAfter_Desc" xml:space="preserve"><value>Bestanden, mappen en registeritems die het verwijderprogramma achterliet. U bekijkt ze voordat er iets wordt verwijderd.</value></data>
+  <data name="Set_Preselect" xml:space="preserve"><value>Resten automatisch aanvinken vanaf</value></data>
+  <data name="Set_Preselect_Desc" xml:space="preserve"><value>Items met deze of een hogere zekerheid zijn meteen aangevinkt; de rest vinkt u zelf aan.</value></data>
+  <data name="Set_ShowRisky" xml:space="preserve"><value>Onwaarschijnlijke resten tonen</value></data>
+  <data name="Set_ShowRisky_Desc" xml:space="preserve"><value>Items die het zoeken nauwelijks vertrouwt, staan (nooit aangevinkt) achter "Onwaarschijnlijke resultaten tonen".</value></data>
+  <data name="Set_BackupRegistry" xml:space="preserve"><value>Registerresten exporteren vóór het verwijderen</value></data>
+  <data name="Set_BackupRegistry_Desc" xml:space="preserve"><value>Bewaart .reg-bestanden die u met een dubbelklik terugzet. "Nooit" verwijdert registeritems zonder back-up. Bestanden en mappen gaan altijd naar de Prullenbak.</value></data>
+  <data name="Set_BackupFolder" xml:space="preserve"><value>Back-upmap</value></data>
+  <data name="Set_BackupFolder_Desc" xml:space="preserve"><value>Waar de .reg-exports komen (een submap per keer).</value></data>
+  <data name="Set_BackupFolder_Default" xml:space="preserve"><value>Standaard: de gegevensmap van de app</value></data>
+  <data name="Set_Protection_Intro" xml:space="preserve"><value>Resten in deze mappen worden nooit aangeboden en nooit gewist. Staging-mappen van Vortex worden overal herkend aan hun markeringsbestand.</value></data>
+  <data name="Set_AddProtectedFolder" xml:space="preserve"><value>Beveiligde map toevoegen</value></data>
+  <data name="Set_RunCommands" xml:space="preserve"><value>Mijn opdrachten vóór en na het de-installeren uitvoeren</value></data>
+  <data name="Set_RunCommands_Desc" xml:space="preserve"><value>Bijvoorbeeld eerst een synchronisatie-app stoppen en die daarna weer starten. Elke opdracht wacht op de vorige.</value></data>
+  <data name="Set_BeforeCommands" xml:space="preserve"><value>Vóór het eerste verwijderprogramma</value></data>
+  <data name="Set_BeforeCommands_Desc" xml:space="preserve"><value>Eén opdracht per regel: een programmapad met argumenten.</value></data>
+  <data name="Set_AfterCommands" xml:space="preserve"><value>Na het laatste verwijderprogramma</value></data>
+  <data name="Set_AfterCommands_Desc" xml:space="preserve"><value>Wordt uitgevoerd vóór het zoeken naar resten.</value></data>
+  <data name="RestorePoint" xml:space="preserve"><value>Herstelpunt</value></data>
+  <data name="RestorePoint_Tip" xml:space="preserve"><value>Een systeemherstelpunt maken vóór het de-installeren</value></data>
+  <data name="Wizard_RestorePoint" xml:space="preserve"><value>Herstelpunt maken…</value></data>
+  <data name="Wizard_BeforeCommands" xml:space="preserve"><value>Uw opdrachten uitvoeren…</value></data>
+  <data name="Wizard_AfterCommands" xml:space="preserve"><value>Uw opdrachten uitvoeren…</value></data>
+  <data name="Wizard_Finishing" xml:space="preserve"><value>Afronden…</value></data>
+  <data name="Summary_RestorePointFailed" xml:space="preserve"><value>Geen herstelpunt: {0}</value></data>
+  <data name="Summary_CommandFailed" xml:space="preserve"><value>Opdracht mislukt: {0}</value></data>
+  <data name="Col_QuietCommand" xml:space="preserve"><value>Stille verwijderopdracht</value></data>
+  <data name="Col_UninstallerKind" xml:space="preserve"><value>Installatieprogramma</value></data>
+  <data name="Col_Architecture" xml:space="preserve"><value>Bits</value></data>
+  <data name="Col_Startup" xml:space="preserve"><value>Autostart</value></data>
+  <data name="Col_Certificate" xml:space="preserve"><value>Certificaat</value></data>
+  <data name="Col_Integrity" xml:space="preserve"><value>Verwijderprogramma</value></data>
+  <data name="Col_SystemComponent" xml:space="preserve"><value>Systeemonderdeel</value></data>
+  <data name="Col_Protected" xml:space="preserve"><value>Beveiligd</value></data>
+  <data name="Col_ProductCode" xml:space="preserve"><value>Productcode</value></data>
+  <data name="Col_AboutUrl" xml:space="preserve"><value>Website</value></data>
+  <data name="Col_InstallSource" xml:space="preserve"><value>Installatiebron</value></data>
+  <data name="Col_UninstallerLocation" xml:space="preserve"><value>Map van verwijderprogramma</value></data>
+  <data name="Col_ModifyCommand" xml:space="preserve"><value>Wijzigopdracht</value></data>
+  <data name="Col_Comment" xml:space="preserve"><value>Opmerking</value></data>
+  <data name="Col_Note" xml:space="preserve"><value>Mijn notitie</value></data>
+  <data name="Yes" xml:space="preserve"><value>Ja</value></data>
+  <data name="Integrity_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Integrity_Missing" xml:space="preserve"><value>Ontbreekt</value></data>
+  <data name="StartupPartly" xml:space="preserve"><value>{0} van {1}</value></data>
+  <data name="Cert_Verified" xml:space="preserve"><value>✓ {0}</value></data>
+  <data name="Cert_Unverified" xml:space="preserve"><value>{0} (niet geverifieerd)</value></data>
+  <data name="Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Set_TabInterface" xml:space="preserve"><value>Interface</value></data>
+  <data name="Set_GroupAppList" xml:space="preserve"><value>App-lijst</value></data>
+  <data name="Set_DoubleClick" xml:space="preserve"><value>Dubbelklik op een app</value></data>
+  <data name="Set_DoubleClick_Desc" xml:space="preserve"><value>Wat er gebeurt bij een dubbelklik op een rij in de lijst.</value></data>
+  <data name="DoubleClick_ToggleCheck" xml:space="preserve"><value>Aanvinken / uitvinken</value></data>
+  <data name="DoubleClick_Uninstall" xml:space="preserve"><value>De-installeren</value></data>
+  <data name="DoubleClick_OpenFolder" xml:space="preserve"><value>Installatiemap openen</value></data>
+  <data name="DoubleClick_Nothing" xml:space="preserve"><value>Niets doen</value></data>
+  <data name="InvertChecks" xml:space="preserve"><value>Vinkjes van getoonde apps omkeren</value></data>
+  <data name="Action_ErrorTitle" xml:space="preserve"><value>Er ging iets mis</value></data>
+  <data name="Action_Protected" xml:space="preserve"><value>"{0}" is beveiligd (gemarkeerd als niet verwijderbaar). Sta het de-installeren van beveiligde items toe in Instellingen → De-installatie om dit te wijzigen.</value></data>
+  <data name="Search_Title" xml:space="preserve"><value>Online zoeken</value></data>
+  <data name="Search_Confirm" xml:space="preserve"><value>{0} zoekpagina's op {1} openen?</value></data>
+  <data name="Search_Open" xml:space="preserve"><value>Openen</value></data>
+  <data name="Note_Title" xml:space="preserve"><value>Mijn notitie</value></data>
+  <data name="Note_MessageOne" xml:space="preserve"><value>Notitie voor "{0}" (te zien in de kolom "Mijn notitie"; leeg verwijdert deze):</value></data>
+  <data name="Note_Message" xml:space="preserve"><value>Notitie voor {0} apps (leeg verwijdert deze):</value></data>
+  <data name="Rename_Title" xml:space="preserve"><value>Naam wijzigen</value></data>
+  <data name="Rename_Message" xml:space="preserve"><value>Nieuwe naam voor "{0}". Alleen de naam in de de-installatielijst verandert (DisplayName in het register); de app zelf blijft ongemoeid.</value></data>
+  <data name="Rename_Invalid" xml:space="preserve"><value>De naam is leeg of bevat niet-toegestane tekens.</value></data>
+  <data name="Autostart_Title" xml:space="preserve"><value>Autostart</value></data>
+  <data name="Autostart_Done" xml:space="preserve"><value>{0} autostartitems uitgeschakeld. U kunt ze weer inschakelen in Opstartbeheer.</value></data>
+  <data name="DeleteKey_Title" xml:space="preserve"><value>Registeritem verwijderen</value></data>
+  <data name="DeleteKey_Confirm" xml:space="preserve"><value>Het de-installatie-item van {0} apps uit het register verwijderen? Ze verdwijnen uit de lijst met geïnstalleerde programma's, maar hun bestanden blijven op de schijf en hun verwijderprogramma's worden niet meer getoond. Maak bij twijfel eerst een back-up (Ctrl+B).</value></data>
+  <data name="DeleteKey_Skipped" xml:space="preserve"><value>{0} beveiligde apps worden overgeslagen.</value></data>
+  <data name="DeleteKey_Ok" xml:space="preserve"><value>Items verwijderen</value></data>
+  <data name="Backup_Title" xml:space="preserve"><value>Back-up van registeritems maken</value></data>
+  <data name="Backup_Filter" xml:space="preserve"><value>Registerbestand (*.reg)|*.reg</value></data>
+  <data name="Backup_Nothing" xml:space="preserve"><value>Er is niets geëxporteerd: de geselecteerde apps hebben geen registeritems.</value></data>
+  <data name="Ownership_Title" xml:space="preserve"><value>Eigenaar worden</value></data>
+  <data name="Ownership_Confirm" xml:space="preserve"><value>Administrators eigenaar van deze map maken en volledige toegang geven? Handig als een map door ontbrekende rechten niet gewist kan worden.</value></data>
+  <data name="Ownership_Ok" xml:space="preserve"><value>Eigenaar worden</value></data>
+  <data name="Op_Uninstall" xml:space="preserve"><value>De-installeren</value></data>
+  <data name="Op_UninstallQuietly" xml:space="preserve"><value>Stil de-installeren</value></data>
+  <data name="Op_Modify" xml:space="preserve"><value>Wijzigen</value></data>
+  <data name="Op_Copy" xml:space="preserve"><value>Naar klembord kopiëren</value></data>
+  <data name="Op_CopyFull" xml:space="preserve"><value>Volledige informatie</value></data>
+  <data name="Op_CopyName" xml:space="preserve"><value>Programmanaam</value></data>
+  <data name="Op_CopyProductCode" xml:space="preserve"><value>Productcode (GUID)</value></data>
+  <data name="Op_CopyRegistryPath" xml:space="preserve"><value>Volledig registerpad</value></data>
+  <data name="Op_CopyUninstallString" xml:space="preserve"><value>Verwijderopdracht</value></data>
+  <data name="Op_OpenInExplorer" xml:space="preserve"><value>Openen in Verkenner</value></data>
+  <data name="Op_OpenInstallFolder" xml:space="preserve"><value>Installatielocatie</value></data>
+  <data name="Op_OpenUninstallerFolder" xml:space="preserve"><value>Locatie van verwijderprogramma</value></data>
+  <data name="Op_OpenSourceFolder" xml:space="preserve"><value>Installatiebron</value></data>
+  <data name="Op_OpenWebPage" xml:space="preserve"><value>Webpagina openen</value></data>
+  <data name="Op_SearchOnline" xml:space="preserve"><value>Online zoeken</value></data>
+  <data name="Op_Run" xml:space="preserve"><value>Uitvoeren</value></data>
+  <data name="Op_Note" xml:space="preserve"><value>Mijn notitie…</value></data>
+  <data name="Op_MsiExec" xml:space="preserve"><value>De-installeren met MsiExec</value></data>
+  <data name="Op_MsiConfigure" xml:space="preserve"><value>Installeren of configureren (/I)</value></data>
+  <data name="Op_MsiUninstall" xml:space="preserve"><value>De-installeren (/X)</value></data>
+  <data name="Op_MsiQuiet" xml:space="preserve"><value>Stil de-installeren (/X /qb)</value></data>
+  <data name="Op_Rename" xml:space="preserve"><value>Naam wijzigen…</value></data>
+  <data name="Op_DisableAutostart" xml:space="preserve"><value>Autostart uitschakelen</value></data>
+  <data name="Op_DeleteKey" xml:space="preserve"><value>Registeritem verwijderen…</value></data>
+  <data name="Op_Backup" xml:space="preserve"><value>Back-up van registeritem maken…</value></data>
+  <data name="Op_Regedit" xml:space="preserve"><value>Openen in Regedit</value></data>
+  <data name="Op_TakeOwnership" xml:space="preserve"><value>Eigenaar worden</value></data>
+  <data name="Menu_File" xml:space="preserve"><value>Bestand</value></data>
+  <data name="Menu_Reload" xml:space="preserve"><value>Apps opnieuw laden</value></data>
+  <data name="Menu_Exit" xml:space="preserve"><value>Afsluiten</value></data>
+  <data name="Menu_View" xml:space="preserve"><value>Beeld</value></data>
+  <data name="Menu_Search" xml:space="preserve"><value>Zoeken</value></data>
+  <data name="Menu_AutoResize" xml:space="preserve"><value>Kolombreedte aanpassen</value></data>
+  <data name="Menu_Selection" xml:space="preserve"><value>Selectie</value></data>
+  <data name="Menu_BasicOps" xml:space="preserve"><value>Basisbewerkingen</value></data>
+  <data name="Menu_AdvancedOps" xml:space="preserve"><value>Geavanceerde bewerkingen</value></data>
+  <data name="Menu_Tools" xml:space="preserve"><value>Extra</value></data>
+  <data name="Set_DetailsView" xml:space="preserve"><value>App-details</value></data>
+  <data name="Set_DetailsView_Desc" xml:space="preserve"><value>Schuivend: een paneel schuift over de lijst en sluit als u ernaast klikt. Vastgezet: een paneel naast de lijst volgt de geselecteerde app. Uit: details openen in het venster Eigenschappen.</value></data>
+  <data name="DetailsView_SlideOver" xml:space="preserve"><value>Schuivend</value></data>
+  <data name="DetailsView_Docked" xml:space="preserve"><value>Vastgezet</value></data>
+  <data name="DetailsView_Off" xml:space="preserve"><value>Uit</value></data>
+  <data name="DoubleClick_ShowDetails" xml:space="preserve"><value>Details tonen</value></data>
+  <data name="DoubleClick_Properties" xml:space="preserve"><value>Eigenschappen openen</value></data>
+  <data name="Menu_Details" xml:space="preserve"><value>App-details</value></data>
+  <data name="Op_ShowDetails" xml:space="preserve"><value>Details tonen</value></data>
+  <data name="Op_Properties" xml:space="preserve"><value>Eigenschappen</value></data>
+  <data name="Details_Title" xml:space="preserve"><value>DETAILS</value></data>
+  <data name="Details_Hide" xml:space="preserve"><value>Detailpaneel verbergen</value></data>
+  <data name="Details_Close" xml:space="preserve"><value>Sluiten (Esc)</value></data>
+  <data name="Details_Copy" xml:space="preserve"><value>Kopiëren</value></data>
+  <data name="Details_Open" xml:space="preserve"><value>Openen</value></data>
+  <data name="Details_SectionUninstall" xml:space="preserve"><value>DE-INSTALLEREN</value></data>
+  <data name="Details_SectionLocations" xml:space="preserve"><value>LOCATIES</value></data>
+  <data name="Details_SectionAutostart" xml:space="preserve"><value>AUTOSTART</value></data>
+  <data name="Details_SectionSignature" xml:space="preserve"><value>HANDTEKENING</value></data>
+  <data name="Details_Commands" xml:space="preserve"><value>Opdrachten</value></data>
+  <data name="Details_UninstallVia" xml:space="preserve"><value>Verwijderd door: {0}</value></data>
+  <data name="Details_UnknownUninstaller" xml:space="preserve"><value>onbekend verwijderprogramma</value></data>
+  <data name="Details_QuietAvailable" xml:space="preserve"><value>kan stil draaien</value></data>
+  <data name="Details_QuietMissing" xml:space="preserve"><value>geen stille modus, het venster zal vragen stellen</value></data>
+  <data name="Details_DisableAll" xml:space="preserve"><value>Alles uitschakelen</value></data>
+  <data name="Details_NoSignature" xml:space="preserve"><value>Niet ondertekend, of de handtekening wordt nog gecontroleerd.</value></data>
+  <data name="Details_EditNote" xml:space="preserve"><value>Notitie bewerken</value></data>
+  <data name="Details_Google" xml:space="preserve"><value>Zoeken op Google</value></data>
+  <data name="Autostart_Enabled" xml:space="preserve"><value>aan</value></data>
+  <data name="Autostart_Disabled" xml:space="preserve"><value>uit</value></data>
+  <data name="Notice_UninstallerMissing" xml:space="preserve"><value>Het bestand van het verwijderprogramma ontbreekt. Normaal de-installeren mislukt; gebruik handmatig de-installeren (resten verwijderen).</value></data>
+  <data name="Notice_Protected" xml:space="preserve"><value>Beveiligd: de app heeft zichzelf als niet verwijderbaar gemarkeerd (NoRemove). Ze wordt overgeslagen zolang het de-installeren van beveiligde items niet is toegestaan in de instellingen.</value></data>
+  <data name="Notice_Orphaned" xml:space="preserve"><value>Verweesde map: bestanden van een app die niet meer geregistreerd is. Verwijderen wist de map.</value></data>
+  <data name="Notice_SystemComponent" xml:space="preserve"><value>Systeemonderdeel: Windows verbergt het in "Programma's en onderdelen"; meestal deel van een andere app.</value></data>
+  <data name="Notice_Update" xml:space="preserve"><value>Een update van een andere app; verwijderen zet die app terug naar de vorige toestand.</value></data>
+  <data name="Notice_Tweak" xml:space="preserve"><value>Een Windows-tweak: "de-installeren" wijzigt een Windows-instelling.</value></data>
+  <data name="Prop_Title" xml:space="preserve"><value>Eigenschappen</value></data>
+  <data name="Prop_TabOverview" xml:space="preserve"><value>Overzicht</value></data>
+  <data name="Prop_TabUninstaller" xml:space="preserve"><value>Bestand van verwijderprogramma</value></data>
+  <data name="Prop_TabRegistry" xml:space="preserve"><value>Register</value></data>
+  <data name="Prop_TabCertificate" xml:space="preserve"><value>Certificaat</value></data>
+  <data name="Prop_TabAutostart" xml:space="preserve"><value>Autostart</value></data>
+  <data name="Prop_Name" xml:space="preserve"><value>Naam</value></data>
+  <data name="Prop_Value" xml:space="preserve"><value>Waarde</value></data>
+  <data name="Prop_CopyAll" xml:space="preserve"><value>Tabblad kopiëren</value></data>
+  <data name="Prop_Save" xml:space="preserve"><value>Opslaan in bestand…</value></data>
+  <data name="Prop_SaveTitle" xml:space="preserve"><value>Eigenschappen opslaan</value></data>
+  <data name="Prop_SaveFilter" xml:space="preserve"><value>Tekstbestand (*.txt)|*.txt</value></data>
+  <data name="Prop_CopyValue" xml:space="preserve"><value>Waarde kopiëren</value></data>
+  <data name="Prop_CopyRows" xml:space="preserve"><value>Rijen kopiëren</value></data>
+  <data name="Prop_NoAutostart" xml:space="preserve"><value>Deze app heeft geen autostartitems.</value></data>
+  <data name="Prop_Failed" xml:space="preserve"><value>Kon dit niet lezen: {0}</value></data>
+  <data name="Prop_UninstallerMissing" xml:space="preserve"><value>Het bestand van het verwijderprogramma bestaat niet: {0}</value></data>
+  <data name="Prop_NoUninstaller" xml:space="preserve"><value>Deze app heeft geen verwijderbestand.</value></data>
+  <data name="Prop_MsiUninstaller" xml:space="preserve"><value>Windows Installer (msiexec) verwijdert deze app; er is geen apart verwijderbestand.</value></data>
+  <data name="Prop_NotInRegistry" xml:space="preserve"><value>Deze app heeft geen de-installatie-item in het register.</value></data>
+  <data name="Prop_NoCertificate" xml:space="preserve"><value>Geen handtekening gevonden op het verwijderprogramma of de bestanden van de app.</value></data>
+  <data name="CertProp_Signer" xml:space="preserve"><value>Ondertekend door</value></data>
+  <data name="CertProp_Trusted" xml:space="preserve"><value>Vertrouwd door Windows</value></data>
+  <data name="CertProp_IssuedBy" xml:space="preserve"><value>Uitgegeven door</value></data>
+  <data name="CertProp_ValidFrom" xml:space="preserve"><value>Geldig vanaf</value></data>
+  <data name="CertProp_ValidTo" xml:space="preserve"><value>Geldig tot</value></data>
+  <data name="CertProp_Subject" xml:space="preserve"><value>Onderwerp</value></data>
+  <data name="CertProp_Issuer" xml:space="preserve"><value>Verlener</value></data>
+  <data name="CertProp_SerialNumber" xml:space="preserve"><value>Serienummer</value></data>
+  <data name="CertProp_Thumbprint" xml:space="preserve"><value>Vingerafdruk</value></data>
+  <data name="CertProp_SignatureAlgorithm" xml:space="preserve"><value>Handtekeningalgoritme</value></data>
+  <data name="CertProp_Version" xml:space="preserve"><value>Versie</value></data>
+  <data name="Search_Contains" xml:space="preserve"><value>Bevat</value></data>
+  <data name="Search_AnyWord" xml:space="preserve"><value>Een van de woorden</value></data>
+  <data name="Search_Equals" xml:space="preserve"><value>Is gelijk aan</value></data>
+  <data name="Search_StartsWith" xml:space="preserve"><value>Begint met</value></data>
+  <data name="Search_EndsWith" xml:space="preserve"><value>Eindigt op</value></data>
+  <data name="Search_Regex" xml:space="preserve"><value>Reguliere expressie</value></data>
+  <data name="Search_Inverted" xml:space="preserve"><value>omgekeerd</value></data>
+  <data name="Search_Match" xml:space="preserve"><value>Vergelijking</value></data>
+  <data name="Search_In" xml:space="preserve"><value>Zoeken in</value></data>
+  <data name="Search_Invert" xml:space="preserve"><value>Resultaten omkeren (treffers verbergen)</value></data>
+  <data name="Search_ResetOptions" xml:space="preserve"><value>Zoekopties herstellen</value></data>
+  <data name="Search_Options_Tip" xml:space="preserve"><value>Zoekopties</value></data>
+  <data name="Search_BadRegex" xml:space="preserve"><value>Ongeldige reguliere expressie</value></data>
+  <data name="SearchIn_Default" xml:space="preserve"><value>Naam, uitgever, map</value></data>
+  <data name="SearchIn_Everything" xml:space="preserve"><value>Alle eigenschappen</value></data>
+  <data name="SearchIn_Folder" xml:space="preserve"><value>Installatiemap</value></data>
+  <data name="SearchIn_Commands" xml:space="preserve"><value>Verwijderopdrachten</value></data>
+  <data name="SearchIn_Registry" xml:space="preserve"><value>Registersleutel</value></data>
+  <data name="Menu_QuickFilters" xml:space="preserve"><value>Snelfilters</value></data>
+  <data name="QF_Default" xml:space="preserve"><value>Standaardfilters</value></data>
+  <data name="QF_BasicOnly" xml:space="preserve"><value>Alleen gewone apps</value></data>
+  <data name="QF_SystemOnly" xml:space="preserve"><value>Alleen systeemonderdelen</value></data>
+  <data name="QF_Everything" xml:space="preserve"><value>Alles</value></data>
+  <data name="QF_Autostart" xml:space="preserve"><value>Alleen automatisch gestarte</value></data>
+  <data name="QF_WebBrowsers" xml:space="preserve"><value>Alleen webbrowsers</value></data>
+  <data name="QF_Tweaks" xml:space="preserve"><value>Tweaks</value></data>
+  <data name="QF_Unregistered" xml:space="preserve"><value>Niet geregistreerd (verweesde mappen)</value></data>
+  <data name="QF_Updates" xml:space="preserve"><value>Updates</value></data>
+  <data name="QF_Invalid" xml:space="preserve"><value>Ontbrekend verwijderprogramma</value></data>
+  <data name="QF_WindowsFeatures" xml:space="preserve"><value>Windows-onderdelen</value></data>
+  <data name="QF_StoreApps" xml:space="preserve"><value>Store-apps</value></data>
+  <data name="QF_View" xml:space="preserve"><value>Alleen tonen</value></data>
+  <data name="ShowOnly_SystemComponents" xml:space="preserve"><value>Alleen systeemonderdelen</value></data>
+  <data name="ShowOnly_Autostart" xml:space="preserve"><value>Alleen automatisch gestarte</value></data>
+  <data name="ShowOnly_WebBrowsers" xml:space="preserve"><value>Alleen webbrowsers</value></data>
+  <data name="ShowOnly_Tweaks" xml:space="preserve"><value>Alleen tweaks</value></data>
+  <data name="ShowOnly_Updates" xml:space="preserve"><value>Alleen updates</value></data>
+  <data name="ShowOnly_Invalid" xml:space="preserve"><value>Alleen zonder verwijderprogramma</value></data>
+  <data name="ShowOnly_Clear_Tip" xml:space="preserve"><value>Alles weer tonen</value></data>
+  <data name="Filter_Tweaks" xml:space="preserve"><value>Tweaks</value></data>
+  <data name="Filter_Invalid" xml:space="preserve"><value>Ontbrekend verwijderprogramma</value></data>
+  <data name="Filter_HideMicrosoft" xml:space="preserve"><value>Microsoft-apps verbergen</value></data>
+  <data name="DontSave" xml:space="preserve"><value>Niet opslaan</value></data>
+  <data name="Delete" xml:space="preserve"><value>Verwijderen</value></data>
+  <data name="List_Header" xml:space="preserve"><value>DE-INSTALLATIELIJST</value></data>
+  <data name="List_Unsaved" xml:space="preserve"><value>Niet-opgeslagen lijst</value></data>
+  <data name="List_Unsaved_Tip" xml:space="preserve"><value>Niet-opgeslagen wijzigingen</value></data>
+  <data name="List_Open" xml:space="preserve"><value>De-installatielijst openen…</value></data>
+  <data name="List_Save" xml:space="preserve"><value>Lijst opslaan</value></data>
+  <data name="List_SaveAs" xml:space="preserve"><value>Lijst opslaan als…</value></data>
+  <data name="List_SaveDefault" xml:space="preserve"><value>Opslaan als standaardlijst</value></data>
+  <data name="List_DeleteDefault" xml:space="preserve"><value>Standaardlijst verwijderen</value></data>
+  <data name="List_AddSelected" xml:space="preserve"><value>Geselecteerde apps als filters toevoegen</value></data>
+  <data name="List_More_Tip" xml:space="preserve"><value>Meer</value></data>
+  <data name="List_Close" xml:space="preserve"><value>Lijst sluiten (terug naar filters)</value></data>
+  <data name="List_Close_Tip" xml:space="preserve"><value>De lijst sluiten en terug naar de gewone filters</value></data>
+  <data name="List_FromFilters" xml:space="preserve"><value>Geavanceerd filteren (lijst uit huidige filters)</value></data>
+  <data name="List_FromFilters_Tip" xml:space="preserve"><value>De huidige filters en zoekopdracht omzetten in een de-installatielijst die u kunt bewerken en opslaan</value></data>
+  <data name="List_AdvancedFiltering" xml:space="preserve"><value>Geavanceerd filteren…</value></data>
+  <data name="List_Hint" xml:space="preserve"><value>Een app wordt getoond als een filter "Opnemen" erop past en geen filter "Uitsluiten". Een filter past als aan alle voorwaarden is voldaan. De lijsten zijn compatibel met BCU (.bcul).</value></data>
+  <data name="List_Empty" xml:space="preserve"><value>Nog geen filters: voeg er hieronder een toe, of rechtsklik op apps → Opnemen in lijst.</value></data>
+  <data name="List_AddFilter" xml:space="preserve"><value>Filter toevoegen</value></data>
+  <data name="List_NewFilter" xml:space="preserve"><value>Nieuw filter</value></data>
+  <data name="List_AddCondition" xml:space="preserve"><value>Voorwaarde</value></data>
+  <data name="List_RemoveFilter" xml:space="preserve"><value>Filter verwijderen</value></data>
+  <data name="List_RemoveCondition" xml:space="preserve"><value>Voorwaarde verwijderen</value></data>
+  <data name="List_Enabled_Tip" xml:space="preserve"><value>Filter is aan</value></data>
+  <data name="List_IncludeShort" xml:space="preserve"><value>Opnemen</value></data>
+  <data name="List_ExcludeShort" xml:space="preserve"><value>Uitsluiten</value></data>
+  <data name="List_InvertCondition" xml:space="preserve"><value>Omkeren</value></data>
+  <data name="List_InvertCondition_Tip" xml:space="preserve"><value>Past op apps die NIET aan deze voorwaarde voldoen</value></data>
+  <data name="List_Include" xml:space="preserve"><value>Opnemen in lijst</value></data>
+  <data name="List_Exclude" xml:space="preserve"><value>Uitsluiten van lijst</value></data>
+  <data name="List_FileFilter" xml:space="preserve"><value>De-installatielijsten (*.bcul)|*.bcul|Alle bestanden (*.*)|*.*</value></data>
+  <data name="List_OpenTitle" xml:space="preserve"><value>De-installatielijst openen</value></data>
+  <data name="List_SaveAsTitle" xml:space="preserve"><value>De-installatielijst opslaan</value></data>
+  <data name="List_SaveTitle" xml:space="preserve"><value>Niet-opgeslagen de-installatielijst</value></data>
+  <data name="List_SaveQuestion" xml:space="preserve"><value>De wijzigingen in "{0}" opslaan?</value></data>
+  <data name="List_OpenError" xml:space="preserve"><value>Kon de de-installatielijst niet openen</value></data>
+  <data name="List_SaveError" xml:space="preserve"><value>Kon de de-installatielijst niet opslaan</value></data>
+  <data name="List_DeleteDefaultTitle" xml:space="preserve"><value>Standaardlijst verwijderen</value></data>
+  <data name="List_DeleteDefaultQuestion" xml:space="preserve"><value>De standaard de-installatielijst verwijderen? Ze wordt dan niet meer bij het starten geladen.</value></data>
+  <data name="Set_AutoLoadList" xml:space="preserve"><value>De standaard de-installatielijst laden bij het starten</value></data>
+  <data name="Set_AutoLoadList_Desc" xml:space="preserve"><value>Opent Default.bcul (opgeslagen met "Opslaan als standaardlijst") als de app start.</value></data>
+  <data name="Set_TabAppearance" xml:space="preserve"><value>Uiterlijk</value></data>
+  <data name="Set_Language_Desc" xml:space="preserve"><value>Geldt na een herstart; die wordt aangeboden bij het opslaan.</value></data>
+  <data name="Language_RestartTitle" xml:space="preserve"><value>Taal gewijzigd</value></data>
+  <data name="Set_Theme" xml:space="preserve"><value>Thema</value></data>
+  <data name="Set_Accent" xml:space="preserve"><value>Accentkleur</value></data>
+  <data name="Set_Language" xml:space="preserve"><value>Taal</value></data>
+  <data name="Export_Data" xml:space="preserve"><value>Gegevens van geselecteerde apps exporteren…</value></data>
+  <data name="Export_Batch" xml:space="preserve"><value>Exporteren naar een batchscript…</value></data>
+  <data name="Export_Store" xml:space="preserve"><value>PowerShell-script maken om Store-apps te verwijderen…</value></data>
+  <data name="Export_DataTitle" xml:space="preserve"><value>App-gegevens exporteren</value></data>
+  <data name="Export_DataFilter" xml:space="preserve"><value>XML, BCU-indeling (*.xml)|*.xml|CSV voor Excel (*.csv)|*.csv|JSON (*.json)|*.json</value></data>
+  <data name="Export_BatchTitle" xml:space="preserve"><value>Batchscript voor de-installatie exporteren</value></data>
+  <data name="Export_BatchFilter" xml:space="preserve"><value>Batchbestand (*.bat)|*.bat</value></data>
+  <data name="Export_StoreTitle" xml:space="preserve"><value>PowerShell-verwijderscript maken</value></data>
+  <data name="Export_StoreFilter" xml:space="preserve"><value>PowerShell-script (*.ps1)|*.ps1</value></data>
+  <data name="Export_Error" xml:space="preserve"><value>Exporteren mislukt</value></data>
+  <data name="Menu_Help" xml:space="preserve"><value>Help</value></data>
+  <data name="Tools_RestorePoint" xml:space="preserve"><value>Een herstelpunt maken</value></data>
+  <data name="Tools_RestorePointName" xml:space="preserve"><value>Mass Package Purger: handmatig herstelpunt</value></data>
+  <data name="Tools_RestorePointDone" xml:space="preserve"><value>Het herstelpunt is gemaakt.</value></data>
+  <data name="Tools_Recovery" xml:space="preserve"><value>Systeemherstel openen</value></data>
+  <data name="Tools_DiskCleanup" xml:space="preserve"><value>Schijfopruiming starten</value></data>
+  <data name="Tools_Troubleshooter" xml:space="preserve"><value>De-installatieproblemen oplossen (Microsoft)</value></data>
+  <data name="Tools_ShowHideUpdates" xml:space="preserve"><value>Updates tonen of verbergen (Microsoft)</value></data>
+  <data name="Tools_NetFx3" xml:space="preserve"><value>.NET Framework 3.5 installeren</value></data>
+  <data name="Tools_NetFx3_Question" xml:space="preserve"><value>.NET Framework 3.5 inschakelen met DISM? Oudere apps hebben het nodig; Windows downloadt de bestanden van Windows Update. Een consolevenster toont de voortgang.</value></data>
+  <data name="Tools_Install" xml:space="preserve"><value>Installeren</value></data>
+  <data name="Tools_ProgramsAndFeatures" xml:space="preserve"><value>"Programma's en onderdelen" openen</value></data>
+  <data name="Help_Logs" xml:space="preserve"><value>Logboekmap openen</value></data>
+  <data name="Help_ResetSettings" xml:space="preserve"><value>Alle instellingen herstellen</value></data>
+  <data name="Help_ResetSettings_Question" xml:space="preserve"><value>Alle instellingen (filters, kolommen, uiterlijk, beveiligde mappen) op de standaardwaarden zetten? De app start opnieuw.</value></data>
+  <data name="Help_UninstallSelf" xml:space="preserve"><value>Mass Package Purger de-installeren</value></data>
+  <data name="Help_UninstallSelf_Question" xml:space="preserve"><value>Deze app sluiten en het verwijderprogramma ervan starten?</value></data>
+  <data name="About_Title" xml:space="preserve"><value>Over Mass Package Purger</value></data>
+  <data name="About_Text" xml:space="preserve"><value>Mass Package Purger {0} door Dorennor\nEen onofficiële fork en modernisering van Bulk Crap Uninstaller van Marcin Szeniak: de functies herschreven, met een nieuwe interface. Zonder BCU zou dit alles niet bestaan.\nOorspronkelijk project: https://github.com/Klocman/Bulk-Crap-Uninstaller\nGeen officiële BCU-uitgave: meld problemen met deze fork niet bij het BCU-project.</value></data>
+  <data name="About_Licences" xml:space="preserve"><value>Bulk Crap Uninstaller — Apache License 2.0, © Marcin Szeniak; herschreven en gewijzigde bestanden zijn gemarkeerd (BCU-Licence.txt, BCU-NOTICE.txt)\nWPF-UI — MIT, © Leszek Pomianowski\nCommunityToolkit.Mvvm — MIT, © .NET Foundation\nTaskScheduler — MIT, © David Hall\nFlaUI — MIT, © Roemer\n.NET, Microsoft.Extensions, CsWin32 — MIT, © .NET Foundation, Microsoft\nDebloat-Windows-10 — Beer-ware, W4RH4WK\nSift4 — Siderite\nVolledige teksten: Third-Party-Licences.txt. Alle bestanden staan naast het programma.</value></data>
+  <data name="Startup_Title" xml:space="preserve"><value>Opstartbeheer</value></data>
+  <data name="Startup_OpenFile" xml:space="preserve"><value>Bestandslocatie openen</value></data>
+  <data name="Startup_OpenDefinition" xml:space="preserve"><value>Openen waar het is ingesteld (register, map, Taakplanner)</value></data>
+  <data name="Startup_Run" xml:space="preserve"><value>Opdracht uitvoeren</value></data>
+  <data name="Startup_Copy" xml:space="preserve"><value>Details kopiëren</value></data>
+  <data name="Startup_Backup" xml:space="preserve"><value>Back-up maken…</value></data>
+  <data name="Startup_MoveToRegistry" xml:space="preserve"><value>Naar register verplaatsen</value></data>
+  <data name="Startup_AllUsers" xml:space="preserve"><value>Voor alle gebruikers uitvoeren</value></data>
+  <data name="Startup_Enabled" xml:space="preserve"><value>Ingeschakeld</value></data>
+  <data name="Startup_Delete" xml:space="preserve"><value>Verwijderen</value></data>
+  <data name="Startup_Export" xml:space="preserve"><value>Exporteren…</value></data>
+  <data name="Startup_Export_Tip" xml:space="preserve"><value>De geselecteerde items (of alle getoonde) in een tekstbestand opslaan</value></data>
+  <data name="Startup_Search" xml:space="preserve"><value>Items zoeken</value></data>
+  <data name="Startup_On" xml:space="preserve"><value>Aan</value></data>
+  <data name="Startup_Kind" xml:space="preserve"><value>Type</value></data>
+  <data name="Startup_Location" xml:space="preserve"><value>Locatie</value></data>
+  <data name="Startup_Command" xml:space="preserve"><value>Opdracht</value></data>
+  <data name="Startup_Count" xml:space="preserve"><value>{0} items, {1} ingeschakeld</value></data>
+  <data name="StartupKind_All" xml:space="preserve"><value>Alles</value></data>
+  <data name="StartupKind_Startup" xml:space="preserve"><value>Opstarten</value></data>
+  <data name="StartupKind_ScheduledTask" xml:space="preserve"><value>Geplande taak</value></data>
+  <data name="StartupKind_Service" xml:space="preserve"><value>Service</value></data>
+  <data name="StartupKind_BrowserHelper" xml:space="preserve"><value>Browserhulpobject</value></data>
+  <data name="Startup_DeleteTitle" xml:space="preserve"><value>Autostartitems verwijderen</value></data>
+  <data name="Startup_DeleteQuestion" xml:space="preserve"><value>Deze items definitief verwijderen? Uitschakelen is meestal genoeg; maak bij twijfel eerst een back-up.</value></data>
+  <data name="Startup_AlreadyExists" xml:space="preserve"><value>"{0}" is niet verplaatst: op de nieuwe plek staat al een item met deze naam.</value></data>
+  <data name="Startup_BackupTitle" xml:space="preserve"><value>Map voor de back-up</value></data>
+  <data name="Startup_ExportTitle" xml:space="preserve"><value>Autostartitems exporteren</value></data>
+  <data name="Startup_ExportFilter" xml:space="preserve"><value>Tekstbestand (*.txt)|*.txt</value></data>
+  <data name="Startup_Error" xml:space="preserve"><value>Het autostartitem kon niet worden gewijzigd</value></data>
+  <data name="Target_Title" xml:space="preserve"><value>De-installeren via venster, snelkoppeling of bestand</value></data>
+  <data name="Target_Menu" xml:space="preserve"><value>De-installeren via venster, snelkoppeling of bestand…</value></data>
+  <data name="Target_Intro" xml:space="preserve"><value>Wijs het programma aan dat u wilt verwijderen: in de map ervan wordt naar geïnstalleerde apps gezocht, die dan naar de wizard gaan.</value></data>
+  <data name="Target_Drag" xml:space="preserve"><value>Sleep dit naar het venster van het programma</value></data>
+  <data name="Target_DragHint" xml:space="preserve"><value>Houd de linkerknop ingedrukt, ga naar een venster en laat los</value></data>
+  <data name="Target_PickFile" xml:space="preserve"><value>Bestand of snelkoppeling kiezen…</value></data>
+  <data name="Target_PickFolder" xml:space="preserve"><value>Map kiezen…</value></data>
+  <data name="Target_DropHint" xml:space="preserve"><value>…of zet hier bestanden, snelkoppelingen of mappen neer</value></data>
+  <data name="Target_FileFilter" xml:space="preserve"><value>Programma's en snelkoppelingen (*.exe;*.lnk)|*.exe;*.lnk|Alle bestanden (*.*)|*.*</value></data>
+  <data name="Target_NoFolder" xml:space="preserve"><value>Deze doelen leiden niet naar een bruikbare map (systeem- en gebruikersmappen worden overgeslagen).</value></data>
+  <data name="FromDir_Menu" xml:space="preserve"><value>De-installeren vanuit map…</value></data>
+  <data name="FromDir_Pick" xml:space="preserve"><value>Map van het te verwijderen programma</value></data>
+  <data name="FromDir_Searching" xml:space="preserve"><value>Programma's in de map zoeken…</value></data>
+  <data name="FromDir_NothingTitle" xml:space="preserve"><value>Niets om te de-installeren</value></data>
+  <data name="FromDir_Nothing" xml:space="preserve"><value>In deze map is geen geïnstalleerd programma of verwijderprogramma gevonden.</value></data>
+  <data name="FromDir_SomeNothing" xml:space="preserve"><value>In deze mappen is niets gevonden; de andere gaan door.</value></data>
+  <data name="ProgramFiles_Title" xml:space="preserve"><value>Program Files opruimen</value></data>
+  <data name="Manual_TitleOne" xml:space="preserve"><value>Handmatig de-installeren: {0}</value></data>
+  <data name="Manual_TitleMany" xml:space="preserve"><value>Handmatig de-installeren: {0} programma's</value></data>
+  <data name="Op_Manual" xml:space="preserve"><value>Handmatig de-installeren</value></data>
+  <data name="Summary_CleanupDone" xml:space="preserve"><value>Opruimen klaar</value></data>
+  <data name="Summary_NothingFound" xml:space="preserve"><value>Er zijn geen resten gevonden.</value></data>
+  <data name="Orphan_Title" xml:space="preserve"><value>Verweesde mappen zoeken</value></data>
+  <data name="Orphan_Menu" xml:space="preserve"><value>Verweesde mappen zoeken…</value></data>
+  <data name="Orphan_Search" xml:space="preserve"><value>Zoeken</value></data>
+  <data name="Orphan_Intro" xml:space="preserve"><value>Zoekt mappen die verwijderde programma's achterlieten. Er wordt niets verwijderd zonder uw controle; bestanden gaan naar de Prullenbak.</value></data>
+  <data name="Leftover_Cat_ProgramFiles" xml:space="preserve"><value>Program Files</value></data>
+  <data name="Leftover_Cat_ProgramData" xml:space="preserve"><value>ProgramData</value></data>
+  <data name="Leftover_Cat_AppDataRoaming" xml:space="preserve"><value>AppData\Roaming</value></data>
+  <data name="Leftover_Cat_AppDataLocal" xml:space="preserve"><value>AppData\Local</value></data>
+  <data name="Leftover_Cat_AppDataLocalLow" xml:space="preserve"><value>AppData\LocalLow</value></data>
+  <data name="Leftover_Cat_GameSaves" xml:space="preserve"><value>Opgeslagen spellen (Saved Games, My Games)</value></data>
+  <data name="Leftover_Cat_SteamLibraries" xml:space="preserve"><value>Steam-bibliotheken</value></data>
+  <data name="Orphan_Note_ProgramFiles" xml:space="preserve"><value>Programmamappen zonder geïnstalleerd programma.</value></data>
+  <data name="Orphan_Note_ProgramData" xml:space="preserve"><value>Gedeelde programmagegevens. Alleen lege mappen zijn aangevinkt.</value></data>
+  <data name="Orphan_Note_AppDataRoaming" xml:space="preserve"><value>Uw programma-instellingen. Alleen lege mappen zijn aangevinkt; bekijk de rest.</value></data>
+  <data name="Orphan_Note_AppDataLocal" xml:space="preserve"><value>Caches en lokale gegevens. Alleen lege mappen zijn aangevinkt; bekijk de rest.</value></data>
+  <data name="Orphan_Note_AppDataLocalLow" xml:space="preserve"><value>Vooral gegevens van spellen en browserplug-ins. Alleen lege mappen zijn aangevinkt.</value></data>
+  <data name="Orphan_Note_GameSaves" xml:space="preserve"><value>Opgeslagen spellen van games die niet meer geïnstalleerd zijn. Nooit aangevinkt.</value></data>
+  <data name="Orphan_Note_SteamLibraries" xml:space="preserve"><value>Spel-, Workshop- en shadercachemappen die geen geïnstalleerd Steam-spel gebruikt.</value></data>
+  <data name="Leftover_Reason_NoInstalledApp" xml:space="preserve"><value>Geen geïnstalleerd programma heet zo</value></data>
+  <data name="Leftover_Reason_ChangedRecently" xml:space="preserve"><value>Gewijzigd in de laatste 30 dagen: misschien nog in gebruik</value></data>
+  <data name="Leftover_Reason_GameSaves" xml:space="preserve"><value>Opgeslagen spellen: zelf bekijken</value></data>
+  <data name="Leftover_Reason_NoSteamManifest" xml:space="preserve"><value>Geen geïnstalleerd Steam-spel gebruikt deze map</value></data>
+  <data name="Back" xml:space="preserve"><value>Terug</value></data>
+  <data name="Wizard_Summary" xml:space="preserve"><value>{0} te verwijderen · {1}</value></data>
+  <data name="Wizard_RelatedTitle" xml:space="preserve"><value>Misschien wilt u ook verwijderen</value></data>
+  <data name="Wizard_RelatedText" xml:space="preserve"><value>Programma's die bij de bovenstaande horen (zelfde productfamilie, updates, add-ons). Hier wordt niets verwijderd tenzij u het toevoegt.</value></data>
+  <data name="Wizard_AddRelated" xml:space="preserve"><value>Toevoegen</value></data>
+  <data name="Processes_Title" xml:space="preserve"><value>Draaiende programma's sluiten</value></data>
+  <data name="Processes_Text" xml:space="preserve"><value>Deze programma's gebruiken bestanden die zo worden verwijderd. Sluit ze zodat het verwijderen goed lukt; de wizard gaat vanzelf verder als ze dicht zijn.</value></data>
+  <data name="Processes_Continue" xml:space="preserve"><value>Toch doorgaan</value></data>
+  <data name="Processes_KillAll" xml:space="preserve"><value>Alles beëindigen</value></data>
+  <data name="Processes_Close" xml:space="preserve"><value>Sluiten</value></data>
+  <data name="Processes_Close_Tip" xml:space="preserve"><value>Vraagt het programma te sluiten (het kan vragen om op te slaan); een programma zonder venster wordt beëindigd.</value></data>
+  <data name="Processes_Waiting" xml:space="preserve"><value>Wachten tot de programma's sluiten…</value></data>
+  <data name="Processes_StillRunning" xml:space="preserve"><value>Doorgegaan terwijl nog draaide: {0}</value></data>
+  <data name="Processes_KillFailed" xml:space="preserve"><value>Kon {0} niet beëindigen: {1}</value></data>
+  <data name="Wizard_RowQuiet" xml:space="preserve"><value>Stil</value></data>
+  <data name="Wizard_RowLoud" xml:space="preserve"><value>Toont een eigen venster</value></data>
+  <data name="Wizard_RowLoud_Tip" xml:space="preserve"><value>Dit programma heeft geen stil verwijderprogramma: zijn eigen venster gaat open en stelt misschien vragen.</value></data>
+  <data name="Wizard_LoudTitle" xml:space="preserve"><value>Niet alles kan stil</value></data>
+  <data name="Wizard_LoudNotice" xml:space="preserve"><value>Zonder stil verwijderprogramma: {0}. Hun eigen vensters gaan open; u kunt ze weglaten en later verwijderen.</value></data>
+  <data name="Wizard_LeaveOutLoud" xml:space="preserve"><value>Weglaten</value></data>
+  <data name="Set_IntelligentSort" xml:space="preserve"><value>Slimme volgorde van de-installeren</value></data>
+  <data name="Set_IntelligentSort_Desc" xml:space="preserve"><value>Eerst programma's met eigen vensters, grote en MSI vroeg, updates en simpel wissen van mappen als laatste.</value></data>
+  <data name="Ask_Always" xml:space="preserve"><value>Altijd</value></data>
+  <data name="Ask_Ask" xml:space="preserve"><value>Elke keer vragen</value></data>
+  <data name="Ask_Never" xml:space="preserve"><value>Nooit</value></data>
+  <data name="Set_GroupFilters" xml:space="preserve"><value>Wat de lijst toont</value></data>
+  <data name="Set_GroupFilters_Desc" xml:space="preserve"><value>Dezelfde schakelaars als in het filterpaneel: wijzig ze hier of daar.</value></data>
+  <data name="Set_F_HideMicrosoft" xml:space="preserve"><value>Apps van Microsoft verbergen</value></data>
+  <data name="Set_F_Unregistered" xml:space="preserve"><value>Niet-geregistreerde apps tonen (alleen op schijf gevonden)</value></data>
+  <data name="Set_F_SystemComponents" xml:space="preserve"><value>Systeemonderdelen tonen</value></data>
+  <data name="Set_F_Protected" xml:space="preserve"><value>Beveiligde apps tonen</value></data>
+  <data name="Set_F_Tweaks" xml:space="preserve"><value>Tweaks tonen</value></data>
+  <data name="Set_F_Updates" xml:space="preserve"><value>Updates tonen</value></data>
+  <data name="Set_F_Features" xml:space="preserve"><value>Windows-onderdelen tonen</value></data>
+  <data name="Set_F_Store" xml:space="preserve"><value>Microsoft Store-apps tonen</value></data>
+  <data name="Set_F_Invalid" xml:space="preserve"><value>Apps zonder verwijderprogramma tonen</value></data>
+  <data name="Set_PreventShutdown" xml:space="preserve"><value>Afsluiten en herstarten blokkeren tijdens het de-installeren</value></data>
+  <data name="Set_PreventShutdown_Desc" xml:space="preserve"><value>Windows vraagt het voordat de app wordt gesloten, zodat een de-installatie niet halverwege afbreekt.</value></data>
+  <data name="Set_WarnLoud" xml:space="preserve"><value>Wijzen op apps zonder stil verwijderprogramma</value></data>
+  <data name="Set_WarnLoud_Desc" xml:space="preserve"><value>Toont vóór een stille de-installatie welke apps eigen vensters openen en laat u ze weglaten.</value></data>
+  <data name="Shutdown_Reason" xml:space="preserve"><value>Apps worden verwijderd. Wacht tot het klaar is.</value></data>
+  <data name="Leftovers_AskTitle" xml:space="preserve"><value>Naar resten zoeken?</value></data>
+  <data name="Leftovers_AskText" xml:space="preserve"><value>De verwijderprogramma's zijn klaar. Zoeken naar achtergebleven bestanden, mappen en registeritems? U bekijkt alles voordat het wordt verwijderd.</value></data>
+  <data name="Leftovers_AskSearch" xml:space="preserve"><value>Zoeken</value></data>
+  <data name="Backup_AskTitle" xml:space="preserve"><value>Registeritems eerst exporteren?</value></data>
+  <data name="Backup_AskText" xml:space="preserve"><value>De aangevinkte registeritems in .reg-bestanden opslaan voordat ze worden verwijderd? Een dubbelklik op zo'n bestand zet de items terug.</value></data>
+  <data name="Backup_AskYes" xml:space="preserve"><value>Exporteren</value></data>
+  <data name="Tb_Uninstall_Tip" xml:space="preserve"><value>De aangevinkte apps of de geselecteerde de-installeren (Del)</value></data>
+  <data name="Tb_UninstallQuietly_Tip" xml:space="preserve"><value>De-installeren zonder de vensters van de verwijderprogramma's waar mogelijk (Shift+Del)</value></data>
+  <data name="Tb_Properties_Tip" xml:space="preserve"><value>Alles wat bekend is over de geselecteerde app (Alt+Enter)</value></data>
+  <data name="Tb_Settings_Tip" xml:space="preserve"><value>Instellingen (Ctrl+P)</value></data>
+  <data name="Tb_Target" xml:space="preserve"><value>De-installeren via doel</value></data>
+  <data name="ListView_Header" xml:space="preserve"><value>Lijstweergave</value></data>
+  <data name="ListView_Checkboxes" xml:space="preserve"><value>Selecteren met selectievakjes</value></data>
+  <data name="ListView_Groups" xml:space="preserve"><value>Items in groepen tonen</value></data>
+  <data name="ListView_Certified" xml:space="preserve"><value>Gecertificeerde verwijderprogramma's markeren</value></data>
+  <data name="ListView_Certified_Tip" xml:space="preserve"><value>Groen: de handtekening is geverifieerd. Blauw: ondertekend, maar de handtekening kon niet worden geverifieerd.</value></data>
+  <data name="ListView_Missing" xml:space="preserve"><value>Ontbrekende verwijderprogramma's markeren</value></data>
+  <data name="ListView_Missing_Tip" xml:space="preserve"><value>Grijs: het verwijderprogramma is weg; alleen de resten kunnen worden verwijderd.</value></data>
+  <data name="ListView_Special" xml:space="preserve"><value>Bijzondere verwijderprogramma's markeren</value></data>
+  <data name="ListView_Special_Tip" xml:space="preserve"><value>Oranje: niet-geregistreerde app (alleen op schijf gevonden). Violet: Store, Steam, Windows-onderdelen, updates, pakketbeheerders en scripts.</value></data>
+  <data name="ListView_ColorBlind" xml:space="preserve"><value>Modus voor kleurenblinden</value></data>
+  <data name="ListView_ColorBlind_Tip" xml:space="preserve"><value>Kleuren die ook bij rood-groenkleurenblindheid verschillend blijven.</value></data>
+  <data name="Group_NoDate" xml:space="preserve"><value>Geen installatiedatum</value></data>
+  <data name="Group_SizeUnknown" xml:space="preserve"><value>Grootte onbekend</value></data>
+  <data name="Group_SizeHuge" xml:space="preserve"><value>10 GB en meer</value></data>
+  <data name="Group_SizeLarge" xml:space="preserve"><value>1–10 GB</value></data>
+  <data name="Group_SizeMedium" xml:space="preserve"><value>100 MB – 1 GB</value></data>
+  <data name="Group_SizeSmall" xml:space="preserve"><value>10–100 MB</value></data>
+  <data name="Group_SizeTiny" xml:space="preserve"><value>Minder dan 10 MB</value></data>
+  <data name="Group_Empty" xml:space="preserve"><value>(leeg)</value></data>
+  <data name="Pane_ListView" xml:space="preserve"><value>LIJSTWEERGAVE</value></data>
+  <data name="Pane_Highlight" xml:space="preserve"><value>MARKEREN</value></data>
+  <data name="Pane_Checkboxes" xml:space="preserve"><value>Selectievakjes</value></data>
+  <data name="Pane_Groups" xml:space="preserve"><value>Groepen</value></data>
+  <data name="Pane_Certified" xml:space="preserve"><value>Ondertekende verwijderprogramma's</value></data>
+  <data name="Pane_Missing" xml:space="preserve"><value>Ontbrekende verwijderprogramma's</value></data>
+  <data name="Pane_Special" xml:space="preserve"><value>Bijzondere verwijderprogramma's</value></data>
+  <data name="Pane_ColorBlind" xml:space="preserve"><value>Kleuren voor kleurenblinden</value></data>
+  <data name="Pane_Checkboxes_Tip" xml:space="preserve"><value>Apps selecteren met selectievakjes. Uit: bewerkingen gelden voor de geselecteerde rijen (Ctrl / Shift + klik).</value></data>
+  <data name="Pane_Groups_Tip" xml:space="preserve"><value>De lijst groeperen op de kolom waarop is gesorteerd.</value></data>
+  <data name="Group_NoPublisher" xml:space="preserve"><value>Geen uitgever</value></data>
+  <data name="Group_NoVersion" xml:space="preserve"><value>Geen versie</value></data>
+  <data name="Group_Version" xml:space="preserve"><value>Versie {0}</value></data>
+  <data name="Sources_None" xml:space="preserve"><value>Geen</value></data>
+  <data name="Sources_None_Tip" xml:space="preserve"><value>Alle bronnen uitvinken en dan alleen de nodige aanvinken</value></data>
+  <data name="Sources_Multi_Tip" xml:space="preserve"><value>Ctrl + klik kiest meerdere bronnen, Shift + klik een reeks; een klik op het vakje van een gekozen bron geldt dan voor alle gekozen bronnen.</value></data>
+  <data name="Sources_All_Tip" xml:space="preserve"><value>Alle bronnen aanvinken</value></data>
+  <data name="Sources_Invert_Tip" xml:space="preserve"><value>Omkeren: aangevinkte bronnen worden uitgevinkt en andersom</value></data>
+  <data name="Sources_Reset_Tip" xml:space="preserve"><value>Alle filters op standaard zetten</value></data>
+  <data name="SizeBox_FromPlaceholder" xml:space="preserve"><value>0</value></data>
+  <data name="SizeBox_ToPlaceholder" xml:space="preserve"><value>geen limiet</value></data>
+  <data name="SizeBox_Tip" xml:space="preserve"><value>Een grootte zoals 150, 150 MB, 1,5 GB of 2 TB (een los getal is in megabytes). Leeg: geen limiet.</value></data>
+  <data name="SizeUnit_Tip" xml:space="preserve"><value>Eenheid voor een los getal; een in het veld getypte eenheid gaat voor</value></data>
+  <data name="ColumnFilter_Tip" xml:space="preserve"><value>Filteren op de waarden van deze kolom</value></data>
+  <data name="ColumnFilter_Search" xml:space="preserve"><value>Waarden zoeken</value></data>
+  <data name="ColumnFilter_Clear" xml:space="preserve"><value>Alles tonen</value></data>
+  <data name="ColumnFilter_All" xml:space="preserve"><value>Alle waarden aanvinken (die het zoeken toont)</value></data>
+  <data name="ColumnFilter_None" xml:space="preserve"><value>Alle waarden uitvinken (die het zoeken toont)</value></data>
+  <data name="Tb_Modify_Tip" xml:space="preserve"><value>Het installatieprogramma in wijzigmodus starten: onderdelen toevoegen, verwijderen of herstellen. Alleen voor apps die dat bieden.</value></data>
+  <data name="Wizard_Skip" xml:space="preserve"><value>Overslaan</value></data>
+  <data name="Wizard_Terminate" xml:space="preserve"><value>Afbreken</value></data>
+  <data name="Wizard_TerminateTitle" xml:space="preserve"><value>Het verwijderprogramma afbreken?</value></data>
+  <data name="Wizard_TerminateText" xml:space="preserve"><value>Het verwijderprogramma van "{0}" wordt geforceerd beëindigd. Een halve de-installatie kan de app beschadigd achterlaten; gebruik dit alleen als het programma hangt.</value></data>
+  <data name="Wizard_RunAgain" xml:space="preserve"><value>Verwijderprogramma opnieuw starten</value></data>
+  <data name="Wizard_RunAgain_Tip" xml:space="preserve"><value>Een wachtend, mislukt of overgeslagen verwijderprogramma opnieuw in de wachtrij zetten, met zijn eigen venster.</value></data>
+  <data name="Wizard_Manual" xml:space="preserve"><value>Handmatig de-installeren</value></data>
+  <data name="Wizard_Manual_Tip" xml:space="preserve"><value>Deze apart houden, de resten zoeken en zelf verwijderen (voor een kapot verwijderprogramma).</value></data>
+  <data name="Wizard_OpenFolder" xml:space="preserve"><value>Installatiemap openen</value></data>
+  <data name="Wizard_ModeQuiet" xml:space="preserve"><value>stil</value></data>
+  <data name="Wizard_ModeLoud" xml:space="preserve"><value>met venster</value></data>
+  <data name="Wizard_SleepWhenDone" xml:space="preserve"><value>De pc in slaapstand zetten als het klaar is</value></data>
+  <data name="Wizard_SleepWhenDone_Tip" xml:space="preserve"><value>Als de verwijderprogramma's (en het zoeken naar resten) klaar zijn, gaat de pc na 30 seconden in slaapstand; dat kunt u annuleren. De controle van de resten wacht op u.</value></data>
+  <data name="Wizard_SleepCountdown" xml:space="preserve"><value>De pc gaat over {0} s in slaapstand.</value></data>
+  <data name="Wizard_SleepCancel" xml:space="preserve"><value>Niet slapen</value></data>
+  <data name="Wizard_RowMenuHint" xml:space="preserve"><value>Rechtsklik op een app voor meer: afbreken, opnieuw starten, handmatig de-installeren, map, eigenschappen.</value></data>
+  <data name="Leftovers_Open" xml:space="preserve"><value>Locatie openen</value></data>
+  <data name="Leftovers_Copy" xml:space="preserve"><value>Kopiëren</value></data>
+  <data name="Leftovers_ExportMenu" xml:space="preserve"><value>De getoonde lijst naar een tekstbestand exporteren…</value></data>
+  <data name="Leftovers_Export" xml:space="preserve"><value>Resten exporteren</value></data>
+  <data name="Leftovers_ExportFilter" xml:space="preserve"><value>Tekstbestand (*.txt)|*.txt</value></data>
+  <data name="Leftovers_ExportFailed" xml:space="preserve"><value>De lijst kon niet worden opgeslagen: {0}</value></data>
+  <data name="Status_Certificates" xml:space="preserve"><value>Handtekeningen controleren…</value></data>
+  <data name="Status_Updates" xml:space="preserve"><value>Windows-updates laden…</value></data>
+  <data name="Op_CopyAdvanced" xml:space="preserve"><value>Geavanceerd…</value></data>
+  <data name="CopyPattern_Title" xml:space="preserve"><value>Geavanceerd kopiëren</value></data>
+  <data name="CopyPattern_Text" xml:space="preserve"><value>Typ een patroon; de {Property}-velden worden voor elke geselecteerde app ingevuld, elk op een eigen regel. Kies een eigenschap uit de lijst om die bij de cursor in te voegen.</value></data>
+  <data name="CopyPattern_Insert" xml:space="preserve"><value>Eigenschap invoegen…</value></data>
+  <data name="CopyPattern_Unescape" xml:space="preserve"><value>Escapes omzetten</value></data>
+  <data name="CopyPattern_Unescape_Tip" xml:space="preserve"><value>\n, \t, \" en dergelijke omzetten in echte regeleinden, tabs en aanhalingstekens.</value></data>
+  <data name="CopyPattern_Preview" xml:space="preserve"><value>Resultaat</value></data>
+  <data name="CopyPattern_Copy" xml:space="preserve"><value>Kopiëren</value></data>
+  <data name="Help_SetupWizard" xml:space="preserve"><value>Installatiewizard…</value></data>
+  <data name="Setup_Title" xml:space="preserve"><value>Eerste instellingen</value></data>
+  <data name="Setup_Page" xml:space="preserve"><value>Stap {0} van {1}</value></data>
+  <data name="Setup_Back" xml:space="preserve"><value>Terug</value></data>
+  <data name="Setup_Next" xml:space="preserve"><value>Volgende</value></data>
+  <data name="Setup_Finish" xml:space="preserve"><value>Voltooien</value></data>
+  <data name="Setup_Skip" xml:space="preserve"><value>Overslaan</value></data>
+  <data name="Setup_Skip_Tip" xml:space="preserve"><value>De huidige instellingen houden; alles kan later in Instellingen worden gewijzigd.</value></data>
+  <data name="Setup_WelcomeTitle" xml:space="preserve"><value>Welkom bij Mass Package Purger</value></data>
+  <data name="Setup_WelcomeText" xml:space="preserve"><value>Een paar keuzes vóór de eerste zoekactie. Alles kan later in Instellingen worden gewijzigd (Ctrl+P).</value></data>
+  <data name="Setup_RestartNote" xml:space="preserve"><value>De nieuwe taal geldt na een herstart.</value></data>
+  <data name="Setup_ListTitle" xml:space="preserve"><value>Wat de lijst toont</value></data>
+  <data name="Setup_ListText" xml:space="preserve"><value>Sommige items zijn standaard verborgen omdat het verwijderen ervan Windows of andere apps kan beschadigen. Toon ze alleen als u weet wat ze zijn.</value></data>
+  <data name="Setup_IgnoreProtection" xml:space="preserve"><value>De-installeren van beveiligde apps toestaan</value></data>
+  <data name="Setup_IgnoreProtection_Desc" xml:space="preserve"><value>Stuurprogramma's, runtimes en delen van Windows zijn beveiligd tegen de-installeren. Zet dit alleen aan als u er een moet verwijderen.</value></data>
+  <data name="Setup_ViewTitle" xml:space="preserve"><value>Hoe de lijst eruitziet</value></data>
+  <data name="Setup_ViewText" xml:space="preserve"><value>Selectievakjes of gewone selectie, groepen, en welke apps gekleurde namen krijgen.</value></data>
+  <data name="Setup_DoneText" xml:space="preserve"><value>Dat was het. "Voltooien" start het zoeken.</value></data>
+  <data name="Wizard_MoveTop" xml:space="preserve"><value>Helemaal omhoog</value></data>
+  <data name="Wizard_MoveUp" xml:space="preserve"><value>Omhoog</value></data>
+  <data name="Wizard_MoveDown" xml:space="preserve"><value>Omlaag</value></data>
+  <data name="Wizard_MoveBottom" xml:space="preserve"><value>Helemaal omlaag</value></data>
+  <data name="Wizard_DragHint" xml:space="preserve"><value>Sleep om de volgorde te wijzigen (van boven naar beneden); rechtsklik voor meer.</value></data>
+  <data name="View_Treemap" xml:space="preserve"><value>Groottekaart tonen</value></data>
+  <data name="Help_Open" xml:space="preserve"><value>Help openen</value></data>
+  <data name="Wizard_Concurrent" xml:space="preserve"><value>Meerdere tegelijk</value></data>
+  <data name="Wizard_Concurrent_Tip" xml:space="preserve"><value>Tot {0} stille verwijderprogramma's tegelijk uitvoeren (die met een eigen venster gaan nog één voor één). Hetzelfde als Instellingen → De-installatie.</value></data>
+  <data name="Col_DisplayIcon" xml:space="preserve"><value>Weergavepictogram</value></data>
+  <data name="Col_DateSource" xml:space="preserve"><value>Bron van installatiedatum</value></data>
+  <data name="DateSource_Reported" xml:space="preserve"><value>Installatieprogramma</value></data>
+  <data name="DateSource_FileTime" xml:space="preserve"><value>Bestandstijden</value></data>
+  <data name="Automation_Title" xml:space="preserve"><value>Automatisch de-installeren</value></data>
+  <data name="Automation_Heading" xml:space="preserve"><value>Wordt voor u verwijderd</value></data>
+  <data name="Automation_Hint" xml:space="preserve"><value>Dit verwijderprogramma heeft geen stille modus, dus de knoppen worden voor u ingedrukt. Typ niet tot het klaar is: het gebruikt het toetsenbord.</value></data>
+  <data name="Automation_ShowUninstaller" xml:space="preserve"><value>Het venster van het verwijderprogramma tonen</value></data>
+  <data name="Automation_Stop" xml:space="preserve"><value>Stoppen</value></data>
+  <data name="Automation_Stopping" xml:space="preserve"><value>Bezig met stoppen…</value></data>
+  <data name="Automation_BadArguments" xml:space="preserve"><value>De hulp is met verkeerde argumenten gestart.</value></data>
+  <data name="Automation_NotSupported" xml:space="preserve"><value>Verwijderprogramma's van het type "{0}" kunnen niet worden geautomatiseerd.</value></data>
+  <data name="Automation_NotFound" xml:space="preserve"><value>Het verwijderprogramma bestaat niet: {0}</value></data>
+  <data name="Automation_NotStarted" xml:space="preserve"><value>Het verwijderprogramma is niet gestart.</value></data>
+  <data name="Automation_ProcessNotFound" xml:space="preserve"><value>Het uitgepakte NSIS-verwijderprogramma is niet gevonden.</value></data>
+  <data name="Automation_Unpacking" xml:space="preserve"><value>Wachten tot het verwijderprogramma is uitgepakt…</value></data>
+  <data name="Automation_Attached" xml:space="preserve"><value>Bezig met "{0}"</value></data>
+  <data name="Automation_Searching" xml:space="preserve"><value>Het venster zoeken…</value></data>
+  <data name="Automation_Window" xml:space="preserve"><value>Venster "{0}" gevonden</value></data>
+  <data name="Automation_WindowClosed" xml:space="preserve"><value>Het venster is gesloten</value></data>
+  <data name="Automation_Popup" xml:space="preserve"><value>Vraag gevonden: "{0}"</value></data>
+  <data name="Automation_PopupAgain" xml:space="preserve"><value>Het verwijderprogramma blijft dezelfde vraag stellen.</value></data>
+  <data name="Automation_Buttons" xml:space="preserve"><value>Een knop zoeken om in te drukken…</value></data>
+  <data name="Automation_Press" xml:space="preserve"><value>"{0}" indrukken</value></data>
+  <data name="Automation_Option" xml:space="preserve"><value>"{0}" kiezen</value></data>
+  <data name="Automation_Daemon" xml:space="preserve"><value>Klaar om verwijderprogramma's met hun vensters te helpen</value></data>
+  <data name="Automation_Done" xml:space="preserve"><value>Klaar</value></data>
+  <data name="Automation_Failed" xml:space="preserve"><value>Automatisch de-installeren mislukt: {0}</value></data>
+  <data name="Automation_Stopped" xml:space="preserve"><value>door u gestopt</value></data>
+  <data name="FolderRemoval_Title" xml:space="preserve"><value>"{0}" verwijderen</value></data>
+  <data name="FolderRemoval_Text" xml:space="preserve"><value>Deze app heeft geen werkend verwijderprogramma, dus wordt de map ervan gewist. Vink uit wat u wilt houden.</value></data>
+  <data name="FolderRemoval_Reading" xml:space="preserve"><value>De map lezen…</value></data>
+  <data name="FolderRemoval_Deleting" xml:space="preserve"><value>{0} verwijderen</value></data>
+  <data name="FolderRemoval_Whole" xml:space="preserve"><value>De hele map wordt definitief gewist, {0}</value></data>
+  <data name="FolderRemoval_Part" xml:space="preserve"><value>Definitief te wissen items: {0}, {1}</value></data>
+  <data name="FolderRemoval_Nothing" xml:space="preserve"><value>Er is niets aangevinkt</value></data>
+  <data name="FolderRemoval_Delete" xml:space="preserve"><value>Verwijderen</value></data>
+  <data name="FolderRemoval_SelectAll" xml:space="preserve"><value>Alles aanvinken</value></data>
+  <data name="FolderRemoval_SelectNone" xml:space="preserve"><value>Alle vinkjes weghalen</value></data>
+  <data name="FolderRemoval_Collapse" xml:space="preserve"><value>Inklappen</value></data>
+  <data name="FolderRemoval_Open" xml:space="preserve"><value>Tonen in Verkenner</value></data>
+  <data name="FolderRemoval_Link" xml:space="preserve"><value>koppeling, alleen de koppeling zelf wordt gewist</value></data>
+  <data name="FolderRemoval_Failed_Title" xml:space="preserve"><value>Niet alles is gewist</value></data>
+  <data name="FolderRemoval_Failed" xml:space="preserve"><value>Bestanden of mappen die niet gewist konden worden: {0}. Misschien zijn ze in gebruik.</value></data>
+  <data name="FolderRemoval_BadArguments" xml:space="preserve"><value>Geef het volledige pad op van de te wissen map, en eventueel /q om zonder vragen te wissen.</value></data>
+  <data name="FolderRemoval_Protected" xml:space="preserve"><value>Deze map is beveiligd en wordt niet gewist:
+{0}</value></data>
+  <data name="FolderRemoval_Gone" xml:space="preserve"><value>De map is al weg:
+{0}</value></data>
+  <data name="App_Title" xml:space="preserve"><value>Mass Package Purger</value></data>
+  <data name="Problems_Status" xml:space="preserve"><value>Problemen: {0}</value></data>
+  <data name="Problems_Title" xml:space="preserve"><value>Sommige dingen zijn overgeslagen</value></data>
+  <data name="Problems_Text" xml:space="preserve"><value>Het zoeken ging door, maar deze delen mislukten:</value></data>
+  <data name="Leftover_Cat_Files" xml:space="preserve"><value>Bestanden en mappen</value></data>
+  <data name="Leftover_Cat_UninstallerFolder" xml:space="preserve"><value>Map van verwijderprogramma</value></data>
+  <data name="Leftover_Cat_SteamCache" xml:space="preserve"><value>Steam-cache</value></data>
+  <data name="Leftover_Cat_ErrorReports" xml:space="preserve"><value>Windows-foutrapporten</value></data>
+  <data name="Leftover_Cat_Prefetch" xml:space="preserve"><value>Prefetch</value></data>
+  <data name="Leftover_Cat_Shortcut" xml:space="preserve"><value>Snelkoppeling</value></data>
+  <data name="Leftover_Cat_Startup" xml:space="preserve"><value>Autostart</value></data>
+  <data name="Leftover_Cat_CleanupCommand" xml:space="preserve"><value>Item van pakketbeheerder</value></data>
+  <data name="Leftover_Cat_Registry" xml:space="preserve"><value>Register</value></data>
+  <data name="Leftover_Cat_UninstallerKey" xml:space="preserve"><value>Item in de lijst met geïnstalleerde apps</value></data>
+  <data name="Leftover_Cat_InstallerFolders" xml:space="preserve"><value>Mappenlijst van Windows Installer</value></data>
+  <data name="Leftover_Cat_RegisteredApps" xml:space="preserve"><value>Registratie bij standaard-apps</value></data>
+  <data name="Leftover_Cat_Com" xml:space="preserve"><value>COM-klassen</value></data>
+  <data name="Leftover_Cat_EventLog" xml:space="preserve"><value>Bron in gebeurtenislogboek</value></data>
+  <data name="Leftover_Cat_Tracing" xml:space="preserve"><value>Traceringsinstellingen</value></data>
+  <data name="Leftover_Cat_HeapLeaks" xml:space="preserve"><value>Detectie van geheugenlekken</value></data>
+  <data name="Leftover_Cat_Firewall" xml:space="preserve"><value>Firewallregel</value></data>
+  <data name="Leftover_Cat_Compatibility" xml:space="preserve"><value>Compatibiliteitsinstellingen</value></data>
+  <data name="Leftover_Cat_UserAssist" xml:space="preserve"><value>Gebruikslijst van het menu Start</value></data>
+  <data name="Leftover_Cat_AudioPolicy" xml:space="preserve"><value>Instellingen van de volumemixer</value></data>
+  <data name="Leftover_Reason_UninstallerKey" xml:space="preserve"><value>Het eigen item van de app in de lijst met geïnstalleerde apps</value></data>
+  <data name="Leftover_Reason_PointsToApp" xml:space="preserve"><value>Verwijst naar de app of is ernaar genoemd</value></data>
+  <data name="Leftover_Reason_StartupMatched" xml:space="preserve"><value>Start deze app</value></data>
+  <data name="Leftover_Reason_ExactName" xml:space="preserve"><value>De naam komt overeen met de app</value></data>
+  <data name="Leftover_Reason_LooseName" xml:space="preserve"><value>De naam komt maar ongeveer overeen met de app</value></data>
+  <data name="Leftover_Reason_PublisherFolder" xml:space="preserve"><value>In een map of sleutel van de uitgever van de app</value></data>
+  <data name="Leftover_Reason_AllSubfoldersMatched" xml:space="preserve"><value>Is leeg na het opruimen</value></data>
+  <data name="Leftover_Reason_EmptyFolder" xml:space="preserve"><value>Lege map</value></data>
+  <data name="Leftover_Reason_NoSubfolders" xml:space="preserve"><value>Geen submappen</value></data>
+  <data name="Leftover_Reason_FilesPresent" xml:space="preserve"><value>Bevat bestanden</value></data>
+  <data name="Leftover_Reason_ExecutablesPresent" xml:space="preserve"><value>Bevat programma's</value></data>
+  <data name="Leftover_Reason_ManyFiles" xml:space="preserve"><value>Bevat veel bestanden</value></data>
+  <data name="Leftover_Reason_InKnownFolder" xml:space="preserve"><value>Rechtstreeks in een map van Windows</value></data>
+  <data name="Leftover_Reason_IsPublisherName" xml:space="preserve"><value>Genoemd naar de uitgever: kan gegevens van andere apps bevatten</value></data>
+  <data name="Leftover_Reason_GenericName" xml:space="preserve"><value>De naam is te algemeen</value></data>
+  <data name="Leftover_Reason_SimilarApp" xml:space="preserve"><value>Hoort misschien bij een andere app met een vergelijkbare naam</value></data>
+  <data name="Leftover_Reason_NameStillUsed" xml:space="preserve"><value>Een geïnstalleerde app heet zo</value></data>
+  <data name="Leftover_Reason_PublisherStillUsed" xml:space="preserve"><value>De uitgever heeft nog andere geïnstalleerde apps</value></data>
+  <data name="Leftover_Reason_FolderStillUsed" xml:space="preserve"><value>Een andere geïnstalleerde app gebruikt deze map</value></data>
+  <data name="Leftover_Reason_RunOnce" xml:space="preserve"><value>Draait maar één keer: misschien het opruimen van het verwijderprogramma zelf</value></data>
+  <data name="Leftover_Reason_StoreApp" xml:space="preserve"><value>Gegevens van Store-apps worden door Windows beheerd</value></data>
+  <data name="Leftovers_Removing" xml:space="preserve"><value>Resten verwijderen…</value></data>
+</root>

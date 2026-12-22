@@ -12,7 +12,7 @@ namespace VR.MassPackagePurger.UI.Shared.Helpers
     /// <summary>
     /// The app icon in a light and a dark variant (tools/IconGen/Svg): the title bar one follows the app theme, the
     /// taskbar one (<see cref="Window.Icon"/>) follows the Windows taskbar, which has its own light / dark setting. Both
-    /// switch live. The exe file keeps the default icon.
+    /// switch live. The exe files have the dark one.
     /// </summary>
     public static class ThemedAppIcon
     {

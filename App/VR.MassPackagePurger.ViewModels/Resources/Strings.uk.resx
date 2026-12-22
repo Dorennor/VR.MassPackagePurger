@@ -163,7 +163,7 @@
   <data name="Set_Oculus" xml:space="preserve"><value>Застосунки Oculus / Meta</value></data>
   <data name="Set_Oculus_Desc" xml:space="preserve"><value>Лише якщо встановлено застосунок Oculus.</value></data>
   <data name="Set_PreDefined" xml:space="preserve"><value>Вбудовані деінсталятори й твіки</value></data>
-  <data name="Set_PreDefined_Desc" xml:space="preserve"><value>Те, що не має власного деінсталятора, але ядро вміє прибрати (наприклад, твіки Windows).</value></data>
+  <data name="Set_PreDefined_Desc" xml:space="preserve"><value>Те, що не має власного деінсталятора, але програма вміє прибрати (наприклад, твіки Windows).</value></data>
   <data name="Set_Drives" xml:space="preserve"><value>Папки програм без деінсталятора</value></data>
   <data name="Set_Drives_Desc" xml:space="preserve"><value>Шукає в папках програм те, що ніде не зареєстроване (показується як «Без деінсталятора»).</value></data>
   <data name="Set_AutoFolders" xml:space="preserve"><value>Знаходити папки програм автоматично</value></data>
@@ -197,7 +197,7 @@
   <data name="Set_PreventSleep" xml:space="preserve"><value>Не давати ПК заснути під час видалення</value></data>
   <data name="Set_PreventSleep_Desc" xml:space="preserve"><value>Сон блокується, доки не завершиться останній деінсталятор.</value></data>
   <data name="Set_IgnoreProtection" xml:space="preserve"><value>Дозволити видаляти захищені системні записи</value></data>
-  <data name="Set_IgnoreProtection_Desc" xml:space="preserve"><value>Ядро позначає деякі компоненти Windows як захищені й пропускає їх. Вмикайте, лише якщо знаєте, що видаляєте.</value></data>
+  <data name="Set_IgnoreProtection_Desc" xml:space="preserve"><value>Деякі компоненти Windows позначено як захищені, і вони пропускаються. Вмикайте, лише якщо знаєте, що видаляєте.</value></data>
   <data name="Set_Simulate" xml:space="preserve"><value>Симуляція (нічого не видаляється)</value></data>
   <data name="Set_Simulate_Desc" xml:space="preserve"><value>Проходить увесь процес видалення й залишків, не запускаючи деінсталятори й нічого не видаляючи.</value></data>
   <data name="Set_SearchAfter" xml:space="preserve"><value>Шукати залишки після видалення</value></data>
@@ -259,7 +259,7 @@
   <data name="DoubleClick_Nothing" xml:space="preserve"><value>Нічого</value></data>
   <data name="InvertChecks" xml:space="preserve"><value>Інвертувати позначки показаних</value></data>
   <data name="Action_ErrorTitle" xml:space="preserve"><value>Щось пішло не так</value></data>
-  <data name="Action_Protected" xml:space="preserve"><value>«{0}» захищено (позначено як невидаленне). Вимкніть захист BCU в Налаштуваннях → Видалення, щоб змінити його.</value></data>
+  <data name="Action_Protected" xml:space="preserve"><value>«{0}» захищено (позначено як невидаленне). Щоб змінити його, дозвольте видаляти захищені записи в Налаштуваннях → Видалення.</value></data>
   <data name="Search_Title" xml:space="preserve"><value>Пошук онлайн</value></data>
   <data name="Search_Confirm" xml:space="preserve"><value>Відкрити {0} сторінок пошуку на {1}?</value></data>
   <data name="Search_Open" xml:space="preserve"><value>Відкрити</value></data>
@@ -349,11 +349,11 @@
   <data name="Autostart_Enabled" xml:space="preserve"><value>увімкнено</value></data>
   <data name="Autostart_Disabled" xml:space="preserve"><value>вимкнено</value></data>
   <data name="Notice_UninstallerMissing" xml:space="preserve"><value>Файл деінсталятора відсутній. Звичайне видалення не спрацює; використовуйте ручне видалення (прибирання залишків).</value></data>
-  <data name="Notice_Protected" xml:space="preserve"><value>Захищено: програма позначила себе як невидаленну (NoRemove). Вона пропускається, доки захист BCU не вимкнено в налаштуваннях.</value></data>
+  <data name="Notice_Protected" xml:space="preserve"><value>Захищено: програма позначила себе як невидаленну (NoRemove). Вона пропускається, доки в налаштуваннях не дозволено видаляти захищені записи.</value></data>
   <data name="Notice_Orphaned" xml:space="preserve"><value>Осиротіла папка: файли програми, яка вже не зареєстрована. Видалення прибирає папку.</value></data>
   <data name="Notice_SystemComponent" xml:space="preserve"><value>Системний компонент: Windows ховає його з «Програм і засобів»; зазвичай це частина іншої програми.</value></data>
   <data name="Notice_Update" xml:space="preserve"><value>Оновлення іншої програми; його видалення відкочує ту програму.</value></data>
-  <data name="Notice_Tweak" xml:space="preserve"><value>Твік Windows від BCU: «видалення» повертає налаштування Windows.</value></data>
+  <data name="Notice_Tweak" xml:space="preserve"><value>Твік Windows: його «видалення» змінює налаштування Windows.</value></data>
   <data name="Prop_Title" xml:space="preserve"><value>Властивості</value></data>
   <data name="Prop_TabOverview" xml:space="preserve"><value>Огляд</value></data>
   <data name="Prop_TabUninstaller" xml:space="preserve"><value>Файл деінсталятора</value></data>
@@ -445,7 +445,7 @@
   <data name="List_FromFilters" xml:space="preserve"><value>Розширена фільтрація (список з поточних фільтрів)</value></data>
   <data name="List_FromFilters_Tip" xml:space="preserve"><value>Перетворити поточні фільтри й пошук на список видалення, який можна редагувати й зберегти</value></data>
   <data name="List_AdvancedFiltering" xml:space="preserve"><value>Розширена фільтрація…</value></data>
-  <data name="List_Hint" xml:space="preserve"><value>Програма показується, коли до неї підходить фільтр «Включити» і не підходить жоден «Виключити». Фільтр підходить, коли виконуються всі його умови. Списки сумісні з БЦУ (.bcul).</value></data>
+  <data name="List_Hint" xml:space="preserve"><value>Програма показується, коли до неї підходить фільтр «Включити» і не підходить жоден «Виключити». Фільтр підходить, коли виконуються всі його умови. Списки сумісні з BCU (.bcul).</value></data>
   <data name="List_Empty" xml:space="preserve"><value>Фільтрів ще немає: додайте внизу або правий клік на програмах → Включити до списку.</value></data>
   <data name="List_AddFilter" xml:space="preserve"><value>Додати фільтр</value></data>
   <data name="List_NewFilter" xml:space="preserve"><value>Новий фільтр</value></data>
@@ -480,7 +480,7 @@
   <data name="Export_Batch" xml:space="preserve"><value>Експортувати в батч-скрипт видалення…</value></data>
   <data name="Export_Store" xml:space="preserve"><value>Створити PowerShell-скрипт видалення Store-програм…</value></data>
   <data name="Export_DataTitle" xml:space="preserve"><value>Експорт даних програм</value></data>
-  <data name="Export_DataFilter" xml:space="preserve"><value>XML, формат БЦУ (*.xml)|*.xml|CSV для Excel (*.csv)|*.csv|JSON (*.json)|*.json</value></data>
+  <data name="Export_DataFilter" xml:space="preserve"><value>XML, формат BCU (*.xml)|*.xml|CSV для Excel (*.csv)|*.csv|JSON (*.json)|*.json</value></data>
   <data name="Export_BatchTitle" xml:space="preserve"><value>Експорт батч-скрипту видалення</value></data>
   <data name="Export_BatchFilter" xml:space="preserve"><value>Батч-файл (*.bat)|*.bat</value></data>
   <data name="Export_StoreTitle" xml:space="preserve"><value>Створити PowerShell-скрипт видалення</value></data>
@@ -569,7 +569,7 @@
   <data name="Leftover_Cat_AppDataLocalLow" xml:space="preserve"><value>AppData\LocalLow</value></data>
   <data name="Leftover_Cat_GameSaves" xml:space="preserve"><value>Збереження ігор (Saved Games, My Games)</value></data>
   <data name="Leftover_Cat_SteamLibraries" xml:space="preserve"><value>Бібліотеки Steam</value></data>
-  <data name="Orphan_Note_ProgramFiles" xml:space="preserve"><value>Папки програм без встановленої програми (як у БЦУ).</value></data>
+  <data name="Orphan_Note_ProgramFiles" xml:space="preserve"><value>Папки програм без встановленої програми.</value></data>
   <data name="Orphan_Note_ProgramData" xml:space="preserve"><value>Спільні дані програм. Для видалення позначаються лише порожні папки.</value></data>
   <data name="Orphan_Note_AppDataRoaming" xml:space="preserve"><value>Налаштування програм. Позначаються лише порожні папки; решту перегляньте самі.</value></data>
   <data name="Orphan_Note_AppDataLocal" xml:space="preserve"><value>Кеші та локальні дані. Позначаються лише порожні папки; решту перегляньте самі.</value></data>
@@ -601,7 +601,7 @@
   <data name="Wizard_LoudNotice" xml:space="preserve"><value>Без тихого деінсталятора: {0}. Відкриються їхні власні вікна видалення; їх можна пропустити й видалити пізніше.</value></data>
   <data name="Wizard_LeaveOutLoud" xml:space="preserve"><value>Не видаляти їх</value></data>
   <data name="Set_IntelligentSort" xml:space="preserve"><value>Розумний порядок видалення</value></data>
-  <data name="Set_IntelligentSort_Desc" xml:space="preserve"><value>Спершу програми з власними вікнами, великі й MSI раніше, оновлення та прості видалення папок наприкінці (як у БЦУ).</value></data>
+  <data name="Set_IntelligentSort_Desc" xml:space="preserve"><value>Спершу програми з власними вікнами, великі й MSI раніше, оновлення та прості видалення папок наприкінці.</value></data>
   <data name="Ask_Always" xml:space="preserve"><value>Завжди</value></data>
   <data name="Ask_Ask" xml:space="preserve"><value>Питати щоразу</value></data>
   <data name="Ask_Never" xml:space="preserve"><value>Ніколи</value></data>
@@ -726,7 +726,7 @@
   <data name="Setup_ListTitle" xml:space="preserve"><value>Що показує список</value></data>
   <data name="Setup_ListText" xml:space="preserve"><value>Деякі записи приховані за замовчуванням, бо їх видалення може зламати Windows чи інші програми. Показуйте їх, лише якщо знаєте, що це.</value></data>
   <data name="Setup_IgnoreProtection" xml:space="preserve"><value>Дозволити видаляти захищені програми</value></data>
-  <data name="Setup_IgnoreProtection_Desc" xml:space="preserve"><value>BCU захищає драйвери, середовища виконання й частини Windows від видалення. Вмикайте, лише якщо треба прибрати щось із них.</value></data>
+  <data name="Setup_IgnoreProtection_Desc" xml:space="preserve"><value>Драйвери, середовища виконання й частини Windows захищено від видалення. Вмикайте, лише якщо треба прибрати щось із них.</value></data>
   <data name="Setup_ViewTitle" xml:space="preserve"><value>Вигляд списку</value></data>
   <data name="Setup_ViewText" xml:space="preserve"><value>Чекбокси чи звичайне виділення, групи і які програми мають кольорові назви.</value></data>
   <data name="Setup_DoneText" xml:space="preserve"><value>Це все. «Готово» запускає сканування.</value></data>

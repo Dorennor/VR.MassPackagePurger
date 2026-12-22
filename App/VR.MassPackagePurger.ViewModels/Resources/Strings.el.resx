@@ -1,0 +1,837 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>  <data name="Rescan" xml:space="preserve"><value>Νέα σάρωση</value></data>
+  <data name="Rescan_Tip" xml:space="preserve"><value>Νέα αναζήτηση εγκατεστημένων εφαρμογών (F5)</value></data>
+  <data name="Appearance" xml:space="preserve"><value>Εμφάνιση</value></data>
+  <data name="Theme" xml:space="preserve"><value>ΘΕΜΑ</value></data>
+  <data name="Accent" xml:space="preserve"><value>ΧΡΩΜΑ ΕΜΦΑΣΗΣ</value></data>
+  <data name="Panes" xml:space="preserve"><value>ΠΛΑΙΣΙΑ</value></data>
+  <data name="Language" xml:space="preserve"><value>ΓΛΩΣΣΑ</value></data>
+  <data name="RestartToApply" xml:space="preserve"><value>Η νέα γλώσσα ισχύει μετά από επανεκκίνηση.</value></data>
+  <data name="Restart" xml:space="preserve"><value>Επανεκκίνηση τώρα</value></data>
+  <data name="Pane_Filters" xml:space="preserve"><value>Φίλτρα</value></data>
+  <data name="Pane_Details" xml:space="preserve"><value>Λεπτομέρειες</value></data>
+  <data name="Stat_AppsShown" xml:space="preserve"><value>εφαρμογές στη λίστα</value></data>
+  <data name="Stat_DiskSpace" xml:space="preserve"><value>χώρος στον δίσκο</value></data>
+  <data name="Stat_Selected" xml:space="preserve"><value>επιλεγμένα</value></data>
+  <data name="Sources" xml:space="preserve"><value>ΠΗΓΕΣ</value></data>
+  <data name="Reset" xml:space="preserve"><value>Επαναφορά</value></data>
+  <data name="SizeHeader" xml:space="preserve"><value>ΜΕΓΕΘΟΣ</value></data>
+  <data name="InstalledHeader" xml:space="preserve"><value>ΕΓΚΑΤΑΣΤΑΣΗ</value></data>
+  <data name="AlsoShow" xml:space="preserve"><value>ΝΑ ΕΜΦΑΝΙΖΟΝΤΑΙ ΚΑΙ</value></data>
+  <data name="SystemComponents" xml:space="preserve"><value>Στοιχεία συστήματος</value></data>
+  <data name="Updates" xml:space="preserve"><value>Ενημερώσεις</value></data>
+  <data name="ProtectedApps" xml:space="preserve"><value>Προστατευμένες εφαρμογές</value></data>
+  <data name="From" xml:space="preserve"><value>Από</value></data>
+  <data name="To" xml:space="preserve"><value>Έως</value></data>
+  <data name="NoLimit" xml:space="preserve"><value>χωρίς όριο</value></data>
+  <data name="CheckAllShown" xml:space="preserve"><value>Τσεκάρισμα όλων όσων φαίνονται</value></data>
+  <data name="UncheckAll" xml:space="preserve"><value>Αποεπιλογή όλων</value></data>
+  <data name="Columns_Tip" xml:space="preserve"><value>Επιλογή στηλών (ή δεξί κλικ σε κεφαλίδα στήλης)</value></data>
+  <data name="Search_Placeholder" xml:space="preserve"><value>Αναζήτηση με όνομα, εκδότη ή φάκελο</value></data>
+  <data name="ClearSearch_Tip" xml:space="preserve"><value>Εκκαθάριση (Esc)</value></data>
+  <data name="Col_Name" xml:space="preserve"><value>Όνομα</value></data>
+  <data name="Col_Publisher" xml:space="preserve"><value>Εκδότης</value></data>
+  <data name="Col_Version" xml:space="preserve"><value>Έκδοση</value></data>
+  <data name="Col_Installed" xml:space="preserve"><value>Εγκατάσταση</value></data>
+  <data name="Col_Size" xml:space="preserve"><value>Μέγεθος</value></data>
+  <data name="Col_Source" xml:space="preserve"><value>Πηγή</value></data>
+  <data name="Col_InstallFolder" xml:space="preserve"><value>Φάκελος εγκατάστασης</value></data>
+  <data name="Col_UninstallCommand" xml:space="preserve"><value>Εντολή απεγκατάστασης</value></data>
+  <data name="Col_QuietUninstallCommand" xml:space="preserve"><value>Εντολή αθόρυβης απεγκατάστασης</value></data>
+  <data name="Col_RegistryKey" xml:space="preserve"><value>Κλειδί μητρώου</value></data>
+  <data name="Details_Empty" xml:space="preserve"><value>Επιλέξτε μια εφαρμογή για να δείτε τις λεπτομέρειές της</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>Άνοιγμα φακέλου</value></data>
+  <data name="Registry" xml:space="preserve"><value>Μητρώο</value></data>
+  <data name="QuietWhenPossible" xml:space="preserve"><value>Αθόρυβα όταν γίνεται</value></data>
+  <data name="Quiet_Tip" xml:space="preserve"><value>Χρήση της αθόρυβης λειτουργίας του απεγκαταστάτη, όταν υπάρχει</value></data>
+  <data name="Clear" xml:space="preserve"><value>Εκκαθάριση</value></data>
+  <data name="Uninstall" xml:space="preserve"><value>Απεγκατάσταση</value></data>
+  <data name="Loading" xml:space="preserve"><value>Αναζήτηση εγκατεστημένων εφαρμογών…</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Άγνωστο</value></data>
+  <data name="DateFromFiles" xml:space="preserve"><value>{0} (από ημερομηνίες αρχείων: η εφαρμογή δεν δήλωσε ημερομηνία ή δήλωσε αδύνατη)</value></data>
+  <data name="Custom" xml:space="preserve"><value>Προσαρμογή</value></data>
+  <data name="Size_Any" xml:space="preserve"><value>Κάθε μέγεθος</value></data>
+  <data name="Size_Over100Mb" xml:space="preserve"><value>Πάνω από 100 MB</value></data>
+  <data name="Size_Over1Gb" xml:space="preserve"><value>Πάνω από 1 GB</value></data>
+  <data name="Size_Over10Gb" xml:space="preserve"><value>Πάνω από 10 GB</value></data>
+  <data name="Size_Unknown" xml:space="preserve"><value>Άγνωστο μέγεθος</value></data>
+  <data name="Date_Any" xml:space="preserve"><value>Οποτεδήποτε</value></data>
+  <data name="Date_Last7Days" xml:space="preserve"><value>Τελευταίες 7 ημέρες</value></data>
+  <data name="Date_Last30Days" xml:space="preserve"><value>Τελευταίες 30 ημέρες</value></data>
+  <data name="Date_LastYear" xml:space="preserve"><value>Τελευταίο έτος</value></data>
+  <data name="Date_OlderThanYear" xml:space="preserve"><value>Παλαιότερα από ένα έτος</value></data>
+  <data name="Date_Unknown" xml:space="preserve"><value>Άγνωστη ημερομηνία</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Όπως τα Windows</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Σκούρο</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Ανοιχτό</value></data>
+  <data name="Accent_Teal" xml:space="preserve"><value>Γαλαζοπράσινο</value></data>
+  <data name="Accent_Violet" xml:space="preserve"><value>Βιολετί</value></data>
+  <data name="Accent_Coral" xml:space="preserve"><value>Κοραλλί</value></data>
+  <data name="Accent_Blue" xml:space="preserve"><value>Μπλε</value></data>
+  <data name="Accent_Amber" xml:space="preserve"><value>Κεχριμπαρένιο</value></data>
+  <data name="Accent_Windows" xml:space="preserve"><value>Χρώμα των Windows</value></data>
+  <data name="Source_Registry" xml:space="preserve"><value>Εγκαταστάτης</value></data>
+  <data name="Source_Msi" xml:space="preserve"><value>MSI</value></data>
+  <data name="Source_Store" xml:space="preserve"><value>Store</value></data>
+  <data name="Source_WindowsFeature" xml:space="preserve"><value>Δυνατότητα Windows</value></data>
+  <data name="Source_WindowsUpdate" xml:space="preserve"><value>Ενημέρωση Windows</value></data>
+  <data name="Source_Orphan" xml:space="preserve"><value>Ορφανός φάκελος</value></data>
+  <data name="Source_Unknown" xml:space="preserve"><value>Άλλο</value></data>
+  <data name="State_Uninstalling" xml:space="preserve"><value>Απεγκατάσταση…</value></data>
+  <data name="State_Completed" xml:space="preserve"><value>Έτοιμο</value></data>
+  <data name="State_Failed" xml:space="preserve"><value>Απέτυχε</value></data>
+  <data name="State_Skipped" xml:space="preserve"><value>Παραλείφθηκε</value></data>
+  <data name="State_Protected" xml:space="preserve"><value>Προστατευμένο, παραλείφθηκε</value></data>
+  <data name="State_Invalid" xml:space="preserve"><value>Δεν υπάρχει πια</value></data>
+  <data name="State_Paused" xml:space="preserve"><value>Σε παύση</value></data>
+  <data name="State_Waiting" xml:space="preserve"><value>Σε αναμονή</value></data>
+  <data name="Confidence_VeryGood" xml:space="preserve"><value>Πολύ σίγουρο</value></data>
+  <data name="Confidence_Good" xml:space="preserve"><value>Σίγουρο</value></data>
+  <data name="Confidence_Questionable" xml:space="preserve"><value>Αβέβαιο</value></data>
+  <data name="Confidence_Bad" xml:space="preserve"><value>Απίθανο</value></data>
+  <data name="Wizard_TitleOne" xml:space="preserve"><value>Απεγκατάσταση: {0}</value></data>
+  <data name="Wizard_TitleMany" xml:space="preserve"><value>Απεγκατάσταση εφαρμογών: {0}</value></data>
+  <data name="Wizard_ReadyTitle" xml:space="preserve"><value>Έτοιμο για απεγκατάσταση</value></data>
+  <data name="Wizard_ReadyText" xml:space="preserve"><value>Οι απεγκαταστάτες εκτελούνται ο ένας μετά τον άλλο. Έπειτα γίνεται αναζήτηση υπολειμμάτων των εφαρμογών που αφαιρέθηκαν και επιλέγετε τι θα διαγραφεί.</value></data>
+  <data name="Wizard_SimTitle" xml:space="preserve"><value>Λειτουργία προσομοίωσης</value></data>
+  <data name="Wizard_SimText" xml:space="preserve"><value>Δεν θα αφαιρεθεί τίποτα: οι απεγκαταστάτες δεν ξεκινούν και τα υπολείμματα δεν διαγράφονται.</value></data>
+  <data name="Wizard_ProtTitle" xml:space="preserve"><value>Οι προστατευμένες εφαρμογές παραλείπονται</value></data>
+  <data name="Wizard_ProtText" xml:space="preserve"><value>Ορισμένες επιλεγμένες εφαρμογές έχουν δηλωθεί ως μη αφαιρέσιμες από το πρόγραμμα εγκατάστασής τους.</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Άκυρο</value></data>
+  <data name="Wizard_UninstallingTitle" xml:space="preserve"><value>Απεγκατάσταση…</value></data>
+  <data name="Wizard_UninstallingText" xml:space="preserve"><value>Απαντήστε στα παράθυρα απεγκατάστασης που ανοίγουν. Αν κάποιο κόλλησε ή το κλείσατε, παραλείψτε το.</value></data>
+  <data name="SkipCurrent" xml:space="preserve"><value>Παράλειψη τρέχοντος</value></data>
+  <data name="StopAfterCurrent" xml:space="preserve"><value>Διακοπή μετά το τρέχον</value></data>
+  <data name="Wizard_LeftoversTitle" xml:space="preserve"><value>Βρέθηκαν υπολείμματα</value></data>
+  <data name="Wizard_LeftoversText" xml:space="preserve"><value>Είναι τσεκαρισμένα όσα η αναζήτηση θεωρεί σίγουρα. Αρχεία και φάκελοι πηγαίνουν στον Κάδο Ανακύκλωσης· τα στοιχεία μητρώου εξάγονται πρώτα σε αντίγραφο .reg.</value></data>
+  <data name="ShowUnlikely" xml:space="preserve"><value>Εμφάνιση απίθανων αποτελεσμάτων</value></data>
+  <data name="KeepAll" xml:space="preserve"><value>Διατήρηση όλων</value></data>
+  <data name="RemoveItems" xml:space="preserve"><value>Αφαίρεση στοιχείων ({0})</value></data>
+  <data name="DoubleClickHint" xml:space="preserve"><value>Κάντε διπλό κλικ σε ένα στοιχείο για να το ανοίξετε.</value></data>
+  <data name="OpenBackupFolder" xml:space="preserve"><value>Άνοιγμα φακέλου αντιγράφων</value></data>
+  <data name="Close" xml:space="preserve"><value>Κλείσιμο</value></data>
+  <data name="Wizard_Searching" xml:space="preserve"><value>Αναζήτηση υπολειμμάτων…</value></data>
+  <data name="Wizard_Removing" xml:space="preserve"><value>Αφαίρεση υπολειμμάτων…</value></data>
+  <data name="Summary_Done" xml:space="preserve"><value>Απεγκαταστάθηκαν {0} από {1}</value></data>
+  <data name="Summary_Simulation" xml:space="preserve"><value>{0} (προσομοίωση: τίποτα δεν αφαιρέθηκε πραγματικά)</value></data>
+  <data name="Summary_Removed" xml:space="preserve"><value>Υπολείμματα που αφαιρέθηκαν: {0}. Αρχεία και φάκελοι βρίσκονται στον Κάδο Ανακύκλωσης· τα στοιχεία μητρώου εξήχθησαν πρώτα.</value></data>
+  <data name="Summary_NoneRemoved" xml:space="preserve"><value>Δεν αφαιρέθηκαν υπολείμματα.</value></data>
+  <data name="Summary_ProtectedSkipped" xml:space="preserve"><value>Προστατευμένα, δεν προτάθηκαν: {0}</value></data>
+  <data name="Summary_NotRemoved" xml:space="preserve"><value>Δεν αφαιρέθηκαν: {0}</value></data>
+  <data name="Summary_Failed" xml:space="preserve"><value>Απέτυχαν: {0} {1}</value></data>
+  <data name="Wizard_WaitStep" xml:space="preserve"><value>Περιμένετε να τελειώσει αυτό το βήμα (ή παραλείψτε τον τρέχοντα απεγκαταστάτη).</value></data>
+  <data name="Error_Title" xml:space="preserve"><value>Mass Package Purger — σφάλμα</value></data>
+  <data name="UpdatesLoading" xml:space="preserve"><value>Οι ενημερώσεις των Windows φορτώνονται ακόμη (η υπηρεσία Windows Update μπορεί να είναι αργή)</value></data>
+  <data name="Settings" xml:space="preserve"><value>Ρυθμίσεις</value></data>
+  <data name="Settings_Tip" xml:space="preserve"><value>Ρυθμίσεις: πηγές σάρωσης, απεγκατάσταση, υπολείμματα, προστατευμένοι φάκελοι</value></data>
+  <data name="Save" xml:space="preserve"><value>Αποθήκευση</value></data>
+  <data name="Browse" xml:space="preserve"><value>Αναζήτηση…</value></data>
+  <data name="Remove" xml:space="preserve"><value>Αφαίρεση</value></data>
+  <data name="ResetDefaults" xml:space="preserve"><value>Επαναφορά προεπιλογών</value></data>
+  <data name="Set_TabScan" xml:space="preserve"><value>Σάρωση</value></data>
+  <data name="Set_TabUninstall" xml:space="preserve"><value>Απεγκατάσταση</value></data>
+  <data name="Set_TabLeftovers" xml:space="preserve"><value>Υπολείμματα</value></data>
+  <data name="Set_TabProtection" xml:space="preserve"><value>Προστατευμένοι φάκελοι</value></data>
+  <data name="Set_TabCommands" xml:space="preserve"><value>Εντολές</value></data>
+  <data name="Set_GroupSources" xml:space="preserve"><value>ΠΟΥ ΝΑ ΑΝΑΖΗΤΟΥΝΤΑΙ ΕΦΑΡΜΟΓΕΣ</value></data>
+  <data name="Set_GroupFolders" xml:space="preserve"><value>ΦΑΚΕΛΟΙ ΠΡΟΓΡΑΜΜΑΤΩΝ</value></data>
+  <data name="Set_GroupQuiet" xml:space="preserve"><value>ΑΘΟΡΥΒΗ ΛΕΙΤΟΥΡΓΙΑ</value></data>
+  <data name="Set_GroupParallel" xml:space="preserve"><value>ΠΟΛΛΟΙ ΜΑΖΙ</value></data>
+  <data name="Set_GroupSafety" xml:space="preserve"><value>ΑΣΦΑΛΕΙΑ</value></data>
+  <data name="Set_GroupSearch" xml:space="preserve"><value>ΑΝΑΖΗΤΗΣΗ</value></data>
+  <data name="Set_GroupBackup" xml:space="preserve"><value>ΑΝΤΙΓΡΑΦΑ ΑΣΦΑΛΕΙΑΣ</value></data>
+  <data name="Set_GroupBuiltIn" xml:space="preserve"><value>ΕΝΣΩΜΑΤΩΜΕΝΑ</value></data>
+  <data name="Set_GroupOwn" xml:space="preserve"><value>ΟΙ ΦΑΚΕΛΟΙ ΣΑΣ</value></data>
+  <data name="Set_Registry" xml:space="preserve"><value>Εγκατεστημένα προγράμματα (μητρώο)</value></data>
+  <data name="Set_Registry_Desc" xml:space="preserve"><value>Προγράμματα καταχωρισμένα στις «Εγκατεστημένες εφαρμογές» των Windows. Χρειάζεται σχεδόν πάντα.</value></data>
+  <data name="Set_Store" xml:space="preserve"><value>Εφαρμογές Microsoft Store</value></data>
+  <data name="Set_Store_Desc" xml:space="preserve"><value>Εφαρμογές εγκατεστημένες από το Store (UWP / MSIX).</value></data>
+  <data name="Set_Steam" xml:space="preserve"><value>Παιχνίδια Steam</value></data>
+  <data name="Set_Steam_Desc" xml:space="preserve"><value>Παιχνίδια από όλες τις βιβλιοθήκες Steam.</value></data>
+  <data name="Set_Features" xml:space="preserve"><value>Δυνατότητες των Windows</value></data>
+  <data name="Set_Features_Desc" xml:space="preserve"><value>Προαιρετικά στοιχεία των Windows (φαίνονται με το φίλτρο «Σύστημα»).</value></data>
+  <data name="Set_Updates" xml:space="preserve"><value>Ενημερώσεις των Windows</value></data>
+  <data name="Set_Updates_Desc" xml:space="preserve"><value>Εγκατεστημένες ενημερώσεις KB. Η υπηρεσία Windows Update μπορεί να είναι αργή· μπαίνουν στη λίστα όταν είναι έτοιμες.</value></data>
+  <data name="Set_Chocolatey" xml:space="preserve"><value>Πακέτα Chocolatey</value></data>
+  <data name="Set_Chocolatey_Desc" xml:space="preserve"><value>Μόνο όταν είναι εγκατεστημένο το Chocolatey.</value></data>
+  <data name="Set_Scoop" xml:space="preserve"><value>Εφαρμογές Scoop</value></data>
+  <data name="Set_Scoop_Desc" xml:space="preserve"><value>Μόνο όταν είναι εγκατεστημένο το Scoop.</value></data>
+  <data name="Set_Oculus" xml:space="preserve"><value>Εφαρμογές Oculus / Meta</value></data>
+  <data name="Set_Oculus_Desc" xml:space="preserve"><value>Μόνο όταν είναι εγκατεστημένη η εφαρμογή Oculus.</value></data>
+  <data name="Set_PreDefined" xml:space="preserve"><value>Ενσωματωμένοι απεγκαταστάτες και τροποποιήσεις</value></data>
+  <data name="Set_PreDefined_Desc" xml:space="preserve"><value>Πράγματα χωρίς δικό τους απεγκαταστάτη που η εφαρμογή ξέρει να αφαιρεί (π.χ. τροποποιήσεις των Windows).</value></data>
+  <data name="Set_Drives" xml:space="preserve"><value>Φάκελοι προγραμμάτων χωρίς απεγκαταστάτη</value></data>
+  <data name="Set_Drives_Desc" xml:space="preserve"><value>Ψάχνει στους φακέλους προγραμμάτων για εφαρμογές που δεν είναι καταχωρισμένες πουθενά (εμφανίζονται ως «Ορφανές»).</value></data>
+  <data name="Set_AutoFolders" xml:space="preserve"><value>Αυτόματος εντοπισμός φακέλων προγραμμάτων</value></data>
+  <data name="Set_AutoFolders_Desc" xml:space="preserve"><value>Εκτός από το Program Files, ελέγχει και φακέλους όπου βρίσκονται εγκατεστημένες εφαρμογές (π.χ. D:\Games).</value></data>
+  <data name="Set_Removable" xml:space="preserve"><value>Και αφαιρούμενες μονάδες</value></data>
+  <data name="Set_Removable_Desc" xml:space="preserve"><value>Αναζήτηση και σε μονάδες USB και κάρτες μνήμης.</value></data>
+  <data name="Set_AddProgramFolder" xml:space="preserve"><value>Προσθήκη φακέλου προγραμμάτων</value></data>
+  <data name="Set_PreferQuiet" xml:space="preserve"><value>Αθόρυβα όταν γίνεται</value></data>
+  <data name="Set_PreferQuiet_Desc" xml:space="preserve"><value>Προεπιλογή για το παράθυρο απεγκατάστασης: εκτέλεση απεγκαταστατών χωρίς τα παράθυρά τους, όταν το υποστηρίζουν.</value></data>
+  <data name="Set_RetryQuiet" xml:space="preserve"><value>Επανάληψη αποτυχημένης αθόρυβης απεγκατάστασης κανονικά</value></data>
+  <data name="Set_RetryQuiet_Desc" xml:space="preserve"><value>Αν αποτύχει η αθόρυβη λειτουργία, ο απεγκαταστάτης εκτελείται άλλη μία φορά με το παράθυρό του.</value></data>
+  <data name="Set_KillStuck" xml:space="preserve"><value>Διακοπή αθόρυβων απεγκαταστατών που κόλλησαν</value></data>
+  <data name="Set_KillStuck_Desc" xml:space="preserve"><value>Ένας αθόρυβος απεγκαταστάτης που δεν κάνει τίποτα για πολλή ώρα κλείνει.</value></data>
+  <data name="Set_ClickThrough" xml:space="preserve"><value>Αυτόματα κλικ στους απεγκαταστάτες</value></data>
+  <data name="Set_ClickThrough_Desc" xml:space="preserve"><value>Για απεγκαταστάτες χωρίς αθόρυβη λειτουργία: πατά «Επόμενο / Απεγκατάσταση / Τέλος» για εσάς. Κλείστε άλλες εφαρμογές που θα μπορούσαν να δεχτούν τα κλικ.</value></data>
+  <data name="Set_KillClickThrough" xml:space="preserve"><value>Διακοπή των αυτόματων κλικ όταν κολλήσουν</value></data>
+  <data name="Set_KillClickThrough_Desc" xml:space="preserve"><value>Κλείνει τον απεγκαταστάτη αν τα αυτόματα κλικ δεν μπορούν να συνεχίσουν.</value></data>
+  <data name="Set_Daemon" xml:space="preserve"><value>Χρήση ενός κοινού βοηθού για τα κλικ</value></data>
+  <data name="Set_Daemon_Desc" xml:space="preserve"><value>Πιο γρήγορο με πολλές εφαρμογές. Μην εκτελείτε ταυτόχρονα τα αυτόματα κλικ του Bulk Crap Uninstaller.</value></data>
+  <data name="Set_Concurrent" xml:space="preserve"><value>Εκτέλεση πολλών απεγκαταστατών μαζί</value></data>
+  <data name="Set_Concurrent_Desc" xml:space="preserve"><value>Μαζί εκτελούνται μόνο όσοι δεν συγκρούονται (διαφορετικοί φάκελοι, το πολύ ένα MSI).</value></data>
+  <data name="Set_MaxConcurrent" xml:space="preserve"><value>Το πολύ ταυτόχρονα</value></data>
+  <data name="Set_MaxConcurrent_Desc" xml:space="preserve"><value>Πόσοι απεγκαταστάτες μπορούν να εκτελούνται ταυτόχρονα.</value></data>
+  <data name="Set_OneLoud" xml:space="preserve"><value>Μόνο ένας απεγκαταστάτης με παράθυρο κάθε φορά</value></data>
+  <data name="Set_OneLoud_Desc" xml:space="preserve"><value>Δύο παράθυρα απεγκατάστασης μαζί μπερδεύουν και μπορεί να διεκδικούν τα κλικ.</value></data>
+  <data name="Set_RestorePoint" xml:space="preserve"><value>Σημείο επαναφοράς συστήματος</value></data>
+  <data name="Set_RestorePoint_Desc" xml:space="preserve"><value>Πριν από την απεγκατάσταση. Το «Ερώτηση» δείχνει έναν διακόπτη στο παράθυρο απεγκατάστασης. Τα Windows δημιουργούν το πολύ ένα ανά 24 ώρες.</value></data>
+  <data name="RestorePoint_Ask" xml:space="preserve"><value>Ερώτηση</value></data>
+  <data name="RestorePoint_Always" xml:space="preserve"><value>Πάντα</value></data>
+  <data name="RestorePoint_Never" xml:space="preserve"><value>Ποτέ</value></data>
+  <data name="Set_PreventSleep" xml:space="preserve"><value>Να μένει ξύπνιος ο υπολογιστής κατά την απεγκατάσταση</value></data>
+  <data name="Set_PreventSleep_Desc" xml:space="preserve"><value>Η αναστολή λειτουργίας εμποδίζεται μέχρι να τελειώσει ο τελευταίος απεγκαταστάτης.</value></data>
+  <data name="Set_IgnoreProtection" xml:space="preserve"><value>Να επιτρέπεται η απεγκατάσταση προστατευμένων στοιχείων συστήματος</value></data>
+  <data name="Set_IgnoreProtection_Desc" xml:space="preserve"><value>Ορισμένα στοιχεία των Windows είναι προστατευμένα και παραλείπονται. Ενεργοποιήστε το μόνο αν ξέρετε τι αφαιρείτε.</value></data>
+  <data name="Set_Simulate" xml:space="preserve"><value>Προσομοίωση (δεν αφαιρείται τίποτα)</value></data>
+  <data name="Set_Simulate_Desc" xml:space="preserve"><value>Εκτελεί όλη τη διαδικασία απεγκατάστασης και υπολειμμάτων χωρίς να τρέχει απεγκαταστάτες ή να διαγράφει κάτι.</value></data>
+  <data name="Set_SearchAfter" xml:space="preserve"><value>Αναζήτηση υπολειμμάτων μετά την απεγκατάσταση</value></data>
+  <data name="Set_SearchAfter_Desc" xml:space="preserve"><value>Αρχεία, φάκελοι και καταχωρίσεις μητρώου που άφησε ο απεγκαταστάτης. Τα ελέγχετε πριν αφαιρεθεί οτιδήποτε.</value></data>
+  <data name="Set_Preselect" xml:space="preserve"><value>Αυτόματο τσεκάρισμα υπολειμμάτων από</value></data>
+  <data name="Set_Preselect_Desc" xml:space="preserve"><value>Στοιχεία με αυτή ή μεγαλύτερη βεβαιότητα είναι ήδη τσεκαρισμένα· τα υπόλοιπα τα τσεκάρετε εσείς.</value></data>
+  <data name="Set_ShowRisky" xml:space="preserve"><value>Εμφάνιση απίθανων υπολειμμάτων</value></data>
+  <data name="Set_ShowRisky_Desc" xml:space="preserve"><value>Στοιχεία που η αναζήτηση μόλις εμπιστεύεται εμφανίζονται (ποτέ τσεκαρισμένα) με τον διακόπτη «Εμφάνιση απίθανων αποτελεσμάτων».</value></data>
+  <data name="Set_BackupRegistry" xml:space="preserve"><value>Εξαγωγή υπολειμμάτων μητρώου πριν από την αφαίρεση</value></data>
+  <data name="Set_BackupRegistry_Desc" xml:space="preserve"><value>Αποθηκεύει αρχεία .reg που επαναφέρονται με διπλό κλικ. Το «Ποτέ» αφαιρεί καταχωρίσεις μητρώου χωρίς αντίγραφο. Αρχεία και φάκελοι πηγαίνουν πάντα στον Κάδο Ανακύκλωσης.</value></data>
+  <data name="Set_BackupFolder" xml:space="preserve"><value>Φάκελος αντιγράφων</value></data>
+  <data name="Set_BackupFolder_Desc" xml:space="preserve"><value>Πού πηγαίνουν οι εξαγωγές .reg (ένας υποφάκελος ανά αφαίρεση).</value></data>
+  <data name="Set_BackupFolder_Default" xml:space="preserve"><value>Προεπιλογή: ο φάκελος δεδομένων της εφαρμογής</value></data>
+  <data name="Set_Protection_Intro" xml:space="preserve"><value>Υπολείμματα μέσα σε αυτούς τους φακέλους δεν προτείνονται και δεν διαγράφονται ποτέ. Οι φάκελοι staging του Vortex αναγνωρίζονται από το αρχείο-σήμανσή τους όπου κι αν βρίσκονται.</value></data>
+  <data name="Set_AddProtectedFolder" xml:space="preserve"><value>Προσθήκη προστατευμένου φακέλου</value></data>
+  <data name="Set_RunCommands" xml:space="preserve"><value>Εκτέλεση των εντολών μου πριν και μετά την απεγκατάσταση</value></data>
+  <data name="Set_RunCommands_Desc" xml:space="preserve"><value>Για παράδειγμα, σταματήστε πρώτα μια εφαρμογή συγχρονισμού και ξεκινήστε την ξανά μετά. Κάθε εντολή περιμένει την προηγούμενη.</value></data>
+  <data name="Set_BeforeCommands" xml:space="preserve"><value>Πριν από τον πρώτο απεγκαταστάτη</value></data>
+  <data name="Set_BeforeCommands_Desc" xml:space="preserve"><value>Μία εντολή ανά γραμμή: διαδρομή προγράμματος με ορίσματα.</value></data>
+  <data name="Set_AfterCommands" xml:space="preserve"><value>Μετά τον τελευταίο απεγκαταστάτη</value></data>
+  <data name="Set_AfterCommands_Desc" xml:space="preserve"><value>Εκτελείται πριν από την αναζήτηση υπολειμμάτων.</value></data>
+  <data name="RestorePoint" xml:space="preserve"><value>Σημείο επαναφοράς</value></data>
+  <data name="RestorePoint_Tip" xml:space="preserve"><value>Δημιουργία σημείου επαναφοράς συστήματος πριν από την απεγκατάσταση</value></data>
+  <data name="Wizard_RestorePoint" xml:space="preserve"><value>Δημιουργία σημείου επαναφοράς…</value></data>
+  <data name="Wizard_BeforeCommands" xml:space="preserve"><value>Εκτέλεση των εντολών σας…</value></data>
+  <data name="Wizard_AfterCommands" xml:space="preserve"><value>Εκτέλεση των εντολών σας…</value></data>
+  <data name="Wizard_Finishing" xml:space="preserve"><value>Ολοκλήρωση…</value></data>
+  <data name="Summary_RestorePointFailed" xml:space="preserve"><value>Χωρίς σημείο επαναφοράς: {0}</value></data>
+  <data name="Summary_CommandFailed" xml:space="preserve"><value>Η εντολή απέτυχε: {0}</value></data>
+  <data name="Col_QuietCommand" xml:space="preserve"><value>Εντολή αθόρυβης απεγκατάστασης</value></data>
+  <data name="Col_UninstallerKind" xml:space="preserve"><value>Εγκαταστάτης</value></data>
+  <data name="Col_Architecture" xml:space="preserve"><value>Bit</value></data>
+  <data name="Col_Startup" xml:space="preserve"><value>Αυτόματη εκκίνηση</value></data>
+  <data name="Col_Certificate" xml:space="preserve"><value>Πιστοποιητικό</value></data>
+  <data name="Col_Integrity" xml:space="preserve"><value>Απεγκαταστάτης</value></data>
+  <data name="Col_SystemComponent" xml:space="preserve"><value>Στοιχείο συστήματος</value></data>
+  <data name="Col_Protected" xml:space="preserve"><value>Προστατευμένο</value></data>
+  <data name="Col_ProductCode" xml:space="preserve"><value>Κωδικός προϊόντος</value></data>
+  <data name="Col_AboutUrl" xml:space="preserve"><value>Ιστότοπος</value></data>
+  <data name="Col_InstallSource" xml:space="preserve"><value>Πηγή εγκατάστασης</value></data>
+  <data name="Col_UninstallerLocation" xml:space="preserve"><value>Φάκελος απεγκαταστάτη</value></data>
+  <data name="Col_ModifyCommand" xml:space="preserve"><value>Εντολή τροποποίησης</value></data>
+  <data name="Col_Comment" xml:space="preserve"><value>Σχόλιο</value></data>
+  <data name="Col_Note" xml:space="preserve"><value>Η σημείωσή μου</value></data>
+  <data name="Yes" xml:space="preserve"><value>Ναι</value></data>
+  <data name="Integrity_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Integrity_Missing" xml:space="preserve"><value>Λείπει</value></data>
+  <data name="StartupPartly" xml:space="preserve"><value>{0} από {1}</value></data>
+  <data name="Cert_Verified" xml:space="preserve"><value>✓ {0}</value></data>
+  <data name="Cert_Unverified" xml:space="preserve"><value>{0} (δεν επαληθεύτηκε)</value></data>
+  <data name="Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Set_TabInterface" xml:space="preserve"><value>Περιβάλλον</value></data>
+  <data name="Set_GroupAppList" xml:space="preserve"><value>Λίστα εφαρμογών</value></data>
+  <data name="Set_DoubleClick" xml:space="preserve"><value>Διπλό κλικ σε εφαρμογή</value></data>
+  <data name="Set_DoubleClick_Desc" xml:space="preserve"><value>Τι συμβαίνει όταν κάνετε διπλό κλικ σε μια γραμμή της λίστας.</value></data>
+  <data name="DoubleClick_ToggleCheck" xml:space="preserve"><value>Τσεκάρισμα / αποεπιλογή</value></data>
+  <data name="DoubleClick_Uninstall" xml:space="preserve"><value>Απεγκατάσταση</value></data>
+  <data name="DoubleClick_OpenFolder" xml:space="preserve"><value>Άνοιγμα φακέλου εγκατάστασης</value></data>
+  <data name="DoubleClick_Nothing" xml:space="preserve"><value>Καμία ενέργεια</value></data>
+  <data name="InvertChecks" xml:space="preserve"><value>Αντιστροφή επιλογών στη λίστα</value></data>
+  <data name="Action_ErrorTitle" xml:space="preserve"><value>Κάτι πήγε στραβά</value></data>
+  <data name="Action_Protected" xml:space="preserve"><value>Το «{0}» είναι προστατευμένο (μη αφαιρέσιμο). Για να το αλλάξετε, επιτρέψτε την απεγκατάσταση προστατευμένων στοιχείων στις Ρυθμίσεις → Απεγκατάσταση.</value></data>
+  <data name="Search_Title" xml:space="preserve"><value>Αναζήτηση στο διαδίκτυο</value></data>
+  <data name="Search_Confirm" xml:space="preserve"><value>Άνοιγμα σελίδων αναζήτησης ({0}) στο {1};</value></data>
+  <data name="Search_Open" xml:space="preserve"><value>Άνοιγμα</value></data>
+  <data name="Note_Title" xml:space="preserve"><value>Η σημείωσή μου</value></data>
+  <data name="Note_MessageOne" xml:space="preserve"><value>Σημείωση για το «{0}» (φαίνεται στη στήλη «Η σημείωσή μου»· κενή την αφαιρεί):</value></data>
+  <data name="Note_Message" xml:space="preserve"><value>Σημείωση για εφαρμογές: {0} (κενή την αφαιρεί):</value></data>
+  <data name="Rename_Title" xml:space="preserve"><value>Μετονομασία</value></data>
+  <data name="Rename_Message" xml:space="preserve"><value>Νέο όνομα για το «{0}». Αλλάζει μόνο το όνομα στη λίστα απεγκατάστασης (DisplayName στο μητρώο)· η ίδια η εφαρμογή δεν πειράζεται.</value></data>
+  <data name="Rename_Invalid" xml:space="preserve"><value>Το όνομα είναι κενό ή έχει χαρακτήρες που δεν επιτρέπονται.</value></data>
+  <data name="Autostart_Title" xml:space="preserve"><value>Αυτόματη εκκίνηση</value></data>
+  <data name="Autostart_Done" xml:space="preserve"><value>Απενεργοποιημένες καταχωρίσεις αυτόματης εκκίνησης: {0}. Μπορείτε να τις ενεργοποιήσετε ξανά στη Διαχείριση εκκίνησης.</value></data>
+  <data name="DeleteKey_Title" xml:space="preserve"><value>Διαγραφή καταχώρισης μητρώου</value></data>
+  <data name="DeleteKey_Confirm" xml:space="preserve"><value>Διαγραφή των καταχωρίσεων απεγκατάστασης εφαρμογών ({0}) από το μητρώο; Εξαφανίζονται από τη λίστα εγκατεστημένων προγραμμάτων, αλλά τα αρχεία τους μένουν στον δίσκο και οι απεγκαταστάτες τους δεν θα εμφανίζονται πια. Αν δεν είστε σίγουροι, πάρτε πρώτα αντίγραφο (Ctrl+B).</value></data>
+  <data name="DeleteKey_Skipped" xml:space="preserve"><value>Προστατευμένες εφαρμογές που παραλείπονται: {0}.</value></data>
+  <data name="DeleteKey_Ok" xml:space="preserve"><value>Διαγραφή καταχωρίσεων</value></data>
+  <data name="Backup_Title" xml:space="preserve"><value>Αντίγραφο καταχωρίσεων μητρώου</value></data>
+  <data name="Backup_Filter" xml:space="preserve"><value>Αρχείο μητρώου (*.reg)|*.reg</value></data>
+  <data name="Backup_Nothing" xml:space="preserve"><value>Δεν εξήχθη τίποτα: οι επιλεγμένες εφαρμογές δεν έχουν καταχωρίσεις μητρώου.</value></data>
+  <data name="Ownership_Title" xml:space="preserve"><value>Ανάληψη κυριότητας</value></data>
+  <data name="Ownership_Confirm" xml:space="preserve"><value>Να γίνουν οι Διαχειριστές κάτοχοι αυτού του φακέλου με πλήρη πρόσβαση; Χρησιμοποιήστε το όταν ένας φάκελος δεν διαγράφεται λόγω δικαιωμάτων.</value></data>
+  <data name="Ownership_Ok" xml:space="preserve"><value>Ανάληψη κυριότητας</value></data>
+  <data name="Op_Uninstall" xml:space="preserve"><value>Απεγκατάσταση</value></data>
+  <data name="Op_UninstallQuietly" xml:space="preserve"><value>Αθόρυβη απεγκατάσταση</value></data>
+  <data name="Op_Modify" xml:space="preserve"><value>Τροποποίηση</value></data>
+  <data name="Op_Copy" xml:space="preserve"><value>Αντιγραφή στο πρόχειρο</value></data>
+  <data name="Op_CopyFull" xml:space="preserve"><value>Πλήρεις πληροφορίες</value></data>
+  <data name="Op_CopyName" xml:space="preserve"><value>Όνομα προγράμματος</value></data>
+  <data name="Op_CopyProductCode" xml:space="preserve"><value>Κωδικός προϊόντος (GUID)</value></data>
+  <data name="Op_CopyRegistryPath" xml:space="preserve"><value>Πλήρης διαδρομή μητρώου</value></data>
+  <data name="Op_CopyUninstallString" xml:space="preserve"><value>Εντολή απεγκατάστασης</value></data>
+  <data name="Op_OpenInExplorer" xml:space="preserve"><value>Άνοιγμα στην Εξερεύνηση</value></data>
+  <data name="Op_OpenInstallFolder" xml:space="preserve"><value>Θέση εγκατάστασης</value></data>
+  <data name="Op_OpenUninstallerFolder" xml:space="preserve"><value>Θέση απεγκαταστάτη</value></data>
+  <data name="Op_OpenSourceFolder" xml:space="preserve"><value>Πηγή εγκατάστασης</value></data>
+  <data name="Op_OpenWebPage" xml:space="preserve"><value>Άνοιγμα ιστοσελίδας</value></data>
+  <data name="Op_SearchOnline" xml:space="preserve"><value>Αναζήτηση στο διαδίκτυο</value></data>
+  <data name="Op_Run" xml:space="preserve"><value>Εκτέλεση</value></data>
+  <data name="Op_Note" xml:space="preserve"><value>Η σημείωσή μου…</value></data>
+  <data name="Op_MsiExec" xml:space="preserve"><value>Απεγκατάσταση με MsiExec</value></data>
+  <data name="Op_MsiConfigure" xml:space="preserve"><value>Εγκατάσταση ή ρύθμιση (/I)</value></data>
+  <data name="Op_MsiUninstall" xml:space="preserve"><value>Απεγκατάσταση (/X)</value></data>
+  <data name="Op_MsiQuiet" xml:space="preserve"><value>Αθόρυβη απεγκατάσταση (/X /qb)</value></data>
+  <data name="Op_Rename" xml:space="preserve"><value>Μετονομασία…</value></data>
+  <data name="Op_DisableAutostart" xml:space="preserve"><value>Απενεργοποίηση αυτόματης εκκίνησης</value></data>
+  <data name="Op_DeleteKey" xml:space="preserve"><value>Διαγραφή καταχώρισης μητρώου…</value></data>
+  <data name="Op_Backup" xml:space="preserve"><value>Αντίγραφο καταχώρισης μητρώου…</value></data>
+  <data name="Op_Regedit" xml:space="preserve"><value>Άνοιγμα στο Regedit</value></data>
+  <data name="Op_TakeOwnership" xml:space="preserve"><value>Ανάληψη κυριότητας</value></data>
+  <data name="Menu_File" xml:space="preserve"><value>Αρχείο</value></data>
+  <data name="Menu_Reload" xml:space="preserve"><value>Ανανέωση εφαρμογών</value></data>
+  <data name="Menu_Exit" xml:space="preserve"><value>Έξοδος</value></data>
+  <data name="Menu_View" xml:space="preserve"><value>Προβολή</value></data>
+  <data name="Menu_Search" xml:space="preserve"><value>Αναζήτηση</value></data>
+  <data name="Menu_AutoResize" xml:space="preserve"><value>Αυτόματο πλάτος στηλών</value></data>
+  <data name="Menu_Selection" xml:space="preserve"><value>Επιλογή</value></data>
+  <data name="Menu_BasicOps" xml:space="preserve"><value>Βασικές ενέργειες</value></data>
+  <data name="Menu_AdvancedOps" xml:space="preserve"><value>Προχωρημένες ενέργειες</value></data>
+  <data name="Menu_Tools" xml:space="preserve"><value>Εργαλεία</value></data>
+  <data name="Set_DetailsView" xml:space="preserve"><value>Λεπτομέρειες εφαρμογής</value></data>
+  <data name="Set_DetailsView_Desc" xml:space="preserve"><value>Συρόμενο: ένα πλαίσιο ανοίγει πάνω από τη λίστα και κλείνει με κλικ οπουδήποτε αλλού. Σταθερό: ένα πλαίσιο δίπλα στη λίστα ακολουθεί την επιλεγμένη εφαρμογή. Ανενεργό: οι λεπτομέρειες ανοίγουν στο παράθυρο Ιδιότητες.</value></data>
+  <data name="DetailsView_SlideOver" xml:space="preserve"><value>Συρόμενο</value></data>
+  <data name="DetailsView_Docked" xml:space="preserve"><value>Σταθερό</value></data>
+  <data name="DetailsView_Off" xml:space="preserve"><value>Ανενεργό</value></data>
+  <data name="DoubleClick_ShowDetails" xml:space="preserve"><value>Εμφάνιση λεπτομερειών</value></data>
+  <data name="DoubleClick_Properties" xml:space="preserve"><value>Άνοιγμα ιδιοτήτων</value></data>
+  <data name="Menu_Details" xml:space="preserve"><value>Λεπτομέρειες εφαρμογής</value></data>
+  <data name="Op_ShowDetails" xml:space="preserve"><value>Εμφάνιση λεπτομερειών</value></data>
+  <data name="Op_Properties" xml:space="preserve"><value>Ιδιότητες</value></data>
+  <data name="Details_Title" xml:space="preserve"><value>ΛΕΠΤΟΜΕΡΕΙΕΣ</value></data>
+  <data name="Details_Hide" xml:space="preserve"><value>Απόκρυψη πλαισίου λεπτομερειών</value></data>
+  <data name="Details_Close" xml:space="preserve"><value>Κλείσιμο (Esc)</value></data>
+  <data name="Details_Copy" xml:space="preserve"><value>Αντιγραφή</value></data>
+  <data name="Details_Open" xml:space="preserve"><value>Άνοιγμα</value></data>
+  <data name="Details_SectionUninstall" xml:space="preserve"><value>ΑΠΕΓΚΑΤΑΣΤΑΣΗ</value></data>
+  <data name="Details_SectionLocations" xml:space="preserve"><value>ΘΕΣΕΙΣ</value></data>
+  <data name="Details_SectionAutostart" xml:space="preserve"><value>ΑΥΤΟΜΑΤΗ ΕΚΚΙΝΗΣΗ</value></data>
+  <data name="Details_SectionSignature" xml:space="preserve"><value>ΥΠΟΓΡΑΦΗ</value></data>
+  <data name="Details_Commands" xml:space="preserve"><value>Εντολές</value></data>
+  <data name="Details_UninstallVia" xml:space="preserve"><value>Απεγκατάσταση μέσω: {0}</value></data>
+  <data name="Details_UnknownUninstaller" xml:space="preserve"><value>άγνωστος απεγκαταστάτης</value></data>
+  <data name="Details_QuietAvailable" xml:space="preserve"><value>μπορεί να εκτελεστεί αθόρυβα</value></data>
+  <data name="Details_QuietMissing" xml:space="preserve"><value>χωρίς αθόρυβη λειτουργία, το παράθυρό του θα κάνει ερωτήσεις</value></data>
+  <data name="Details_DisableAll" xml:space="preserve"><value>Απενεργοποίηση όλων</value></data>
+  <data name="Details_NoSignature" xml:space="preserve"><value>Δεν είναι υπογεγραμμένο ή η υπογραφή ελέγχεται ακόμη.</value></data>
+  <data name="Details_EditNote" xml:space="preserve"><value>Επεξεργασία σημείωσης</value></data>
+  <data name="Details_Google" xml:space="preserve"><value>Αναζήτηση στο Google</value></data>
+  <data name="Autostart_Enabled" xml:space="preserve"><value>ενεργό</value></data>
+  <data name="Autostart_Disabled" xml:space="preserve"><value>ανενεργό</value></data>
+  <data name="Notice_UninstallerMissing" xml:space="preserve"><value>Λείπει το αρχείο απεγκατάστασης. Η κανονική απεγκατάσταση θα αποτύχει· χρησιμοποιήστε τη μη αυτόματη (αφαίρεση υπολειμμάτων).</value></data>
+  <data name="Notice_Protected" xml:space="preserve"><value>Προστατευμένο: η εφαρμογή δηλώθηκε ως μη αφαιρέσιμη (NoRemove). Παραλείπεται, εκτός αν επιτρέπεται στις Ρυθμίσεις η απεγκατάσταση προστατευμένων στοιχείων.</value></data>
+  <data name="Notice_Orphaned" xml:space="preserve"><value>Ορφανός φάκελος: αρχεία εφαρμογής που δεν είναι πια καταχωρισμένη. Η αφαίρεση διαγράφει τον φάκελο.</value></data>
+  <data name="Notice_SystemComponent" xml:space="preserve"><value>Στοιχείο συστήματος: τα Windows το κρύβουν από τα «Προγράμματα και δυνατότητες»· συνήθως είναι μέρος άλλης εφαρμογής.</value></data>
+  <data name="Notice_Update" xml:space="preserve"><value>Ενημέρωση άλλης εφαρμογής· η αφαίρεσή της επαναφέρει την εφαρμογή στην προηγούμενη κατάσταση.</value></data>
+  <data name="Notice_Tweak" xml:space="preserve"><value>Τροποποίηση των Windows: η «απεγκατάστασή» της αλλάζει μια ρύθμιση των Windows.</value></data>
+  <data name="Prop_Title" xml:space="preserve"><value>Ιδιότητες</value></data>
+  <data name="Prop_TabOverview" xml:space="preserve"><value>Επισκόπηση</value></data>
+  <data name="Prop_TabUninstaller" xml:space="preserve"><value>Αρχείο απεγκαταστάτη</value></data>
+  <data name="Prop_TabRegistry" xml:space="preserve"><value>Μητρώο</value></data>
+  <data name="Prop_TabCertificate" xml:space="preserve"><value>Πιστοποιητικό</value></data>
+  <data name="Prop_TabAutostart" xml:space="preserve"><value>Αυτόματη εκκίνηση</value></data>
+  <data name="Prop_Name" xml:space="preserve"><value>Όνομα</value></data>
+  <data name="Prop_Value" xml:space="preserve"><value>Τιμή</value></data>
+  <data name="Prop_CopyAll" xml:space="preserve"><value>Αντιγραφή καρτέλας</value></data>
+  <data name="Prop_Save" xml:space="preserve"><value>Αποθήκευση σε αρχείο…</value></data>
+  <data name="Prop_SaveTitle" xml:space="preserve"><value>Αποθήκευση ιδιοτήτων</value></data>
+  <data name="Prop_SaveFilter" xml:space="preserve"><value>Αρχείο κειμένου (*.txt)|*.txt</value></data>
+  <data name="Prop_CopyValue" xml:space="preserve"><value>Αντιγραφή τιμής</value></data>
+  <data name="Prop_CopyRows" xml:space="preserve"><value>Αντιγραφή γραμμών</value></data>
+  <data name="Prop_NoAutostart" xml:space="preserve"><value>Αυτή η εφαρμογή δεν έχει καταχωρίσεις αυτόματης εκκίνησης.</value></data>
+  <data name="Prop_Failed" xml:space="preserve"><value>Δεν ήταν δυνατή η ανάγνωση: {0}</value></data>
+  <data name="Prop_UninstallerMissing" xml:space="preserve"><value>Το αρχείο απεγκαταστάτη δεν υπάρχει: {0}</value></data>
+  <data name="Prop_NoUninstaller" xml:space="preserve"><value>Αυτή η εφαρμογή δεν έχει αρχείο απεγκαταστάτη.</value></data>
+  <data name="Prop_MsiUninstaller" xml:space="preserve"><value>Αυτή την εφαρμογή την απεγκαθιστά το Windows Installer (msiexec)· δεν υπάρχει ξεχωριστό αρχείο απεγκαταστάτη.</value></data>
+  <data name="Prop_NotInRegistry" xml:space="preserve"><value>Αυτή η εφαρμογή δεν έχει καταχώριση απεγκατάστασης στο μητρώο.</value></data>
+  <data name="Prop_NoCertificate" xml:space="preserve"><value>Δεν βρέθηκε υπογραφή στον απεγκαταστάτη ή στα αρχεία της εφαρμογής.</value></data>
+  <data name="CertProp_Signer" xml:space="preserve"><value>Υπογραφή από</value></data>
+  <data name="CertProp_Trusted" xml:space="preserve"><value>Αξιόπιστο για τα Windows</value></data>
+  <data name="CertProp_IssuedBy" xml:space="preserve"><value>Εκδόθηκε από</value></data>
+  <data name="CertProp_ValidFrom" xml:space="preserve"><value>Ισχύει από</value></data>
+  <data name="CertProp_ValidTo" xml:space="preserve"><value>Ισχύει έως</value></data>
+  <data name="CertProp_Subject" xml:space="preserve"><value>Υποκείμενο</value></data>
+  <data name="CertProp_Issuer" xml:space="preserve"><value>Εκδότης πιστοποιητικού</value></data>
+  <data name="CertProp_SerialNumber" xml:space="preserve"><value>Σειριακός αριθμός</value></data>
+  <data name="CertProp_Thumbprint" xml:space="preserve"><value>Αποτύπωμα</value></data>
+  <data name="CertProp_SignatureAlgorithm" xml:space="preserve"><value>Αλγόριθμος υπογραφής</value></data>
+  <data name="CertProp_Version" xml:space="preserve"><value>Έκδοση</value></data>
+  <data name="Search_Contains" xml:space="preserve"><value>Περιέχει</value></data>
+  <data name="Search_AnyWord" xml:space="preserve"><value>Οποιαδήποτε από τις λέξεις</value></data>
+  <data name="Search_Equals" xml:space="preserve"><value>Ισούται με</value></data>
+  <data name="Search_StartsWith" xml:space="preserve"><value>Αρχίζει με</value></data>
+  <data name="Search_EndsWith" xml:space="preserve"><value>Τελειώνει σε</value></data>
+  <data name="Search_Regex" xml:space="preserve"><value>Κανονική έκφραση</value></data>
+  <data name="Search_Inverted" xml:space="preserve"><value>αντεστραμμένο</value></data>
+  <data name="Search_Match" xml:space="preserve"><value>Σύγκριση</value></data>
+  <data name="Search_In" xml:space="preserve"><value>Αναζήτηση σε</value></data>
+  <data name="Search_Invert" xml:space="preserve"><value>Αντιστροφή αποτελεσμάτων (απόκρυψη όσων ταιριάζουν)</value></data>
+  <data name="Search_ResetOptions" xml:space="preserve"><value>Επαναφορά επιλογών αναζήτησης</value></data>
+  <data name="Search_Options_Tip" xml:space="preserve"><value>Επιλογές αναζήτησης</value></data>
+  <data name="Search_BadRegex" xml:space="preserve"><value>Μη έγκυρη κανονική έκφραση</value></data>
+  <data name="SearchIn_Default" xml:space="preserve"><value>Όνομα, εκδότης, φάκελος</value></data>
+  <data name="SearchIn_Everything" xml:space="preserve"><value>Όλες οι ιδιότητες</value></data>
+  <data name="SearchIn_Folder" xml:space="preserve"><value>Φάκελος εγκατάστασης</value></data>
+  <data name="SearchIn_Commands" xml:space="preserve"><value>Εντολές απεγκατάστασης</value></data>
+  <data name="SearchIn_Registry" xml:space="preserve"><value>Κλειδί μητρώου</value></data>
+  <data name="Menu_QuickFilters" xml:space="preserve"><value>Γρήγορα φίλτρα</value></data>
+  <data name="QF_Default" xml:space="preserve"><value>Προεπιλεγμένα φίλτρα</value></data>
+  <data name="QF_BasicOnly" xml:space="preserve"><value>Μόνο βασικές εφαρμογές</value></data>
+  <data name="QF_SystemOnly" xml:space="preserve"><value>Μόνο στοιχεία συστήματος</value></data>
+  <data name="QF_Everything" xml:space="preserve"><value>Τα πάντα</value></data>
+  <data name="QF_Autostart" xml:space="preserve"><value>Μόνο με αυτόματη εκκίνηση</value></data>
+  <data name="QF_WebBrowsers" xml:space="preserve"><value>Μόνο προγράμματα περιήγησης</value></data>
+  <data name="QF_Tweaks" xml:space="preserve"><value>Τροποποιήσεις</value></data>
+  <data name="QF_Unregistered" xml:space="preserve"><value>Μη καταχωρισμένα (ορφανοί φάκελοι)</value></data>
+  <data name="QF_Updates" xml:space="preserve"><value>Ενημερώσεις</value></data>
+  <data name="QF_Invalid" xml:space="preserve"><value>Λείπει ο απεγκαταστάτης</value></data>
+  <data name="QF_WindowsFeatures" xml:space="preserve"><value>Δυνατότητες των Windows</value></data>
+  <data name="QF_StoreApps" xml:space="preserve"><value>Εφαρμογές Store</value></data>
+  <data name="QF_View" xml:space="preserve"><value>Εμφάνιση μόνο</value></data>
+  <data name="ShowOnly_SystemComponents" xml:space="preserve"><value>Μόνο στοιχεία συστήματος</value></data>
+  <data name="ShowOnly_Autostart" xml:space="preserve"><value>Μόνο με αυτόματη εκκίνηση</value></data>
+  <data name="ShowOnly_WebBrowsers" xml:space="preserve"><value>Μόνο προγράμματα περιήγησης</value></data>
+  <data name="ShowOnly_Tweaks" xml:space="preserve"><value>Μόνο τροποποιήσεις</value></data>
+  <data name="ShowOnly_Updates" xml:space="preserve"><value>Μόνο ενημερώσεις</value></data>
+  <data name="ShowOnly_Invalid" xml:space="preserve"><value>Μόνο χωρίς απεγκαταστάτη</value></data>
+  <data name="ShowOnly_Clear_Tip" xml:space="preserve"><value>Εμφάνιση όλων ξανά</value></data>
+  <data name="Filter_Tweaks" xml:space="preserve"><value>Τροποποιήσεις</value></data>
+  <data name="Filter_Invalid" xml:space="preserve"><value>Λείπει ο απεγκαταστάτης</value></data>
+  <data name="Filter_HideMicrosoft" xml:space="preserve"><value>Απόκρυψη εφαρμογών Microsoft</value></data>
+  <data name="DontSave" xml:space="preserve"><value>Χωρίς αποθήκευση</value></data>
+  <data name="Delete" xml:space="preserve"><value>Διαγραφή</value></data>
+  <data name="List_Header" xml:space="preserve"><value>ΛΙΣΤΑ ΑΠΕΓΚΑΤΑΣΤΑΣΗΣ</value></data>
+  <data name="List_Unsaved" xml:space="preserve"><value>Μη αποθηκευμένη λίστα</value></data>
+  <data name="List_Unsaved_Tip" xml:space="preserve"><value>Μη αποθηκευμένες αλλαγές</value></data>
+  <data name="List_Open" xml:space="preserve"><value>Άνοιγμα λίστας απεγκατάστασης…</value></data>
+  <data name="List_Save" xml:space="preserve"><value>Αποθήκευση λίστας</value></data>
+  <data name="List_SaveAs" xml:space="preserve"><value>Αποθήκευση λίστας ως…</value></data>
+  <data name="List_SaveDefault" xml:space="preserve"><value>Αποθήκευση ως προεπιλεγμένης λίστας</value></data>
+  <data name="List_DeleteDefault" xml:space="preserve"><value>Διαγραφή προεπιλεγμένης λίστας</value></data>
+  <data name="List_AddSelected" xml:space="preserve"><value>Προσθήκη επιλεγμένων εφαρμογών ως φίλτρων</value></data>
+  <data name="List_More_Tip" xml:space="preserve"><value>Περισσότερα</value></data>
+  <data name="List_Close" xml:space="preserve"><value>Κλείσιμο λίστας (πίσω στα φίλτρα)</value></data>
+  <data name="List_Close_Tip" xml:space="preserve"><value>Κλείσιμο της λίστας και επιστροφή στα κανονικά φίλτρα</value></data>
+  <data name="List_FromFilters" xml:space="preserve"><value>Προχωρημένο φιλτράρισμα (λίστα από τα τρέχοντα φίλτρα)</value></data>
+  <data name="List_FromFilters_Tip" xml:space="preserve"><value>Μετατροπή των τρεχόντων φίλτρων και της αναζήτησης σε λίστα απεγκατάστασης που μπορείτε να επεξεργαστείτε και να αποθηκεύσετε</value></data>
+  <data name="List_AdvancedFiltering" xml:space="preserve"><value>Προχωρημένο φιλτράρισμα…</value></data>
+  <data name="List_Hint" xml:space="preserve"><value>Μια εφαρμογή εμφανίζεται όταν ταιριάζει με φίλτρο «Συμπερίληψη» και με κανένα «Εξαίρεση». Ένα φίλτρο ταιριάζει όταν ισχύουν όλες οι συνθήκες του. Οι λίστες είναι συμβατές με το BCU (.bcul).</value></data>
+  <data name="List_Empty" xml:space="preserve"><value>Δεν υπάρχουν ακόμη φίλτρα: προσθέστε ένα παρακάτω ή κάντε δεξί κλικ σε εφαρμογές → Συμπερίληψη στη λίστα.</value></data>
+  <data name="List_AddFilter" xml:space="preserve"><value>Προσθήκη φίλτρου</value></data>
+  <data name="List_NewFilter" xml:space="preserve"><value>Νέο φίλτρο</value></data>
+  <data name="List_AddCondition" xml:space="preserve"><value>Συνθήκη</value></data>
+  <data name="List_RemoveFilter" xml:space="preserve"><value>Αφαίρεση φίλτρου</value></data>
+  <data name="List_RemoveCondition" xml:space="preserve"><value>Αφαίρεση συνθήκης</value></data>
+  <data name="List_Enabled_Tip" xml:space="preserve"><value>Το φίλτρο είναι ενεργό</value></data>
+  <data name="List_IncludeShort" xml:space="preserve"><value>Συμπερίληψη</value></data>
+  <data name="List_ExcludeShort" xml:space="preserve"><value>Εξαίρεση</value></data>
+  <data name="List_InvertCondition" xml:space="preserve"><value>Αντιστροφή</value></data>
+  <data name="List_InvertCondition_Tip" xml:space="preserve"><value>Να ταιριάζουν οι εφαρμογές που ΔΕΝ πληρούν αυτή τη συνθήκη</value></data>
+  <data name="List_Include" xml:space="preserve"><value>Συμπερίληψη στη λίστα</value></data>
+  <data name="List_Exclude" xml:space="preserve"><value>Εξαίρεση από τη λίστα</value></data>
+  <data name="List_FileFilter" xml:space="preserve"><value>Λίστες απεγκατάστασης (*.bcul)|*.bcul|Όλα τα αρχεία (*.*)|*.*</value></data>
+  <data name="List_OpenTitle" xml:space="preserve"><value>Άνοιγμα λίστας απεγκατάστασης</value></data>
+  <data name="List_SaveAsTitle" xml:space="preserve"><value>Αποθήκευση λίστας απεγκατάστασης</value></data>
+  <data name="List_SaveTitle" xml:space="preserve"><value>Μη αποθηκευμένη λίστα απεγκατάστασης</value></data>
+  <data name="List_SaveQuestion" xml:space="preserve"><value>Αποθήκευση των αλλαγών στο «{0}»;</value></data>
+  <data name="List_OpenError" xml:space="preserve"><value>Δεν ήταν δυνατό το άνοιγμα της λίστας απεγκατάστασης</value></data>
+  <data name="List_SaveError" xml:space="preserve"><value>Δεν ήταν δυνατή η αποθήκευση της λίστας απεγκατάστασης</value></data>
+  <data name="List_DeleteDefaultTitle" xml:space="preserve"><value>Διαγραφή προεπιλεγμένης λίστας</value></data>
+  <data name="List_DeleteDefaultQuestion" xml:space="preserve"><value>Διαγραφή της προεπιλεγμένης λίστας απεγκατάστασης; Δεν θα φορτώνεται πια στην εκκίνηση.</value></data>
+  <data name="Set_AutoLoadList" xml:space="preserve"><value>Φόρτωση της προεπιλεγμένης λίστας απεγκατάστασης στην εκκίνηση</value></data>
+  <data name="Set_AutoLoadList_Desc" xml:space="preserve"><value>Ανοίγει το Default.bcul (από την «Αποθήκευση ως προεπιλεγμένης λίστας») όταν ξεκινά η εφαρμογή.</value></data>
+  <data name="Set_TabAppearance" xml:space="preserve"><value>Εμφάνιση</value></data>
+  <data name="Set_Language_Desc" xml:space="preserve"><value>Ισχύει μετά από επανεκκίνηση· θα σας προταθεί όταν αποθηκεύσετε.</value></data>
+  <data name="Language_RestartTitle" xml:space="preserve"><value>Η γλώσσα άλλαξε</value></data>
+  <data name="Set_Theme" xml:space="preserve"><value>Θέμα</value></data>
+  <data name="Set_Accent" xml:space="preserve"><value>Χρώμα έμφασης</value></data>
+  <data name="Set_Language" xml:space="preserve"><value>Γλώσσα</value></data>
+  <data name="Export_Data" xml:space="preserve"><value>Εξαγωγή δεδομένων επιλεγμένων εφαρμογών…</value></data>
+  <data name="Export_Batch" xml:space="preserve"><value>Εξαγωγή σε δέσμη ενεργειών απεγκατάστασης (batch)…</value></data>
+  <data name="Export_Store" xml:space="preserve"><value>Δημιουργία δέσμης PowerShell για αφαίρεση εφαρμογών Store…</value></data>
+  <data name="Export_DataTitle" xml:space="preserve"><value>Εξαγωγή δεδομένων εφαρμογών</value></data>
+  <data name="Export_DataFilter" xml:space="preserve"><value>XML, μορφή BCU (*.xml)|*.xml|CSV για Excel (*.csv)|*.csv|JSON (*.json)|*.json</value></data>
+  <data name="Export_BatchTitle" xml:space="preserve"><value>Εξαγωγή δέσμης απεγκατάστασης (batch)</value></data>
+  <data name="Export_BatchFilter" xml:space="preserve"><value>Αρχείο δέσμης (*.bat)|*.bat</value></data>
+  <data name="Export_StoreTitle" xml:space="preserve"><value>Δημιουργία δέσμης αφαίρεσης PowerShell</value></data>
+  <data name="Export_StoreFilter" xml:space="preserve"><value>Δέσμη ενεργειών PowerShell (*.ps1)|*.ps1</value></data>
+  <data name="Export_Error" xml:space="preserve"><value>Η εξαγωγή απέτυχε</value></data>
+  <data name="Menu_Help" xml:space="preserve"><value>Βοήθεια</value></data>
+  <data name="Tools_RestorePoint" xml:space="preserve"><value>Δημιουργία σημείου επαναφοράς</value></data>
+  <data name="Tools_RestorePointName" xml:space="preserve"><value>Mass Package Purger: μη αυτόματο σημείο επαναφοράς</value></data>
+  <data name="Tools_RestorePointDone" xml:space="preserve"><value>Το σημείο επαναφοράς δημιουργήθηκε.</value></data>
+  <data name="Tools_Recovery" xml:space="preserve"><value>Άνοιγμα Επαναφοράς Συστήματος</value></data>
+  <data name="Tools_DiskCleanup" xml:space="preserve"><value>Εκκίνηση Εκκαθάρισης Δίσκου</value></data>
+  <data name="Tools_Troubleshooter" xml:space="preserve"><value>Αντιμετώπιση προβλημάτων απεγκατάστασης (Microsoft)</value></data>
+  <data name="Tools_ShowHideUpdates" xml:space="preserve"><value>Εμφάνιση ή απόκρυψη ενημερώσεων (Microsoft)</value></data>
+  <data name="Tools_NetFx3" xml:space="preserve"><value>Εγκατάσταση .NET Framework 3.5</value></data>
+  <data name="Tools_NetFx3_Question" xml:space="preserve"><value>Ενεργοποίηση του .NET Framework 3.5 με το DISM; Το χρειάζονται παλαιότερες εφαρμογές· τα Windows κατεβάζουν τα αρχεία από το Windows Update. Η πρόοδος φαίνεται σε παράθυρο κονσόλας.</value></data>
+  <data name="Tools_Install" xml:space="preserve"><value>Εγκατάσταση</value></data>
+  <data name="Tools_ProgramsAndFeatures" xml:space="preserve"><value>Άνοιγμα «Προγράμματα και δυνατότητες»</value></data>
+  <data name="Help_Logs" xml:space="preserve"><value>Άνοιγμα φακέλου αρχείων καταγραφής</value></data>
+  <data name="Help_ResetSettings" xml:space="preserve"><value>Επαναφορά όλων των ρυθμίσεων</value></data>
+  <data name="Help_ResetSettings_Question" xml:space="preserve"><value>Επαναφορά κάθε ρύθμισης (φίλτρα, στήλες, εμφάνιση, προστατευμένοι φάκελοι) στις προεπιλογές; Η εφαρμογή επανεκκινείται.</value></data>
+  <data name="Help_UninstallSelf" xml:space="preserve"><value>Απεγκατάσταση του Mass Package Purger</value></data>
+  <data name="Help_UninstallSelf_Question" xml:space="preserve"><value>Κλείσιμο αυτής της εφαρμογής και εκκίνηση του απεγκαταστάτη της;</value></data>
+  <data name="About_Title" xml:space="preserve"><value>Σχετικά με το Mass Package Purger</value></data>
+  <data name="About_Text" xml:space="preserve"><value>Mass Package Purger {0} από Dorennor\nΑνεπίσημη παραλλαγή και εκσυγχρονισμός του Bulk Crap Uninstaller του Marcin Szeniak: οι λειτουργίες του ξαναγραμμένες, με νέο περιβάλλον. Χωρίς το BCU τίποτα από αυτά δεν θα υπήρχε.\nΑρχικό έργο: https://github.com/Klocman/Bulk-Crap-Uninstaller\nΔεν είναι επίσημη έκδοση του BCU: παρακαλούμε μην αναφέρετε προβλήματα αυτής της παραλλαγής στο έργο BCU.</value></data>
+  <data name="About_Licences" xml:space="preserve"><value>Bulk Crap Uninstaller — Apache License 2.0, © Marcin Szeniak; τα ξαναγραμμένα και αλλαγμένα αρχεία είναι σημειωμένα (BCU-Licence.txt, BCU-NOTICE.txt)\nWPF-UI — MIT, © Leszek Pomianowski\nCommunityToolkit.Mvvm — MIT, © .NET Foundation\nTaskScheduler — MIT, © David Hall\nFlaUI — MIT, © Roemer\n.NET, Microsoft.Extensions, CsWin32 — MIT, © .NET Foundation, Microsoft\nDebloat-Windows-10 — Beer-ware, W4RH4WK\nSift4 — Siderite\nΠλήρη κείμενα: Third-Party-Licences.txt. Όλα τα αρχεία βρίσκονται δίπλα στο πρόγραμμα.</value></data>
+  <data name="Startup_Title" xml:space="preserve"><value>Διαχείριση εκκίνησης</value></data>
+  <data name="Startup_OpenFile" xml:space="preserve"><value>Άνοιγμα θέσης αρχείου</value></data>
+  <data name="Startup_OpenDefinition" xml:space="preserve"><value>Άνοιγμα εκεί όπου ορίζεται (μητρώο, φάκελος, Χρονοδιάγραμμα Εργασιών)</value></data>
+  <data name="Startup_Run" xml:space="preserve"><value>Εκτέλεση εντολής</value></data>
+  <data name="Startup_Copy" xml:space="preserve"><value>Αντιγραφή λεπτομερειών</value></data>
+  <data name="Startup_Backup" xml:space="preserve"><value>Δημιουργία αντιγράφου…</value></data>
+  <data name="Startup_MoveToRegistry" xml:space="preserve"><value>Μετακίνηση στο μητρώο</value></data>
+  <data name="Startup_AllUsers" xml:space="preserve"><value>Εκτέλεση για όλους τους χρήστες</value></data>
+  <data name="Startup_Enabled" xml:space="preserve"><value>Ενεργοποιημένο</value></data>
+  <data name="Startup_Delete" xml:space="preserve"><value>Διαγραφή</value></data>
+  <data name="Startup_Export" xml:space="preserve"><value>Εξαγωγή…</value></data>
+  <data name="Startup_Export_Tip" xml:space="preserve"><value>Αποθήκευση των επιλεγμένων καταχωρίσεων (ή όλων όσων φαίνονται) σε αρχείο κειμένου</value></data>
+  <data name="Startup_Search" xml:space="preserve"><value>Αναζήτηση καταχωρίσεων</value></data>
+  <data name="Startup_On" xml:space="preserve"><value>Ενεργό</value></data>
+  <data name="Startup_Kind" xml:space="preserve"><value>Τύπος</value></data>
+  <data name="Startup_Location" xml:space="preserve"><value>Θέση</value></data>
+  <data name="Startup_Command" xml:space="preserve"><value>Εντολή</value></data>
+  <data name="Startup_Count" xml:space="preserve"><value>Καταχωρίσεις: {0}, ενεργοποιημένες: {1}</value></data>
+  <data name="StartupKind_All" xml:space="preserve"><value>Όλα</value></data>
+  <data name="StartupKind_Startup" xml:space="preserve"><value>Εκκίνηση</value></data>
+  <data name="StartupKind_ScheduledTask" xml:space="preserve"><value>Προγραμματισμένη εργασία</value></data>
+  <data name="StartupKind_Service" xml:space="preserve"><value>Υπηρεσία</value></data>
+  <data name="StartupKind_BrowserHelper" xml:space="preserve"><value>Βοηθός προγράμματος περιήγησης</value></data>
+  <data name="Startup_DeleteTitle" xml:space="preserve"><value>Διαγραφή καταχωρίσεων αυτόματης εκκίνησης</value></data>
+  <data name="Startup_DeleteQuestion" xml:space="preserve"><value>Οριστική διαγραφή αυτών των καταχωρίσεων; Συνήθως αρκεί η απενεργοποίηση· αν δεν είστε σίγουροι, δημιουργήστε πρώτα αντίγραφο.</value></data>
+  <data name="Startup_AlreadyExists" xml:space="preserve"><value>Το «{0}» δεν μετακινήθηκε: στη νέα θέση υπάρχει ήδη καταχώριση με αυτό το όνομα.</value></data>
+  <data name="Startup_BackupTitle" xml:space="preserve"><value>Φάκελος για το αντίγραφο</value></data>
+  <data name="Startup_ExportTitle" xml:space="preserve"><value>Εξαγωγή καταχωρίσεων αυτόματης εκκίνησης</value></data>
+  <data name="Startup_ExportFilter" xml:space="preserve"><value>Αρχείο κειμένου (*.txt)|*.txt</value></data>
+  <data name="Startup_Error" xml:space="preserve"><value>Δεν ήταν δυνατή η αλλαγή της καταχώρισης αυτόματης εκκίνησης</value></data>
+  <data name="Target_Title" xml:space="preserve"><value>Απεγκατάσταση από παράθυρο, συντόμευση ή αρχείο</value></data>
+  <data name="Target_Menu" xml:space="preserve"><value>Απεγκατάσταση από παράθυρο, συντόμευση ή αρχείο…</value></data>
+  <data name="Target_Intro" xml:space="preserve"><value>Δείξτε το πρόγραμμα που θέλετε να αφαιρέσετε: στον φάκελό του αναζητούνται εγκατεστημένες εφαρμογές, που περνούν μετά στον οδηγό απεγκατάστασης.</value></data>
+  <data name="Target_Drag" xml:space="preserve"><value>Σύρετε αυτό στο παράθυρο του προγράμματος</value></data>
+  <data name="Target_DragHint" xml:space="preserve"><value>Κρατήστε πατημένο το αριστερό κουμπί, πηγαίνετε σε ένα παράθυρο, αφήστε το</value></data>
+  <data name="Target_PickFile" xml:space="preserve"><value>Επιλογή αρχείου ή συντόμευσης…</value></data>
+  <data name="Target_PickFolder" xml:space="preserve"><value>Επιλογή φακέλου…</value></data>
+  <data name="Target_DropHint" xml:space="preserve"><value>…ή αφήστε εδώ αρχεία, συντομεύσεις ή φακέλους</value></data>
+  <data name="Target_FileFilter" xml:space="preserve"><value>Προγράμματα και συντομεύσεις (*.exe;*.lnk)|*.exe;*.lnk|Όλα τα αρχεία (*.*)|*.*</value></data>
+  <data name="Target_NoFolder" xml:space="preserve"><value>Αυτοί οι στόχοι δεν οδηγούν σε κατάλληλο φάκελο (οι φάκελοι συστήματος και χρήστη παραλείπονται).</value></data>
+  <data name="FromDir_Menu" xml:space="preserve"><value>Απεγκατάσταση από φάκελο…</value></data>
+  <data name="FromDir_Pick" xml:space="preserve"><value>Φάκελος του προγράμματος προς αφαίρεση</value></data>
+  <data name="FromDir_Searching" xml:space="preserve"><value>Αναζήτηση προγραμμάτων στον φάκελο…</value></data>
+  <data name="FromDir_NothingTitle" xml:space="preserve"><value>Δεν υπάρχει κάτι για απεγκατάσταση</value></data>
+  <data name="FromDir_Nothing" xml:space="preserve"><value>Δεν βρέθηκε εγκατεστημένο πρόγραμμα ή απεγκαταστάτης σε αυτόν τον φάκελο.</value></data>
+  <data name="FromDir_SomeNothing" xml:space="preserve"><value>Δεν βρέθηκε τίποτα σε αυτούς τους φακέλους· οι υπόλοιποι συνεχίζουν.</value></data>
+  <data name="ProgramFiles_Title" xml:space="preserve"><value>Καθαρισμός του Program Files</value></data>
+  <data name="Manual_TitleOne" xml:space="preserve"><value>Μη αυτόματη απεγκατάσταση: {0}</value></data>
+  <data name="Manual_TitleMany" xml:space="preserve"><value>Μη αυτόματη απεγκατάσταση, προγράμματα: {0}</value></data>
+  <data name="Op_Manual" xml:space="preserve"><value>Μη αυτόματη απεγκατάσταση</value></data>
+  <data name="Summary_CleanupDone" xml:space="preserve"><value>Ο καθαρισμός ολοκληρώθηκε</value></data>
+  <data name="Summary_NothingFound" xml:space="preserve"><value>Δεν βρέθηκαν υπολείμματα.</value></data>
+  <data name="Orphan_Title" xml:space="preserve"><value>Εύρεση ορφανών φακέλων</value></data>
+  <data name="Orphan_Menu" xml:space="preserve"><value>Εύρεση ορφανών φακέλων…</value></data>
+  <data name="Orphan_Search" xml:space="preserve"><value>Αναζήτηση</value></data>
+  <data name="Orphan_Intro" xml:space="preserve"><value>Αναζητά φακέλους που έμειναν από προγράμματα που αφαιρέθηκαν. Τίποτα δεν αφαιρείται χωρίς τον έλεγχό σας· τα αρχεία πηγαίνουν στον Κάδο Ανακύκλωσης.</value></data>
+  <data name="Leftover_Cat_ProgramFiles" xml:space="preserve"><value>Program Files</value></data>
+  <data name="Leftover_Cat_ProgramData" xml:space="preserve"><value>ProgramData</value></data>
+  <data name="Leftover_Cat_AppDataRoaming" xml:space="preserve"><value>AppData\Roaming</value></data>
+  <data name="Leftover_Cat_AppDataLocal" xml:space="preserve"><value>AppData\Local</value></data>
+  <data name="Leftover_Cat_AppDataLocalLow" xml:space="preserve"><value>AppData\LocalLow</value></data>
+  <data name="Leftover_Cat_GameSaves" xml:space="preserve"><value>Αποθηκευμένα παιχνίδια (Saved Games, My Games)</value></data>
+  <data name="Leftover_Cat_SteamLibraries" xml:space="preserve"><value>Βιβλιοθήκες Steam</value></data>
+  <data name="Orphan_Note_ProgramFiles" xml:space="preserve"><value>Φάκελοι προγραμμάτων χωρίς εγκατεστημένο πρόγραμμα.</value></data>
+  <data name="Orphan_Note_ProgramData" xml:space="preserve"><value>Κοινόχρηστα δεδομένα προγραμμάτων. Τσεκάρονται μόνο οι κενοί φάκελοι.</value></data>
+  <data name="Orphan_Note_AppDataRoaming" xml:space="preserve"><value>Ρυθμίσεις των προγραμμάτων σας. Τσεκάρονται μόνο οι κενοί φάκελοι· ελέγξτε τα υπόλοιπα.</value></data>
+  <data name="Orphan_Note_AppDataLocal" xml:space="preserve"><value>Κρυφές μνήμες και τοπικά δεδομένα. Τσεκάρονται μόνο οι κενοί φάκελοι· ελέγξτε τα υπόλοιπα.</value></data>
+  <data name="Orphan_Note_AppDataLocalLow" xml:space="preserve"><value>Κυρίως δεδομένα παιχνιδιών και προσθηκών περιήγησης. Τσεκάρονται μόνο οι κενοί φάκελοι.</value></data>
+  <data name="Orphan_Note_GameSaves" xml:space="preserve"><value>Αποθηκευμένα παιχνίδια που δεν είναι πια εγκατεστημένα. Δεν τσεκάρονται ποτέ.</value></data>
+  <data name="Orphan_Note_SteamLibraries" xml:space="preserve"><value>Φάκελοι παιχνιδιών, Εργαστηρίου και κρυφής μνήμης shader που δεν χρησιμοποιεί κανένα εγκατεστημένο παιχνίδι Steam.</value></data>
+  <data name="Leftover_Reason_NoInstalledApp" xml:space="preserve"><value>Κανένα εγκατεστημένο πρόγραμμα δεν έχει αυτό το όνομα</value></data>
+  <data name="Leftover_Reason_ChangedRecently" xml:space="preserve"><value>Άλλαξε τις τελευταίες 30 ημέρες: ίσως χρησιμοποιείται ακόμη</value></data>
+  <data name="Leftover_Reason_GameSaves" xml:space="preserve"><value>Αποθηκευμένα παιχνίδια: ελέγξτε τα οι ίδιοι</value></data>
+  <data name="Leftover_Reason_NoSteamManifest" xml:space="preserve"><value>Κανένα εγκατεστημένο παιχνίδι Steam δεν χρησιμοποιεί αυτόν τον φάκελο</value></data>
+  <data name="Back" xml:space="preserve"><value>Πίσω</value></data>
+  <data name="Wizard_Summary" xml:space="preserve"><value>Προς αφαίρεση: {0} · {1}</value></data>
+  <data name="Wizard_RelatedTitle" xml:space="preserve"><value>Ίσως θέλετε να αφαιρέσετε και</value></data>
+  <data name="Wizard_RelatedText" xml:space="preserve"><value>Προγράμματα σχετικά με τα παραπάνω (ίδια οικογένεια προϊόντων, ενημερώσεις, πρόσθετα). Τίποτα από εδώ δεν αφαιρείται αν δεν το προσθέσετε.</value></data>
+  <data name="Wizard_AddRelated" xml:space="preserve"><value>Προσθήκη</value></data>
+  <data name="Processes_Title" xml:space="preserve"><value>Κλείστε τα προγράμματα που εκτελούνται</value></data>
+  <data name="Processes_Text" xml:space="preserve"><value>Αυτά τα προγράμματα χρησιμοποιούν αρχεία που πρόκειται να αφαιρεθούν. Κλείστε τα για να ολοκληρωθεί σωστά η αφαίρεση· ο οδηγός συνεχίζει μόνος του μόλις κλείσουν.</value></data>
+  <data name="Processes_Continue" xml:space="preserve"><value>Συνέχεια ούτως ή άλλως</value></data>
+  <data name="Processes_KillAll" xml:space="preserve"><value>Τερματισμός όλων</value></data>
+  <data name="Processes_Close" xml:space="preserve"><value>Κλείσιμο</value></data>
+  <data name="Processes_Close_Tip" xml:space="preserve"><value>Ζητά από το πρόγραμμα να κλείσει (μπορεί να ρωτήσει για αποθήκευση)· πρόγραμμα χωρίς παράθυρο τερματίζεται.</value></data>
+  <data name="Processes_Waiting" xml:space="preserve"><value>Αναμονή για το κλείσιμο των προγραμμάτων…</value></data>
+  <data name="Processes_StillRunning" xml:space="preserve"><value>Συνέχεια ενώ εκτελούνταν ακόμη: {0}</value></data>
+  <data name="Processes_KillFailed" xml:space="preserve"><value>Δεν ήταν δυνατός ο τερματισμός του {0}: {1}</value></data>
+  <data name="Wizard_RowQuiet" xml:space="preserve"><value>Αθόρυβα</value></data>
+  <data name="Wizard_RowLoud" xml:space="preserve"><value>Δείχνει το δικό του παράθυρο</value></data>
+  <data name="Wizard_RowLoud_Tip" xml:space="preserve"><value>Αυτό το πρόγραμμα δεν έχει αθόρυβο απεγκαταστάτη: θα ανοίξει το δικό του παράθυρο και ίσως κάνει ερωτήσεις.</value></data>
+  <data name="Wizard_LoudTitle" xml:space="preserve"><value>Δεν γίνονται όλα αθόρυβα</value></data>
+  <data name="Wizard_LoudNotice" xml:space="preserve"><value>Χωρίς αθόρυβο απεγκαταστάτη: {0}. Θα ανοίξουν τα δικά τους παράθυρα· μπορείτε να τα αφήσετε έξω και να τα αφαιρέσετε αργότερα.</value></data>
+  <data name="Wizard_LeaveOutLoud" xml:space="preserve"><value>Να μείνουν έξω</value></data>
+  <data name="Set_IntelligentSort" xml:space="preserve"><value>Έξυπνη σειρά απεγκατάστασης</value></data>
+  <data name="Set_IntelligentSort_Desc" xml:space="preserve"><value>Πρώτα τα προγράμματα με δικά τους παράθυρα, νωρίς τα μεγάλα και τα MSI, τελευταίες οι ενημερώσεις και οι απλές διαγραφές φακέλων.</value></data>
+  <data name="Ask_Always" xml:space="preserve"><value>Πάντα</value></data>
+  <data name="Ask_Ask" xml:space="preserve"><value>Ερώτηση κάθε φορά</value></data>
+  <data name="Ask_Never" xml:space="preserve"><value>Ποτέ</value></data>
+  <data name="Set_GroupFilters" xml:space="preserve"><value>Τι δείχνει η λίστα</value></data>
+  <data name="Set_GroupFilters_Desc" xml:space="preserve"><value>Οι ίδιοι διακόπτες με το πλαίσιο φίλτρων: αλλάξτε τους εδώ ή εκεί.</value></data>
+  <data name="Set_F_HideMicrosoft" xml:space="preserve"><value>Απόκρυψη εφαρμογών που εκδίδει η Microsoft</value></data>
+  <data name="Set_F_Unregistered" xml:space="preserve"><value>Εμφάνιση μη καταχωρισμένων εφαρμογών (βρέθηκαν μόνο στον δίσκο)</value></data>
+  <data name="Set_F_SystemComponents" xml:space="preserve"><value>Εμφάνιση στοιχείων συστήματος</value></data>
+  <data name="Set_F_Protected" xml:space="preserve"><value>Εμφάνιση προστατευμένων εφαρμογών</value></data>
+  <data name="Set_F_Tweaks" xml:space="preserve"><value>Εμφάνιση τροποποιήσεων</value></data>
+  <data name="Set_F_Updates" xml:space="preserve"><value>Εμφάνιση ενημερώσεων</value></data>
+  <data name="Set_F_Features" xml:space="preserve"><value>Εμφάνιση δυνατοτήτων των Windows</value></data>
+  <data name="Set_F_Store" xml:space="preserve"><value>Εμφάνιση εφαρμογών Microsoft Store</value></data>
+  <data name="Set_F_Invalid" xml:space="preserve"><value>Εμφάνιση εφαρμογών χωρίς απεγκαταστάτη</value></data>
+  <data name="Set_PreventShutdown" xml:space="preserve"><value>Αποκλεισμός τερματισμού και επανεκκίνησης κατά την απεγκατάσταση</value></data>
+  <data name="Set_PreventShutdown_Desc" xml:space="preserve"><value>Τα Windows ρωτούν πριν κλείσουν την εφαρμογή, ώστε η απεγκατάσταση να μη διακοπεί στη μέση.</value></data>
+  <data name="Set_WarnLoud" xml:space="preserve"><value>Επισήμανση εφαρμογών χωρίς αθόρυβο απεγκαταστάτη</value></data>
+  <data name="Set_WarnLoud_Desc" xml:space="preserve"><value>Πριν από αθόρυβη απεγκατάσταση, δείχνει ποιες εφαρμογές θα ανοίξουν δικά τους παράθυρα και σας αφήνει να τις εξαιρέσετε.</value></data>
+  <data name="Shutdown_Reason" xml:space="preserve"><value>Γίνεται απεγκατάσταση εφαρμογών. Περιμένετε να τελειώσει.</value></data>
+  <data name="Leftovers_AskTitle" xml:space="preserve"><value>Αναζήτηση υπολειμμάτων;</value></data>
+  <data name="Leftovers_AskText" xml:space="preserve"><value>Οι απεγκαταστάτες τελείωσαν. Να αναζητηθούν αρχεία, φάκελοι και καταχωρίσεις μητρώου που άφησαν; Τα ελέγχετε όλα πριν αφαιρεθούν.</value></data>
+  <data name="Leftovers_AskSearch" xml:space="preserve"><value>Αναζήτηση</value></data>
+  <data name="Backup_AskTitle" xml:space="preserve"><value>Εξαγωγή των καταχωρίσεων μητρώου πρώτα;</value></data>
+  <data name="Backup_AskText" xml:space="preserve"><value>Αποθήκευση των τσεκαρισμένων καταχωρίσεων μητρώου σε αρχεία .reg πριν αφαιρεθούν; Με διπλό κλικ σε ένα τέτοιο αρχείο οι καταχωρίσεις επιστρέφουν.</value></data>
+  <data name="Backup_AskYes" xml:space="preserve"><value>Εξαγωγή</value></data>
+  <data name="Tb_Uninstall_Tip" xml:space="preserve"><value>Απεγκατάσταση των τσεκαρισμένων εφαρμογών ή της επιλεγμένης (Del)</value></data>
+  <data name="Tb_UninstallQuietly_Tip" xml:space="preserve"><value>Απεγκατάσταση χωρίς τα παράθυρα των απεγκαταστατών, όπου γίνεται (Shift+Del)</value></data>
+  <data name="Tb_Properties_Tip" xml:space="preserve"><value>Όλα όσα είναι γνωστά για την επιλεγμένη εφαρμογή (Alt+Enter)</value></data>
+  <data name="Tb_Settings_Tip" xml:space="preserve"><value>Ρυθμίσεις (Ctrl+P)</value></data>
+  <data name="Tb_Target" xml:space="preserve"><value>Απεγκατάσταση με στόχευση</value></data>
+  <data name="ListView_Header" xml:space="preserve"><value>Προβολή λίστας</value></data>
+  <data name="ListView_Checkboxes" xml:space="preserve"><value>Επιλογή με πλαίσια ελέγχου</value></data>
+  <data name="ListView_Groups" xml:space="preserve"><value>Εμφάνιση σε ομάδες</value></data>
+  <data name="ListView_Certified" xml:space="preserve"><value>Επισήμανση πιστοποιημένων απεγκαταστατών</value></data>
+  <data name="ListView_Certified_Tip" xml:space="preserve"><value>Πράσινο: η υπογραφή επαληθεύτηκε. Μπλε: υπογεγραμμένο, αλλά η υπογραφή δεν μπόρεσε να επαληθευτεί.</value></data>
+  <data name="ListView_Missing" xml:space="preserve"><value>Επισήμανση απεγκαταστατών που λείπουν</value></data>
+  <data name="ListView_Missing_Tip" xml:space="preserve"><value>Γκρι: ο απεγκαταστάτης δεν υπάρχει πια· μπορούν να αφαιρεθούν μόνο τα υπολείμματα.</value></data>
+  <data name="ListView_Special" xml:space="preserve"><value>Επισήμανση ειδικών απεγκαταστατών</value></data>
+  <data name="ListView_Special_Tip" xml:space="preserve"><value>Πορτοκαλί: μη καταχωρισμένη εφαρμογή (βρέθηκε μόνο στον δίσκο). Βιολετί: Store, Steam, δυνατότητες των Windows, ενημερώσεις, διαχειριστές πακέτων και δέσμες ενεργειών.</value></data>
+  <data name="ListView_ColorBlind" xml:space="preserve"><value>Λειτουργία αχρωματοψίας</value></data>
+  <data name="ListView_ColorBlind_Tip" xml:space="preserve"><value>Χρώματα που ξεχωρίζουν και με αχρωματοψία κόκκινου-πράσινου.</value></data>
+  <data name="Group_NoDate" xml:space="preserve"><value>Χωρίς ημερομηνία εγκατάστασης</value></data>
+  <data name="Group_SizeUnknown" xml:space="preserve"><value>Μέγεθος άγνωστο</value></data>
+  <data name="Group_SizeHuge" xml:space="preserve"><value>10 GB και άνω</value></data>
+  <data name="Group_SizeLarge" xml:space="preserve"><value>1–10 GB</value></data>
+  <data name="Group_SizeMedium" xml:space="preserve"><value>100 MB – 1 GB</value></data>
+  <data name="Group_SizeSmall" xml:space="preserve"><value>10–100 MB</value></data>
+  <data name="Group_SizeTiny" xml:space="preserve"><value>Κάτω από 10 MB</value></data>
+  <data name="Group_Empty" xml:space="preserve"><value>(κενό)</value></data>
+  <data name="Pane_ListView" xml:space="preserve"><value>ΠΡΟΒΟΛΗ ΛΙΣΤΑΣ</value></data>
+  <data name="Pane_Highlight" xml:space="preserve"><value>ΕΠΙΣΗΜΑΝΣΗ</value></data>
+  <data name="Pane_Checkboxes" xml:space="preserve"><value>Πλαίσια ελέγχου</value></data>
+  <data name="Pane_Groups" xml:space="preserve"><value>Ομάδες</value></data>
+  <data name="Pane_Certified" xml:space="preserve"><value>Υπογεγραμμένοι απεγκαταστάτες</value></data>
+  <data name="Pane_Missing" xml:space="preserve"><value>Απεγκαταστάτες που λείπουν</value></data>
+  <data name="Pane_Special" xml:space="preserve"><value>Ειδικοί απεγκαταστάτες</value></data>
+  <data name="Pane_ColorBlind" xml:space="preserve"><value>Χρώματα για αχρωματοψία</value></data>
+  <data name="Pane_Checkboxes_Tip" xml:space="preserve"><value>Επιλογή εφαρμογών με πλαίσια ελέγχου. Ανενεργό: οι ενέργειες αφορούν τις επιλεγμένες γραμμές (Ctrl / Shift + κλικ).</value></data>
+  <data name="Pane_Groups_Tip" xml:space="preserve"><value>Ομαδοποίηση της λίστας κατά τη στήλη ταξινόμησης.</value></data>
+  <data name="Group_NoPublisher" xml:space="preserve"><value>Χωρίς εκδότη</value></data>
+  <data name="Group_NoVersion" xml:space="preserve"><value>Χωρίς έκδοση</value></data>
+  <data name="Group_Version" xml:space="preserve"><value>Έκδοση {0}</value></data>
+  <data name="Sources_None" xml:space="preserve"><value>Κανένα</value></data>
+  <data name="Sources_None_Tip" xml:space="preserve"><value>Αποεπιλέξτε όλες τις πηγές και τσεκάρετε μόνο όσες χρειάζεστε</value></data>
+  <data name="Sources_Multi_Tip" xml:space="preserve"><value>Ctrl + κλικ επιλέγει πολλές πηγές, Shift + κλικ ένα εύρος· το κλικ στο πλαίσιο μιας επιλεγμένης πηγής ισχύει τότε για όλες τις επιλεγμένες.</value></data>
+  <data name="Sources_All_Tip" xml:space="preserve"><value>Τσεκάρισμα όλων των πηγών</value></data>
+  <data name="Sources_Invert_Tip" xml:space="preserve"><value>Αντιστροφή: οι τσεκαρισμένες πηγές αποεπιλέγονται και αντίστροφα</value></data>
+  <data name="Sources_Reset_Tip" xml:space="preserve"><value>Επαναφορά όλων των φίλτρων στις προεπιλογές</value></data>
+  <data name="SizeBox_FromPlaceholder" xml:space="preserve"><value>0</value></data>
+  <data name="SizeBox_ToPlaceholder" xml:space="preserve"><value>χωρίς όριο</value></data>
+  <data name="SizeBox_Tip" xml:space="preserve"><value>Μέγεθος όπως 150, 150 MB, 1,5 GB ή 2 TB (σκέτος αριθμός σημαίνει megabyte). Κενό: χωρίς όριο.</value></data>
+  <data name="SizeUnit_Tip" xml:space="preserve"><value>Μονάδα για σκέτο αριθμό· υπερισχύει η μονάδα που γράφεται στο πεδίο</value></data>
+  <data name="ColumnFilter_Tip" xml:space="preserve"><value>Φιλτράρισμα κατά τις τιμές αυτής της στήλης</value></data>
+  <data name="ColumnFilter_Search" xml:space="preserve"><value>Αναζήτηση τιμών</value></data>
+  <data name="ColumnFilter_Clear" xml:space="preserve"><value>Εμφάνιση όλων</value></data>
+  <data name="ColumnFilter_All" xml:space="preserve"><value>Τσεκάρισμα όλων των τιμών (όσων δείχνει η αναζήτηση)</value></data>
+  <data name="ColumnFilter_None" xml:space="preserve"><value>Αποεπιλογή όλων των τιμών (όσων δείχνει η αναζήτηση)</value></data>
+  <data name="Tb_Modify_Tip" xml:space="preserve"><value>Εκτέλεση του προγράμματος εγκατάστασης σε λειτουργία αλλαγής: προσθήκη ή αφαίρεση στοιχείων ή επιδιόρθωση. Μόνο για εφαρμογές που το προσφέρουν.</value></data>
+  <data name="Wizard_Skip" xml:space="preserve"><value>Παράλειψη</value></data>
+  <data name="Wizard_Terminate" xml:space="preserve"><value>Τερματισμός</value></data>
+  <data name="Wizard_TerminateTitle" xml:space="preserve"><value>Τερματισμός του απεγκαταστάτη;</value></data>
+  <data name="Wizard_TerminateText" xml:space="preserve"><value>Ο απεγκαταστάτης του «{0}» θα κλείσει βίαια. Μια μισοτελειωμένη απεγκατάσταση μπορεί να χαλάσει την εφαρμογή· χρησιμοποιήστε το μόνο όταν ο απεγκαταστάτης κολλήσει.</value></data>
+  <data name="Wizard_RunAgain" xml:space="preserve"><value>Νέα εκτέλεση του απεγκαταστάτη</value></data>
+  <data name="Wizard_RunAgain_Tip" xml:space="preserve"><value>Βάζει ξανά στη σειρά έναν απεγκαταστάτη που περιμένει, απέτυχε ή παραλείφθηκε, με το δικό του παράθυρο.</value></data>
+  <data name="Wizard_Manual" xml:space="preserve"><value>Μη αυτόματη απεγκατάσταση</value></data>
+  <data name="Wizard_Manual_Tip" xml:space="preserve"><value>Κρατήστε αυτό πίσω, αναζητήστε τα υπολείμματά του και αφαιρέστε τα εσείς (για χαλασμένο απεγκαταστάτη).</value></data>
+  <data name="Wizard_OpenFolder" xml:space="preserve"><value>Άνοιγμα φακέλου εγκατάστασης</value></data>
+  <data name="Wizard_ModeQuiet" xml:space="preserve"><value>αθόρυβα</value></data>
+  <data name="Wizard_ModeLoud" xml:space="preserve"><value>με το παράθυρό του</value></data>
+  <data name="Wizard_SleepWhenDone" xml:space="preserve"><value>Αναστολή λειτουργίας του υπολογιστή στο τέλος</value></data>
+  <data name="Wizard_SleepWhenDone_Tip" xml:space="preserve"><value>Όταν τελειώσουν οι απεγκαταστάτες (και η αναζήτηση υπολειμμάτων), ο υπολογιστής μπαίνει σε αναστολή μετά από αντίστροφη μέτρηση 30 δευτερολέπτων που μπορείτε να ακυρώσετε. Ο έλεγχος υπολειμμάτων σας περιμένει.</value></data>
+  <data name="Wizard_SleepCountdown" xml:space="preserve"><value>Ο υπολογιστής μπαίνει σε αναστολή σε {0} δ.</value></data>
+  <data name="Wizard_SleepCancel" xml:space="preserve"><value>Χωρίς αναστολή</value></data>
+  <data name="Wizard_RowMenuHint" xml:space="preserve"><value>Δεξί κλικ σε εφαρμογή για περισσότερα: τερματισμός, νέα εκτέλεση, μη αυτόματη απεγκατάσταση, φάκελος, ιδιότητες.</value></data>
+  <data name="Leftovers_Open" xml:space="preserve"><value>Άνοιγμα θέσης</value></data>
+  <data name="Leftovers_Copy" xml:space="preserve"><value>Αντιγραφή</value></data>
+  <data name="Leftovers_ExportMenu" xml:space="preserve"><value>Εξαγωγή της λίστας που φαίνεται σε αρχείο κειμένου…</value></data>
+  <data name="Leftovers_Export" xml:space="preserve"><value>Εξαγωγή υπολειμμάτων</value></data>
+  <data name="Leftovers_ExportFilter" xml:space="preserve"><value>Αρχείο κειμένου (*.txt)|*.txt</value></data>
+  <data name="Leftovers_ExportFailed" xml:space="preserve"><value>Δεν ήταν δυνατή η αποθήκευση της λίστας: {0}</value></data>
+  <data name="Status_Certificates" xml:space="preserve"><value>Έλεγχος υπογραφών…</value></data>
+  <data name="Status_Updates" xml:space="preserve"><value>Φόρτωση ενημερώσεων των Windows…</value></data>
+  <data name="Op_CopyAdvanced" xml:space="preserve"><value>Προχωρημένα…</value></data>
+  <data name="CopyPattern_Title" xml:space="preserve"><value>Προχωρημένη αντιγραφή</value></data>
+  <data name="CopyPattern_Text" xml:space="preserve"><value>Γράψτε ένα μοτίβο· τα πεδία {Property} συμπληρώνονται για κάθε επιλεγμένη εφαρμογή, μία γραμμή για την καθεμία. Επιλέξτε ιδιότητα από τη λίστα για να μπει στη θέση του δρομέα.</value></data>
+  <data name="CopyPattern_Insert" xml:space="preserve"><value>Εισαγωγή ιδιότητας…</value></data>
+  <data name="CopyPattern_Unescape" xml:space="preserve"><value>Ειδικοί χαρακτήρες</value></data>
+  <data name="CopyPattern_Unescape_Tip" xml:space="preserve"><value>Μετατροπή των \n, \t, \" και παρόμοιων σε πραγματικές αλλαγές γραμμής, στηλοθέτες και εισαγωγικά.</value></data>
+  <data name="CopyPattern_Preview" xml:space="preserve"><value>Αποτέλεσμα</value></data>
+  <data name="CopyPattern_Copy" xml:space="preserve"><value>Αντιγραφή</value></data>
+  <data name="Help_SetupWizard" xml:space="preserve"><value>Οδηγός ρύθμισης…</value></data>
+  <data name="Setup_Title" xml:space="preserve"><value>Αρχική ρύθμιση</value></data>
+  <data name="Setup_Page" xml:space="preserve"><value>Βήμα {0} από {1}</value></data>
+  <data name="Setup_Back" xml:space="preserve"><value>Πίσω</value></data>
+  <data name="Setup_Next" xml:space="preserve"><value>Επόμενο</value></data>
+  <data name="Setup_Finish" xml:space="preserve"><value>Τέλος</value></data>
+  <data name="Setup_Skip" xml:space="preserve"><value>Παράλειψη</value></data>
+  <data name="Setup_Skip_Tip" xml:space="preserve"><value>Διατήρηση των τρεχουσών ρυθμίσεων· όλα αλλάζουν αργότερα στις Ρυθμίσεις.</value></data>
+  <data name="Setup_WelcomeTitle" xml:space="preserve"><value>Καλώς ήρθατε στο Mass Package Purger</value></data>
+  <data name="Setup_WelcomeText" xml:space="preserve"><value>Λίγες επιλογές πριν από την πρώτη σάρωση. Όλα μπορούν να αλλάξουν αργότερα στις Ρυθμίσεις (Ctrl+P).</value></data>
+  <data name="Setup_RestartNote" xml:space="preserve"><value>Η νέα γλώσσα ισχύει μετά από επανεκκίνηση.</value></data>
+  <data name="Setup_ListTitle" xml:space="preserve"><value>Τι δείχνει η λίστα</value></data>
+  <data name="Setup_ListText" xml:space="preserve"><value>Ορισμένες καταχωρίσεις είναι κρυφές από προεπιλογή, γιατί η αφαίρεσή τους μπορεί να χαλάσει τα Windows ή άλλες εφαρμογές. Εμφανίστε τις μόνο αν ξέρετε τι είναι.</value></data>
+  <data name="Setup_IgnoreProtection" xml:space="preserve"><value>Να επιτρέπεται η απεγκατάσταση προστατευμένων εφαρμογών</value></data>
+  <data name="Setup_IgnoreProtection_Desc" xml:space="preserve"><value>Προγράμματα οδήγησης, περιβάλλοντα εκτέλεσης και μέρη των Windows προστατεύονται από απεγκατάσταση. Ενεργοποιήστε το μόνο αν πρέπει να αφαιρέσετε κάποιο από αυτά.</value></data>
+  <data name="Setup_ViewTitle" xml:space="preserve"><value>Πώς φαίνεται η λίστα</value></data>
+  <data name="Setup_ViewText" xml:space="preserve"><value>Πλαίσια ελέγχου ή απλή επιλογή, ομάδες και ποιες εφαρμογές έχουν χρωματιστά ονόματα.</value></data>
+  <data name="Setup_DoneText" xml:space="preserve"><value>Αυτό ήταν. Το «Τέλος» ξεκινά τη σάρωση.</value></data>
+  <data name="Wizard_MoveTop" xml:space="preserve"><value>Μετακίνηση στην κορυφή</value></data>
+  <data name="Wizard_MoveUp" xml:space="preserve"><value>Μετακίνηση πάνω</value></data>
+  <data name="Wizard_MoveDown" xml:space="preserve"><value>Μετακίνηση κάτω</value></data>
+  <data name="Wizard_MoveBottom" xml:space="preserve"><value>Μετακίνηση στο τέλος</value></data>
+  <data name="Wizard_DragHint" xml:space="preserve"><value>Σύρετε για να αλλάξετε τη σειρά (εκτελούνται από πάνω προς τα κάτω)· δεξί κλικ για περισσότερα.</value></data>
+  <data name="View_Treemap" xml:space="preserve"><value>Εμφάνιση χάρτη μεγεθών</value></data>
+  <data name="Help_Open" xml:space="preserve"><value>Άνοιγμα βοήθειας</value></data>
+  <data name="Wizard_Concurrent" xml:space="preserve"><value>Πολλοί μαζί</value></data>
+  <data name="Wizard_Concurrent_Tip" xml:space="preserve"><value>Έως {0} αθόρυβοι απεγκαταστάτες ταυτόχρονα (όσοι έχουν δικό τους παράθυρο εκτελούνται και πάλι ένας ένας). Ίδιο με τις Ρυθμίσεις → Απεγκατάσταση.</value></data>
+  <data name="Col_DisplayIcon" xml:space="preserve"><value>Εικονίδιο εμφάνισης</value></data>
+  <data name="Col_DateSource" xml:space="preserve"><value>Πηγή ημερομηνίας εγκατάστασης</value></data>
+  <data name="DateSource_Reported" xml:space="preserve"><value>Εγκαταστάτης</value></data>
+  <data name="DateSource_FileTime" xml:space="preserve"><value>Χρόνοι αρχείων</value></data>
+  <data name="Automation_Title" xml:space="preserve"><value>Αυτόματη απεγκατάσταση</value></data>
+  <data name="Automation_Heading" xml:space="preserve"><value>Απεγκατάσταση για εσάς</value></data>
+  <data name="Automation_Hint" xml:space="preserve"><value>Αυτός ο απεγκαταστάτης δεν έχει αθόρυβη λειτουργία, οπότε τα κουμπιά του πατιούνται για εσάς. Μην πληκτρολογείτε μέχρι να τελειώσει: χρησιμοποιεί το πληκτρολόγιο.</value></data>
+  <data name="Automation_ShowUninstaller" xml:space="preserve"><value>Εμφάνιση του παραθύρου του απεγκαταστάτη</value></data>
+  <data name="Automation_Stop" xml:space="preserve"><value>Διακοπή</value></data>
+  <data name="Automation_Stopping" xml:space="preserve"><value>Διακόπτεται…</value></data>
+  <data name="Automation_BadArguments" xml:space="preserve"><value>Ο βοηθός ξεκίνησε με λάθος ορίσματα.</value></data>
+  <data name="Automation_NotSupported" xml:space="preserve"><value>Οι απεγκαταστάτες τύπου «{0}» δεν μπορούν να αυτοματοποιηθούν.</value></data>
+  <data name="Automation_NotFound" xml:space="preserve"><value>Ο απεγκαταστάτης δεν υπάρχει: {0}</value></data>
+  <data name="Automation_NotStarted" xml:space="preserve"><value>Ο απεγκαταστάτης δεν ξεκίνησε.</value></data>
+  <data name="Automation_ProcessNotFound" xml:space="preserve"><value>Δεν βρέθηκε ο αποσυμπιεσμένος απεγκαταστάτης NSIS.</value></data>
+  <data name="Automation_Unpacking" xml:space="preserve"><value>Αναμονή για αποσυμπίεση του απεγκαταστάτη…</value></data>
+  <data name="Automation_Attached" xml:space="preserve"><value>Εργασία με το «{0}»</value></data>
+  <data name="Automation_Searching" xml:space="preserve"><value>Αναζήτηση του παραθύρου του…</value></data>
+  <data name="Automation_Window" xml:space="preserve"><value>Βρέθηκε το παράθυρο «{0}»</value></data>
+  <data name="Automation_WindowClosed" xml:space="preserve"><value>Το παράθυρο έκλεισε</value></data>
+  <data name="Automation_Popup" xml:space="preserve"><value>Βρέθηκε ερώτηση: «{0}»</value></data>
+  <data name="Automation_PopupAgain" xml:space="preserve"><value>Ο απεγκαταστάτης κάνει συνεχώς την ίδια ερώτηση.</value></data>
+  <data name="Automation_Buttons" xml:space="preserve"><value>Αναζήτηση κουμπιού για πάτημα…</value></data>
+  <data name="Automation_Press" xml:space="preserve"><value>Πάτημα του «{0}»</value></data>
+  <data name="Automation_Option" xml:space="preserve"><value>Επιλογή του «{0}»</value></data>
+  <data name="Automation_Daemon" xml:space="preserve"><value>Έτοιμος να βοηθήσει τους απεγκαταστάτες με τα παράθυρά τους</value></data>
+  <data name="Automation_Done" xml:space="preserve"><value>Έτοιμο</value></data>
+  <data name="Automation_Failed" xml:space="preserve"><value>Η αυτόματη απεγκατάσταση απέτυχε: {0}</value></data>
+  <data name="Automation_Stopped" xml:space="preserve"><value>το σταματήσατε εσείς</value></data>
+  <data name="FolderRemoval_Title" xml:space="preserve"><value>Διαγραφή του «{0}»</value></data>
+  <data name="FolderRemoval_Text" xml:space="preserve"><value>Αυτή η εφαρμογή δεν έχει λειτουργικό απεγκαταστάτη, οπότε διαγράφεται ο φάκελός της. Αποεπιλέξτε ό,τι θέλετε να κρατήσετε.</value></data>
+  <data name="FolderRemoval_Reading" xml:space="preserve"><value>Ανάγνωση του φακέλου…</value></data>
+  <data name="FolderRemoval_Deleting" xml:space="preserve"><value>Διαγραφή: {0}</value></data>
+  <data name="FolderRemoval_Whole" xml:space="preserve"><value>Όλος ο φάκελος θα διαγραφεί οριστικά, {0}</value></data>
+  <data name="FolderRemoval_Part" xml:space="preserve"><value>Στοιχεία για οριστική διαγραφή: {0}, {1}</value></data>
+  <data name="FolderRemoval_Nothing" xml:space="preserve"><value>Δεν έχει τσεκαριστεί τίποτα</value></data>
+  <data name="FolderRemoval_Delete" xml:space="preserve"><value>Διαγραφή</value></data>
+  <data name="FolderRemoval_SelectAll" xml:space="preserve"><value>Τσεκάρισμα όλων</value></data>
+  <data name="FolderRemoval_SelectNone" xml:space="preserve"><value>Αποεπιλογή όλων</value></data>
+  <data name="FolderRemoval_Collapse" xml:space="preserve"><value>Σύμπτυξη</value></data>
+  <data name="FolderRemoval_Open" xml:space="preserve"><value>Εμφάνιση στην Εξερεύνηση</value></data>
+  <data name="FolderRemoval_Link" xml:space="preserve"><value>σύνδεσμος, διαγράφεται μόνο ο ίδιος ο σύνδεσμος</value></data>
+  <data name="FolderRemoval_Failed_Title" xml:space="preserve"><value>Δεν διαγράφηκαν όλα</value></data>
+  <data name="FolderRemoval_Failed" xml:space="preserve"><value>Αρχεία ή φάκελοι που δεν διαγράφηκαν: {0}. Ίσως χρησιμοποιούνται.</value></data>
+  <data name="FolderRemoval_BadArguments" xml:space="preserve"><value>Δώστε την πλήρη διαδρομή του φακέλου προς διαγραφή και, προαιρετικά, /q για διαγραφή χωρίς ερώτηση.</value></data>
+  <data name="FolderRemoval_Protected" xml:space="preserve"><value>Αυτός ο φάκελος είναι προστατευμένος και δεν θα διαγραφεί:
+{0}</value></data>
+  <data name="FolderRemoval_Gone" xml:space="preserve"><value>Ο φάκελος δεν υπάρχει πια:
+{0}</value></data>
+  <data name="App_Title" xml:space="preserve"><value>Mass Package Purger</value></data>
+  <data name="Problems_Status" xml:space="preserve"><value>Προβλήματα: {0}</value></data>
+  <data name="Problems_Title" xml:space="preserve"><value>Κάποια πράγματα παραλείφθηκαν</value></data>
+  <data name="Problems_Text" xml:space="preserve"><value>Η σάρωση συνεχίστηκε, αλλά αυτά τα μέρη απέτυχαν:</value></data>
+  <data name="Leftover_Cat_Files" xml:space="preserve"><value>Αρχεία και φάκελοι</value></data>
+  <data name="Leftover_Cat_UninstallerFolder" xml:space="preserve"><value>Φάκελος απεγκαταστάτη</value></data>
+  <data name="Leftover_Cat_SteamCache" xml:space="preserve"><value>Κρυφή μνήμη Steam</value></data>
+  <data name="Leftover_Cat_ErrorReports" xml:space="preserve"><value>Αναφορές σφαλμάτων των Windows</value></data>
+  <data name="Leftover_Cat_Prefetch" xml:space="preserve"><value>Prefetch</value></data>
+  <data name="Leftover_Cat_Shortcut" xml:space="preserve"><value>Συντόμευση</value></data>
+  <data name="Leftover_Cat_Startup" xml:space="preserve"><value>Αυτόματη εκκίνηση</value></data>
+  <data name="Leftover_Cat_CleanupCommand" xml:space="preserve"><value>Καταχώριση διαχειριστή πακέτων</value></data>
+  <data name="Leftover_Cat_Registry" xml:space="preserve"><value>Μητρώο</value></data>
+  <data name="Leftover_Cat_UninstallerKey" xml:space="preserve"><value>Καταχώριση στη λίστα εγκατεστημένων εφαρμογών</value></data>
+  <data name="Leftover_Cat_InstallerFolders" xml:space="preserve"><value>Λίστα φακέλων του Windows Installer</value></data>
+  <data name="Leftover_Cat_RegisteredApps" xml:space="preserve"><value>Καταχώριση προεπιλεγμένων εφαρμογών</value></data>
+  <data name="Leftover_Cat_Com" xml:space="preserve"><value>Κλάσεις COM</value></data>
+  <data name="Leftover_Cat_EventLog" xml:space="preserve"><value>Προέλευση αρχείου συμβάντων</value></data>
+  <data name="Leftover_Cat_Tracing" xml:space="preserve"><value>Ρυθμίσεις ανίχνευσης</value></data>
+  <data name="Leftover_Cat_HeapLeaks" xml:space="preserve"><value>Εντοπισμός διαρροής μνήμης</value></data>
+  <data name="Leftover_Cat_Firewall" xml:space="preserve"><value>Κανόνας τείχους προστασίας</value></data>
+  <data name="Leftover_Cat_Compatibility" xml:space="preserve"><value>Ρυθμίσεις συμβατότητας</value></data>
+  <data name="Leftover_Cat_UserAssist" xml:space="preserve"><value>Λίστα χρήσης του μενού Έναρξη</value></data>
+  <data name="Leftover_Cat_AudioPolicy" xml:space="preserve"><value>Ρυθμίσεις μείκτη έντασης</value></data>
+  <data name="Leftover_Reason_UninstallerKey" xml:space="preserve"><value>Η καταχώριση της ίδιας της εφαρμογής στη λίστα εγκατεστημένων</value></data>
+  <data name="Leftover_Reason_PointsToApp" xml:space="preserve"><value>Δείχνει στην εφαρμογή ή έχει το όνομά της</value></data>
+  <data name="Leftover_Reason_StartupMatched" xml:space="preserve"><value>Εκκινεί αυτή την εφαρμογή</value></data>
+  <data name="Leftover_Reason_ExactName" xml:space="preserve"><value>Το όνομα ταιριάζει με την εφαρμογή</value></data>
+  <data name="Leftover_Reason_LooseName" xml:space="preserve"><value>Το όνομα ταιριάζει μόνο περίπου με την εφαρμογή</value></data>
+  <data name="Leftover_Reason_PublisherFolder" xml:space="preserve"><value>Μέσα σε φάκελο ή κλειδί του εκδότη της εφαρμογής</value></data>
+  <data name="Leftover_Reason_AllSubfoldersMatched" xml:space="preserve"><value>Θα είναι κενός μετά τον καθαρισμό</value></data>
+  <data name="Leftover_Reason_EmptyFolder" xml:space="preserve"><value>Κενός φάκελος</value></data>
+  <data name="Leftover_Reason_NoSubfolders" xml:space="preserve"><value>Χωρίς υποφακέλους</value></data>
+  <data name="Leftover_Reason_FilesPresent" xml:space="preserve"><value>Περιέχει αρχεία</value></data>
+  <data name="Leftover_Reason_ExecutablesPresent" xml:space="preserve"><value>Περιέχει προγράμματα</value></data>
+  <data name="Leftover_Reason_ManyFiles" xml:space="preserve"><value>Περιέχει πολλά αρχεία</value></data>
+  <data name="Leftover_Reason_InKnownFolder" xml:space="preserve"><value>Απευθείας σε φάκελο των Windows</value></data>
+  <data name="Leftover_Reason_IsPublisherName" xml:space="preserve"><value>Έχει το όνομα του εκδότη: ίσως περιέχει δεδομένα άλλων εφαρμογών</value></data>
+  <data name="Leftover_Reason_GenericName" xml:space="preserve"><value>Το όνομα είναι πολύ γενικό</value></data>
+  <data name="Leftover_Reason_SimilarApp" xml:space="preserve"><value>Ίσως ανήκει σε άλλη εφαρμογή με παρόμοιο όνομα</value></data>
+  <data name="Leftover_Reason_NameStillUsed" xml:space="preserve"><value>Μια εγκατεστημένη εφαρμογή έχει αυτό το όνομα</value></data>
+  <data name="Leftover_Reason_PublisherStillUsed" xml:space="preserve"><value>Ο εκδότης έχει κι άλλες εγκατεστημένες εφαρμογές</value></data>
+  <data name="Leftover_Reason_FolderStillUsed" xml:space="preserve"><value>Άλλη εγκατεστημένη εφαρμογή χρησιμοποιεί αυτόν τον φάκελο</value></data>
+  <data name="Leftover_Reason_RunOnce" xml:space="preserve"><value>Εκτελείται μόνο μία φορά: ίσως είναι ο καθαρισμός του ίδιου του απεγκαταστάτη</value></data>
+  <data name="Leftover_Reason_StoreApp" xml:space="preserve"><value>Τα δεδομένα εφαρμογών Store τα διαχειρίζονται τα Windows</value></data>
+  <data name="Leftovers_Removing" xml:space="preserve"><value>Αφαίρεση υπολειμμάτων…</value></data>
+</root>

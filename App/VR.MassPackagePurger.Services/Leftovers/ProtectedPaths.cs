@@ -43,7 +43,7 @@ namespace VR.MassPackagePurger.Services.Leftovers
                 new(Path.Combine(roaming, "Vortex"), "Vortex data"),
                 new(Path.Combine(local, "ModOrganizer"), "Mod Organizer 2 data"),
                 new(Path.Combine(roaming, "ludusavi"), "Ludusavi settings"),
-                new(appPaths.BaseDirectory, "this app"),
+                new(appPaths.BaseDirectory, "Mass Package Purger"),
             ];
 
             // Folders Windows itself keeps in Program Files that BCU's name blacklist misses; they are often empty, so the

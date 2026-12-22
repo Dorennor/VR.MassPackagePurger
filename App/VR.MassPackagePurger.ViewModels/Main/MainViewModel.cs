@@ -260,11 +260,7 @@ namespace VR.MassPackagePurger.ViewModels.Main
         /// <summary>
         /// Each language in its own name, so it can be found whatever language is on.
         /// </summary>
-        public IReadOnlyList<ChoiceOption<AppLanguage>> LanguageOptions { get; } =
-        [
-            new(AppLanguage.English, "English"),
-            new(AppLanguage.Ukrainian, "Українська"),
-        ];
+        public IReadOnlyList<ChoiceOption<AppLanguage>> LanguageOptions { get; } = LanguageChoices.All;
 
         /// <summary>
         /// The language changes at the next start; the appearance flyout offers a restart meanwhile.

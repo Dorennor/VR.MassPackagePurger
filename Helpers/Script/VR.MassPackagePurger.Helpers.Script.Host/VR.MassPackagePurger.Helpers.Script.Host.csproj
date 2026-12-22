@@ -5,6 +5,7 @@
   <PropertyGroup>
     <!--  The uninstall commands of the scan (and of exported lists) name this exe.  -->
     <AssemblyName>ScriptHelper</AssemblyName>
+    <ApplicationIcon>..\..\..\App\VR.MassPackagePurger.UI.Shared\Assets\AppIcon.Dark.ico</ApplicationIcon>
     <AssemblyTitle>Mass Package Purger: turns Windows tweaks off</AssemblyTitle>
   </PropertyGroup>
 

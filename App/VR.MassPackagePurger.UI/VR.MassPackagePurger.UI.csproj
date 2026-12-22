@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <ApplicationIcon>..\VR.MassPackagePurger.UI.Shared\Assets\AppIcon.ico</ApplicationIcon>
+    <ApplicationIcon>..\VR.MassPackagePurger.UI.Shared\Assets\AppIcon.Dark.ico</ApplicationIcon>
     <OutputType>WinExe</OutputType>
     <!-- LibraryImport (window targeting) generates unsafe marshalling code. -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>

@@ -730,7 +730,7 @@
                 </StackPanel>
                 <Rectangle Style="{StaticResource StatDivider}" />
                 <StackPanel Margin="28,0">
-                    <TextBlock Style="{StaticResource StatValue}" Text="{Binding ShownSizeText}" />
+                    <TextBlock HorizontalAlignment="Left" FlowDirection="LeftToRight" Style="{StaticResource StatValue}" Text="{Binding ShownSizeText}" />
                     <TextBlock Style="{StaticResource StatLabel}" Text="{shared:Tr Stat_DiskSpace}" />
                 </StackPanel>
                 <Rectangle Style="{StaticResource StatDivider}" />
@@ -1093,7 +1093,10 @@
                                                         FontSize="12"
                                                         Foreground="{DynamicResource TextFillColorTertiaryBrush}"
                                                         Text="{Binding Count}" />
-                                                    <TextBlock Text="{Binding Name}" />
+                                                    <TextBlock
+                                                        Text="{Binding Name}"
+                                                        TextTrimming="CharacterEllipsis"
+                                                        ToolTip="{Binding Name}" />
                                                 </DockPanel>
                                             </CheckBox>
                                         </Border>
@@ -1690,6 +1693,8 @@
                                                     <TranslateTransform X="{Binding HorizontalOffset, RelativeSource={RelativeSource AncestorType=ScrollViewer}}" />
                                                 </StackPanel.RenderTransform>
                                                 <TextBlock
+                                                    HorizontalAlignment="Left"
+                                                    FlowDirection="LeftToRight"
                                                     FontWeight="SemiBold"
                                                     Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
                                                     Text="{Binding Name}" />
@@ -1769,7 +1774,7 @@
                                     SortMemberPath="Name">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate DataType="{x:Type vmApps:AppItemViewModel}">
-                                            <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                                            <DockPanel VerticalAlignment="Center">
                                                 <Grid
                                                     Width="22"
                                                     Height="22"
@@ -1793,6 +1798,8 @@
                                                     </Border>
                                                 </Grid>
                                                 <TextBlock
+                                                    HorizontalAlignment="Left"
+                                                    FlowDirection="LeftToRight"
                                                     VerticalAlignment="Center"
                                                     FontWeight="SemiBold"
                                                     Text="{Binding Name}"
@@ -1820,7 +1827,7 @@
                                                         </Style>
                                                     </TextBlock.Style>
                                                 </TextBlock>
-                                            </StackPanel>
+                                            </DockPanel>
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
@@ -1859,7 +1866,7 @@
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate DataType="{x:Type vmApps:AppItemViewModel}">
                                             <StackPanel Margin="0,0,10,0" VerticalAlignment="Center">
-                                                <TextBlock Text="{Binding SizeText}" />
+                                                <TextBlock HorizontalAlignment="Left" FlowDirection="LeftToRight" Text="{Binding SizeText}" />
                                                 <!--  Relative size bar (square-root scale).  -->
                                                 <Grid Height="3" Margin="0,4,0,0">
                                                     <Border Background="{DynamicResource SurfaceBorderBrush}" CornerRadius="1.5" />
@@ -1880,14 +1887,14 @@
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
                                 <DataGridTemplateColumn
-                                    Width="140"
+                                    Width="165"
                                     uiFiltering:ColumnFilter.IsEnabled="True"
                                     helpers:ColumnLayout.Key="Source"
                                     Header="{shared:Tr Col_Source}"
                                     SortMemberPath="SourceName">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate DataType="{x:Type vmApps:AppItemViewModel}">
-                                            <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                                            <DockPanel VerticalAlignment="Center">
                                                 <Ellipse
                                                     Width="7"
                                                     Height="7"
@@ -1897,7 +1904,7 @@
                                                     Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                                     Text="{Binding SourceName}"
                                                     TextTrimming="CharacterEllipsis" />
-                                            </StackPanel>
+                                            </DockPanel>
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>

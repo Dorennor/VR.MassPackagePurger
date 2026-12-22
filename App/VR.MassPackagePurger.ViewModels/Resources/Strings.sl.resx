@@ -1,0 +1,837 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>  <data name="Rescan" xml:space="preserve"><value>Išči znova</value></data>
+  <data name="Rescan_Tip" xml:space="preserve"><value>Znova poišči nameščene programe (F5)</value></data>
+  <data name="Appearance" xml:space="preserve"><value>Videz</value></data>
+  <data name="Theme" xml:space="preserve"><value>TEMA</value></data>
+  <data name="Accent" xml:space="preserve"><value>POUDAREK</value></data>
+  <data name="Panes" xml:space="preserve"><value>PODOKNA</value></data>
+  <data name="Language" xml:space="preserve"><value>JEZIK</value></data>
+  <data name="RestartToApply" xml:space="preserve"><value>Novi jezik velja po ponovnem zagonu.</value></data>
+  <data name="Restart" xml:space="preserve"><value>Znova zaženi</value></data>
+  <data name="Pane_Filters" xml:space="preserve"><value>Filtri</value></data>
+  <data name="Pane_Details" xml:space="preserve"><value>Podrobnosti</value></data>
+  <data name="Stat_AppsShown" xml:space="preserve"><value>prikazanih programov</value></data>
+  <data name="Stat_DiskSpace" xml:space="preserve"><value>prostor na disku</value></data>
+  <data name="Stat_Selected" xml:space="preserve"><value>izbrano</value></data>
+  <data name="Sources" xml:space="preserve"><value>VIRI</value></data>
+  <data name="Reset" xml:space="preserve"><value>Ponastavi</value></data>
+  <data name="SizeHeader" xml:space="preserve"><value>VELIKOST</value></data>
+  <data name="InstalledHeader" xml:space="preserve"><value>NAMEŠČENO</value></data>
+  <data name="AlsoShow" xml:space="preserve"><value>PRIKAŽI TUDI</value></data>
+  <data name="SystemComponents" xml:space="preserve"><value>Sestavni deli sistema</value></data>
+  <data name="Updates" xml:space="preserve"><value>Posodobitve</value></data>
+  <data name="ProtectedApps" xml:space="preserve"><value>Zaščiteni programi</value></data>
+  <data name="From" xml:space="preserve"><value>Od</value></data>
+  <data name="To" xml:space="preserve"><value>Do</value></data>
+  <data name="NoLimit" xml:space="preserve"><value>brez omejitve</value></data>
+  <data name="CheckAllShown" xml:space="preserve"><value>Označi vse prikazane programe</value></data>
+  <data name="UncheckAll" xml:space="preserve"><value>Počisti vse oznake</value></data>
+  <data name="Columns_Tip" xml:space="preserve"><value>Izberi stolpce (ali desni klik na glavo stolpca)</value></data>
+  <data name="Search_Placeholder" xml:space="preserve"><value>Išči po imenu, založniku ali mapi</value></data>
+  <data name="ClearSearch_Tip" xml:space="preserve"><value>Počisti (Esc)</value></data>
+  <data name="Col_Name" xml:space="preserve"><value>Ime</value></data>
+  <data name="Col_Publisher" xml:space="preserve"><value>Založnik</value></data>
+  <data name="Col_Version" xml:space="preserve"><value>Različica</value></data>
+  <data name="Col_Installed" xml:space="preserve"><value>Nameščeno</value></data>
+  <data name="Col_Size" xml:space="preserve"><value>Velikost</value></data>
+  <data name="Col_Source" xml:space="preserve"><value>Vir</value></data>
+  <data name="Col_InstallFolder" xml:space="preserve"><value>Namestitvena mapa</value></data>
+  <data name="Col_UninstallCommand" xml:space="preserve"><value>Ukaz za odstranitev</value></data>
+  <data name="Col_QuietUninstallCommand" xml:space="preserve"><value>Ukaz za tiho odstranitev</value></data>
+  <data name="Col_RegistryKey" xml:space="preserve"><value>Registrski ključ</value></data>
+  <data name="Details_Empty" xml:space="preserve"><value>Izberite program za ogled podrobnosti</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>Odpri mapo</value></data>
+  <data name="Registry" xml:space="preserve"><value>Register</value></data>
+  <data name="QuietWhenPossible" xml:space="preserve"><value>Tiho, kadar je mogoče</value></data>
+  <data name="Quiet_Tip" xml:space="preserve"><value>Uporabi tihi način odstranjevalca, če ga ima</value></data>
+  <data name="Clear" xml:space="preserve"><value>Počisti</value></data>
+  <data name="Uninstall" xml:space="preserve"><value>Odstrani</value></data>
+  <data name="Loading" xml:space="preserve"><value>Iščem nameščene programe…</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Neznano</value></data>
+  <data name="DateFromFiles" xml:space="preserve"><value>{0} (iz datumov datotek: program ni navedel datuma ali je navedel nemogočega)</value></data>
+  <data name="Custom" xml:space="preserve"><value>Po meri</value></data>
+  <data name="Size_Any" xml:space="preserve"><value>Vse velikosti</value></data>
+  <data name="Size_Over100Mb" xml:space="preserve"><value>Nad 100 MB</value></data>
+  <data name="Size_Over1Gb" xml:space="preserve"><value>Nad 1 GB</value></data>
+  <data name="Size_Over10Gb" xml:space="preserve"><value>Nad 10 GB</value></data>
+  <data name="Size_Unknown" xml:space="preserve"><value>Neznana velikost</value></data>
+  <data name="Date_Any" xml:space="preserve"><value>Kadar koli</value></data>
+  <data name="Date_Last7Days" xml:space="preserve"><value>Zadnjih 7 dni</value></data>
+  <data name="Date_Last30Days" xml:space="preserve"><value>Zadnjih 30 dni</value></data>
+  <data name="Date_LastYear" xml:space="preserve"><value>Zadnje leto</value></data>
+  <data name="Date_OlderThanYear" xml:space="preserve"><value>Starejše od enega leta</value></data>
+  <data name="Date_Unknown" xml:space="preserve"><value>Neznan datum</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Kot Windows</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Temno</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Svetlo</value></data>
+  <data name="Accent_Teal" xml:space="preserve"><value>Modrozelena</value></data>
+  <data name="Accent_Violet" xml:space="preserve"><value>Vijolična</value></data>
+  <data name="Accent_Coral" xml:space="preserve"><value>Koralna</value></data>
+  <data name="Accent_Blue" xml:space="preserve"><value>Modra</value></data>
+  <data name="Accent_Amber" xml:space="preserve"><value>Jantarna</value></data>
+  <data name="Accent_Windows" xml:space="preserve"><value>Barva sistema Windows</value></data>
+  <data name="Source_Registry" xml:space="preserve"><value>Namestitveni program</value></data>
+  <data name="Source_Msi" xml:space="preserve"><value>MSI</value></data>
+  <data name="Source_Store" xml:space="preserve"><value>Store</value></data>
+  <data name="Source_WindowsFeature" xml:space="preserve"><value>Funkcija sistema Windows</value></data>
+  <data name="Source_WindowsUpdate" xml:space="preserve"><value>Posodobitev sistema Windows</value></data>
+  <data name="Source_Orphan" xml:space="preserve"><value>Osirotela mapa</value></data>
+  <data name="Source_Unknown" xml:space="preserve"><value>Drugo</value></data>
+  <data name="State_Uninstalling" xml:space="preserve"><value>Odstranjevanje…</value></data>
+  <data name="State_Completed" xml:space="preserve"><value>Končano</value></data>
+  <data name="State_Failed" xml:space="preserve"><value>Spodletelo</value></data>
+  <data name="State_Skipped" xml:space="preserve"><value>Preskočeno</value></data>
+  <data name="State_Protected" xml:space="preserve"><value>Zaščiteno, preskočeno</value></data>
+  <data name="State_Invalid" xml:space="preserve"><value>Že odstranjeno</value></data>
+  <data name="State_Paused" xml:space="preserve"><value>Začasno ustavljeno</value></data>
+  <data name="State_Waiting" xml:space="preserve"><value>Čaka</value></data>
+  <data name="Confidence_VeryGood" xml:space="preserve"><value>Zelo zanesljivo</value></data>
+  <data name="Confidence_Good" xml:space="preserve"><value>Zanesljivo</value></data>
+  <data name="Confidence_Questionable" xml:space="preserve"><value>Negotovo</value></data>
+  <data name="Confidence_Bad" xml:space="preserve"><value>Malo verjetno</value></data>
+  <data name="Wizard_TitleOne" xml:space="preserve"><value>Odstrani {0}</value></data>
+  <data name="Wizard_TitleMany" xml:space="preserve"><value>Odstrani programe: {0}</value></data>
+  <data name="Wizard_ReadyTitle" xml:space="preserve"><value>Pripravljeno za odstranitev</value></data>
+  <data name="Wizard_ReadyText" xml:space="preserve"><value>Odstranjevalci se izvajajo drug za drugim. Nato se poiščejo ostanki odstranjenih programov, vi pa izberete, kaj izbrisati.</value></data>
+  <data name="Wizard_SimTitle" xml:space="preserve"><value>Način simulacije</value></data>
+  <data name="Wizard_SimText" xml:space="preserve"><value>Nič ne bo odstranjeno: odstranjevalci se ne zaženejo in ostanki se ne izbrišejo.</value></data>
+  <data name="Wizard_ProtTitle" xml:space="preserve"><value>Zaščiteni programi se preskočijo</value></data>
+  <data name="Wizard_ProtText" xml:space="preserve"><value>Nekatere izbrane programe je njihov namestitveni program označil kot neodstranljive.</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Prekliči</value></data>
+  <data name="Wizard_UninstallingTitle" xml:space="preserve"><value>Odstranjevanje…</value></data>
+  <data name="Wizard_UninstallingText" xml:space="preserve"><value>Odgovorite v oknih odstranjevalcev. Če se kateri zatakne ali ste ga zaprli, ga preskočite.</value></data>
+  <data name="SkipCurrent" xml:space="preserve"><value>Preskoči trenutnega</value></data>
+  <data name="StopAfterCurrent" xml:space="preserve"><value>Ustavi po trenutnem</value></data>
+  <data name="Wizard_LeftoversTitle" xml:space="preserve"><value>Najdeni ostanki</value></data>
+  <data name="Wizard_LeftoversText" xml:space="preserve"><value>Označeno je tisto, o čemer je iskanje prepričano. Datoteke in mape gredo v Koš; registrski vnosi se najprej izvozijo v varnostno kopijo .reg.</value></data>
+  <data name="ShowUnlikely" xml:space="preserve"><value>Prikaži malo verjetne zadetke</value></data>
+  <data name="KeepAll" xml:space="preserve"><value>Obdrži vse</value></data>
+  <data name="RemoveItems" xml:space="preserve"><value>Odstrani elemente ({0})</value></data>
+  <data name="DoubleClickHint" xml:space="preserve"><value>Dvokliknite element, da ga odprete.</value></data>
+  <data name="OpenBackupFolder" xml:space="preserve"><value>Odpri mapo z varnostnimi kopijami</value></data>
+  <data name="Close" xml:space="preserve"><value>Zapri</value></data>
+  <data name="Wizard_Searching" xml:space="preserve"><value>Iščem ostanke…</value></data>
+  <data name="Wizard_Removing" xml:space="preserve"><value>Odstranjujem ostanke…</value></data>
+  <data name="Summary_Done" xml:space="preserve"><value>Odstranjeno {0} od {1}</value></data>
+  <data name="Summary_Simulation" xml:space="preserve"><value>{0} (simulacija: v resnici ni bilo nič odstranjeno)</value></data>
+  <data name="Summary_Removed" xml:space="preserve"><value>Odstranjeni ostanki: {0}. Datoteke in mape so v Košu; registrski vnosi so bili najprej izvoženi.</value></data>
+  <data name="Summary_NoneRemoved" xml:space="preserve"><value>Noben ostanek ni bil odstranjen.</value></data>
+  <data name="Summary_ProtectedSkipped" xml:space="preserve"><value>Zaščiteno, ni ponujeno: {0}</value></data>
+  <data name="Summary_NotRemoved" xml:space="preserve"><value>Ni odstranjeno: {0}</value></data>
+  <data name="Summary_Failed" xml:space="preserve"><value>Spodletelo: {0} {1}</value></data>
+  <data name="Wizard_WaitStep" xml:space="preserve"><value>Počakajte, da se ta korak konča (ali preskočite trenutni odstranjevalec).</value></data>
+  <data name="Error_Title" xml:space="preserve"><value>Mass Package Purger — napaka</value></data>
+  <data name="UpdatesLoading" xml:space="preserve"><value>Posodobitve sistema Windows se še nalagajo (storitev Windows Update je lahko počasna)</value></data>
+  <data name="Settings" xml:space="preserve"><value>Nastavitve</value></data>
+  <data name="Settings_Tip" xml:space="preserve"><value>Nastavitve: viri iskanja, odstranjevanje, ostanki, zaščitene mape</value></data>
+  <data name="Save" xml:space="preserve"><value>Shrani</value></data>
+  <data name="Browse" xml:space="preserve"><value>Prebrskaj…</value></data>
+  <data name="Remove" xml:space="preserve"><value>Odstrani</value></data>
+  <data name="ResetDefaults" xml:space="preserve"><value>Ponastavi na privzeto</value></data>
+  <data name="Set_TabScan" xml:space="preserve"><value>Iskanje programov</value></data>
+  <data name="Set_TabUninstall" xml:space="preserve"><value>Odstranjevanje</value></data>
+  <data name="Set_TabLeftovers" xml:space="preserve"><value>Ostanki</value></data>
+  <data name="Set_TabProtection" xml:space="preserve"><value>Zaščitene mape</value></data>
+  <data name="Set_TabCommands" xml:space="preserve"><value>Ukazi</value></data>
+  <data name="Set_GroupSources" xml:space="preserve"><value>KJE ISKATI PROGRAME</value></data>
+  <data name="Set_GroupFolders" xml:space="preserve"><value>MAPE S PROGRAMI</value></data>
+  <data name="Set_GroupQuiet" xml:space="preserve"><value>TIHI NAČIN</value></data>
+  <data name="Set_GroupParallel" xml:space="preserve"><value>VEČ HKRATI</value></data>
+  <data name="Set_GroupSafety" xml:space="preserve"><value>VARNOST</value></data>
+  <data name="Set_GroupSearch" xml:space="preserve"><value>IŠČI</value></data>
+  <data name="Set_GroupBackup" xml:space="preserve"><value>VARNOSTNA KOPIJA</value></data>
+  <data name="Set_GroupBuiltIn" xml:space="preserve"><value>VGRAJENE</value></data>
+  <data name="Set_GroupOwn" xml:space="preserve"><value>VAŠE MAPE</value></data>
+  <data name="Set_Registry" xml:space="preserve"><value>Nameščeni programi (register)</value></data>
+  <data name="Set_Registry_Desc" xml:space="preserve"><value>Programi, vpisani med »Nameščene aplikacije« sistema Windows. Skoraj vedno potrebno.</value></data>
+  <data name="Set_Store" xml:space="preserve"><value>Aplikacije iz trgovine Microsoft Store</value></data>
+  <data name="Set_Store_Desc" xml:space="preserve"><value>Aplikacije, nameščene iz trgovine (UWP / MSIX).</value></data>
+  <data name="Set_Steam" xml:space="preserve"><value>Igre Steam</value></data>
+  <data name="Set_Steam_Desc" xml:space="preserve"><value>Igre iz vseh knjižnic Steam.</value></data>
+  <data name="Set_Features" xml:space="preserve"><value>Funkcije sistema Windows</value></data>
+  <data name="Set_Features_Desc" xml:space="preserve"><value>Izbirni deli sistema Windows (vidni s filtrom »Sistem«).</value></data>
+  <data name="Set_Updates" xml:space="preserve"><value>Posodobitve sistema Windows</value></data>
+  <data name="Set_Updates_Desc" xml:space="preserve"><value>Nameščene posodobitve KB. Storitev Windows Update je lahko počasna; na seznam pridejo, ko so pripravljene.</value></data>
+  <data name="Set_Chocolatey" xml:space="preserve"><value>Paketi Chocolatey</value></data>
+  <data name="Set_Chocolatey_Desc" xml:space="preserve"><value>Samo če je nameščen Chocolatey.</value></data>
+  <data name="Set_Scoop" xml:space="preserve"><value>Programi Scoop</value></data>
+  <data name="Set_Scoop_Desc" xml:space="preserve"><value>Samo če je nameščen Scoop.</value></data>
+  <data name="Set_Oculus" xml:space="preserve"><value>Aplikacije Oculus / Meta</value></data>
+  <data name="Set_Oculus_Desc" xml:space="preserve"><value>Samo če je nameščena aplikacija Oculus.</value></data>
+  <data name="Set_PreDefined" xml:space="preserve"><value>Vgrajeni odstranjevalci in prilagoditve</value></data>
+  <data name="Set_PreDefined_Desc" xml:space="preserve"><value>Stvari brez lastnega odstranjevalca, ki jih program zna odstraniti (npr. prilagoditve sistema Windows).</value></data>
+  <data name="Set_Drives" xml:space="preserve"><value>Mape programov brez odstranjevalca</value></data>
+  <data name="Set_Drives_Desc" xml:space="preserve"><value>V mapah s programi išče programe, ki niso nikjer vpisani (prikazani kot »Osiroteli«).</value></data>
+  <data name="Set_AutoFolders" xml:space="preserve"><value>Samodejno poišči mape s programi</value></data>
+  <data name="Set_AutoFolders_Desc" xml:space="preserve"><value>Poleg Program Files preveri tudi mape, kjer so nameščeni programi (npr. D:\Games).</value></data>
+  <data name="Set_Removable" xml:space="preserve"><value>Vključi izmenljive pogone</value></data>
+  <data name="Set_Removable_Desc" xml:space="preserve"><value>Išči tudi na pogonih USB in pomnilniških karticah.</value></data>
+  <data name="Set_AddProgramFolder" xml:space="preserve"><value>Dodaj mapo s programi</value></data>
+  <data name="Set_PreferQuiet" xml:space="preserve"><value>Tiho, kadar je mogoče</value></data>
+  <data name="Set_PreferQuiet_Desc" xml:space="preserve"><value>Privzeto za okno odstranjevanja: odstranjevalce zaženi brez oken, če to podpirajo.</value></data>
+  <data name="Set_RetryQuiet" xml:space="preserve"><value>Spodletelo tiho odstranitev ponovi običajno</value></data>
+  <data name="Set_RetryQuiet_Desc" xml:space="preserve"><value>Če tihi način spodleti, zaženi odstranjevalec še enkrat z oknom.</value></data>
+  <data name="Set_KillStuck" xml:space="preserve"><value>Ustavi zataknjene tihe odstranjevalce</value></data>
+  <data name="Set_KillStuck_Desc" xml:space="preserve"><value>Tihi odstranjevalec, ki dolgo ne naredi ničesar, se zapre.</value></data>
+  <data name="Set_ClickThrough" xml:space="preserve"><value>Samodejno klikaj po odstranjevalcih</value></data>
+  <data name="Set_ClickThrough_Desc" xml:space="preserve"><value>Za odstranjevalce brez tihega načina: namesto vas pritisne »Naprej / Odstrani / Dokončaj«. Zaprite druge programe, ki bi lahko prejeli klike.</value></data>
+  <data name="Set_KillClickThrough" xml:space="preserve"><value>Ustavi samodejno klikanje, če se zatakne</value></data>
+  <data name="Set_KillClickThrough_Desc" xml:space="preserve"><value>Zapre odstranjevalec, če samodejni kliki ne morejo naprej.</value></data>
+  <data name="Set_Daemon" xml:space="preserve"><value>Uporabi enega skupnega pomočnika za klikanje</value></data>
+  <data name="Set_Daemon_Desc" xml:space="preserve"><value>Hitreje pri veliko programih. Hkrati ne uporabljajte samodejnega klikanja v Bulk Crap Uninstaller.</value></data>
+  <data name="Set_Concurrent" xml:space="preserve"><value>Zaženi več odstranjevalcev hkrati</value></data>
+  <data name="Set_Concurrent_Desc" xml:space="preserve"><value>Skupaj se izvajajo samo tisti, ki se ne morejo ovirati (različne mape, največ en MSI).</value></data>
+  <data name="Set_MaxConcurrent" xml:space="preserve"><value>Največ hkrati</value></data>
+  <data name="Set_MaxConcurrent_Desc" xml:space="preserve"><value>Koliko odstranjevalcev se lahko izvaja hkrati.</value></data>
+  <data name="Set_OneLoud" xml:space="preserve"><value>Samo en odstranjevalec z oknom naenkrat</value></data>
+  <data name="Set_OneLoud_Desc" xml:space="preserve"><value>Dve okni odstranjevalcev hkrati begata in se lahko borita za klike.</value></data>
+  <data name="Set_RestorePoint" xml:space="preserve"><value>Obnovitvena točka sistema</value></data>
+  <data name="Set_RestorePoint_Desc" xml:space="preserve"><value>Pred odstranjevanjem. »Vprašaj« prikaže stikalo v oknu odstranjevanja. Windows ustvari največ eno na 24 ur.</value></data>
+  <data name="RestorePoint_Ask" xml:space="preserve"><value>Vprašaj</value></data>
+  <data name="RestorePoint_Always" xml:space="preserve"><value>Vedno</value></data>
+  <data name="RestorePoint_Never" xml:space="preserve"><value>Nikoli</value></data>
+  <data name="Set_PreventSleep" xml:space="preserve"><value>Med odstranjevanjem ohrani računalnik buden</value></data>
+  <data name="Set_PreventSleep_Desc" xml:space="preserve"><value>Spanje je blokirano, dokler se ne konča zadnji odstranjevalec.</value></data>
+  <data name="Set_IgnoreProtection" xml:space="preserve"><value>Dovoli odstranjevanje zaščitenih sistemskih vnosov</value></data>
+  <data name="Set_IgnoreProtection_Desc" xml:space="preserve"><value>Nekateri deli sistema Windows so označeni kot zaščiteni in se preskočijo. Vklopite samo, če veste, kaj odstranjujete.</value></data>
+  <data name="Set_Simulate" xml:space="preserve"><value>Simulacija (nič se ne odstrani)</value></data>
+  <data name="Set_Simulate_Desc" xml:space="preserve"><value>Izvede celoten potek odstranjevanja in ostankov, ne da bi kaj zagnala ali izbrisala.</value></data>
+  <data name="Set_SearchAfter" xml:space="preserve"><value>Po odstranjevanju poišči ostanke</value></data>
+  <data name="Set_SearchAfter_Desc" xml:space="preserve"><value>Datoteke, mape in registrski vnosi, ki jih je pustil odstranjevalec. Pregledate jih, preden se kar koli odstrani.</value></data>
+  <data name="Set_Preselect" xml:space="preserve"><value>Samodejno označi ostanke od</value></data>
+  <data name="Set_Preselect_Desc" xml:space="preserve"><value>Elementi s to ali višjo zanesljivostjo so že označeni; preostale označite sami.</value></data>
+  <data name="Set_ShowRisky" xml:space="preserve"><value>Prikaži malo verjetne ostanke</value></data>
+  <data name="Set_ShowRisky_Desc" xml:space="preserve"><value>Elementi, ki jim iskanje komaj zaupa, so na seznamu (nikoli označeni) z možnostjo »Prikaži malo verjetne zadetke«.</value></data>
+  <data name="Set_BackupRegistry" xml:space="preserve"><value>Pred odstranitvijo izvozi registrske ostanke</value></data>
+  <data name="Set_BackupRegistry_Desc" xml:space="preserve"><value>Shrani datoteke .reg, ki jih obnovite z dvoklikom. »Nikoli« odstrani registrske vnose brez kopije. Datoteke in mape gredo vedno v Koš.</value></data>
+  <data name="Set_BackupFolder" xml:space="preserve"><value>Mapa za varnostne kopije</value></data>
+  <data name="Set_BackupFolder_Desc" xml:space="preserve"><value>Kam gredo izvozi .reg (podmapa za vsako odstranitev).</value></data>
+  <data name="Set_BackupFolder_Default" xml:space="preserve"><value>Privzeto: podatkovna mapa programa</value></data>
+  <data name="Set_Protection_Intro" xml:space="preserve"><value>Ostanki v teh mapah se nikoli ne ponudijo in ne izbrišejo. Pripravljalne mape Vortex se povsod prepoznajo po označevalni datoteki.</value></data>
+  <data name="Set_AddProtectedFolder" xml:space="preserve"><value>Dodaj zaščiteno mapo</value></data>
+  <data name="Set_RunCommands" xml:space="preserve"><value>Zaženi moje ukaze pred odstranjevanjem in po njem</value></data>
+  <data name="Set_RunCommands_Desc" xml:space="preserve"><value>Na primer najprej ustavi program za sinhronizacijo in ga nato znova zaženi. Vsak ukaz počaka na prejšnjega.</value></data>
+  <data name="Set_BeforeCommands" xml:space="preserve"><value>Pred prvim odstranjevalcem</value></data>
+  <data name="Set_BeforeCommands_Desc" xml:space="preserve"><value>En ukaz na vrstico: pot programa z argumenti.</value></data>
+  <data name="Set_AfterCommands" xml:space="preserve"><value>Po zadnjem odstranjevalcu</value></data>
+  <data name="Set_AfterCommands_Desc" xml:space="preserve"><value>Izvede se pred iskanjem ostankov.</value></data>
+  <data name="RestorePoint" xml:space="preserve"><value>Obnovitvena točka</value></data>
+  <data name="RestorePoint_Tip" xml:space="preserve"><value>Pred odstranjevanjem ustvari obnovitveno točko sistema</value></data>
+  <data name="Wizard_RestorePoint" xml:space="preserve"><value>Ustvarjam obnovitveno točko…</value></data>
+  <data name="Wizard_BeforeCommands" xml:space="preserve"><value>Izvajam vaše ukaze…</value></data>
+  <data name="Wizard_AfterCommands" xml:space="preserve"><value>Izvajam vaše ukaze…</value></data>
+  <data name="Wizard_Finishing" xml:space="preserve"><value>Zaključujem…</value></data>
+  <data name="Summary_RestorePointFailed" xml:space="preserve"><value>Brez obnovitvene točke: {0}</value></data>
+  <data name="Summary_CommandFailed" xml:space="preserve"><value>Ukaz ni uspel: {0}</value></data>
+  <data name="Col_QuietCommand" xml:space="preserve"><value>Ukaz za tiho odstranitev</value></data>
+  <data name="Col_UninstallerKind" xml:space="preserve"><value>Namestitveni program</value></data>
+  <data name="Col_Architecture" xml:space="preserve"><value>Biti</value></data>
+  <data name="Col_Startup" xml:space="preserve"><value>Samodejni zagon</value></data>
+  <data name="Col_Certificate" xml:space="preserve"><value>Potrdilo</value></data>
+  <data name="Col_Integrity" xml:space="preserve"><value>Odstranjevalec</value></data>
+  <data name="Col_SystemComponent" xml:space="preserve"><value>Sestavni del sistema</value></data>
+  <data name="Col_Protected" xml:space="preserve"><value>Zaščiteno</value></data>
+  <data name="Col_ProductCode" xml:space="preserve"><value>Koda izdelka</value></data>
+  <data name="Col_AboutUrl" xml:space="preserve"><value>Spletno mesto</value></data>
+  <data name="Col_InstallSource" xml:space="preserve"><value>Vir namestitve</value></data>
+  <data name="Col_UninstallerLocation" xml:space="preserve"><value>Mapa odstranjevalca</value></data>
+  <data name="Col_ModifyCommand" xml:space="preserve"><value>Ukaz za spremembo</value></data>
+  <data name="Col_Comment" xml:space="preserve"><value>Komentar</value></data>
+  <data name="Col_Note" xml:space="preserve"><value>Moja opomba</value></data>
+  <data name="Yes" xml:space="preserve"><value>Da</value></data>
+  <data name="Integrity_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Integrity_Missing" xml:space="preserve"><value>Manjka</value></data>
+  <data name="StartupPartly" xml:space="preserve"><value>{0} od {1}</value></data>
+  <data name="Cert_Verified" xml:space="preserve"><value>✓ {0}</value></data>
+  <data name="Cert_Unverified" xml:space="preserve"><value>{0} (ni preverjeno)</value></data>
+  <data name="Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Set_TabInterface" xml:space="preserve"><value>Vmesnik</value></data>
+  <data name="Set_GroupAppList" xml:space="preserve"><value>Seznam programov</value></data>
+  <data name="Set_DoubleClick" xml:space="preserve"><value>Dvoklik na program</value></data>
+  <data name="Set_DoubleClick_Desc" xml:space="preserve"><value>Kaj se zgodi ob dvokliku na vrstico seznama.</value></data>
+  <data name="DoubleClick_ToggleCheck" xml:space="preserve"><value>Označi / počisti</value></data>
+  <data name="DoubleClick_Uninstall" xml:space="preserve"><value>Odstrani</value></data>
+  <data name="DoubleClick_OpenFolder" xml:space="preserve"><value>Odpri namestitveno mapo</value></data>
+  <data name="DoubleClick_Nothing" xml:space="preserve"><value>Ne naredi ničesar</value></data>
+  <data name="InvertChecks" xml:space="preserve"><value>Obrni oznake prikazanih programov</value></data>
+  <data name="Action_ErrorTitle" xml:space="preserve"><value>Nekaj je šlo narobe</value></data>
+  <data name="Action_Protected" xml:space="preserve"><value>»{0}« je zaščiten (označen kot neodstranljiv). Če ga želite spremeniti, dovolite odstranjevanje zaščitenih vnosov v Nastavitve → Odstranjevanje.</value></data>
+  <data name="Search_Title" xml:space="preserve"><value>Poišči na spletu</value></data>
+  <data name="Search_Confirm" xml:space="preserve"><value>Odprem iskalne strani ({0}) na {1}?</value></data>
+  <data name="Search_Open" xml:space="preserve"><value>Odpri</value></data>
+  <data name="Note_Title" xml:space="preserve"><value>Moja opomba</value></data>
+  <data name="Note_MessageOne" xml:space="preserve"><value>Opomba za »{0}« (vidna v stolpcu »Moja opomba«; prazna jo odstrani):</value></data>
+  <data name="Note_Message" xml:space="preserve"><value>Opomba za programe: {0} (prazna jo odstrani):</value></data>
+  <data name="Rename_Title" xml:space="preserve"><value>Preimenuj</value></data>
+  <data name="Rename_Message" xml:space="preserve"><value>Novo ime za »{0}«. Spremeni se samo ime na seznamu odstranjevanja (DisplayName v registru); program sam ostane nespremenjen.</value></data>
+  <data name="Rename_Invalid" xml:space="preserve"><value>Ime je prazno ali vsebuje nedovoljene znake.</value></data>
+  <data name="Autostart_Title" xml:space="preserve"><value>Samodejni zagon</value></data>
+  <data name="Autostart_Done" xml:space="preserve"><value>Onemogočeni vnosi samodejnega zagona: {0}. Znova jih omogočite v upravitelju zagona.</value></data>
+  <data name="DeleteKey_Title" xml:space="preserve"><value>Izbriši registrski vnos</value></data>
+  <data name="DeleteKey_Confirm" xml:space="preserve"><value>Izbrišem iz registra vnose za odstranitev programov ({0})? Izginejo s seznama nameščenih programov, njihove datoteke pa ostanejo na disku in odstranjevalci ne bodo več navedeni. Če niste prepričani, najprej naredite varnostno kopijo (Ctrl+B).</value></data>
+  <data name="DeleteKey_Skipped" xml:space="preserve"><value>Preskočeni zaščiteni programi: {0}.</value></data>
+  <data name="DeleteKey_Ok" xml:space="preserve"><value>Izbriši vnose</value></data>
+  <data name="Backup_Title" xml:space="preserve"><value>Varnostno kopiraj registrske vnose</value></data>
+  <data name="Backup_Filter" xml:space="preserve"><value>Registrska datoteka (*.reg)|*.reg</value></data>
+  <data name="Backup_Nothing" xml:space="preserve"><value>Nič ni bilo izvoženo: izbrani programi nimajo registrskih vnosov.</value></data>
+  <data name="Ownership_Title" xml:space="preserve"><value>Prevzemi lastništvo</value></data>
+  <data name="Ownership_Confirm" xml:space="preserve"><value>Naj skrbniki postanejo lastniki te mape s polnim dostopom? Uporabite, kadar mape zaradi dovoljenj ni mogoče izbrisati.</value></data>
+  <data name="Ownership_Ok" xml:space="preserve"><value>Prevzemi lastništvo</value></data>
+  <data name="Op_Uninstall" xml:space="preserve"><value>Odstrani</value></data>
+  <data name="Op_UninstallQuietly" xml:space="preserve"><value>Odstrani tiho</value></data>
+  <data name="Op_Modify" xml:space="preserve"><value>Spremeni</value></data>
+  <data name="Op_Copy" xml:space="preserve"><value>Kopiraj v odložišče</value></data>
+  <data name="Op_CopyFull" xml:space="preserve"><value>Vse informacije</value></data>
+  <data name="Op_CopyName" xml:space="preserve"><value>Ime programa</value></data>
+  <data name="Op_CopyProductCode" xml:space="preserve"><value>Koda izdelka (GUID)</value></data>
+  <data name="Op_CopyRegistryPath" xml:space="preserve"><value>Polna pot v registru</value></data>
+  <data name="Op_CopyUninstallString" xml:space="preserve"><value>Ukaz za odstranitev</value></data>
+  <data name="Op_OpenInExplorer" xml:space="preserve"><value>Odpri v Raziskovalcu</value></data>
+  <data name="Op_OpenInstallFolder" xml:space="preserve"><value>Mesto namestitve</value></data>
+  <data name="Op_OpenUninstallerFolder" xml:space="preserve"><value>Mesto odstranjevalca</value></data>
+  <data name="Op_OpenSourceFolder" xml:space="preserve"><value>Vir namestitve</value></data>
+  <data name="Op_OpenWebPage" xml:space="preserve"><value>Odpri spletno stran</value></data>
+  <data name="Op_SearchOnline" xml:space="preserve"><value>Poišči na spletu</value></data>
+  <data name="Op_Run" xml:space="preserve"><value>Zaženi</value></data>
+  <data name="Op_Note" xml:space="preserve"><value>Moja opomba…</value></data>
+  <data name="Op_MsiExec" xml:space="preserve"><value>Odstrani z MsiExec</value></data>
+  <data name="Op_MsiConfigure" xml:space="preserve"><value>Namesti ali nastavi (/I)</value></data>
+  <data name="Op_MsiUninstall" xml:space="preserve"><value>Odstrani (/X)</value></data>
+  <data name="Op_MsiQuiet" xml:space="preserve"><value>Odstrani tiho (/X /qb)</value></data>
+  <data name="Op_Rename" xml:space="preserve"><value>Preimenuj…</value></data>
+  <data name="Op_DisableAutostart" xml:space="preserve"><value>Onemogoči samodejni zagon</value></data>
+  <data name="Op_DeleteKey" xml:space="preserve"><value>Izbriši registrski vnos…</value></data>
+  <data name="Op_Backup" xml:space="preserve"><value>Varnostno kopiraj registrski vnos…</value></data>
+  <data name="Op_Regedit" xml:space="preserve"><value>Odpri v Regeditu</value></data>
+  <data name="Op_TakeOwnership" xml:space="preserve"><value>Prevzemi lastništvo</value></data>
+  <data name="Menu_File" xml:space="preserve"><value>Datoteka</value></data>
+  <data name="Menu_Reload" xml:space="preserve"><value>Znova naloži programe</value></data>
+  <data name="Menu_Exit" xml:space="preserve"><value>Izhod</value></data>
+  <data name="Menu_View" xml:space="preserve"><value>Pogled</value></data>
+  <data name="Menu_Search" xml:space="preserve"><value>Išči</value></data>
+  <data name="Menu_AutoResize" xml:space="preserve"><value>Prilagodi širino stolpcev</value></data>
+  <data name="Menu_Selection" xml:space="preserve"><value>Izbor</value></data>
+  <data name="Menu_BasicOps" xml:space="preserve"><value>Osnovna opravila</value></data>
+  <data name="Menu_AdvancedOps" xml:space="preserve"><value>Napredna opravila</value></data>
+  <data name="Menu_Tools" xml:space="preserve"><value>Orodja</value></data>
+  <data name="Set_DetailsView" xml:space="preserve"><value>Podrobnosti programa</value></data>
+  <data name="Set_DetailsView_Desc" xml:space="preserve"><value>Drsno: podokno zdrsne čez seznam in se zapre s klikom drugam. Zasidrano: podokno ob seznamu sledi izbranemu programu. Izklopljeno: podrobnosti se odprejo v oknu lastnosti.</value></data>
+  <data name="DetailsView_SlideOver" xml:space="preserve"><value>Drsno</value></data>
+  <data name="DetailsView_Docked" xml:space="preserve"><value>Zasidrano</value></data>
+  <data name="DetailsView_Off" xml:space="preserve"><value>Izklopljeno</value></data>
+  <data name="DoubleClick_ShowDetails" xml:space="preserve"><value>Pokaži podrobnosti</value></data>
+  <data name="DoubleClick_Properties" xml:space="preserve"><value>Odpri lastnosti</value></data>
+  <data name="Menu_Details" xml:space="preserve"><value>Podrobnosti programa</value></data>
+  <data name="Op_ShowDetails" xml:space="preserve"><value>Pokaži podrobnosti</value></data>
+  <data name="Op_Properties" xml:space="preserve"><value>Lastnosti</value></data>
+  <data name="Details_Title" xml:space="preserve"><value>PODROBNOSTI</value></data>
+  <data name="Details_Hide" xml:space="preserve"><value>Skrij podokno s podrobnostmi</value></data>
+  <data name="Details_Close" xml:space="preserve"><value>Zapri (Esc)</value></data>
+  <data name="Details_Copy" xml:space="preserve"><value>Kopiraj</value></data>
+  <data name="Details_Open" xml:space="preserve"><value>Odpri</value></data>
+  <data name="Details_SectionUninstall" xml:space="preserve"><value>ODSTRANI</value></data>
+  <data name="Details_SectionLocations" xml:space="preserve"><value>MESTA</value></data>
+  <data name="Details_SectionAutostart" xml:space="preserve"><value>SAMODEJNI ZAGON</value></data>
+  <data name="Details_SectionSignature" xml:space="preserve"><value>PODPIS</value></data>
+  <data name="Details_Commands" xml:space="preserve"><value>Ukazi</value></data>
+  <data name="Details_UninstallVia" xml:space="preserve"><value>Odstrani: {0}</value></data>
+  <data name="Details_UnknownUninstaller" xml:space="preserve"><value>neznan odstranjevalec</value></data>
+  <data name="Details_QuietAvailable" xml:space="preserve"><value>se lahko izvede tiho</value></data>
+  <data name="Details_QuietMissing" xml:space="preserve"><value>ni tihega načina, njegovo okno bo postavljalo vprašanja</value></data>
+  <data name="Details_DisableAll" xml:space="preserve"><value>Onemogoči vse</value></data>
+  <data name="Details_NoSignature" xml:space="preserve"><value>Ni podpisano ali pa se podpis še preverja.</value></data>
+  <data name="Details_EditNote" xml:space="preserve"><value>Uredi opombo</value></data>
+  <data name="Details_Google" xml:space="preserve"><value>Išči v Googlu</value></data>
+  <data name="Autostart_Enabled" xml:space="preserve"><value>vklopljeno</value></data>
+  <data name="Autostart_Disabled" xml:space="preserve"><value>izklopljeno</value></data>
+  <data name="Notice_UninstallerMissing" xml:space="preserve"><value>Datoteka odstranjevalca manjka. Običajna odstranitev ne bo uspela; uporabite ročno odstranitev (odstranjevanje ostankov).</value></data>
+  <data name="Notice_Protected" xml:space="preserve"><value>Zaščiteno: program se je označil kot neodstranljiv (NoRemove). Preskoči se, dokler v nastavitvah ne dovolite odstranjevanja zaščitenih vnosov.</value></data>
+  <data name="Notice_Orphaned" xml:space="preserve"><value>Osirotela mapa: datoteke programa, ki ni več vpisan. Odstranitev izbriše mapo.</value></data>
+  <data name="Notice_SystemComponent" xml:space="preserve"><value>Sestavni del sistema: Windows ga skrije v »Programi in funkcije«; navadno je del drugega programa.</value></data>
+  <data name="Notice_Update" xml:space="preserve"><value>Posodobitev drugega programa; z odstranitvijo se ta program vrne v prejšnje stanje.</value></data>
+  <data name="Notice_Tweak" xml:space="preserve"><value>Prilagoditev sistema Windows: »odstranitev« spremeni nastavitev sistema.</value></data>
+  <data name="Prop_Title" xml:space="preserve"><value>Lastnosti</value></data>
+  <data name="Prop_TabOverview" xml:space="preserve"><value>Pregled</value></data>
+  <data name="Prop_TabUninstaller" xml:space="preserve"><value>Datoteka odstranjevalca</value></data>
+  <data name="Prop_TabRegistry" xml:space="preserve"><value>Register</value></data>
+  <data name="Prop_TabCertificate" xml:space="preserve"><value>Potrdilo</value></data>
+  <data name="Prop_TabAutostart" xml:space="preserve"><value>Samodejni zagon</value></data>
+  <data name="Prop_Name" xml:space="preserve"><value>Ime</value></data>
+  <data name="Prop_Value" xml:space="preserve"><value>Vrednost</value></data>
+  <data name="Prop_CopyAll" xml:space="preserve"><value>Kopiraj zavihek</value></data>
+  <data name="Prop_Save" xml:space="preserve"><value>Shrani v datoteko…</value></data>
+  <data name="Prop_SaveTitle" xml:space="preserve"><value>Shrani lastnosti</value></data>
+  <data name="Prop_SaveFilter" xml:space="preserve"><value>Besedilna datoteka (*.txt)|*.txt</value></data>
+  <data name="Prop_CopyValue" xml:space="preserve"><value>Kopiraj vrednost</value></data>
+  <data name="Prop_CopyRows" xml:space="preserve"><value>Kopiraj vrstice</value></data>
+  <data name="Prop_NoAutostart" xml:space="preserve"><value>Ta program nima vnosov samodejnega zagona.</value></data>
+  <data name="Prop_Failed" xml:space="preserve"><value>Ni bilo mogoče prebrati: {0}</value></data>
+  <data name="Prop_UninstallerMissing" xml:space="preserve"><value>Datoteka odstranjevalca ne obstaja: {0}</value></data>
+  <data name="Prop_NoUninstaller" xml:space="preserve"><value>Ta program nima datoteke odstranjevalca.</value></data>
+  <data name="Prop_MsiUninstaller" xml:space="preserve"><value>Ta program odstrani Windows Installer (msiexec); ločene datoteke odstranjevalca ni.</value></data>
+  <data name="Prop_NotInRegistry" xml:space="preserve"><value>Ta program v registru nima vnosa za odstranitev.</value></data>
+  <data name="Prop_NoCertificate" xml:space="preserve"><value>Na odstranjevalcu in datotekah programa ni bilo najdenega podpisa.</value></data>
+  <data name="CertProp_Signer" xml:space="preserve"><value>Podpisal</value></data>
+  <data name="CertProp_Trusted" xml:space="preserve"><value>Windows mu zaupa</value></data>
+  <data name="CertProp_IssuedBy" xml:space="preserve"><value>Izdal</value></data>
+  <data name="CertProp_ValidFrom" xml:space="preserve"><value>Velja od</value></data>
+  <data name="CertProp_ValidTo" xml:space="preserve"><value>Velja do</value></data>
+  <data name="CertProp_Subject" xml:space="preserve"><value>Zadeva</value></data>
+  <data name="CertProp_Issuer" xml:space="preserve"><value>Izdajatelj</value></data>
+  <data name="CertProp_SerialNumber" xml:space="preserve"><value>Serijska številka</value></data>
+  <data name="CertProp_Thumbprint" xml:space="preserve"><value>Prstni odtis</value></data>
+  <data name="CertProp_SignatureAlgorithm" xml:space="preserve"><value>Algoritem podpisa</value></data>
+  <data name="CertProp_Version" xml:space="preserve"><value>Različica</value></data>
+  <data name="Search_Contains" xml:space="preserve"><value>Vsebuje</value></data>
+  <data name="Search_AnyWord" xml:space="preserve"><value>Katera koli beseda</value></data>
+  <data name="Search_Equals" xml:space="preserve"><value>Je enako</value></data>
+  <data name="Search_StartsWith" xml:space="preserve"><value>Začne se z</value></data>
+  <data name="Search_EndsWith" xml:space="preserve"><value>Konča se z</value></data>
+  <data name="Search_Regex" xml:space="preserve"><value>Regularni izraz</value></data>
+  <data name="Search_Inverted" xml:space="preserve"><value>obrnjeno</value></data>
+  <data name="Search_Match" xml:space="preserve"><value>Primerjava</value></data>
+  <data name="Search_In" xml:space="preserve"><value>Išči v</value></data>
+  <data name="Search_Invert" xml:space="preserve"><value>Obrni rezultate (skrij zadetke)</value></data>
+  <data name="Search_ResetOptions" xml:space="preserve"><value>Ponastavi možnosti iskanja</value></data>
+  <data name="Search_Options_Tip" xml:space="preserve"><value>Možnosti iskanja</value></data>
+  <data name="Search_BadRegex" xml:space="preserve"><value>Neveljaven regularni izraz</value></data>
+  <data name="SearchIn_Default" xml:space="preserve"><value>Ime, založnik, mapa</value></data>
+  <data name="SearchIn_Everything" xml:space="preserve"><value>Vse lastnosti</value></data>
+  <data name="SearchIn_Folder" xml:space="preserve"><value>Namestitvena mapa</value></data>
+  <data name="SearchIn_Commands" xml:space="preserve"><value>Ukazi za odstranitev</value></data>
+  <data name="SearchIn_Registry" xml:space="preserve"><value>Registrski ključ</value></data>
+  <data name="Menu_QuickFilters" xml:space="preserve"><value>Hitri filtri</value></data>
+  <data name="QF_Default" xml:space="preserve"><value>Privzeti filtri</value></data>
+  <data name="QF_BasicOnly" xml:space="preserve"><value>Samo običajni programi</value></data>
+  <data name="QF_SystemOnly" xml:space="preserve"><value>Samo sestavni deli sistema</value></data>
+  <data name="QF_Everything" xml:space="preserve"><value>Vse</value></data>
+  <data name="QF_Autostart" xml:space="preserve"><value>Samo samodejno zagnani</value></data>
+  <data name="QF_WebBrowsers" xml:space="preserve"><value>Samo spletni brskalniki</value></data>
+  <data name="QF_Tweaks" xml:space="preserve"><value>Prilagoditve</value></data>
+  <data name="QF_Unregistered" xml:space="preserve"><value>Nevpisani (osirotele mape)</value></data>
+  <data name="QF_Updates" xml:space="preserve"><value>Posodobitve</value></data>
+  <data name="QF_Invalid" xml:space="preserve"><value>Manjkajoči odstranjevalec</value></data>
+  <data name="QF_WindowsFeatures" xml:space="preserve"><value>Funkcije sistema Windows</value></data>
+  <data name="QF_StoreApps" xml:space="preserve"><value>Aplikacije iz trgovine</value></data>
+  <data name="QF_View" xml:space="preserve"><value>Prikaži samo</value></data>
+  <data name="ShowOnly_SystemComponents" xml:space="preserve"><value>Samo sestavni deli sistema</value></data>
+  <data name="ShowOnly_Autostart" xml:space="preserve"><value>Samo samodejno zagnani</value></data>
+  <data name="ShowOnly_WebBrowsers" xml:space="preserve"><value>Samo spletni brskalniki</value></data>
+  <data name="ShowOnly_Tweaks" xml:space="preserve"><value>Samo prilagoditve</value></data>
+  <data name="ShowOnly_Updates" xml:space="preserve"><value>Samo posodobitve</value></data>
+  <data name="ShowOnly_Invalid" xml:space="preserve"><value>Samo brez odstranjevalca</value></data>
+  <data name="ShowOnly_Clear_Tip" xml:space="preserve"><value>Znova prikaži vse</value></data>
+  <data name="Filter_Tweaks" xml:space="preserve"><value>Prilagoditve</value></data>
+  <data name="Filter_Invalid" xml:space="preserve"><value>Manjkajoči odstranjevalec</value></data>
+  <data name="Filter_HideMicrosoft" xml:space="preserve"><value>Skrij Microsoftove programe</value></data>
+  <data name="DontSave" xml:space="preserve"><value>Ne shrani</value></data>
+  <data name="Delete" xml:space="preserve"><value>Izbriši</value></data>
+  <data name="List_Header" xml:space="preserve"><value>SEZNAM ZA ODSTRANITEV</value></data>
+  <data name="List_Unsaved" xml:space="preserve"><value>Neshranjen seznam</value></data>
+  <data name="List_Unsaved_Tip" xml:space="preserve"><value>Neshranjene spremembe</value></data>
+  <data name="List_Open" xml:space="preserve"><value>Odpri seznam za odstranitev…</value></data>
+  <data name="List_Save" xml:space="preserve"><value>Shrani seznam</value></data>
+  <data name="List_SaveAs" xml:space="preserve"><value>Shrani seznam kot…</value></data>
+  <data name="List_SaveDefault" xml:space="preserve"><value>Shrani kot privzeti seznam</value></data>
+  <data name="List_DeleteDefault" xml:space="preserve"><value>Izbriši privzeti seznam</value></data>
+  <data name="List_AddSelected" xml:space="preserve"><value>Dodaj izbrane programe kot filtre</value></data>
+  <data name="List_More_Tip" xml:space="preserve"><value>Več</value></data>
+  <data name="List_Close" xml:space="preserve"><value>Zapri seznam (nazaj na filtre)</value></data>
+  <data name="List_Close_Tip" xml:space="preserve"><value>Zapri seznam in se vrni k običajnim filtrom</value></data>
+  <data name="List_FromFilters" xml:space="preserve"><value>Napredno filtriranje (seznam iz trenutnih filtrov)</value></data>
+  <data name="List_FromFilters_Tip" xml:space="preserve"><value>Trenutne filtre in iskanje pretvori v seznam za odstranitev, ki ga lahko urejate in shranite</value></data>
+  <data name="List_AdvancedFiltering" xml:space="preserve"><value>Napredno filtriranje…</value></data>
+  <data name="List_Hint" xml:space="preserve"><value>Program je prikazan, ko mu ustreza filter »Vključi« in noben filter »Izključi«. Filter ustreza, ko so izpolnjeni vsi njegovi pogoji. Seznami so združljivi z BCU (.bcul).</value></data>
+  <data name="List_Empty" xml:space="preserve"><value>Ni še filtrov: dodajte ga spodaj ali z desnim klikom na programe → Vključi na seznam.</value></data>
+  <data name="List_AddFilter" xml:space="preserve"><value>Dodaj filter</value></data>
+  <data name="List_NewFilter" xml:space="preserve"><value>Nov filter</value></data>
+  <data name="List_AddCondition" xml:space="preserve"><value>Pogoj</value></data>
+  <data name="List_RemoveFilter" xml:space="preserve"><value>Odstrani filter</value></data>
+  <data name="List_RemoveCondition" xml:space="preserve"><value>Odstrani pogoj</value></data>
+  <data name="List_Enabled_Tip" xml:space="preserve"><value>Filter je vklopljen</value></data>
+  <data name="List_IncludeShort" xml:space="preserve"><value>Vključi</value></data>
+  <data name="List_ExcludeShort" xml:space="preserve"><value>Izključi</value></data>
+  <data name="List_InvertCondition" xml:space="preserve"><value>Obrni</value></data>
+  <data name="List_InvertCondition_Tip" xml:space="preserve"><value>Ustreza programom, ki tega pogoja NE izpolnjujejo</value></data>
+  <data name="List_Include" xml:space="preserve"><value>Vključi na seznam</value></data>
+  <data name="List_Exclude" xml:space="preserve"><value>Izključi s seznama</value></data>
+  <data name="List_FileFilter" xml:space="preserve"><value>Seznami za odstranitev (*.bcul)|*.bcul|Vse datoteke (*.*)|*.*</value></data>
+  <data name="List_OpenTitle" xml:space="preserve"><value>Odpri seznam za odstranitev</value></data>
+  <data name="List_SaveAsTitle" xml:space="preserve"><value>Shrani seznam za odstranitev</value></data>
+  <data name="List_SaveTitle" xml:space="preserve"><value>Neshranjen seznam za odstranitev</value></data>
+  <data name="List_SaveQuestion" xml:space="preserve"><value>Shranim spremembe v »{0}«?</value></data>
+  <data name="List_OpenError" xml:space="preserve"><value>Seznama za odstranitev ni bilo mogoče odpreti</value></data>
+  <data name="List_SaveError" xml:space="preserve"><value>Seznama za odstranitev ni bilo mogoče shraniti</value></data>
+  <data name="List_DeleteDefaultTitle" xml:space="preserve"><value>Izbriši privzeti seznam</value></data>
+  <data name="List_DeleteDefaultQuestion" xml:space="preserve"><value>Izbrišem privzeti seznam za odstranitev? Ob zagonu se ne bo več naložil.</value></data>
+  <data name="Set_AutoLoadList" xml:space="preserve"><value>Ob zagonu naloži privzeti seznam za odstranitev</value></data>
+  <data name="Set_AutoLoadList_Desc" xml:space="preserve"><value>Ob zagonu programa odpre Default.bcul (shranjen z »Shrani kot privzeti seznam«).</value></data>
+  <data name="Set_TabAppearance" xml:space="preserve"><value>Videz</value></data>
+  <data name="Set_Language_Desc" xml:space="preserve"><value>Velja po ponovnem zagonu; ponujen bo ob shranjevanju.</value></data>
+  <data name="Language_RestartTitle" xml:space="preserve"><value>Jezik je spremenjen</value></data>
+  <data name="Set_Theme" xml:space="preserve"><value>Tema</value></data>
+  <data name="Set_Accent" xml:space="preserve"><value>Barva poudarka</value></data>
+  <data name="Set_Language" xml:space="preserve"><value>Jezik</value></data>
+  <data name="Export_Data" xml:space="preserve"><value>Izvozi podatke izbranih programov…</value></data>
+  <data name="Export_Batch" xml:space="preserve"><value>Izvozi v paketni skript za odstranitev…</value></data>
+  <data name="Export_Store" xml:space="preserve"><value>Ustvari skript PowerShell za odstranitev aplikacij iz trgovine…</value></data>
+  <data name="Export_DataTitle" xml:space="preserve"><value>Izvozi podatke programov</value></data>
+  <data name="Export_DataFilter" xml:space="preserve"><value>XML, oblika BCU (*.xml)|*.xml|CSV za Excel (*.csv)|*.csv|JSON (*.json)|*.json</value></data>
+  <data name="Export_BatchTitle" xml:space="preserve"><value>Izvozi paketni skript za odstranitev</value></data>
+  <data name="Export_BatchFilter" xml:space="preserve"><value>Paketna datoteka (*.bat)|*.bat</value></data>
+  <data name="Export_StoreTitle" xml:space="preserve"><value>Ustvari skript PowerShell za odstranitev</value></data>
+  <data name="Export_StoreFilter" xml:space="preserve"><value>Skript PowerShell (*.ps1)|*.ps1</value></data>
+  <data name="Export_Error" xml:space="preserve"><value>Izvoz ni uspel</value></data>
+  <data name="Menu_Help" xml:space="preserve"><value>Pomoč</value></data>
+  <data name="Tools_RestorePoint" xml:space="preserve"><value>Ustvari obnovitveno točko</value></data>
+  <data name="Tools_RestorePointName" xml:space="preserve"><value>Mass Package Purger: ročna obnovitvena točka</value></data>
+  <data name="Tools_RestorePointDone" xml:space="preserve"><value>Obnovitvena točka je ustvarjena.</value></data>
+  <data name="Tools_Recovery" xml:space="preserve"><value>Odpri Obnovitev sistema</value></data>
+  <data name="Tools_DiskCleanup" xml:space="preserve"><value>Zaženi Čiščenje diska</value></data>
+  <data name="Tools_Troubleshooter" xml:space="preserve"><value>Odpravi težave z odstranjevanjem (Microsoft)</value></data>
+  <data name="Tools_ShowHideUpdates" xml:space="preserve"><value>Pokaži ali skrij posodobitve (Microsoft)</value></data>
+  <data name="Tools_NetFx3" xml:space="preserve"><value>Namesti .NET Framework 3.5</value></data>
+  <data name="Tools_NetFx3_Question" xml:space="preserve"><value>Omogočim .NET Framework 3.5 z orodjem DISM? Potrebujejo ga starejši programi; Windows prenese datoteke iz storitve Windows Update. Napredek je viden v oknu konzole.</value></data>
+  <data name="Tools_Install" xml:space="preserve"><value>Namesti</value></data>
+  <data name="Tools_ProgramsAndFeatures" xml:space="preserve"><value>Odpri »Programi in funkcije«</value></data>
+  <data name="Help_Logs" xml:space="preserve"><value>Odpri mapo z dnevniki</value></data>
+  <data name="Help_ResetSettings" xml:space="preserve"><value>Ponastavi vse nastavitve</value></data>
+  <data name="Help_ResetSettings_Question" xml:space="preserve"><value>Ponastavim vse nastavitve (filtre, stolpce, videz, zaščitene mape) na privzete? Program se znova zažene.</value></data>
+  <data name="Help_UninstallSelf" xml:space="preserve"><value>Odstrani Mass Package Purger</value></data>
+  <data name="Help_UninstallSelf_Question" xml:space="preserve"><value>Zaprem ta program in zaženem njegov odstranjevalec?</value></data>
+  <data name="About_Title" xml:space="preserve"><value>O programu Mass Package Purger</value></data>
+  <data name="About_Text" xml:space="preserve"><value>Mass Package Purger {0}, avtor Dorennor\nNeuradna razvejitev in posodobitev programa Bulk Crap Uninstaller, ki ga je ustvaril Marcin Szeniak: njegove funkcije, napisane na novo, z novim vmesnikom. Brez BCU ne bi bilo ničesar od tega.\nIzvirni projekt: https://github.com/Klocman/Bulk-Crap-Uninstaller\nTo ni uradna izdaja BCU: težav s to razvejitvijo ne prijavljajte projektu BCU.</value></data>
+  <data name="About_Licences" xml:space="preserve"><value>Bulk Crap Uninstaller — Apache License 2.0, © Marcin Szeniak; na novo napisane in spremenjene datoteke so označene (BCU-Licence.txt, BCU-NOTICE.txt)\nWPF-UI — MIT, © Leszek Pomianowski\nCommunityToolkit.Mvvm — MIT, © .NET Foundation\nTaskScheduler — MIT, © David Hall\nFlaUI — MIT, © Roemer\n.NET, Microsoft.Extensions, CsWin32 — MIT, © .NET Foundation, Microsoft\nDebloat-Windows-10 — Beer-ware, W4RH4WK\nSift4 — Siderite\nPolna besedila: Third-Party-Licences.txt. Vse datoteke so ob programu.</value></data>
+  <data name="Startup_Title" xml:space="preserve"><value>Upravitelj zagona</value></data>
+  <data name="Startup_OpenFile" xml:space="preserve"><value>Odpri mesto datoteke</value></data>
+  <data name="Startup_OpenDefinition" xml:space="preserve"><value>Odpri, kjer je določeno (register, mapa, Razporejevalnik opravil)</value></data>
+  <data name="Startup_Run" xml:space="preserve"><value>Zaženi ukaz</value></data>
+  <data name="Startup_Copy" xml:space="preserve"><value>Kopiraj podrobnosti</value></data>
+  <data name="Startup_Backup" xml:space="preserve"><value>Ustvari varnostno kopijo…</value></data>
+  <data name="Startup_MoveToRegistry" xml:space="preserve"><value>Premakni v register</value></data>
+  <data name="Startup_AllUsers" xml:space="preserve"><value>Zaženi za vse uporabnike</value></data>
+  <data name="Startup_Enabled" xml:space="preserve"><value>Omogočeno</value></data>
+  <data name="Startup_Delete" xml:space="preserve"><value>Izbriši</value></data>
+  <data name="Startup_Export" xml:space="preserve"><value>Izvozi…</value></data>
+  <data name="Startup_Export_Tip" xml:space="preserve"><value>Izbrane vnose (ali vse prikazane) shrani v besedilno datoteko</value></data>
+  <data name="Startup_Search" xml:space="preserve"><value>Išči vnose</value></data>
+  <data name="Startup_On" xml:space="preserve"><value>Vkl.</value></data>
+  <data name="Startup_Kind" xml:space="preserve"><value>Vrsta</value></data>
+  <data name="Startup_Location" xml:space="preserve"><value>Mesto</value></data>
+  <data name="Startup_Command" xml:space="preserve"><value>Ukaz</value></data>
+  <data name="Startup_Count" xml:space="preserve"><value>Vnosi: {0}, omogočeni: {1}</value></data>
+  <data name="StartupKind_All" xml:space="preserve"><value>Vse</value></data>
+  <data name="StartupKind_Startup" xml:space="preserve"><value>Zagon</value></data>
+  <data name="StartupKind_ScheduledTask" xml:space="preserve"><value>Načrtovano opravilo</value></data>
+  <data name="StartupKind_Service" xml:space="preserve"><value>Storitev</value></data>
+  <data name="StartupKind_BrowserHelper" xml:space="preserve"><value>Dodatek brskalnika</value></data>
+  <data name="Startup_DeleteTitle" xml:space="preserve"><value>Izbriši vnose samodejnega zagona</value></data>
+  <data name="Startup_DeleteQuestion" xml:space="preserve"><value>Dokončno izbrišem te vnose? Navadno jih je dovolj onemogočiti; če niste prepričani, najprej ustvarite varnostno kopijo.</value></data>
+  <data name="Startup_AlreadyExists" xml:space="preserve"><value>»{0}« ni bil premaknjen: na novem mestu že obstaja vnos s tem imenom.</value></data>
+  <data name="Startup_BackupTitle" xml:space="preserve"><value>Mapa za varnostno kopijo</value></data>
+  <data name="Startup_ExportTitle" xml:space="preserve"><value>Izvozi vnose samodejnega zagona</value></data>
+  <data name="Startup_ExportFilter" xml:space="preserve"><value>Besedilna datoteka (*.txt)|*.txt</value></data>
+  <data name="Startup_Error" xml:space="preserve"><value>Vnosa samodejnega zagona ni bilo mogoče spremeniti</value></data>
+  <data name="Target_Title" xml:space="preserve"><value>Odstrani prek okna, bližnjice ali datoteke</value></data>
+  <data name="Target_Menu" xml:space="preserve"><value>Odstrani prek okna, bližnjice ali datoteke…</value></data>
+  <data name="Target_Intro" xml:space="preserve"><value>Pokažite na program, ki ga želite odstraniti: v njegovi mapi se poiščejo nameščeni programi, ki nato gredo v čarovnika za odstranjevanje.</value></data>
+  <data name="Target_Drag" xml:space="preserve"><value>Povlecite to na okno programa</value></data>
+  <data name="Target_DragHint" xml:space="preserve"><value>Držite levi gumb, premaknite se na okno, spustite</value></data>
+  <data name="Target_PickFile" xml:space="preserve"><value>Izberi datoteko ali bližnjico…</value></data>
+  <data name="Target_PickFolder" xml:space="preserve"><value>Izberi mapo…</value></data>
+  <data name="Target_DropHint" xml:space="preserve"><value>…ali sem spustite datoteke, bližnjice ali mape</value></data>
+  <data name="Target_FileFilter" xml:space="preserve"><value>Programi in bližnjice (*.exe;*.lnk)|*.exe;*.lnk|Vse datoteke (*.*)|*.*</value></data>
+  <data name="Target_NoFolder" xml:space="preserve"><value>Ti cilji ne vodijo do uporabne mape (sistemske in uporabniške mape se preskočijo).</value></data>
+  <data name="FromDir_Menu" xml:space="preserve"><value>Odstrani iz mape…</value></data>
+  <data name="FromDir_Pick" xml:space="preserve"><value>Mapa programa za odstranitev</value></data>
+  <data name="FromDir_Searching" xml:space="preserve"><value>Iščem programe v mapi…</value></data>
+  <data name="FromDir_NothingTitle" xml:space="preserve"><value>Ničesar ni za odstraniti</value></data>
+  <data name="FromDir_Nothing" xml:space="preserve"><value>V tej mapi ni bil najden noben nameščen program ali odstranjevalec.</value></data>
+  <data name="FromDir_SomeNothing" xml:space="preserve"><value>V teh mapah ni bilo nič najdeno; druge se nadaljujejo.</value></data>
+  <data name="ProgramFiles_Title" xml:space="preserve"><value>Počisti Program Files</value></data>
+  <data name="Manual_TitleOne" xml:space="preserve"><value>Ročna odstranitev: {0}</value></data>
+  <data name="Manual_TitleMany" xml:space="preserve"><value>Ročna odstranitev, programi: {0}</value></data>
+  <data name="Op_Manual" xml:space="preserve"><value>Odstrani ročno</value></data>
+  <data name="Summary_CleanupDone" xml:space="preserve"><value>Čiščenje je končano</value></data>
+  <data name="Summary_NothingFound" xml:space="preserve"><value>Ostankov ni bilo mogoče najti.</value></data>
+  <data name="Orphan_Title" xml:space="preserve"><value>Poišči osirotele mape</value></data>
+  <data name="Orphan_Menu" xml:space="preserve"><value>Poišči osirotele mape…</value></data>
+  <data name="Orphan_Search" xml:space="preserve"><value>Išči</value></data>
+  <data name="Orphan_Intro" xml:space="preserve"><value>Išče mape, ki so jih pustili odstranjeni programi. Nič se ne odstrani brez vašega pregleda; datoteke gredo v Koš.</value></data>
+  <data name="Leftover_Cat_ProgramFiles" xml:space="preserve"><value>Program Files</value></data>
+  <data name="Leftover_Cat_ProgramData" xml:space="preserve"><value>ProgramData</value></data>
+  <data name="Leftover_Cat_AppDataRoaming" xml:space="preserve"><value>AppData\Roaming</value></data>
+  <data name="Leftover_Cat_AppDataLocal" xml:space="preserve"><value>AppData\Local</value></data>
+  <data name="Leftover_Cat_AppDataLocalLow" xml:space="preserve"><value>AppData\LocalLow</value></data>
+  <data name="Leftover_Cat_GameSaves" xml:space="preserve"><value>Shranjene igre (Saved Games, My Games)</value></data>
+  <data name="Leftover_Cat_SteamLibraries" xml:space="preserve"><value>Knjižnice Steam</value></data>
+  <data name="Orphan_Note_ProgramFiles" xml:space="preserve"><value>Mape s programi brez nameščenega programa.</value></data>
+  <data name="Orphan_Note_ProgramData" xml:space="preserve"><value>Skupni podatki programov. Označijo se samo prazne mape.</value></data>
+  <data name="Orphan_Note_AppDataRoaming" xml:space="preserve"><value>Nastavitve vaših programov. Označijo se samo prazne mape; preostalo preglejte.</value></data>
+  <data name="Orphan_Note_AppDataLocal" xml:space="preserve"><value>Predpomnilniki in lokalni podatki. Označijo se samo prazne mape; preostalo preglejte.</value></data>
+  <data name="Orphan_Note_AppDataLocalLow" xml:space="preserve"><value>Večinoma podatki iger in vtičnikov brskalnika. Označijo se samo prazne mape.</value></data>
+  <data name="Orphan_Note_GameSaves" xml:space="preserve"><value>Shranjene igre, ki niso več nameščene. Nikoli označene.</value></data>
+  <data name="Orphan_Note_SteamLibraries" xml:space="preserve"><value>Mape iger, Delavnice in predpomnilnika senčilnikov, ki jih ne uporablja nobena nameščena igra Steam.</value></data>
+  <data name="Leftover_Reason_NoInstalledApp" xml:space="preserve"><value>Noben nameščen program nima tega imena</value></data>
+  <data name="Leftover_Reason_ChangedRecently" xml:space="preserve"><value>Spremenjeno v zadnjih 30 dneh: morda je še v uporabi</value></data>
+  <data name="Leftover_Reason_GameSaves" xml:space="preserve"><value>Shranjene igre: preglejte ročno</value></data>
+  <data name="Leftover_Reason_NoSteamManifest" xml:space="preserve"><value>Nobena nameščena igra Steam ne uporablja te mape</value></data>
+  <data name="Back" xml:space="preserve"><value>Nazaj</value></data>
+  <data name="Wizard_Summary" xml:space="preserve"><value>Za odstranitev: {0} · {1}</value></data>
+  <data name="Wizard_RelatedTitle" xml:space="preserve"><value>Morda želite odstraniti tudi</value></data>
+  <data name="Wizard_RelatedText" xml:space="preserve"><value>Programi, povezani z zgornjimi (ista družina izdelkov, posodobitve, dodatki). Nič od tega se ne odstrani, če ne dodate sami.</value></data>
+  <data name="Wizard_AddRelated" xml:space="preserve"><value>Dodaj</value></data>
+  <data name="Processes_Title" xml:space="preserve"><value>Zaprite zagnane programe</value></data>
+  <data name="Processes_Text" xml:space="preserve"><value>Ti programi uporabljajo datoteke, ki bodo odstranjene. Zaprite jih, da bo odstranitev uspela; čarovnik nato nadaljuje sam.</value></data>
+  <data name="Processes_Continue" xml:space="preserve"><value>Vseeno nadaljuj</value></data>
+  <data name="Processes_KillAll" xml:space="preserve"><value>Končaj vse</value></data>
+  <data name="Processes_Close" xml:space="preserve"><value>Zapri</value></data>
+  <data name="Processes_Close_Tip" xml:space="preserve"><value>Program prosi, naj se zapre (morda vpraša za shranjevanje); program brez okna se konča.</value></data>
+  <data name="Processes_Waiting" xml:space="preserve"><value>Čakam, da se programi zaprejo…</value></data>
+  <data name="Processes_StillRunning" xml:space="preserve"><value>Nadaljevano, medtem ko so še delovali: {0}</value></data>
+  <data name="Processes_KillFailed" xml:space="preserve"><value>Ni bilo mogoče končati {0}: {1}</value></data>
+  <data name="Wizard_RowQuiet" xml:space="preserve"><value>Tiho</value></data>
+  <data name="Wizard_RowLoud" xml:space="preserve"><value>Prikaže svoje okno</value></data>
+  <data name="Wizard_RowLoud_Tip" xml:space="preserve"><value>Ta program nima tihega odstranjevalca: odprlo se bo njegovo okno in morda postavljalo vprašanja.</value></data>
+  <data name="Wizard_LoudTitle" xml:space="preserve"><value>Vse ne more potekati tiho</value></data>
+  <data name="Wizard_LoudNotice" xml:space="preserve"><value>Brez tihega odstranjevalca: {0}. Odprla se bodo njihova okna; lahko jih izpustite in odstranite pozneje.</value></data>
+  <data name="Wizard_LeaveOutLoud" xml:space="preserve"><value>Izpusti jih</value></data>
+  <data name="Set_IntelligentSort" xml:space="preserve"><value>Pametni vrstni red odstranjevanja</value></data>
+  <data name="Set_IntelligentSort_Desc" xml:space="preserve"><value>Najprej programi z lastnimi okni, veliki in MSI zgodaj, posodobitve in preprosto brisanje map nazadnje.</value></data>
+  <data name="Ask_Always" xml:space="preserve"><value>Vedno</value></data>
+  <data name="Ask_Ask" xml:space="preserve"><value>Vprašaj vsakič</value></data>
+  <data name="Ask_Never" xml:space="preserve"><value>Nikoli</value></data>
+  <data name="Set_GroupFilters" xml:space="preserve"><value>Kaj prikazuje seznam</value></data>
+  <data name="Set_GroupFilters_Desc" xml:space="preserve"><value>Ista stikala kot v podoknu filtrov: spremenite jih tu ali tam.</value></data>
+  <data name="Set_F_HideMicrosoft" xml:space="preserve"><value>Skrij programe, ki jih je izdal Microsoft</value></data>
+  <data name="Set_F_Unregistered" xml:space="preserve"><value>Prikaži nevpisane programe (najdene samo na disku)</value></data>
+  <data name="Set_F_SystemComponents" xml:space="preserve"><value>Prikaži sestavne dele sistema</value></data>
+  <data name="Set_F_Protected" xml:space="preserve"><value>Prikaži zaščitene programe</value></data>
+  <data name="Set_F_Tweaks" xml:space="preserve"><value>Prikaži prilagoditve</value></data>
+  <data name="Set_F_Updates" xml:space="preserve"><value>Prikaži posodobitve</value></data>
+  <data name="Set_F_Features" xml:space="preserve"><value>Prikaži funkcije sistema Windows</value></data>
+  <data name="Set_F_Store" xml:space="preserve"><value>Prikaži aplikacije iz trgovine Microsoft Store</value></data>
+  <data name="Set_F_Invalid" xml:space="preserve"><value>Prikaži programe brez odstranjevalca</value></data>
+  <data name="Set_PreventShutdown" xml:space="preserve"><value>Med odstranjevanjem blokiraj zaustavitev in ponovni zagon</value></data>
+  <data name="Set_PreventShutdown_Desc" xml:space="preserve"><value>Windows vpraša, preden zapre program, da se odstranitev ne prekine na pol poti.</value></data>
+  <data name="Set_WarnLoud" xml:space="preserve"><value>Opozori na programe brez tihega odstranjevalca</value></data>
+  <data name="Set_WarnLoud_Desc" xml:space="preserve"><value>Pred tiho odstranitvijo pokaže, kateri programi bodo odprli svoja okna, in jih omogoča izpustiti.</value></data>
+  <data name="Shutdown_Reason" xml:space="preserve"><value>Odstranjevanje programov. Počakajte, da se konča.</value></data>
+  <data name="Leftovers_AskTitle" xml:space="preserve"><value>Poiščem ostanke?</value></data>
+  <data name="Leftovers_AskText" xml:space="preserve"><value>Odstranjevalci so končali. Poiščem datoteke, mape in registrske vnose, ki so jih pustili? Vse pregledate pred odstranitvijo.</value></data>
+  <data name="Leftovers_AskSearch" xml:space="preserve"><value>Išči</value></data>
+  <data name="Backup_AskTitle" xml:space="preserve"><value>Najprej izvozim registrske vnose?</value></data>
+  <data name="Backup_AskText" xml:space="preserve"><value>Shranim označene registrske vnose v datoteke .reg, preden se odstranijo? Z dvoklikom na tako datoteko vnose povrnete.</value></data>
+  <data name="Backup_AskYes" xml:space="preserve"><value>Izvozi</value></data>
+  <data name="Tb_Uninstall_Tip" xml:space="preserve"><value>Odstrani označene programe ali izbranega (Del)</value></data>
+  <data name="Tb_UninstallQuietly_Tip" xml:space="preserve"><value>Odstrani brez oken odstranjevalcev, kjer je mogoče (Shift+Del)</value></data>
+  <data name="Tb_Properties_Tip" xml:space="preserve"><value>Vse, kar je znano o izbranem programu (Alt+Enter)</value></data>
+  <data name="Tb_Settings_Tip" xml:space="preserve"><value>Nastavitve (Ctrl+P)</value></data>
+  <data name="Tb_Target" xml:space="preserve"><value>Odstrani s ciljanjem</value></data>
+  <data name="ListView_Header" xml:space="preserve"><value>Pogled seznama</value></data>
+  <data name="ListView_Checkboxes" xml:space="preserve"><value>Izbiraj s potrditvenimi polji</value></data>
+  <data name="ListView_Groups" xml:space="preserve"><value>Prikaži elemente v skupinah</value></data>
+  <data name="ListView_Certified" xml:space="preserve"><value>Poudari odstranjevalce s potrdilom</value></data>
+  <data name="ListView_Certified_Tip" xml:space="preserve"><value>Zelena: podpis je preverjen. Modra: podpisano, a podpisa ni bilo mogoče preveriti.</value></data>
+  <data name="ListView_Missing" xml:space="preserve"><value>Poudari manjkajoče odstranjevalce</value></data>
+  <data name="ListView_Missing_Tip" xml:space="preserve"><value>Siva: odstranjevalca ni več; odstraniti je mogoče samo ostanke.</value></data>
+  <data name="ListView_Special" xml:space="preserve"><value>Poudari posebne odstranjevalce</value></data>
+  <data name="ListView_Special_Tip" xml:space="preserve"><value>Oranžna: nevpisan program (najden samo na disku). Vijolična: trgovina, Steam, funkcije Windows, posodobitve, upravitelji paketov in skripti.</value></data>
+  <data name="ListView_ColorBlind" xml:space="preserve"><value>Način za barvno slepe</value></data>
+  <data name="ListView_ColorBlind_Tip" xml:space="preserve"><value>Barve, ki se ločijo tudi pri rdeče-zeleni barvni slepoti.</value></data>
+  <data name="Group_NoDate" xml:space="preserve"><value>Ni datuma namestitve</value></data>
+  <data name="Group_SizeUnknown" xml:space="preserve"><value>Velikost neznana</value></data>
+  <data name="Group_SizeHuge" xml:space="preserve"><value>10 GB in več</value></data>
+  <data name="Group_SizeLarge" xml:space="preserve"><value>1–10 GB</value></data>
+  <data name="Group_SizeMedium" xml:space="preserve"><value>100 MB – 1 GB</value></data>
+  <data name="Group_SizeSmall" xml:space="preserve"><value>10–100 MB</value></data>
+  <data name="Group_SizeTiny" xml:space="preserve"><value>Pod 10 MB</value></data>
+  <data name="Group_Empty" xml:space="preserve"><value>(prazno)</value></data>
+  <data name="Pane_ListView" xml:space="preserve"><value>POGLED SEZNAMA</value></data>
+  <data name="Pane_Highlight" xml:space="preserve"><value>POUDARI</value></data>
+  <data name="Pane_Checkboxes" xml:space="preserve"><value>Potrditvena polja</value></data>
+  <data name="Pane_Groups" xml:space="preserve"><value>Skupine</value></data>
+  <data name="Pane_Certified" xml:space="preserve"><value>Podpisani odstranjevalci</value></data>
+  <data name="Pane_Missing" xml:space="preserve"><value>Manjkajoči odstranjevalci</value></data>
+  <data name="Pane_Special" xml:space="preserve"><value>Posebni odstranjevalci</value></data>
+  <data name="Pane_ColorBlind" xml:space="preserve"><value>Barve za barvno slepe</value></data>
+  <data name="Pane_Checkboxes_Tip" xml:space="preserve"><value>Izbiraj programe s potrditvenimi polji. Izklopljeno: opravila veljajo za izbrane vrstice (Ctrl / Shift + klik).</value></data>
+  <data name="Pane_Groups_Tip" xml:space="preserve"><value>Združi seznam po stolpcu, po katerem je razvrščen.</value></data>
+  <data name="Group_NoPublisher" xml:space="preserve"><value>Ni založnika</value></data>
+  <data name="Group_NoVersion" xml:space="preserve"><value>Ni različice</value></data>
+  <data name="Group_Version" xml:space="preserve"><value>Različica {0}</value></data>
+  <data name="Sources_None" xml:space="preserve"><value>Nobeden</value></data>
+  <data name="Sources_None_Tip" xml:space="preserve"><value>Počisti oznake vseh virov in nato označi samo potrebne</value></data>
+  <data name="Sources_Multi_Tip" xml:space="preserve"><value>Ctrl + klik izbere več virov, Shift + klik obseg; klik na polje izbranega vira nato velja za vse izbrane.</value></data>
+  <data name="Sources_All_Tip" xml:space="preserve"><value>Označi vse vire</value></data>
+  <data name="Sources_Invert_Tip" xml:space="preserve"><value>Obrni: označeni viri postanejo neoznačeni in obratno</value></data>
+  <data name="Sources_Reset_Tip" xml:space="preserve"><value>Ponastavi vse filtre na privzeto</value></data>
+  <data name="SizeBox_FromPlaceholder" xml:space="preserve"><value>0</value></data>
+  <data name="SizeBox_ToPlaceholder" xml:space="preserve"><value>brez omejitve</value></data>
+  <data name="SizeBox_Tip" xml:space="preserve"><value>Velikost, kot je 150, 150 MB, 1,5 GB ali 2 TB (samo število pomeni megabajte). Prazno: brez omejitve.</value></data>
+  <data name="SizeUnit_Tip" xml:space="preserve"><value>Enota za samo število; enota, vpisana v polje, ima prednost</value></data>
+  <data name="ColumnFilter_Tip" xml:space="preserve"><value>Filtriraj po vrednostih tega stolpca</value></data>
+  <data name="ColumnFilter_Search" xml:space="preserve"><value>Išči vrednosti</value></data>
+  <data name="ColumnFilter_Clear" xml:space="preserve"><value>Prikaži vse</value></data>
+  <data name="ColumnFilter_All" xml:space="preserve"><value>Označi vse vrednosti (tiste, ki jih kaže iskanje)</value></data>
+  <data name="ColumnFilter_None" xml:space="preserve"><value>Počisti vse vrednosti (tiste, ki jih kaže iskanje)</value></data>
+  <data name="Tb_Modify_Tip" xml:space="preserve"><value>Zaženi namestitveni program v načinu sprememb: dodaj ali odstrani dele ali popravi. Samo za programe, ki to ponujajo.</value></data>
+  <data name="Wizard_Skip" xml:space="preserve"><value>Preskoči</value></data>
+  <data name="Wizard_Terminate" xml:space="preserve"><value>Prekini</value></data>
+  <data name="Wizard_TerminateTitle" xml:space="preserve"><value>Prekinem odstranjevalec?</value></data>
+  <data name="Wizard_TerminateText" xml:space="preserve"><value>Odstranjevalec programa »{0}« bo prisilno končan. Napol opravljena odstranitev lahko pokvari program; uporabite samo, če se odstranjevalec zatakne.</value></data>
+  <data name="Wizard_RunAgain" xml:space="preserve"><value>Znova zaženi odstranjevalec</value></data>
+  <data name="Wizard_RunAgain_Tip" xml:space="preserve"><value>Čakajoči, spodleteli ali preskočeni odstranjevalec znova postavi v vrsto, z njegovim oknom.</value></data>
+  <data name="Wizard_Manual" xml:space="preserve"><value>Odstrani ročno</value></data>
+  <data name="Wizard_Manual_Tip" xml:space="preserve"><value>Tega zadrži, poišči njegove ostanke in jih odstrani ročno (za pokvarjen odstranjevalec).</value></data>
+  <data name="Wizard_OpenFolder" xml:space="preserve"><value>Odpri namestitveno mapo</value></data>
+  <data name="Wizard_ModeQuiet" xml:space="preserve"><value>tiho</value></data>
+  <data name="Wizard_ModeLoud" xml:space="preserve"><value>s svojim oknom</value></data>
+  <data name="Wizard_SleepWhenDone" xml:space="preserve"><value>Po koncu preklopi računalnik v spanje</value></data>
+  <data name="Wizard_SleepWhenDone_Tip" xml:space="preserve"><value>Ko odstranjevalci (in iskanje ostankov) končajo, gre računalnik po 30-sekundnem odštevanju v spanje; to lahko prekličete. Pregled ostankov vas počaka.</value></data>
+  <data name="Wizard_SleepCountdown" xml:space="preserve"><value>Računalnik gre v spanje čez {0} s.</value></data>
+  <data name="Wizard_SleepCancel" xml:space="preserve"><value>Brez spanja</value></data>
+  <data name="Wizard_RowMenuHint" xml:space="preserve"><value>Desni klik na program za več: prekini, zaženi znova, odstrani ročno, mapa, lastnosti.</value></data>
+  <data name="Leftovers_Open" xml:space="preserve"><value>Odpri mesto</value></data>
+  <data name="Leftovers_Copy" xml:space="preserve"><value>Kopiraj</value></data>
+  <data name="Leftovers_ExportMenu" xml:space="preserve"><value>Prikazani seznam izvozi v besedilno datoteko…</value></data>
+  <data name="Leftovers_Export" xml:space="preserve"><value>Izvozi ostanke</value></data>
+  <data name="Leftovers_ExportFilter" xml:space="preserve"><value>Besedilna datoteka (*.txt)|*.txt</value></data>
+  <data name="Leftovers_ExportFailed" xml:space="preserve"><value>Seznama ni bilo mogoče shraniti: {0}</value></data>
+  <data name="Status_Certificates" xml:space="preserve"><value>Preverjam podpise…</value></data>
+  <data name="Status_Updates" xml:space="preserve"><value>Nalagam posodobitve sistema Windows…</value></data>
+  <data name="Op_CopyAdvanced" xml:space="preserve"><value>Napredno…</value></data>
+  <data name="CopyPattern_Title" xml:space="preserve"><value>Napredno kopiranje</value></data>
+  <data name="CopyPattern_Text" xml:space="preserve"><value>Vnesite vzorec; polja {Property} se izpolnijo za vsak izbrani program, vsak v svoji vrstici. Izberite lastnost s seznama in vstavi se pri kazalki.</value></data>
+  <data name="CopyPattern_Insert" xml:space="preserve"><value>Vstavi lastnost…</value></data>
+  <data name="CopyPattern_Unescape" xml:space="preserve"><value>Pretvori ubežne znake</value></data>
+  <data name="CopyPattern_Unescape_Tip" xml:space="preserve"><value>Pretvori \n, \t, \" in podobno v prave prelome vrstic, tabulatorje in narekovaje.</value></data>
+  <data name="CopyPattern_Preview" xml:space="preserve"><value>Rezultat</value></data>
+  <data name="CopyPattern_Copy" xml:space="preserve"><value>Kopiraj</value></data>
+  <data name="Help_SetupWizard" xml:space="preserve"><value>Čarovnik za nastavitev…</value></data>
+  <data name="Setup_Title" xml:space="preserve"><value>Prva nastavitev</value></data>
+  <data name="Setup_Page" xml:space="preserve"><value>Korak {0} od {1}</value></data>
+  <data name="Setup_Back" xml:space="preserve"><value>Nazaj</value></data>
+  <data name="Setup_Next" xml:space="preserve"><value>Naprej</value></data>
+  <data name="Setup_Finish" xml:space="preserve"><value>Dokončaj</value></data>
+  <data name="Setup_Skip" xml:space="preserve"><value>Preskoči</value></data>
+  <data name="Setup_Skip_Tip" xml:space="preserve"><value>Obdrži trenutne nastavitve; vse lahko pozneje spremenite v Nastavitvah.</value></data>
+  <data name="Setup_WelcomeTitle" xml:space="preserve"><value>Dobrodošli v Mass Package Purger</value></data>
+  <data name="Setup_WelcomeText" xml:space="preserve"><value>Nekaj izbir pred prvim iskanjem. Vse lahko pozneje spremenite v Nastavitvah (Ctrl+P).</value></data>
+  <data name="Setup_RestartNote" xml:space="preserve"><value>Novi jezik velja po ponovnem zagonu.</value></data>
+  <data name="Setup_ListTitle" xml:space="preserve"><value>Kaj prikazuje seznam</value></data>
+  <data name="Setup_ListText" xml:space="preserve"><value>Nekateri vnosi so privzeto skriti, ker lahko njihova odstranitev pokvari Windows ali druge programe. Prikažite jih samo, če veste, kaj so.</value></data>
+  <data name="Setup_IgnoreProtection" xml:space="preserve"><value>Dovoli odstranjevanje zaščitenih programov</value></data>
+  <data name="Setup_IgnoreProtection_Desc" xml:space="preserve"><value>Gonilniki, izvajalna okolja in deli sistema Windows so zaščiteni pred odstranitvijo. Vklopite samo, če morate katerega odstraniti.</value></data>
+  <data name="Setup_ViewTitle" xml:space="preserve"><value>Kako je videti seznam</value></data>
+  <data name="Setup_ViewText" xml:space="preserve"><value>Potrditvena polja ali navadna izbira, skupine in kateri programi imajo barvna imena.</value></data>
+  <data name="Setup_DoneText" xml:space="preserve"><value>To je vse. »Dokončaj« začne iskanje.</value></data>
+  <data name="Wizard_MoveTop" xml:space="preserve"><value>Premakni na vrh</value></data>
+  <data name="Wizard_MoveUp" xml:space="preserve"><value>Premakni gor</value></data>
+  <data name="Wizard_MoveDown" xml:space="preserve"><value>Premakni dol</value></data>
+  <data name="Wizard_MoveBottom" xml:space="preserve"><value>Premakni na dno</value></data>
+  <data name="Wizard_DragHint" xml:space="preserve"><value>Povlecite za spremembo vrstnega reda (od zgoraj navzdol); desni klik za več.</value></data>
+  <data name="View_Treemap" xml:space="preserve"><value>Prikaži zemljevid velikosti</value></data>
+  <data name="Help_Open" xml:space="preserve"><value>Odpri pomoč</value></data>
+  <data name="Wizard_Concurrent" xml:space="preserve"><value>Več hkrati</value></data>
+  <data name="Wizard_Concurrent_Tip" xml:space="preserve"><value>Zaženi do {0} tihih odstranjevalcev hkrati (tisti z lastnim oknom gredo še vedno posamično). Enako kot Nastavitve → Odstranjevanje.</value></data>
+  <data name="Col_DisplayIcon" xml:space="preserve"><value>Prikazana ikona</value></data>
+  <data name="Col_DateSource" xml:space="preserve"><value>Vir datuma namestitve</value></data>
+  <data name="DateSource_Reported" xml:space="preserve"><value>Namestitveni program</value></data>
+  <data name="DateSource_FileTime" xml:space="preserve"><value>Časi datotek</value></data>
+  <data name="Automation_Title" xml:space="preserve"><value>Samodejna odstranitev</value></data>
+  <data name="Automation_Heading" xml:space="preserve"><value>Odstranjujemo namesto vas</value></data>
+  <data name="Automation_Hint" xml:space="preserve"><value>Ta odstranjevalec nima tihega načina, zato se njegovi gumbi pritiskajo namesto vas. Dokler ne konča, ne tipkajte: uporablja tipkovnico.</value></data>
+  <data name="Automation_ShowUninstaller" xml:space="preserve"><value>Pokaži okno odstranjevalca</value></data>
+  <data name="Automation_Stop" xml:space="preserve"><value>Ustavi</value></data>
+  <data name="Automation_Stopping" xml:space="preserve"><value>Ustavljam…</value></data>
+  <data name="Automation_BadArguments" xml:space="preserve"><value>Pomočnik je bil zagnan z napačnimi argumenti.</value></data>
+  <data name="Automation_NotSupported" xml:space="preserve"><value>Odstranjevalcev vrste »{0}« ni mogoče avtomatizirati.</value></data>
+  <data name="Automation_NotFound" xml:space="preserve"><value>Odstranjevalec ne obstaja: {0}</value></data>
+  <data name="Automation_NotStarted" xml:space="preserve"><value>Odstranjevalec se ni zagnal.</value></data>
+  <data name="Automation_ProcessNotFound" xml:space="preserve"><value>Razpakiranega odstranjevalca NSIS ni bilo mogoče najti.</value></data>
+  <data name="Automation_Unpacking" xml:space="preserve"><value>Čakam, da se odstranjevalec razpakira…</value></data>
+  <data name="Automation_Attached" xml:space="preserve"><value>Delam z »{0}«</value></data>
+  <data name="Automation_Searching" xml:space="preserve"><value>Iščem njegovo okno…</value></data>
+  <data name="Automation_Window" xml:space="preserve"><value>Najdeno okno »{0}«</value></data>
+  <data name="Automation_WindowClosed" xml:space="preserve"><value>Okno se je zaprlo</value></data>
+  <data name="Automation_Popup" xml:space="preserve"><value>Najdeno vprašanje: »{0}«</value></data>
+  <data name="Automation_PopupAgain" xml:space="preserve"><value>Odstranjevalec ves čas postavlja isto vprašanje.</value></data>
+  <data name="Automation_Buttons" xml:space="preserve"><value>Iščem gumb za pritisk…</value></data>
+  <data name="Automation_Press" xml:space="preserve"><value>Pritiskam »{0}«</value></data>
+  <data name="Automation_Option" xml:space="preserve"><value>Izbiram »{0}«</value></data>
+  <data name="Automation_Daemon" xml:space="preserve"><value>Pripravljen pomagati odstranjevalcem z njihovimi okni</value></data>
+  <data name="Automation_Done" xml:space="preserve"><value>Končano</value></data>
+  <data name="Automation_Failed" xml:space="preserve"><value>Samodejna odstranitev ni uspela: {0}</value></data>
+  <data name="Automation_Stopped" xml:space="preserve"><value>ustavili ste vi</value></data>
+  <data name="FolderRemoval_Title" xml:space="preserve"><value>Izbriši »{0}«</value></data>
+  <data name="FolderRemoval_Text" xml:space="preserve"><value>Ta program nima delujočega odstranjevalca, zato se namesto tega izbriše njegova mapa. Počistite oznake pri tem, kar želite obdržati.</value></data>
+  <data name="FolderRemoval_Reading" xml:space="preserve"><value>Berem mapo…</value></data>
+  <data name="FolderRemoval_Deleting" xml:space="preserve"><value>Brišem {0}</value></data>
+  <data name="FolderRemoval_Whole" xml:space="preserve"><value>Celotna mapa bo dokončno izbrisana, {0}</value></data>
+  <data name="FolderRemoval_Part" xml:space="preserve"><value>Elementi za dokončen izbris: {0}, {1}</value></data>
+  <data name="FolderRemoval_Nothing" xml:space="preserve"><value>Nič ni označeno</value></data>
+  <data name="FolderRemoval_Delete" xml:space="preserve"><value>Izbriši</value></data>
+  <data name="FolderRemoval_SelectAll" xml:space="preserve"><value>Označi vse</value></data>
+  <data name="FolderRemoval_SelectNone" xml:space="preserve"><value>Počisti vse</value></data>
+  <data name="FolderRemoval_Collapse" xml:space="preserve"><value>Strni</value></data>
+  <data name="FolderRemoval_Open" xml:space="preserve"><value>Pokaži v Raziskovalcu</value></data>
+  <data name="FolderRemoval_Link" xml:space="preserve"><value>povezava, izbriše se samo povezava</value></data>
+  <data name="FolderRemoval_Failed_Title" xml:space="preserve"><value>Vse ni bilo izbrisano</value></data>
+  <data name="FolderRemoval_Failed" xml:space="preserve"><value>Datoteke ali mape, ki jih ni bilo mogoče izbrisati: {0}. Morda so v uporabi.</value></data>
+  <data name="FolderRemoval_BadArguments" xml:space="preserve"><value>Navedite polno pot mape za izbris in po želji /q za izbris brez vprašanja.</value></data>
+  <data name="FolderRemoval_Protected" xml:space="preserve"><value>Ta mapa je zaščitena in ne bo izbrisana:
+{0}</value></data>
+  <data name="FolderRemoval_Gone" xml:space="preserve"><value>Mape ni več:
+{0}</value></data>
+  <data name="App_Title" xml:space="preserve"><value>Mass Package Purger</value></data>
+  <data name="Problems_Status" xml:space="preserve"><value>Težave: {0}</value></data>
+  <data name="Problems_Title" xml:space="preserve"><value>Nekaj je bilo preskočeno</value></data>
+  <data name="Problems_Text" xml:space="preserve"><value>Iskanje se je nadaljevalo, vendar ti deli niso uspeli:</value></data>
+  <data name="Leftover_Cat_Files" xml:space="preserve"><value>Datoteke in mape</value></data>
+  <data name="Leftover_Cat_UninstallerFolder" xml:space="preserve"><value>Mapa odstranjevalca</value></data>
+  <data name="Leftover_Cat_SteamCache" xml:space="preserve"><value>Predpomnilnik Steam</value></data>
+  <data name="Leftover_Cat_ErrorReports" xml:space="preserve"><value>Poročila o napakah sistema Windows</value></data>
+  <data name="Leftover_Cat_Prefetch" xml:space="preserve"><value>Prefetch</value></data>
+  <data name="Leftover_Cat_Shortcut" xml:space="preserve"><value>Bližnjica</value></data>
+  <data name="Leftover_Cat_Startup" xml:space="preserve"><value>Samodejni zagon</value></data>
+  <data name="Leftover_Cat_CleanupCommand" xml:space="preserve"><value>Vnos upravitelja paketov</value></data>
+  <data name="Leftover_Cat_Registry" xml:space="preserve"><value>Register</value></data>
+  <data name="Leftover_Cat_UninstallerKey" xml:space="preserve"><value>Vnos na seznamu nameščenih programov</value></data>
+  <data name="Leftover_Cat_InstallerFolders" xml:space="preserve"><value>Seznam map Windows Installerja</value></data>
+  <data name="Leftover_Cat_RegisteredApps" xml:space="preserve"><value>Vpis med privzete programe</value></data>
+  <data name="Leftover_Cat_Com" xml:space="preserve"><value>Razredi COM</value></data>
+  <data name="Leftover_Cat_EventLog" xml:space="preserve"><value>Vir dnevnika dogodkov</value></data>
+  <data name="Leftover_Cat_Tracing" xml:space="preserve"><value>Nastavitve sledenja</value></data>
+  <data name="Leftover_Cat_HeapLeaks" xml:space="preserve"><value>Zaznavanje uhajanja pomnilnika</value></data>
+  <data name="Leftover_Cat_Firewall" xml:space="preserve"><value>Pravilo požarnega zidu</value></data>
+  <data name="Leftover_Cat_Compatibility" xml:space="preserve"><value>Nastavitve združljivosti</value></data>
+  <data name="Leftover_Cat_UserAssist" xml:space="preserve"><value>Seznam uporabe menija Start</value></data>
+  <data name="Leftover_Cat_AudioPolicy" xml:space="preserve"><value>Nastavitve mešalnika glasnosti</value></data>
+  <data name="Leftover_Reason_UninstallerKey" xml:space="preserve"><value>Lastni vnos programa na seznamu nameščenih programov</value></data>
+  <data name="Leftover_Reason_PointsToApp" xml:space="preserve"><value>Kaže na program ali nosi njegovo ime</value></data>
+  <data name="Leftover_Reason_StartupMatched" xml:space="preserve"><value>Zažene ta program</value></data>
+  <data name="Leftover_Reason_ExactName" xml:space="preserve"><value>Ime se ujema s programom</value></data>
+  <data name="Leftover_Reason_LooseName" xml:space="preserve"><value>Ime se s programom ujema le približno</value></data>
+  <data name="Leftover_Reason_PublisherFolder" xml:space="preserve"><value>V mapi ali ključu založnika programa</value></data>
+  <data name="Leftover_Reason_AllSubfoldersMatched" xml:space="preserve"><value>Po čiščenju bo prazna</value></data>
+  <data name="Leftover_Reason_EmptyFolder" xml:space="preserve"><value>Prazna mapa</value></data>
+  <data name="Leftover_Reason_NoSubfolders" xml:space="preserve"><value>Ni podmap</value></data>
+  <data name="Leftover_Reason_FilesPresent" xml:space="preserve"><value>Vsebuje datoteke</value></data>
+  <data name="Leftover_Reason_ExecutablesPresent" xml:space="preserve"><value>Vsebuje programe</value></data>
+  <data name="Leftover_Reason_ManyFiles" xml:space="preserve"><value>Vsebuje veliko datotek</value></data>
+  <data name="Leftover_Reason_InKnownFolder" xml:space="preserve"><value>Neposredno v mapi sistema Windows</value></data>
+  <data name="Leftover_Reason_IsPublisherName" xml:space="preserve"><value>Poimenovano po založniku: morda vsebuje podatke drugih programov</value></data>
+  <data name="Leftover_Reason_GenericName" xml:space="preserve"><value>Ime je preveč splošno</value></data>
+  <data name="Leftover_Reason_SimilarApp" xml:space="preserve"><value>Morda pripada drugemu programu s podobnim imenom</value></data>
+  <data name="Leftover_Reason_NameStillUsed" xml:space="preserve"><value>Nameščen program ima to ime</value></data>
+  <data name="Leftover_Reason_PublisherStillUsed" xml:space="preserve"><value>Založnik ima druge nameščene programe</value></data>
+  <data name="Leftover_Reason_FolderStillUsed" xml:space="preserve"><value>To mapo uporablja drug nameščen program</value></data>
+  <data name="Leftover_Reason_RunOnce" xml:space="preserve"><value>Zažene se samo enkrat: morda je to čiščenje samega odstranjevalca</value></data>
+  <data name="Leftover_Reason_StoreApp" xml:space="preserve"><value>Podatke aplikacij iz trgovine upravlja Windows</value></data>
+  <data name="Leftovers_Removing" xml:space="preserve"><value>Odstranjujem ostanke…</value></data>
+</root>

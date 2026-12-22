@@ -69,6 +69,8 @@
             <StackPanel>
                 <TextBlock Text="{helpers:Tr FolderRemoval_Text}" TextWrapping="Wrap" />
                 <TextBlock
+                    HorizontalAlignment="Left"
+                    FlowDirection="LeftToRight"
                     Margin="0,4,0,0"
                     Foreground="{DynamicResource TextFillColorTertiaryBrush}"
                     Text="{Binding Folder, Mode=OneWay}"
@@ -196,6 +198,8 @@
                                         Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                         Symbol="Document24" />
                                     <TextBlock
+                                        HorizontalAlignment="Left"
+                                        FlowDirection="LeftToRight"
                                         Margin="12,0,0,0"
                                         VerticalAlignment="Center"
                                         DockPanel.Dock="Right"
@@ -210,6 +214,8 @@
                                         Text="{helpers:Tr FolderRemoval_Link}"
                                         Visibility="{Binding IsLink, Converter={StaticResource BoolToVisibility}}" />
                                     <TextBlock
+                                        HorizontalAlignment="Left"
+                                        FlowDirection="LeftToRight"
                                         VerticalAlignment="Center"
                                         Text="{Binding Name, Mode=OneWay}"
                                         TextTrimming="CharacterEllipsis" />

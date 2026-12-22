@@ -6,7 +6,7 @@
     <!--  The uninstall commands of the scan (and of exported lists) name this exe.  -->
     <AssemblyName>SteamHelper</AssemblyName>
     <AssemblyTitle>Mass Package Purger: uninstalls Steam games</AssemblyTitle>
-    <ApplicationIcon>steam.ico</ApplicationIcon>
+    <ApplicationIcon>..\..\..\App\VR.MassPackagePurger.UI.Shared\Assets\AppIcon.Dark.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>

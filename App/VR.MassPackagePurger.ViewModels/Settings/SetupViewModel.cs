@@ -76,11 +76,7 @@ namespace VR.MassPackagePurger.ViewModels.Settings
             new(AccentPreset.Amber, Loc.Get("Accent_Amber")),
         ];
 
-        public IReadOnlyList<ChoiceOption<AppLanguage>> LanguageOptions { get; } =
-        [
-            new(AppLanguage.English, "English"),
-            new(AppLanguage.Ukrainian, "Українська"),
-        ];
+        public IReadOnlyList<ChoiceOption<AppLanguage>> LanguageOptions { get; } = LanguageChoices.All;
 
         public bool IsFirstPage => this.Page == 0;
 

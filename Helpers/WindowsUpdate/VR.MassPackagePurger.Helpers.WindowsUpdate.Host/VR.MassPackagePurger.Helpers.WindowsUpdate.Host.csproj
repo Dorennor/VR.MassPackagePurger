@@ -6,7 +6,7 @@
     <!--  The uninstall commands of the scan (and of exported lists) name this exe.  -->
     <AssemblyName>WinUpdateHelper</AssemblyName>
     <AssemblyTitle>Mass Package Purger: uninstalls Windows updates</AssemblyTitle>
-    <ApplicationIcon>icon.ico</ApplicationIcon>
+    <ApplicationIcon>..\..\..\App\VR.MassPackagePurger.UI.Shared\Assets\AppIcon.Dark.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>

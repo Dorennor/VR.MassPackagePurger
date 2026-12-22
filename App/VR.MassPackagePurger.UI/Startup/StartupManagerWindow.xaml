@@ -264,6 +264,8 @@
                                                 DockPanel.Dock="Left"
                                                 Source="{Binding Icon}" />
                                             <TextBlock
+                                                HorizontalAlignment="Left"
+                                                FlowDirection="LeftToRight"
                                                 VerticalAlignment="Center"
                                                 FontWeight="SemiBold"
                                                 Text="{Binding Name}"
@@ -293,6 +295,8 @@
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate DataType="{x:Type vmStartup:StartupItemViewModel}">
                                         <TextBlock
+                                            HorizontalAlignment="Left"
+                                            FlowDirection="LeftToRight"
                                             Margin="8,0"
                                             VerticalAlignment="Center"
                                             Foreground="{DynamicResource TextFillColorSecondaryBrush}"

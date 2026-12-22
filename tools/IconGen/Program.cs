@@ -1,8 +1,7 @@
 // Renders the Mass Package Purger icon with WPF: a multi-size .ico (PNG frames) and a 64 px PNG for the in-window
 // title bar (an .ico source there shows its smallest frame).
 // Usage:
-//   dotnet run -- <AppIcon.ico> <AppIcon.png> [sheet.png]             the drawn icon (IconArt.cs; small variant <= 32 px)
-//   dotnet run -- svg <icon.svg> <small.svg> <AppIcon.ico> <AppIcon.png> [sheet.png]
+//   dotnet run -- <icon.svg> <small.svg> <AppIcon.ico> <AppIcon.png> [sheet.png]
 //       SVG sources (SvgArt.cs, sources in Svg\): small.svg for sizes <= 64 px (taskbar, title bar PNG), icon.svg above
 // The sheet shows every size on dark and light.
 using System.IO;
@@ -11,25 +10,20 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Xml.Linq;
 
-Action<DrawingContext, int> paint = (dc, px) => IconArt.Paint(dc, px, px <= 32);
-var outputs = args;
+var big = XDocument.Load(args[0]);
+var small = XDocument.Load(args[1]);
+var outputs = args[2..];
 
-if (args[0] == "svg")
+Action<DrawingContext, int> paint = (dc, px) =>
 {
-    var big = XDocument.Load(args[1]);
-    var small = XDocument.Load(args[2]);
-    paint = (dc, px) =>
-    {
-        // The title bar PNG is 64 px but shown at 16-24: also the small design.
-        var svg = big;
+    // The title bar PNG is 64 px but shown at 16-24: also the small design.
+    var svg = big;
 
-        if (px <= 64)
-            svg = small;
+    if (px <= 64)
+        svg = small;
 
-        SvgArt.Paint(dc, svg, px);
-    };
-    outputs = args[3..];
-}
+    SvgArt.Paint(dc, svg, px);
+};
 
 int[] sizes = [16, 20, 24, 32, 40, 48, 64, 128, 256];
 var frames = sizes.Select(size => (Size: size, Png: Render(paint, size))).ToList();

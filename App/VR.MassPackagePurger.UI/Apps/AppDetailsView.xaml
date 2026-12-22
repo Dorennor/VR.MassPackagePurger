@@ -47,6 +47,7 @@
             x:Key="Mono"
             BasedOn="{StaticResource DetailValue}"
             TargetType="TextBox">
+            <Setter Property="FlowDirection" Value="LeftToRight" />
             <Setter Property="FontFamily" Value="Cascadia Mono, Consolas" />
             <Setter Property="FontSize" Value="11.5" />
             <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
@@ -86,6 +87,8 @@
                     Style="{StaticResource DetailValue}"
                     Text="{Binding Name, Mode=OneWay}" />
                 <TextBlock
+                    HorizontalAlignment="Left"
+                    FlowDirection="LeftToRight"
                     Margin="0,2,0,0"
                     Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                     Text="{Binding Publisher}"
@@ -117,6 +120,8 @@
                 <StackPanel>
                     <TextBlock Style="{StaticResource TileLabel}" Text="{helpers:Tr Col_Size}" />
                     <TextBlock
+                        HorizontalAlignment="Left"
+                        FlowDirection="LeftToRight"
                         Margin="0,2,0,0"
                         FontSize="15"
                         FontWeight="SemiBold"
@@ -250,6 +255,8 @@
                                 Style="{StaticResource TileLabel}"
                                 Text="{Binding Label}" />
                             <TextBlock
+                                HorizontalAlignment="Left"
+                                FlowDirection="LeftToRight"
                                 FontSize="12.5"
                                 Text="{Binding Path}"
                                 TextTrimming="CharacterEllipsis"
@@ -295,8 +302,10 @@
                                     Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                     Text="{Binding StateText}" />
                                 <StackPanel>
-                                    <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock HorizontalAlignment="Left" FlowDirection="LeftToRight" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
                                     <TextBlock
+                                        HorizontalAlignment="Left"
+                                        FlowDirection="LeftToRight"
                                         Style="{StaticResource TileLabel}"
                                         Text="{Binding Location}"
                                         TextTrimming="CharacterEllipsis" />

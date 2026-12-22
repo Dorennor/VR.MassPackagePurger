@@ -18,12 +18,13 @@ namespace VR.MassPackagePurger.UI.Shared.Helpers
     public static class AppStartup
     {
         /// <summary>
-        /// Errors nobody handled are shown in our dialog; windows fit the screen and have our background.
+        /// Errors nobody handled are shown in our dialog; windows fit the screen, have our background and read in the direction of the language.
         /// </summary>
         public static void Register(Application application)
         {
             application.DispatcherUnhandledException += OnUnhandledException;
             WindowFit.Register();
+            WindowDirection.Register();
             WindowBackground.Register();
         }
 

@@ -1,0 +1,837 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>  <data name="Rescan" xml:space="preserve"><value>إعادة الفحص</value></data>
+  <data name="Rescan_Tip" xml:space="preserve"><value>البحث مجددًا عن التطبيقات المثبتة (F5)</value></data>
+  <data name="Appearance" xml:space="preserve"><value>المظهر</value></data>
+  <data name="Theme" xml:space="preserve"><value>السمة</value></data>
+  <data name="Accent" xml:space="preserve"><value>لون التمييز</value></data>
+  <data name="Panes" xml:space="preserve"><value>اللوحات</value></data>
+  <data name="Language" xml:space="preserve"><value>اللغة</value></data>
+  <data name="RestartToApply" xml:space="preserve"><value>تُطبَّق اللغة الجديدة بعد إعادة التشغيل.</value></data>
+  <data name="Restart" xml:space="preserve"><value>إعادة التشغيل الآن</value></data>
+  <data name="Pane_Filters" xml:space="preserve"><value>عوامل التصفية</value></data>
+  <data name="Pane_Details" xml:space="preserve"><value>التفاصيل</value></data>
+  <data name="Stat_AppsShown" xml:space="preserve"><value>من التطبيقات معروضة</value></data>
+  <data name="Stat_DiskSpace" xml:space="preserve"><value>مساحة القرص</value></data>
+  <data name="Stat_Selected" xml:space="preserve"><value>محدد</value></data>
+  <data name="Sources" xml:space="preserve"><value>المصادر</value></data>
+  <data name="Reset" xml:space="preserve"><value>إعادة تعيين</value></data>
+  <data name="SizeHeader" xml:space="preserve"><value>الحجم</value></data>
+  <data name="InstalledHeader" xml:space="preserve"><value>تاريخ التثبيت</value></data>
+  <data name="AlsoShow" xml:space="preserve"><value>إظهار أيضًا</value></data>
+  <data name="SystemComponents" xml:space="preserve"><value>مكونات النظام</value></data>
+  <data name="Updates" xml:space="preserve"><value>التحديثات</value></data>
+  <data name="ProtectedApps" xml:space="preserve"><value>التطبيقات المحمية</value></data>
+  <data name="From" xml:space="preserve"><value>من</value></data>
+  <data name="To" xml:space="preserve"><value>إلى</value></data>
+  <data name="NoLimit" xml:space="preserve"><value>بلا حد</value></data>
+  <data name="CheckAllShown" xml:space="preserve"><value>تأشير كل التطبيقات المعروضة</value></data>
+  <data name="UncheckAll" xml:space="preserve"><value>إلغاء كل التأشيرات</value></data>
+  <data name="Columns_Tip" xml:space="preserve"><value>اختيار الأعمدة (أو انقر بالزر الأيمن على رأس العمود)</value></data>
+  <data name="Search_Placeholder" xml:space="preserve"><value>البحث بالاسم أو الناشر أو المجلد</value></data>
+  <data name="ClearSearch_Tip" xml:space="preserve"><value>مسح (Esc)</value></data>
+  <data name="Col_Name" xml:space="preserve"><value>الاسم</value></data>
+  <data name="Col_Publisher" xml:space="preserve"><value>الناشر</value></data>
+  <data name="Col_Version" xml:space="preserve"><value>الإصدار</value></data>
+  <data name="Col_Installed" xml:space="preserve"><value>تاريخ التثبيت</value></data>
+  <data name="Col_Size" xml:space="preserve"><value>الحجم</value></data>
+  <data name="Col_Source" xml:space="preserve"><value>المصدر</value></data>
+  <data name="Col_InstallFolder" xml:space="preserve"><value>مجلد التثبيت</value></data>
+  <data name="Col_UninstallCommand" xml:space="preserve"><value>أمر إلغاء التثبيت</value></data>
+  <data name="Col_QuietUninstallCommand" xml:space="preserve"><value>أمر إلغاء التثبيت الصامت</value></data>
+  <data name="Col_RegistryKey" xml:space="preserve"><value>مفتاح السجل</value></data>
+  <data name="Details_Empty" xml:space="preserve"><value>حدد تطبيقًا لعرض تفاصيله</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>فتح المجلد</value></data>
+  <data name="Registry" xml:space="preserve"><value>السجل</value></data>
+  <data name="QuietWhenPossible" xml:space="preserve"><value>بصمت عند الإمكان</value></data>
+  <data name="Quiet_Tip" xml:space="preserve"><value>استخدام الوضع الصامت لبرنامج الإزالة إن وُجد</value></data>
+  <data name="Clear" xml:space="preserve"><value>مسح</value></data>
+  <data name="Uninstall" xml:space="preserve"><value>إلغاء التثبيت</value></data>
+  <data name="Loading" xml:space="preserve"><value>جارٍ البحث عن التطبيقات المثبتة…</value></data>
+  <data name="Unknown" xml:space="preserve"><value>غير معروف</value></data>
+  <data name="DateFromFiles" xml:space="preserve"><value>{0} (من تواريخ الملفات: لم يذكر التطبيق تاريخًا أو ذكر تاريخًا مستحيلًا)</value></data>
+  <data name="Custom" xml:space="preserve"><value>مخصص</value></data>
+  <data name="Size_Any" xml:space="preserve"><value>أي حجم</value></data>
+  <data name="Size_Over100Mb" xml:space="preserve"><value>أكثر من 100 MB</value></data>
+  <data name="Size_Over1Gb" xml:space="preserve"><value>أكثر من 1 GB</value></data>
+  <data name="Size_Over10Gb" xml:space="preserve"><value>أكثر من 10 GB</value></data>
+  <data name="Size_Unknown" xml:space="preserve"><value>حجم غير معروف</value></data>
+  <data name="Date_Any" xml:space="preserve"><value>أي وقت</value></data>
+  <data name="Date_Last7Days" xml:space="preserve"><value>آخر 7 أيام</value></data>
+  <data name="Date_Last30Days" xml:space="preserve"><value>آخر 30 يومًا</value></data>
+  <data name="Date_LastYear" xml:space="preserve"><value>السنة الأخيرة</value></data>
+  <data name="Date_OlderThanYear" xml:space="preserve"><value>أقدم من سنة</value></data>
+  <data name="Date_Unknown" xml:space="preserve"><value>تاريخ غير معروف</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>مثل Windows</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>داكن</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>فاتح</value></data>
+  <data name="Accent_Teal" xml:space="preserve"><value>أزرق مخضر</value></data>
+  <data name="Accent_Violet" xml:space="preserve"><value>بنفسجي</value></data>
+  <data name="Accent_Coral" xml:space="preserve"><value>مرجاني</value></data>
+  <data name="Accent_Blue" xml:space="preserve"><value>أزرق</value></data>
+  <data name="Accent_Amber" xml:space="preserve"><value>كهرماني</value></data>
+  <data name="Accent_Windows" xml:space="preserve"><value>لون Windows</value></data>
+  <data name="Source_Registry" xml:space="preserve"><value>برنامج تثبيت</value></data>
+  <data name="Source_Msi" xml:space="preserve"><value>MSI</value></data>
+  <data name="Source_Store" xml:space="preserve"><value>Store</value></data>
+  <data name="Source_WindowsFeature" xml:space="preserve"><value>ميزة Windows</value></data>
+  <data name="Source_WindowsUpdate" xml:space="preserve"><value>تحديث Windows</value></data>
+  <data name="Source_Orphan" xml:space="preserve"><value>مجلد يتيم</value></data>
+  <data name="Source_Unknown" xml:space="preserve"><value>أخرى</value></data>
+  <data name="State_Uninstalling" xml:space="preserve"><value>جارٍ إلغاء التثبيت…</value></data>
+  <data name="State_Completed" xml:space="preserve"><value>تم</value></data>
+  <data name="State_Failed" xml:space="preserve"><value>فشل</value></data>
+  <data name="State_Skipped" xml:space="preserve"><value>تم التخطي</value></data>
+  <data name="State_Protected" xml:space="preserve"><value>محمي، تم تخطيه</value></data>
+  <data name="State_Invalid" xml:space="preserve"><value>لم يعد موجودًا</value></data>
+  <data name="State_Paused" xml:space="preserve"><value>متوقف مؤقتًا</value></data>
+  <data name="State_Waiting" xml:space="preserve"><value>في الانتظار</value></data>
+  <data name="Confidence_VeryGood" xml:space="preserve"><value>مؤكد جدًا</value></data>
+  <data name="Confidence_Good" xml:space="preserve"><value>مؤكد</value></data>
+  <data name="Confidence_Questionable" xml:space="preserve"><value>غير مؤكد</value></data>
+  <data name="Confidence_Bad" xml:space="preserve"><value>مستبعد</value></data>
+  <data name="Wizard_TitleOne" xml:space="preserve"><value>إلغاء تثبيت {0}</value></data>
+  <data name="Wizard_TitleMany" xml:space="preserve"><value>إلغاء تثبيت التطبيقات: {0}</value></data>
+  <data name="Wizard_ReadyTitle" xml:space="preserve"><value>جاهز لإلغاء التثبيت</value></data>
+  <data name="Wizard_ReadyText" xml:space="preserve"><value>تعمل برامج الإزالة واحدًا تلو الآخر. بعد ذلك يُبحث عن بقايا التطبيقات المزالة، وتختار أنت ما يُحذف.</value></data>
+  <data name="Wizard_SimTitle" xml:space="preserve"><value>وضع المحاكاة</value></data>
+  <data name="Wizard_SimText" xml:space="preserve"><value>لن يُزال أي شيء: لا تُشغَّل برامج الإزالة ولا تُحذف البقايا.</value></data>
+  <data name="Wizard_ProtTitle" xml:space="preserve"><value>يتم تخطي التطبيقات المحمية</value></data>
+  <data name="Wizard_ProtText" xml:space="preserve"><value>بعض التطبيقات المحددة وسمها برنامج تثبيتها بأنها غير قابلة للإزالة.</value></data>
+  <data name="Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="Wizard_UninstallingTitle" xml:space="preserve"><value>جارٍ إلغاء التثبيت…</value></data>
+  <data name="Wizard_UninstallingText" xml:space="preserve"><value>أجب عن نوافذ الإزالة التي تُفتح. إن تجمدت إحداها أو أغلقتها، فتخطَّها.</value></data>
+  <data name="SkipCurrent" xml:space="preserve"><value>تخطي الحالي</value></data>
+  <data name="StopAfterCurrent" xml:space="preserve"><value>التوقف بعد الحالي</value></data>
+  <data name="Wizard_LeftoversTitle" xml:space="preserve"><value>عُثر على بقايا</value></data>
+  <data name="Wizard_LeftoversText" xml:space="preserve"><value>العناصر التي يثق بها البحث مؤشَّرة. تذهب الملفات والمجلدات إلى سلة المحذوفات؛ وتُصدَّر عناصر السجل أولًا إلى نسخة احتياطية .reg.</value></data>
+  <data name="ShowUnlikely" xml:space="preserve"><value>إظهار النتائج المستبعدة</value></data>
+  <data name="KeepAll" xml:space="preserve"><value>الاحتفاظ بالكل</value></data>
+  <data name="RemoveItems" xml:space="preserve"><value>إزالة العناصر ({0})</value></data>
+  <data name="DoubleClickHint" xml:space="preserve"><value>انقر نقرًا مزدوجًا على عنصر لفتحه.</value></data>
+  <data name="OpenBackupFolder" xml:space="preserve"><value>فتح مجلد النسخ الاحتياطية</value></data>
+  <data name="Close" xml:space="preserve"><value>إغلاق</value></data>
+  <data name="Wizard_Searching" xml:space="preserve"><value>جارٍ البحث عن البقايا…</value></data>
+  <data name="Wizard_Removing" xml:space="preserve"><value>جارٍ إزالة البقايا…</value></data>
+  <data name="Summary_Done" xml:space="preserve"><value>أُلغي تثبيت {0} من {1}</value></data>
+  <data name="Summary_Simulation" xml:space="preserve"><value>{0} (محاكاة: لم يُزَل أي شيء فعليًا)</value></data>
+  <data name="Summary_Removed" xml:space="preserve"><value>البقايا المزالة: {0}. الملفات والمجلدات في سلة المحذوفات؛ وصُدِّرت عناصر السجل أولًا.</value></data>
+  <data name="Summary_NoneRemoved" xml:space="preserve"><value>لم تُزَل أي بقايا.</value></data>
+  <data name="Summary_ProtectedSkipped" xml:space="preserve"><value>محمي، لم يُعرض: {0}</value></data>
+  <data name="Summary_NotRemoved" xml:space="preserve"><value>لم يُزَل: {0}</value></data>
+  <data name="Summary_Failed" xml:space="preserve"><value>فشل: {0} {1}</value></data>
+  <data name="Wizard_WaitStep" xml:space="preserve"><value>انتظر حتى تنتهي هذه الخطوة (أو تخطَّ برنامج الإزالة الحالي).</value></data>
+  <data name="Error_Title" xml:space="preserve"><value>Mass Package Purger — خطأ</value></data>
+  <data name="UpdatesLoading" xml:space="preserve"><value>ما زالت تحديثات Windows قيد التحميل (قد تكون خدمة Windows Update بطيئة)</value></data>
+  <data name="Settings" xml:space="preserve"><value>الإعدادات</value></data>
+  <data name="Settings_Tip" xml:space="preserve"><value>الإعدادات: مصادر الفحص، إلغاء التثبيت، البقايا، المجلدات المحمية</value></data>
+  <data name="Save" xml:space="preserve"><value>حفظ</value></data>
+  <data name="Browse" xml:space="preserve"><value>استعراض…</value></data>
+  <data name="Remove" xml:space="preserve"><value>إزالة</value></data>
+  <data name="ResetDefaults" xml:space="preserve"><value>استعادة الافتراضي</value></data>
+  <data name="Set_TabScan" xml:space="preserve"><value>الفحص</value></data>
+  <data name="Set_TabUninstall" xml:space="preserve"><value>إلغاء التثبيت</value></data>
+  <data name="Set_TabLeftovers" xml:space="preserve"><value>البقايا</value></data>
+  <data name="Set_TabProtection" xml:space="preserve"><value>المجلدات المحمية</value></data>
+  <data name="Set_TabCommands" xml:space="preserve"><value>الأوامر</value></data>
+  <data name="Set_GroupSources" xml:space="preserve"><value>أين يُبحث عن التطبيقات</value></data>
+  <data name="Set_GroupFolders" xml:space="preserve"><value>مجلدات البرامج</value></data>
+  <data name="Set_GroupQuiet" xml:space="preserve"><value>الوضع الصامت</value></data>
+  <data name="Set_GroupParallel" xml:space="preserve"><value>عدة برامج معًا</value></data>
+  <data name="Set_GroupSafety" xml:space="preserve"><value>الأمان</value></data>
+  <data name="Set_GroupSearch" xml:space="preserve"><value>بحث</value></data>
+  <data name="Set_GroupBackup" xml:space="preserve"><value>النسخ الاحتياطي</value></data>
+  <data name="Set_GroupBuiltIn" xml:space="preserve"><value>مدمجة</value></data>
+  <data name="Set_GroupOwn" xml:space="preserve"><value>مجلداتك</value></data>
+  <data name="Set_Registry" xml:space="preserve"><value>البرامج المثبتة (السجل)</value></data>
+  <data name="Set_Registry_Desc" xml:space="preserve"><value>البرامج المسجلة في «التطبيقات المثبتة» في Windows. مطلوب دائمًا تقريبًا.</value></data>
+  <data name="Set_Store" xml:space="preserve"><value>تطبيقات Microsoft Store</value></data>
+  <data name="Set_Store_Desc" xml:space="preserve"><value>التطبيقات المثبتة من المتجر (UWP / MSIX).</value></data>
+  <data name="Set_Steam" xml:space="preserve"><value>ألعاب Steam</value></data>
+  <data name="Set_Steam_Desc" xml:space="preserve"><value>الألعاب من جميع مكتبات Steam.</value></data>
+  <data name="Set_Features" xml:space="preserve"><value>ميزات Windows</value></data>
+  <data name="Set_Features_Desc" xml:space="preserve"><value>مكونات Windows الاختيارية (تظهر مع عامل التصفية «النظام»).</value></data>
+  <data name="Set_Updates" xml:space="preserve"><value>تحديثات Windows</value></data>
+  <data name="Set_Updates_Desc" xml:space="preserve"><value>تحديثات KB المثبتة. قد تكون خدمة Windows Update بطيئة؛ وتنضم إلى القائمة عندما تجهز.</value></data>
+  <data name="Set_Chocolatey" xml:space="preserve"><value>حزم Chocolatey</value></data>
+  <data name="Set_Chocolatey_Desc" xml:space="preserve"><value>فقط عندما يكون Chocolatey مثبتًا.</value></data>
+  <data name="Set_Scoop" xml:space="preserve"><value>تطبيقات Scoop</value></data>
+  <data name="Set_Scoop_Desc" xml:space="preserve"><value>فقط عندما يكون Scoop مثبتًا.</value></data>
+  <data name="Set_Oculus" xml:space="preserve"><value>تطبيقات Oculus / Meta</value></data>
+  <data name="Set_Oculus_Desc" xml:space="preserve"><value>فقط عندما يكون تطبيق Oculus مثبتًا.</value></data>
+  <data name="Set_PreDefined" xml:space="preserve"><value>برامج إزالة وتعديلات مدمجة</value></data>
+  <data name="Set_PreDefined_Desc" xml:space="preserve"><value>أشياء بلا برنامج إزالة خاص بها يعرف التطبيق كيف يزيلها (مثل تعديلات Windows).</value></data>
+  <data name="Set_Drives" xml:space="preserve"><value>مجلدات برامج بلا برنامج إزالة</value></data>
+  <data name="Set_Drives_Desc" xml:space="preserve"><value>يبحث في مجلدات البرامج عن تطبيقات غير مسجلة في أي مكان (تظهر على أنها «يتيمة»).</value></data>
+  <data name="Set_AutoFolders" xml:space="preserve"><value>العثور على مجلدات البرامج تلقائيًا</value></data>
+  <data name="Set_AutoFolders_Desc" xml:space="preserve"><value>إلى جانب Program Files، يفحص أيضًا المجلدات التي توجد فيها تطبيقات مثبتة (مثل D:\Games).</value></data>
+  <data name="Set_Removable" xml:space="preserve"><value>تضمين الأقراص القابلة للإزالة</value></data>
+  <data name="Set_Removable_Desc" xml:space="preserve"><value>البحث أيضًا في أقراص USB وبطاقات الذاكرة.</value></data>
+  <data name="Set_AddProgramFolder" xml:space="preserve"><value>إضافة مجلد برامج</value></data>
+  <data name="Set_PreferQuiet" xml:space="preserve"><value>بصمت عند الإمكان</value></data>
+  <data name="Set_PreferQuiet_Desc" xml:space="preserve"><value>الافتراضي لنافذة إلغاء التثبيت: تشغيل برامج الإزالة دون نوافذها عندما تدعم ذلك.</value></data>
+  <data name="Set_RetryQuiet" xml:space="preserve"><value>إعادة محاولة الإزالة الصامتة الفاشلة بالطريقة العادية</value></data>
+  <data name="Set_RetryQuiet_Desc" xml:space="preserve"><value>إذا فشل الوضع الصامت، يُشغَّل برنامج الإزالة مرة أخرى مع نافذته.</value></data>
+  <data name="Set_KillStuck" xml:space="preserve"><value>إيقاف برامج الإزالة الصامتة العالقة</value></data>
+  <data name="Set_KillStuck_Desc" xml:space="preserve"><value>يُغلق برنامج الإزالة الصامت الذي لا يفعل شيئًا لمدة طويلة.</value></data>
+  <data name="Set_ClickThrough" xml:space="preserve"><value>النقر تلقائيًا في برامج الإزالة</value></data>
+  <data name="Set_ClickThrough_Desc" xml:space="preserve"><value>لبرامج الإزالة التي بلا وضع صامت: يضغط «التالي / إلغاء التثبيت / إنهاء» نيابةً عنك. أغلق التطبيقات الأخرى التي قد تتلقى النقرات.</value></data>
+  <data name="Set_KillClickThrough" xml:space="preserve"><value>إيقاف النقر التلقائي عندما يعلق</value></data>
+  <data name="Set_KillClickThrough_Desc" xml:space="preserve"><value>يغلق برنامج الإزالة إذا تعذرت متابعة النقرات التلقائية.</value></data>
+  <data name="Set_Daemon" xml:space="preserve"><value>استخدام مساعد نقر مشترك واحد</value></data>
+  <data name="Set_Daemon_Desc" xml:space="preserve"><value>أسرع مع كثرة التطبيقات. لا تشغّل النقر التلقائي في Bulk Crap Uninstaller في الوقت نفسه.</value></data>
+  <data name="Set_Concurrent" xml:space="preserve"><value>تشغيل عدة برامج إزالة معًا</value></data>
+  <data name="Set_Concurrent_Desc" xml:space="preserve"><value>تعمل معًا فقط برامج الإزالة التي لا تتعارض (مجلدات مختلفة، وMSI واحد على الأكثر).</value></data>
+  <data name="Set_MaxConcurrent" xml:space="preserve"><value>الحد الأقصى معًا</value></data>
+  <data name="Set_MaxConcurrent_Desc" xml:space="preserve"><value>عدد برامج الإزالة التي يمكن أن تعمل في الوقت نفسه.</value></data>
+  <data name="Set_OneLoud" xml:space="preserve"><value>برنامج إزالة واحد فقط ذو نافذة في كل مرة</value></data>
+  <data name="Set_OneLoud_Desc" xml:space="preserve"><value>نافذتا إزالة معًا أمر مربك وقد تتنازعان على النقرات.</value></data>
+  <data name="Set_RestorePoint" xml:space="preserve"><value>نقطة استعادة النظام</value></data>
+  <data name="Set_RestorePoint_Desc" xml:space="preserve"><value>قبل إلغاء التثبيت. يُظهر «السؤال» مفتاحًا في نافذة إلغاء التثبيت. ينشئ Windows نقطة واحدة على الأكثر كل 24 ساعة.</value></data>
+  <data name="RestorePoint_Ask" xml:space="preserve"><value>السؤال</value></data>
+  <data name="RestorePoint_Always" xml:space="preserve"><value>دائمًا</value></data>
+  <data name="RestorePoint_Never" xml:space="preserve"><value>أبدًا</value></data>
+  <data name="Set_PreventSleep" xml:space="preserve"><value>إبقاء الكمبيوتر مستيقظًا أثناء إلغاء التثبيت</value></data>
+  <data name="Set_PreventSleep_Desc" xml:space="preserve"><value>يُمنع السكون حتى ينتهي آخر برنامج إزالة.</value></data>
+  <data name="Set_IgnoreProtection" xml:space="preserve"><value>السماح بإلغاء تثبيت عناصر النظام المحمية</value></data>
+  <data name="Set_IgnoreProtection_Desc" xml:space="preserve"><value>بعض مكونات Windows موسومة بأنها محمية ويتم تخطيها. فعّل هذا فقط إن كنت تعرف ما تزيله.</value></data>
+  <data name="Set_Simulate" xml:space="preserve"><value>محاكاة (لا يُزال شيء)</value></data>
+  <data name="Set_Simulate_Desc" xml:space="preserve"><value>يمر بكامل خطوات إلغاء التثبيت والبقايا دون تشغيل برامج الإزالة أو حذف أي شيء.</value></data>
+  <data name="Set_SearchAfter" xml:space="preserve"><value>البحث عن البقايا بعد إلغاء التثبيت</value></data>
+  <data name="Set_SearchAfter_Desc" xml:space="preserve"><value>الملفات والمجلدات وإدخالات السجل التي تركها برنامج الإزالة. تراجعها قبل إزالة أي شيء.</value></data>
+  <data name="Set_Preselect" xml:space="preserve"><value>تأشير البقايا تلقائيًا بدءًا من</value></data>
+  <data name="Set_Preselect_Desc" xml:space="preserve"><value>العناصر بهذه الدرجة من التأكد أو أعلى تكون مؤشَّرة مسبقًا؛ والباقي تؤشّره بنفسك.</value></data>
+  <data name="Set_ShowRisky" xml:space="preserve"><value>إظهار البقايا المستبعدة</value></data>
+  <data name="Set_ShowRisky_Desc" xml:space="preserve"><value>العناصر التي بالكاد يثق بها البحث تُدرج (دون تأشير أبدًا) خلف مفتاح «إظهار النتائج المستبعدة».</value></data>
+  <data name="Set_BackupRegistry" xml:space="preserve"><value>تصدير بقايا السجل قبل الإزالة</value></data>
+  <data name="Set_BackupRegistry_Desc" xml:space="preserve"><value>يحفظ ملفات .reg يمكنك النقر عليها نقرًا مزدوجًا للاستعادة. يزيل «أبدًا» إدخالات السجل دون نسخة احتياطية. تذهب الملفات والمجلدات دائمًا إلى سلة المحذوفات.</value></data>
+  <data name="Set_BackupFolder" xml:space="preserve"><value>مجلد النسخ الاحتياطية</value></data>
+  <data name="Set_BackupFolder_Desc" xml:space="preserve"><value>مكان حفظ ملفات .reg المصدَّرة (مجلد فرعي لكل إزالة).</value></data>
+  <data name="Set_BackupFolder_Default" xml:space="preserve"><value>الافتراضي: مجلد بيانات التطبيق</value></data>
+  <data name="Set_Protection_Intro" xml:space="preserve"><value>لا تُعرض البقايا داخل هذه المجلدات ولا تُحذف أبدًا. يتم التعرف على مجلدات Vortex المرحلية من ملف العلامة الخاص بها أينما كانت.</value></data>
+  <data name="Set_AddProtectedFolder" xml:space="preserve"><value>إضافة مجلد محمي</value></data>
+  <data name="Set_RunCommands" xml:space="preserve"><value>تشغيل أوامري قبل إلغاء التثبيت وبعده</value></data>
+  <data name="Set_RunCommands_Desc" xml:space="preserve"><value>مثلًا، أوقف تطبيق مزامنة أولًا ثم أعد تشغيله بعد ذلك. ينتظر كل أمر الأمرَ السابق.</value></data>
+  <data name="Set_BeforeCommands" xml:space="preserve"><value>قبل أول برنامج إزالة</value></data>
+  <data name="Set_BeforeCommands_Desc" xml:space="preserve"><value>أمر واحد في كل سطر: مسار برنامج مع الوسائط.</value></data>
+  <data name="Set_AfterCommands" xml:space="preserve"><value>بعد آخر برنامج إزالة</value></data>
+  <data name="Set_AfterCommands_Desc" xml:space="preserve"><value>يعمل قبل البحث عن البقايا.</value></data>
+  <data name="RestorePoint" xml:space="preserve"><value>نقطة استعادة</value></data>
+  <data name="RestorePoint_Tip" xml:space="preserve"><value>إنشاء نقطة استعادة للنظام قبل إلغاء التثبيت</value></data>
+  <data name="Wizard_RestorePoint" xml:space="preserve"><value>جارٍ إنشاء نقطة استعادة…</value></data>
+  <data name="Wizard_BeforeCommands" xml:space="preserve"><value>جارٍ تشغيل أوامرك…</value></data>
+  <data name="Wizard_AfterCommands" xml:space="preserve"><value>جارٍ تشغيل أوامرك…</value></data>
+  <data name="Wizard_Finishing" xml:space="preserve"><value>جارٍ الإنهاء…</value></data>
+  <data name="Summary_RestorePointFailed" xml:space="preserve"><value>لا توجد نقطة استعادة: {0}</value></data>
+  <data name="Summary_CommandFailed" xml:space="preserve"><value>فشل الأمر: {0}</value></data>
+  <data name="Col_QuietCommand" xml:space="preserve"><value>أمر إلغاء التثبيت الصامت</value></data>
+  <data name="Col_UninstallerKind" xml:space="preserve"><value>برنامج تثبيت</value></data>
+  <data name="Col_Architecture" xml:space="preserve"><value>البت</value></data>
+  <data name="Col_Startup" xml:space="preserve"><value>التشغيل التلقائي</value></data>
+  <data name="Col_Certificate" xml:space="preserve"><value>الشهادة</value></data>
+  <data name="Col_Integrity" xml:space="preserve"><value>برنامج الإزالة</value></data>
+  <data name="Col_SystemComponent" xml:space="preserve"><value>مكون نظام</value></data>
+  <data name="Col_Protected" xml:space="preserve"><value>محمي</value></data>
+  <data name="Col_ProductCode" xml:space="preserve"><value>رمز المنتج</value></data>
+  <data name="Col_AboutUrl" xml:space="preserve"><value>الموقع</value></data>
+  <data name="Col_InstallSource" xml:space="preserve"><value>مصدر التثبيت</value></data>
+  <data name="Col_UninstallerLocation" xml:space="preserve"><value>مجلد برنامج الإزالة</value></data>
+  <data name="Col_ModifyCommand" xml:space="preserve"><value>أمر التعديل</value></data>
+  <data name="Col_Comment" xml:space="preserve"><value>تعليق</value></data>
+  <data name="Col_Note" xml:space="preserve"><value>ملاحظتي</value></data>
+  <data name="Yes" xml:space="preserve"><value>نعم</value></data>
+  <data name="Integrity_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Integrity_Missing" xml:space="preserve"><value>مفقود</value></data>
+  <data name="StartupPartly" xml:space="preserve"><value>{0} من {1}</value></data>
+  <data name="Cert_Verified" xml:space="preserve"><value>✓ {0}</value></data>
+  <data name="Cert_Unverified" xml:space="preserve"><value>{0} (لم يتم التحقق)</value></data>
+  <data name="Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Set_TabInterface" xml:space="preserve"><value>الواجهة</value></data>
+  <data name="Set_GroupAppList" xml:space="preserve"><value>قائمة التطبيقات</value></data>
+  <data name="Set_DoubleClick" xml:space="preserve"><value>النقر المزدوج على تطبيق</value></data>
+  <data name="Set_DoubleClick_Desc" xml:space="preserve"><value>ما يحدث عند النقر المزدوج على صف في القائمة.</value></data>
+  <data name="DoubleClick_ToggleCheck" xml:space="preserve"><value>تأشير / إلغاء التأشير</value></data>
+  <data name="DoubleClick_Uninstall" xml:space="preserve"><value>إلغاء التثبيت</value></data>
+  <data name="DoubleClick_OpenFolder" xml:space="preserve"><value>فتح مجلد التثبيت</value></data>
+  <data name="DoubleClick_Nothing" xml:space="preserve"><value>عدم فعل شيء</value></data>
+  <data name="InvertChecks" xml:space="preserve"><value>عكس تأشيرات التطبيقات المعروضة</value></data>
+  <data name="Action_ErrorTitle" xml:space="preserve"><value>حدث خطأ ما</value></data>
+  <data name="Action_Protected" xml:space="preserve"><value>«{0}» محمي (موسوم بأنه غير قابل للإزالة). لتغيير ذلك، اسمح بإلغاء تثبيت العناصر المحمية في الإعدادات → إلغاء التثبيت.</value></data>
+  <data name="Search_Title" xml:space="preserve"><value>البحث على الإنترنت</value></data>
+  <data name="Search_Confirm" xml:space="preserve"><value>هل تريد فتح صفحات بحث ({0}) على {1}؟</value></data>
+  <data name="Search_Open" xml:space="preserve"><value>فتح</value></data>
+  <data name="Note_Title" xml:space="preserve"><value>ملاحظتي</value></data>
+  <data name="Note_MessageOne" xml:space="preserve"><value>ملاحظة لـ «{0}» (تظهر في عمود «ملاحظتي»؛ الفارغة تزيلها):</value></data>
+  <data name="Note_Message" xml:space="preserve"><value>ملاحظة للتطبيقات: {0} (الفارغة تزيلها):</value></data>
+  <data name="Rename_Title" xml:space="preserve"><value>إعادة تسمية</value></data>
+  <data name="Rename_Message" xml:space="preserve"><value>اسم جديد لـ «{0}». يتغير فقط الاسم في قائمة إلغاء التثبيت (DisplayName في السجل)؛ ولا يُمس التطبيق نفسه.</value></data>
+  <data name="Rename_Invalid" xml:space="preserve"><value>الاسم فارغ أو يحتوي على أحرف غير مسموح بها.</value></data>
+  <data name="Autostart_Title" xml:space="preserve"><value>التشغيل التلقائي</value></data>
+  <data name="Autostart_Done" xml:space="preserve"><value>إدخالات التشغيل التلقائي المعطلة: {0}. يمكن تفعيلها مجددًا في مدير بدء التشغيل.</value></data>
+  <data name="DeleteKey_Title" xml:space="preserve"><value>حذف إدخال السجل</value></data>
+  <data name="DeleteKey_Confirm" xml:space="preserve"><value>هل تريد حذف إدخالات إلغاء التثبيت من السجل للتطبيقات ({0})؟ ستختفي من قائمة البرامج المثبتة، لكن ملفاتها تبقى على القرص ولن تظهر برامج إزالتها بعد ذلك. أنشئ نسخة احتياطية أولًا (Ctrl+B) إن لم تكن متأكدًا.</value></data>
+  <data name="DeleteKey_Skipped" xml:space="preserve"><value>التطبيقات المحمية التي تم تخطيها: {0}.</value></data>
+  <data name="DeleteKey_Ok" xml:space="preserve"><value>حذف الإدخالات</value></data>
+  <data name="Backup_Title" xml:space="preserve"><value>نسخ إدخالات السجل احتياطيًا</value></data>
+  <data name="Backup_Filter" xml:space="preserve"><value>ملف سجل (*.reg)|*.reg</value></data>
+  <data name="Backup_Nothing" xml:space="preserve"><value>لم يُصدَّر شيء: ليس للتطبيقات المحددة إدخالات في السجل.</value></data>
+  <data name="Ownership_Title" xml:space="preserve"><value>أخذ الملكية</value></data>
+  <data name="Ownership_Confirm" xml:space="preserve"><value>هل تريد جعل المسؤولين مالكي هذا المجلد ومنحهم وصولًا كاملًا؟ استخدم ذلك عندما يتعذر حذف مجلد بسبب الأذونات.</value></data>
+  <data name="Ownership_Ok" xml:space="preserve"><value>أخذ الملكية</value></data>
+  <data name="Op_Uninstall" xml:space="preserve"><value>إلغاء التثبيت</value></data>
+  <data name="Op_UninstallQuietly" xml:space="preserve"><value>إلغاء التثبيت بصمت</value></data>
+  <data name="Op_Modify" xml:space="preserve"><value>تعديل</value></data>
+  <data name="Op_Copy" xml:space="preserve"><value>نسخ إلى الحافظة</value></data>
+  <data name="Op_CopyFull" xml:space="preserve"><value>المعلومات الكاملة</value></data>
+  <data name="Op_CopyName" xml:space="preserve"><value>اسم البرنامج</value></data>
+  <data name="Op_CopyProductCode" xml:space="preserve"><value>رمز المنتج (GUID)</value></data>
+  <data name="Op_CopyRegistryPath" xml:space="preserve"><value>مسار السجل الكامل</value></data>
+  <data name="Op_CopyUninstallString" xml:space="preserve"><value>أمر إلغاء التثبيت</value></data>
+  <data name="Op_OpenInExplorer" xml:space="preserve"><value>فتح في المستكشف</value></data>
+  <data name="Op_OpenInstallFolder" xml:space="preserve"><value>موقع التثبيت</value></data>
+  <data name="Op_OpenUninstallerFolder" xml:space="preserve"><value>موقع برنامج الإزالة</value></data>
+  <data name="Op_OpenSourceFolder" xml:space="preserve"><value>مصدر التثبيت</value></data>
+  <data name="Op_OpenWebPage" xml:space="preserve"><value>فتح صفحة الويب</value></data>
+  <data name="Op_SearchOnline" xml:space="preserve"><value>البحث على الإنترنت</value></data>
+  <data name="Op_Run" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="Op_Note" xml:space="preserve"><value>ملاحظتي…</value></data>
+  <data name="Op_MsiExec" xml:space="preserve"><value>إلغاء التثبيت باستخدام MsiExec</value></data>
+  <data name="Op_MsiConfigure" xml:space="preserve"><value>تثبيت أو تهيئة (/I)</value></data>
+  <data name="Op_MsiUninstall" xml:space="preserve"><value>إلغاء التثبيت (/X)</value></data>
+  <data name="Op_MsiQuiet" xml:space="preserve"><value>إلغاء التثبيت بصمت (/X /qb)</value></data>
+  <data name="Op_Rename" xml:space="preserve"><value>إعادة تسمية…</value></data>
+  <data name="Op_DisableAutostart" xml:space="preserve"><value>تعطيل التشغيل التلقائي</value></data>
+  <data name="Op_DeleteKey" xml:space="preserve"><value>حذف إدخال السجل…</value></data>
+  <data name="Op_Backup" xml:space="preserve"><value>نسخ إدخال السجل احتياطيًا…</value></data>
+  <data name="Op_Regedit" xml:space="preserve"><value>فتح في Regedit</value></data>
+  <data name="Op_TakeOwnership" xml:space="preserve"><value>أخذ الملكية</value></data>
+  <data name="Menu_File" xml:space="preserve"><value>ملف</value></data>
+  <data name="Menu_Reload" xml:space="preserve"><value>إعادة تحميل التطبيقات</value></data>
+  <data name="Menu_Exit" xml:space="preserve"><value>خروج</value></data>
+  <data name="Menu_View" xml:space="preserve"><value>عرض</value></data>
+  <data name="Menu_Search" xml:space="preserve"><value>بحث</value></data>
+  <data name="Menu_AutoResize" xml:space="preserve"><value>ضبط عرض الأعمدة تلقائيًا</value></data>
+  <data name="Menu_Selection" xml:space="preserve"><value>التحديد</value></data>
+  <data name="Menu_BasicOps" xml:space="preserve"><value>عمليات أساسية</value></data>
+  <data name="Menu_AdvancedOps" xml:space="preserve"><value>عمليات متقدمة</value></data>
+  <data name="Menu_Tools" xml:space="preserve"><value>أدوات</value></data>
+  <data name="Set_DetailsView" xml:space="preserve"><value>تفاصيل التطبيق</value></data>
+  <data name="Set_DetailsView_Desc" xml:space="preserve"><value>منزلقة: تنزلق لوحة فوق القائمة وتُغلق عند النقر في أي مكان آخر. مثبتة: لوحة بجوار القائمة تتبع التطبيق المحدد. إيقاف: تُفتح التفاصيل في نافذة الخصائص.</value></data>
+  <data name="DetailsView_SlideOver" xml:space="preserve"><value>منزلقة</value></data>
+  <data name="DetailsView_Docked" xml:space="preserve"><value>مثبتة</value></data>
+  <data name="DetailsView_Off" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="DoubleClick_ShowDetails" xml:space="preserve"><value>إظهار التفاصيل</value></data>
+  <data name="DoubleClick_Properties" xml:space="preserve"><value>فتح الخصائص</value></data>
+  <data name="Menu_Details" xml:space="preserve"><value>تفاصيل التطبيق</value></data>
+  <data name="Op_ShowDetails" xml:space="preserve"><value>إظهار التفاصيل</value></data>
+  <data name="Op_Properties" xml:space="preserve"><value>الخصائص</value></data>
+  <data name="Details_Title" xml:space="preserve"><value>التفاصيل</value></data>
+  <data name="Details_Hide" xml:space="preserve"><value>إخفاء لوحة التفاصيل</value></data>
+  <data name="Details_Close" xml:space="preserve"><value>إغلاق (Esc)</value></data>
+  <data name="Details_Copy" xml:space="preserve"><value>نسخ</value></data>
+  <data name="Details_Open" xml:space="preserve"><value>فتح</value></data>
+  <data name="Details_SectionUninstall" xml:space="preserve"><value>إلغاء التثبيت</value></data>
+  <data name="Details_SectionLocations" xml:space="preserve"><value>المواقع</value></data>
+  <data name="Details_SectionAutostart" xml:space="preserve"><value>التشغيل التلقائي</value></data>
+  <data name="Details_SectionSignature" xml:space="preserve"><value>التوقيع</value></data>
+  <data name="Details_Commands" xml:space="preserve"><value>الأوامر</value></data>
+  <data name="Details_UninstallVia" xml:space="preserve"><value>يُزال بواسطة: {0}</value></data>
+  <data name="Details_UnknownUninstaller" xml:space="preserve"><value>برنامج إزالة غير معروف</value></data>
+  <data name="Details_QuietAvailable" xml:space="preserve"><value>يمكن أن يعمل بصمت</value></data>
+  <data name="Details_QuietMissing" xml:space="preserve"><value>بلا وضع صامت، ستطرح نافذته أسئلة</value></data>
+  <data name="Details_DisableAll" xml:space="preserve"><value>تعطيل الكل</value></data>
+  <data name="Details_NoSignature" xml:space="preserve"><value>غير موقَّع، أو ما زال التوقيع قيد التحقق.</value></data>
+  <data name="Details_EditNote" xml:space="preserve"><value>تحرير الملاحظة</value></data>
+  <data name="Details_Google" xml:space="preserve"><value>البحث في Google</value></data>
+  <data name="Autostart_Enabled" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="Autostart_Disabled" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="Notice_UninstallerMissing" xml:space="preserve"><value>ملف برنامج الإزالة مفقود. ستفشل الإزالة العادية؛ استخدم الإزالة اليدوية (إزالة البقايا) بدلًا منها.</value></data>
+  <data name="Notice_Protected" xml:space="preserve"><value>محمي: وسم التطبيق نفسه بأنه غير قابل للإزالة (NoRemove). يتم تخطيه ما لم يُسمح في الإعدادات بإلغاء تثبيت العناصر المحمية.</value></data>
+  <data name="Notice_Orphaned" xml:space="preserve"><value>مجلد يتيم: ملفات تطبيق لم يعد مسجلًا. إزالته تحذف المجلد.</value></data>
+  <data name="Notice_SystemComponent" xml:space="preserve"><value>مكون نظام: يخفيه Windows من «البرامج والميزات»؛ وهو عادةً جزء من تطبيق آخر.</value></data>
+  <data name="Notice_Update" xml:space="preserve"><value>تحديث لتطبيق آخر؛ إزالته تعيد ذلك التطبيق إلى حالته السابقة.</value></data>
+  <data name="Notice_Tweak" xml:space="preserve"><value>تعديل على Windows: «إلغاء تثبيته» يغيّر إعدادًا في Windows.</value></data>
+  <data name="Prop_Title" xml:space="preserve"><value>الخصائص</value></data>
+  <data name="Prop_TabOverview" xml:space="preserve"><value>نظرة عامة</value></data>
+  <data name="Prop_TabUninstaller" xml:space="preserve"><value>ملف برنامج الإزالة</value></data>
+  <data name="Prop_TabRegistry" xml:space="preserve"><value>السجل</value></data>
+  <data name="Prop_TabCertificate" xml:space="preserve"><value>الشهادة</value></data>
+  <data name="Prop_TabAutostart" xml:space="preserve"><value>التشغيل التلقائي</value></data>
+  <data name="Prop_Name" xml:space="preserve"><value>الاسم</value></data>
+  <data name="Prop_Value" xml:space="preserve"><value>القيمة</value></data>
+  <data name="Prop_CopyAll" xml:space="preserve"><value>نسخ علامة التبويب</value></data>
+  <data name="Prop_Save" xml:space="preserve"><value>حفظ إلى ملف…</value></data>
+  <data name="Prop_SaveTitle" xml:space="preserve"><value>حفظ الخصائص</value></data>
+  <data name="Prop_SaveFilter" xml:space="preserve"><value>ملف نصي (*.txt)|*.txt</value></data>
+  <data name="Prop_CopyValue" xml:space="preserve"><value>نسخ القيمة</value></data>
+  <data name="Prop_CopyRows" xml:space="preserve"><value>نسخ الصفوف</value></data>
+  <data name="Prop_NoAutostart" xml:space="preserve"><value>ليس لهذا التطبيق إدخالات تشغيل تلقائي.</value></data>
+  <data name="Prop_Failed" xml:space="preserve"><value>تعذرت القراءة: {0}</value></data>
+  <data name="Prop_UninstallerMissing" xml:space="preserve"><value>ملف برنامج الإزالة غير موجود: {0}</value></data>
+  <data name="Prop_NoUninstaller" xml:space="preserve"><value>ليس لهذا التطبيق ملف برنامج إزالة.</value></data>
+  <data name="Prop_MsiUninstaller" xml:space="preserve"><value>يزيل Windows Installer (msiexec) هذا التطبيق؛ لا يوجد ملف إزالة منفصل.</value></data>
+  <data name="Prop_NotInRegistry" xml:space="preserve"><value>ليس لهذا التطبيق إدخال إلغاء تثبيت في السجل.</value></data>
+  <data name="Prop_NoCertificate" xml:space="preserve"><value>لم يُعثر على توقيع في برنامج الإزالة أو ملفات التطبيق.</value></data>
+  <data name="CertProp_Signer" xml:space="preserve"><value>موقَّع من</value></data>
+  <data name="CertProp_Trusted" xml:space="preserve"><value>موثوق به من Windows</value></data>
+  <data name="CertProp_IssuedBy" xml:space="preserve"><value>صادر عن</value></data>
+  <data name="CertProp_ValidFrom" xml:space="preserve"><value>صالح من</value></data>
+  <data name="CertProp_ValidTo" xml:space="preserve"><value>صالح حتى</value></data>
+  <data name="CertProp_Subject" xml:space="preserve"><value>الموضوع</value></data>
+  <data name="CertProp_Issuer" xml:space="preserve"><value>جهة الإصدار</value></data>
+  <data name="CertProp_SerialNumber" xml:space="preserve"><value>الرقم التسلسلي</value></data>
+  <data name="CertProp_Thumbprint" xml:space="preserve"><value>البصمة</value></data>
+  <data name="CertProp_SignatureAlgorithm" xml:space="preserve"><value>خوارزمية التوقيع</value></data>
+  <data name="CertProp_Version" xml:space="preserve"><value>الإصدار</value></data>
+  <data name="Search_Contains" xml:space="preserve"><value>يحتوي على</value></data>
+  <data name="Search_AnyWord" xml:space="preserve"><value>أي من الكلمات</value></data>
+  <data name="Search_Equals" xml:space="preserve"><value>يساوي</value></data>
+  <data name="Search_StartsWith" xml:space="preserve"><value>يبدأ بـ</value></data>
+  <data name="Search_EndsWith" xml:space="preserve"><value>ينتهي بـ</value></data>
+  <data name="Search_Regex" xml:space="preserve"><value>تعبير نمطي</value></data>
+  <data name="Search_Inverted" xml:space="preserve"><value>معكوس</value></data>
+  <data name="Search_Match" xml:space="preserve"><value>المطابقة</value></data>
+  <data name="Search_In" xml:space="preserve"><value>البحث في</value></data>
+  <data name="Search_Invert" xml:space="preserve"><value>عكس النتائج (إخفاء المطابقات)</value></data>
+  <data name="Search_ResetOptions" xml:space="preserve"><value>إعادة تعيين خيارات البحث</value></data>
+  <data name="Search_Options_Tip" xml:space="preserve"><value>خيارات البحث</value></data>
+  <data name="Search_BadRegex" xml:space="preserve"><value>تعبير نمطي غير صالح</value></data>
+  <data name="SearchIn_Default" xml:space="preserve"><value>الاسم، الناشر، المجلد</value></data>
+  <data name="SearchIn_Everything" xml:space="preserve"><value>كل الخصائص</value></data>
+  <data name="SearchIn_Folder" xml:space="preserve"><value>مجلد التثبيت</value></data>
+  <data name="SearchIn_Commands" xml:space="preserve"><value>أوامر إلغاء التثبيت</value></data>
+  <data name="SearchIn_Registry" xml:space="preserve"><value>مفتاح السجل</value></data>
+  <data name="Menu_QuickFilters" xml:space="preserve"><value>تصفية سريعة</value></data>
+  <data name="QF_Default" xml:space="preserve"><value>التصفية الافتراضية</value></data>
+  <data name="QF_BasicOnly" xml:space="preserve"><value>التطبيقات الأساسية فقط</value></data>
+  <data name="QF_SystemOnly" xml:space="preserve"><value>مكونات النظام فقط</value></data>
+  <data name="QF_Everything" xml:space="preserve"><value>كل شيء</value></data>
+  <data name="QF_Autostart" xml:space="preserve"><value>التي تبدأ تلقائيًا فقط</value></data>
+  <data name="QF_WebBrowsers" xml:space="preserve"><value>متصفحات الويب فقط</value></data>
+  <data name="QF_Tweaks" xml:space="preserve"><value>التعديلات</value></data>
+  <data name="QF_Unregistered" xml:space="preserve"><value>غير مسجل (مجلدات يتيمة)</value></data>
+  <data name="QF_Updates" xml:space="preserve"><value>التحديثات</value></data>
+  <data name="QF_Invalid" xml:space="preserve"><value>برنامج الإزالة مفقود</value></data>
+  <data name="QF_WindowsFeatures" xml:space="preserve"><value>ميزات Windows</value></data>
+  <data name="QF_StoreApps" xml:space="preserve"><value>تطبيقات المتجر</value></data>
+  <data name="QF_View" xml:space="preserve"><value>عرض فقط</value></data>
+  <data name="ShowOnly_SystemComponents" xml:space="preserve"><value>مكونات النظام فقط</value></data>
+  <data name="ShowOnly_Autostart" xml:space="preserve"><value>التي تبدأ تلقائيًا فقط</value></data>
+  <data name="ShowOnly_WebBrowsers" xml:space="preserve"><value>متصفحات الويب فقط</value></data>
+  <data name="ShowOnly_Tweaks" xml:space="preserve"><value>التعديلات فقط</value></data>
+  <data name="ShowOnly_Updates" xml:space="preserve"><value>التحديثات فقط</value></data>
+  <data name="ShowOnly_Invalid" xml:space="preserve"><value>مفقودة برنامج الإزالة فقط</value></data>
+  <data name="ShowOnly_Clear_Tip" xml:space="preserve"><value>إظهار الكل مجددًا</value></data>
+  <data name="Filter_Tweaks" xml:space="preserve"><value>التعديلات</value></data>
+  <data name="Filter_Invalid" xml:space="preserve"><value>برنامج الإزالة مفقود</value></data>
+  <data name="Filter_HideMicrosoft" xml:space="preserve"><value>إخفاء تطبيقات Microsoft</value></data>
+  <data name="DontSave" xml:space="preserve"><value>عدم الحفظ</value></data>
+  <data name="Delete" xml:space="preserve"><value>حذف</value></data>
+  <data name="List_Header" xml:space="preserve"><value>قائمة إلغاء التثبيت</value></data>
+  <data name="List_Unsaved" xml:space="preserve"><value>قائمة غير محفوظة</value></data>
+  <data name="List_Unsaved_Tip" xml:space="preserve"><value>تغييرات غير محفوظة</value></data>
+  <data name="List_Open" xml:space="preserve"><value>فتح قائمة إلغاء التثبيت…</value></data>
+  <data name="List_Save" xml:space="preserve"><value>حفظ القائمة</value></data>
+  <data name="List_SaveAs" xml:space="preserve"><value>حفظ القائمة باسم…</value></data>
+  <data name="List_SaveDefault" xml:space="preserve"><value>حفظ كقائمة افتراضية</value></data>
+  <data name="List_DeleteDefault" xml:space="preserve"><value>حذف القائمة الافتراضية</value></data>
+  <data name="List_AddSelected" xml:space="preserve"><value>إضافة التطبيقات المحددة كعوامل تصفية</value></data>
+  <data name="List_More_Tip" xml:space="preserve"><value>المزيد</value></data>
+  <data name="List_Close" xml:space="preserve"><value>إغلاق القائمة (العودة إلى التصفية)</value></data>
+  <data name="List_Close_Tip" xml:space="preserve"><value>إغلاق القائمة والعودة إلى عوامل التصفية العادية</value></data>
+  <data name="List_FromFilters" xml:space="preserve"><value>تصفية متقدمة (قائمة من التصفية الحالية)</value></data>
+  <data name="List_FromFilters_Tip" xml:space="preserve"><value>تحويل التصفية والبحث الحاليين إلى قائمة إلغاء تثبيت يمكنك تحريرها وحفظها</value></data>
+  <data name="List_AdvancedFiltering" xml:space="preserve"><value>تصفية متقدمة…</value></data>
+  <data name="List_Hint" xml:space="preserve"><value>يُعرض التطبيق عندما يطابقه عامل «تضمين» ولا يطابقه أي عامل «استبعاد». يطابق العامل عندما تتحقق كل شروطه. القوائم متوافقة مع BCU (.bcul).</value></data>
+  <data name="List_Empty" xml:space="preserve"><value>لا توجد عوامل تصفية بعد: أضف واحدًا أدناه، أو انقر بالزر الأيمن على التطبيقات → تضمين في القائمة.</value></data>
+  <data name="List_AddFilter" xml:space="preserve"><value>إضافة عامل تصفية</value></data>
+  <data name="List_NewFilter" xml:space="preserve"><value>عامل تصفية جديد</value></data>
+  <data name="List_AddCondition" xml:space="preserve"><value>شرط</value></data>
+  <data name="List_RemoveFilter" xml:space="preserve"><value>إزالة عامل التصفية</value></data>
+  <data name="List_RemoveCondition" xml:space="preserve"><value>إزالة الشرط</value></data>
+  <data name="List_Enabled_Tip" xml:space="preserve"><value>عامل التصفية مفعّل</value></data>
+  <data name="List_IncludeShort" xml:space="preserve"><value>تضمين</value></data>
+  <data name="List_ExcludeShort" xml:space="preserve"><value>استبعاد</value></data>
+  <data name="List_InvertCondition" xml:space="preserve"><value>عكس</value></data>
+  <data name="List_InvertCondition_Tip" xml:space="preserve"><value>مطابقة التطبيقات التي لا تحقق هذا الشرط</value></data>
+  <data name="List_Include" xml:space="preserve"><value>تضمين في القائمة</value></data>
+  <data name="List_Exclude" xml:space="preserve"><value>استبعاد من القائمة</value></data>
+  <data name="List_FileFilter" xml:space="preserve"><value>قوائم إلغاء التثبيت (*.bcul)|*.bcul|كل الملفات (*.*)|*.*</value></data>
+  <data name="List_OpenTitle" xml:space="preserve"><value>فتح قائمة إلغاء التثبيت</value></data>
+  <data name="List_SaveAsTitle" xml:space="preserve"><value>حفظ قائمة إلغاء التثبيت</value></data>
+  <data name="List_SaveTitle" xml:space="preserve"><value>قائمة إلغاء تثبيت غير محفوظة</value></data>
+  <data name="List_SaveQuestion" xml:space="preserve"><value>هل تريد حفظ التغييرات في «{0}»؟</value></data>
+  <data name="List_OpenError" xml:space="preserve"><value>تعذر فتح قائمة إلغاء التثبيت</value></data>
+  <data name="List_SaveError" xml:space="preserve"><value>تعذر حفظ قائمة إلغاء التثبيت</value></data>
+  <data name="List_DeleteDefaultTitle" xml:space="preserve"><value>حذف القائمة الافتراضية</value></data>
+  <data name="List_DeleteDefaultQuestion" xml:space="preserve"><value>هل تريد حذف قائمة إلغاء التثبيت الافتراضية؟ لن تُحمَّل بعد ذلك عند البدء.</value></data>
+  <data name="Set_AutoLoadList" xml:space="preserve"><value>تحميل قائمة إلغاء التثبيت الافتراضية عند البدء</value></data>
+  <data name="Set_AutoLoadList_Desc" xml:space="preserve"><value>يفتح Default.bcul (المحفوظة عبر «حفظ كقائمة افتراضية») عند بدء التطبيق.</value></data>
+  <data name="Set_TabAppearance" xml:space="preserve"><value>المظهر</value></data>
+  <data name="Set_Language_Desc" xml:space="preserve"><value>يسري بعد إعادة التشغيل؛ وستُعرض عليك عند الحفظ.</value></data>
+  <data name="Language_RestartTitle" xml:space="preserve"><value>تم تغيير اللغة</value></data>
+  <data name="Set_Theme" xml:space="preserve"><value>السمة</value></data>
+  <data name="Set_Accent" xml:space="preserve"><value>لون التمييز</value></data>
+  <data name="Set_Language" xml:space="preserve"><value>اللغة</value></data>
+  <data name="Export_Data" xml:space="preserve"><value>تصدير بيانات التطبيقات المحددة…</value></data>
+  <data name="Export_Batch" xml:space="preserve"><value>تصدير إلى نص برمجي دفعي لإلغاء التثبيت…</value></data>
+  <data name="Export_Store" xml:space="preserve"><value>إنشاء نص PowerShell لإزالة تطبيقات المتجر…</value></data>
+  <data name="Export_DataTitle" xml:space="preserve"><value>تصدير بيانات التطبيقات</value></data>
+  <data name="Export_DataFilter" xml:space="preserve"><value>XML، تنسيق BCU (*.xml)|*.xml|CSV لبرنامج Excel (*.csv)|*.csv|JSON (*.json)|*.json</value></data>
+  <data name="Export_BatchTitle" xml:space="preserve"><value>تصدير نص إلغاء التثبيت الدفعي</value></data>
+  <data name="Export_BatchFilter" xml:space="preserve"><value>ملف دفعي (*.bat)|*.bat</value></data>
+  <data name="Export_StoreTitle" xml:space="preserve"><value>إنشاء نص إزالة PowerShell</value></data>
+  <data name="Export_StoreFilter" xml:space="preserve"><value>نص PowerShell (*.ps1)|*.ps1</value></data>
+  <data name="Export_Error" xml:space="preserve"><value>تعذر التصدير</value></data>
+  <data name="Menu_Help" xml:space="preserve"><value>مساعدة</value></data>
+  <data name="Tools_RestorePoint" xml:space="preserve"><value>إنشاء نقطة استعادة</value></data>
+  <data name="Tools_RestorePointName" xml:space="preserve"><value>Mass Package Purger: نقطة استعادة يدوية</value></data>
+  <data name="Tools_RestorePointDone" xml:space="preserve"><value>تم إنشاء نقطة الاستعادة.</value></data>
+  <data name="Tools_Recovery" xml:space="preserve"><value>فتح استعادة النظام</value></data>
+  <data name="Tools_DiskCleanup" xml:space="preserve"><value>بدء تنظيف القرص</value></data>
+  <data name="Tools_Troubleshooter" xml:space="preserve"><value>حل مشكلات إلغاء التثبيت (Microsoft)</value></data>
+  <data name="Tools_ShowHideUpdates" xml:space="preserve"><value>إظهار التحديثات أو إخفاؤها (Microsoft)</value></data>
+  <data name="Tools_NetFx3" xml:space="preserve"><value>تثبيت .NET Framework 3.5</value></data>
+  <data name="Tools_NetFx3_Question" xml:space="preserve"><value>هل تريد تفعيل .NET Framework 3.5 باستخدام DISM؟ تحتاجه التطبيقات القديمة؛ وينزّل Windows الملفات من Windows Update. تعرض نافذة وحدة تحكم التقدم.</value></data>
+  <data name="Tools_Install" xml:space="preserve"><value>تثبيت</value></data>
+  <data name="Tools_ProgramsAndFeatures" xml:space="preserve"><value>فتح «البرامج والميزات»</value></data>
+  <data name="Help_Logs" xml:space="preserve"><value>فتح مجلد السجلات</value></data>
+  <data name="Help_ResetSettings" xml:space="preserve"><value>إعادة تعيين كل الإعدادات</value></data>
+  <data name="Help_ResetSettings_Question" xml:space="preserve"><value>هل تريد إعادة كل الإعدادات (التصفية، الأعمدة، المظهر، المجلدات المحمية) إلى الافتراضي؟ سيُعاد تشغيل التطبيق.</value></data>
+  <data name="Help_UninstallSelf" xml:space="preserve"><value>إلغاء تثبيت Mass Package Purger</value></data>
+  <data name="Help_UninstallSelf_Question" xml:space="preserve"><value>هل تريد إغلاق هذا التطبيق وتشغيل برنامج إزالته؟</value></data>
+  <data name="About_Title" xml:space="preserve"><value>حول Mass Package Purger</value></data>
+  <data name="About_Text" xml:space="preserve"><value>Mass Package Purger {0} من Dorennor\nنسخة متفرعة غير رسمية وتحديث لبرنامج Bulk Crap Uninstaller من Marcin Szeniak: أُعيدت كتابة وظائفه مع واجهة جديدة. لولا BCU لما وُجد أي من هذا.\nالمشروع الأصلي: https://github.com/Klocman/Bulk-Crap-Uninstaller\nليس إصدارًا رسميًا من BCU: يُرجى عدم إبلاغ مشروع BCU عن مشكلات هذه النسخة.</value></data>
+  <data name="About_Licences" xml:space="preserve"><value>Bulk Crap Uninstaller — Apache License 2.0, © Marcin Szeniak; الملفات المعاد كتابتها والمعدلة موسومة (BCU-Licence.txt, BCU-NOTICE.txt)\nWPF-UI — MIT, © Leszek Pomianowski\nCommunityToolkit.Mvvm — MIT, © .NET Foundation\nTaskScheduler — MIT, © David Hall\nFlaUI — MIT, © Roemer\n.NET, Microsoft.Extensions, CsWin32 — MIT, © .NET Foundation, Microsoft\nDebloat-Windows-10 — Beer-ware, W4RH4WK\nSift4 — Siderite\nالنصوص الكاملة: Third-Party-Licences.txt. جميع الملفات بجوار البرنامج.</value></data>
+  <data name="Startup_Title" xml:space="preserve"><value>مدير بدء التشغيل</value></data>
+  <data name="Startup_OpenFile" xml:space="preserve"><value>فتح موقع الملف</value></data>
+  <data name="Startup_OpenDefinition" xml:space="preserve"><value>فتح مكان تعريفه (السجل، المجلد، جدولة المهام)</value></data>
+  <data name="Startup_Run" xml:space="preserve"><value>تشغيل الأمر</value></data>
+  <data name="Startup_Copy" xml:space="preserve"><value>نسخ التفاصيل</value></data>
+  <data name="Startup_Backup" xml:space="preserve"><value>إنشاء نسخة احتياطية…</value></data>
+  <data name="Startup_MoveToRegistry" xml:space="preserve"><value>نقل إلى السجل</value></data>
+  <data name="Startup_AllUsers" xml:space="preserve"><value>تشغيل لجميع المستخدمين</value></data>
+  <data name="Startup_Enabled" xml:space="preserve"><value>مفعّل</value></data>
+  <data name="Startup_Delete" xml:space="preserve"><value>حذف</value></data>
+  <data name="Startup_Export" xml:space="preserve"><value>تصدير…</value></data>
+  <data name="Startup_Export_Tip" xml:space="preserve"><value>حفظ الإدخالات المحددة (أو كل المعروضة) في ملف نصي</value></data>
+  <data name="Startup_Search" xml:space="preserve"><value>البحث في الإدخالات</value></data>
+  <data name="Startup_On" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="Startup_Kind" xml:space="preserve"><value>النوع</value></data>
+  <data name="Startup_Location" xml:space="preserve"><value>الموقع</value></data>
+  <data name="Startup_Command" xml:space="preserve"><value>الأمر</value></data>
+  <data name="Startup_Count" xml:space="preserve"><value>الإدخالات: {0}، المفعّلة: {1}</value></data>
+  <data name="StartupKind_All" xml:space="preserve"><value>الكل</value></data>
+  <data name="StartupKind_Startup" xml:space="preserve"><value>بدء التشغيل</value></data>
+  <data name="StartupKind_ScheduledTask" xml:space="preserve"><value>مهمة مجدولة</value></data>
+  <data name="StartupKind_Service" xml:space="preserve"><value>خدمة</value></data>
+  <data name="StartupKind_BrowserHelper" xml:space="preserve"><value>مساعد المتصفح</value></data>
+  <data name="Startup_DeleteTitle" xml:space="preserve"><value>حذف إدخالات التشغيل التلقائي</value></data>
+  <data name="Startup_DeleteQuestion" xml:space="preserve"><value>هل تريد حذف هذه الإدخالات نهائيًا؟ التعطيل يكفي عادةً؛ أنشئ نسخة احتياطية أولًا إن لم تكن متأكدًا.</value></data>
+  <data name="Startup_AlreadyExists" xml:space="preserve"><value>لم يُنقل «{0}»: يوجد في المكان الجديد إدخال بهذا الاسم.</value></data>
+  <data name="Startup_BackupTitle" xml:space="preserve"><value>مجلد النسخة الاحتياطية</value></data>
+  <data name="Startup_ExportTitle" xml:space="preserve"><value>تصدير إدخالات التشغيل التلقائي</value></data>
+  <data name="Startup_ExportFilter" xml:space="preserve"><value>ملف نصي (*.txt)|*.txt</value></data>
+  <data name="Startup_Error" xml:space="preserve"><value>تعذر تغيير إدخال التشغيل التلقائي</value></data>
+  <data name="Target_Title" xml:space="preserve"><value>إلغاء التثبيت عبر نافذة أو اختصار أو ملف</value></data>
+  <data name="Target_Menu" xml:space="preserve"><value>إلغاء التثبيت عبر نافذة أو اختصار أو ملف…</value></data>
+  <data name="Target_Intro" xml:space="preserve"><value>أشر إلى البرنامج الذي تريد إزالته: يُبحث في مجلده عن التطبيقات المثبتة، ثم تنتقل إلى معالج إلغاء التثبيت.</value></data>
+  <data name="Target_Drag" xml:space="preserve"><value>اسحب هذا إلى نافذة البرنامج</value></data>
+  <data name="Target_DragHint" xml:space="preserve"><value>اضغط الزر الأيسر مطولًا، وانتقل فوق نافذة، ثم اتركه</value></data>
+  <data name="Target_PickFile" xml:space="preserve"><value>اختيار ملف أو اختصار…</value></data>
+  <data name="Target_PickFolder" xml:space="preserve"><value>اختيار مجلد…</value></data>
+  <data name="Target_DropHint" xml:space="preserve"><value>…أو أفلت الملفات أو الاختصارات أو المجلدات هنا</value></data>
+  <data name="Target_FileFilter" xml:space="preserve"><value>برامج واختصارات (*.exe;*.lnk)|*.exe;*.lnk|كل الملفات (*.*)|*.*</value></data>
+  <data name="Target_NoFolder" xml:space="preserve"><value>لا تشير هذه الأهداف إلى مجلد صالح للاستخدام (يتم تخطي مجلدات النظام والمستخدم).</value></data>
+  <data name="FromDir_Menu" xml:space="preserve"><value>إلغاء التثبيت من مجلد…</value></data>
+  <data name="FromDir_Pick" xml:space="preserve"><value>مجلد البرنامج المراد إزالته</value></data>
+  <data name="FromDir_Searching" xml:space="preserve"><value>جارٍ البحث عن برامج في المجلد…</value></data>
+  <data name="FromDir_NothingTitle" xml:space="preserve"><value>لا يوجد ما يُلغى تثبيته</value></data>
+  <data name="FromDir_Nothing" xml:space="preserve"><value>لم يُعثر على برنامج مثبت أو برنامج إزالة في هذا المجلد.</value></data>
+  <data name="FromDir_SomeNothing" xml:space="preserve"><value>لم يُعثر على شيء في هذه المجلدات؛ وتستمر البقية.</value></data>
+  <data name="ProgramFiles_Title" xml:space="preserve"><value>تنظيف Program Files</value></data>
+  <data name="Manual_TitleOne" xml:space="preserve"><value>إلغاء تثبيت يدوي: {0}</value></data>
+  <data name="Manual_TitleMany" xml:space="preserve"><value>إلغاء تثبيت يدوي، البرامج: {0}</value></data>
+  <data name="Op_Manual" xml:space="preserve"><value>إلغاء التثبيت يدويًا</value></data>
+  <data name="Summary_CleanupDone" xml:space="preserve"><value>انتهى التنظيف</value></data>
+  <data name="Summary_NothingFound" xml:space="preserve"><value>لم يُعثر على بقايا.</value></data>
+  <data name="Orphan_Title" xml:space="preserve"><value>البحث عن المجلدات اليتيمة</value></data>
+  <data name="Orphan_Menu" xml:space="preserve"><value>البحث عن المجلدات اليتيمة…</value></data>
+  <data name="Orphan_Search" xml:space="preserve"><value>بحث</value></data>
+  <data name="Orphan_Intro" xml:space="preserve"><value>يبحث عن المجلدات التي تركتها البرامج المزالة. لا يُزال شيء دون مراجعتك؛ وتذهب الملفات إلى سلة المحذوفات.</value></data>
+  <data name="Leftover_Cat_ProgramFiles" xml:space="preserve"><value>Program Files</value></data>
+  <data name="Leftover_Cat_ProgramData" xml:space="preserve"><value>ProgramData</value></data>
+  <data name="Leftover_Cat_AppDataRoaming" xml:space="preserve"><value>AppData\Roaming</value></data>
+  <data name="Leftover_Cat_AppDataLocal" xml:space="preserve"><value>AppData\Local</value></data>
+  <data name="Leftover_Cat_AppDataLocalLow" xml:space="preserve"><value>AppData\LocalLow</value></data>
+  <data name="Leftover_Cat_GameSaves" xml:space="preserve"><value>ألعاب محفوظة (Saved Games, My Games)</value></data>
+  <data name="Leftover_Cat_SteamLibraries" xml:space="preserve"><value>مكتبات Steam</value></data>
+  <data name="Orphan_Note_ProgramFiles" xml:space="preserve"><value>مجلدات برامج بلا برنامج مثبت.</value></data>
+  <data name="Orphan_Note_ProgramData" xml:space="preserve"><value>بيانات مشتركة بين البرامج. تُؤشَّر المجلدات الفارغة فقط.</value></data>
+  <data name="Orphan_Note_AppDataRoaming" xml:space="preserve"><value>إعدادات برامجك. تُؤشَّر المجلدات الفارغة فقط؛ راجع الباقي.</value></data>
+  <data name="Orphan_Note_AppDataLocal" xml:space="preserve"><value>ذاكرات مؤقتة وبيانات محلية. تُؤشَّر المجلدات الفارغة فقط؛ راجع الباقي.</value></data>
+  <data name="Orphan_Note_AppDataLocalLow" xml:space="preserve"><value>في الغالب بيانات ألعاب وإضافات متصفحات. تُؤشَّر المجلدات الفارغة فقط.</value></data>
+  <data name="Orphan_Note_GameSaves" xml:space="preserve"><value>ملفات حفظ لألعاب لم تعد مثبتة. لا تُؤشَّر أبدًا.</value></data>
+  <data name="Orphan_Note_SteamLibraries" xml:space="preserve"><value>مجلدات ألعاب وورشة عمل وذاكرة تظليل مؤقتة لا تستخدمها أي لعبة Steam مثبتة.</value></data>
+  <data name="Leftover_Reason_NoInstalledApp" xml:space="preserve"><value>لا يوجد برنامج مثبت بهذا الاسم</value></data>
+  <data name="Leftover_Reason_ChangedRecently" xml:space="preserve"><value>تغيّر خلال آخر 30 يومًا: ربما ما زال مستخدمًا</value></data>
+  <data name="Leftover_Reason_GameSaves" xml:space="preserve"><value>ألعاب محفوظة: راجعها بنفسك</value></data>
+  <data name="Leftover_Reason_NoSteamManifest" xml:space="preserve"><value>لا تستخدم أي لعبة Steam مثبتة هذا المجلد</value></data>
+  <data name="Back" xml:space="preserve"><value>رجوع</value></data>
+  <data name="Wizard_Summary" xml:space="preserve"><value>للإزالة: {0} · {1}</value></data>
+  <data name="Wizard_RelatedTitle" xml:space="preserve"><value>قد ترغب أيضًا في إزالة</value></data>
+  <data name="Wizard_RelatedText" xml:space="preserve"><value>برامج مرتبطة بما سبق (عائلة المنتجات نفسها، تحديثات، إضافات). لا يُزال أي شيء هنا ما لم تضفه.</value></data>
+  <data name="Wizard_AddRelated" xml:space="preserve"><value>إضافة</value></data>
+  <data name="Processes_Title" xml:space="preserve"><value>أغلق البرامج قيد التشغيل</value></data>
+  <data name="Processes_Text" xml:space="preserve"><value>تستخدم هذه البرامج ملفات على وشك الإزالة. أغلقها لتكتمل الإزالة بنجاح؛ يتابع المعالج تلقائيًا بعد إغلاقها.</value></data>
+  <data name="Processes_Continue" xml:space="preserve"><value>المتابعة على أي حال</value></data>
+  <data name="Processes_KillAll" xml:space="preserve"><value>إنهاء الكل</value></data>
+  <data name="Processes_Close" xml:space="preserve"><value>إغلاق</value></data>
+  <data name="Processes_Close_Tip" xml:space="preserve"><value>يطلب من البرنامج أن يُغلق (قد يسأل عن الحفظ)؛ ويُنهى البرنامج الذي بلا نافذة.</value></data>
+  <data name="Processes_Waiting" xml:space="preserve"><value>جارٍ انتظار إغلاق البرامج…</value></data>
+  <data name="Processes_StillRunning" xml:space="preserve"><value>تمت المتابعة وما زال قيد التشغيل: {0}</value></data>
+  <data name="Processes_KillFailed" xml:space="preserve"><value>تعذر إنهاء {0}: {1}</value></data>
+  <data name="Wizard_RowQuiet" xml:space="preserve"><value>صامت</value></data>
+  <data name="Wizard_RowLoud" xml:space="preserve"><value>يُظهر نافذته الخاصة</value></data>
+  <data name="Wizard_RowLoud_Tip" xml:space="preserve"><value>ليس لهذا البرنامج إزالة صامتة: ستُفتح نافذته الخاصة وقد تطرح أسئلة.</value></data>
+  <data name="Wizard_LoudTitle" xml:space="preserve"><value>لا يمكن أن يعمل كل شيء بصمت</value></data>
+  <data name="Wizard_LoudNotice" xml:space="preserve"><value>بلا إزالة صامتة: {0}. ستُفتح نوافذها الخاصة؛ يمكنك استبعادها وإزالتها لاحقًا.</value></data>
+  <data name="Wizard_LeaveOutLoud" xml:space="preserve"><value>استبعادها</value></data>
+  <data name="Set_IntelligentSort" xml:space="preserve"><value>ترتيب ذكي لإلغاء التثبيت</value></data>
+  <data name="Set_IntelligentSort_Desc" xml:space="preserve"><value>البرامج ذات النوافذ الخاصة أولًا، والكبيرة وMSI مبكرًا، والتحديثات وحذف المجلدات البسيط أخيرًا.</value></data>
+  <data name="Ask_Always" xml:space="preserve"><value>دائمًا</value></data>
+  <data name="Ask_Ask" xml:space="preserve"><value>السؤال كل مرة</value></data>
+  <data name="Ask_Never" xml:space="preserve"><value>أبدًا</value></data>
+  <data name="Set_GroupFilters" xml:space="preserve"><value>ما تعرضه القائمة</value></data>
+  <data name="Set_GroupFilters_Desc" xml:space="preserve"><value>المفاتيح نفسها الموجودة في لوحة التصفية: غيّرها هنا أو هناك.</value></data>
+  <data name="Set_F_HideMicrosoft" xml:space="preserve"><value>إخفاء التطبيقات التي تنشرها Microsoft</value></data>
+  <data name="Set_F_Unregistered" xml:space="preserve"><value>إظهار التطبيقات غير المسجلة (الموجودة على القرص فقط)</value></data>
+  <data name="Set_F_SystemComponents" xml:space="preserve"><value>إظهار مكونات النظام</value></data>
+  <data name="Set_F_Protected" xml:space="preserve"><value>إظهار التطبيقات المحمية</value></data>
+  <data name="Set_F_Tweaks" xml:space="preserve"><value>إظهار التعديلات</value></data>
+  <data name="Set_F_Updates" xml:space="preserve"><value>إظهار التحديثات</value></data>
+  <data name="Set_F_Features" xml:space="preserve"><value>إظهار ميزات Windows</value></data>
+  <data name="Set_F_Store" xml:space="preserve"><value>إظهار تطبيقات Microsoft Store</value></data>
+  <data name="Set_F_Invalid" xml:space="preserve"><value>إظهار التطبيقات المفقود برنامج إزالتها</value></data>
+  <data name="Set_PreventShutdown" xml:space="preserve"><value>منع إيقاف التشغيل وإعادته أثناء إلغاء التثبيت</value></data>
+  <data name="Set_PreventShutdown_Desc" xml:space="preserve"><value>يسأل Windows قبل إغلاق التطبيق، فلا تنقطع الإزالة في منتصفها.</value></data>
+  <data name="Set_WarnLoud" xml:space="preserve"><value>التنبيه إلى التطبيقات التي بلا إزالة صامتة</value></data>
+  <data name="Set_WarnLoud_Desc" xml:space="preserve"><value>قبل الإزالة الصامتة، يعرض التطبيقات التي ستفتح نوافذها الخاصة ويتيح لك استبعادها.</value></data>
+  <data name="Shutdown_Reason" xml:space="preserve"><value>جارٍ إلغاء تثبيت التطبيقات. يُرجى الانتظار حتى الانتهاء.</value></data>
+  <data name="Leftovers_AskTitle" xml:space="preserve"><value>هل تريد البحث عن البقايا؟</value></data>
+  <data name="Leftovers_AskText" xml:space="preserve"><value>انتهت برامج الإزالة. هل تريد البحث عن الملفات والمجلدات وإدخالات السجل التي تركتها؟ تراجع كل شيء قبل إزالته.</value></data>
+  <data name="Leftovers_AskSearch" xml:space="preserve"><value>بحث</value></data>
+  <data name="Backup_AskTitle" xml:space="preserve"><value>هل تريد تصدير إدخالات السجل أولًا؟</value></data>
+  <data name="Backup_AskText" xml:space="preserve"><value>هل تريد حفظ إدخالات السجل المؤشَّرة في ملفات .reg قبل إزالتها؟ انقر نقرًا مزدوجًا على الملف لاستعادة الإدخالات.</value></data>
+  <data name="Backup_AskYes" xml:space="preserve"><value>تصدير</value></data>
+  <data name="Tb_Uninstall_Tip" xml:space="preserve"><value>إلغاء تثبيت التطبيقات المؤشَّرة أو التطبيق المحدد (Del)</value></data>
+  <data name="Tb_UninstallQuietly_Tip" xml:space="preserve"><value>إلغاء التثبيت دون نوافذ برامج الإزالة عند الإمكان (Shift+Del)</value></data>
+  <data name="Tb_Properties_Tip" xml:space="preserve"><value>كل ما هو معروف عن التطبيق المحدد (Alt+Enter)</value></data>
+  <data name="Tb_Settings_Tip" xml:space="preserve"><value>الإعدادات (Ctrl+P)</value></data>
+  <data name="Tb_Target" xml:space="preserve"><value>إلغاء التثبيت بالتصويب</value></data>
+  <data name="ListView_Header" xml:space="preserve"><value>عرض القائمة</value></data>
+  <data name="ListView_Checkboxes" xml:space="preserve"><value>التحديد بخانات الاختيار</value></data>
+  <data name="ListView_Groups" xml:space="preserve"><value>إظهار العناصر في مجموعات</value></data>
+  <data name="ListView_Certified" xml:space="preserve"><value>تمييز برامج الإزالة المعتمدة</value></data>
+  <data name="ListView_Certified_Tip" xml:space="preserve"><value>أخضر: تم التحقق من التوقيع. أزرق: موقَّع، لكن تعذر التحقق من التوقيع.</value></data>
+  <data name="ListView_Missing" xml:space="preserve"><value>تمييز برامج الإزالة المفقودة</value></data>
+  <data name="ListView_Missing_Tip" xml:space="preserve"><value>رمادي: لم يعد برنامج الإزالة موجودًا؛ يمكن إزالة البقايا فقط.</value></data>
+  <data name="ListView_Special" xml:space="preserve"><value>تمييز برامج الإزالة الخاصة</value></data>
+  <data name="ListView_Special_Tip" xml:space="preserve"><value>برتقالي: تطبيق غير مسجل (موجود على القرص فقط). بنفسجي: المتجر وSteam وميزات Windows والتحديثات ومديرو الحزم والنصوص البرمجية.</value></data>
+  <data name="ListView_ColorBlind" xml:space="preserve"><value>وضع عمى الألوان</value></data>
+  <data name="ListView_ColorBlind_Tip" xml:space="preserve"><value>ألوان تمييز تبقى مختلفة لمن لديهم عمى الأحمر والأخضر.</value></data>
+  <data name="Group_NoDate" xml:space="preserve"><value>بلا تاريخ تثبيت</value></data>
+  <data name="Group_SizeUnknown" xml:space="preserve"><value>الحجم غير معروف</value></data>
+  <data name="Group_SizeHuge" xml:space="preserve"><value>10 GB فأكثر</value></data>
+  <data name="Group_SizeLarge" xml:space="preserve"><value>1–10 GB</value></data>
+  <data name="Group_SizeMedium" xml:space="preserve"><value>100 MB – 1 GB</value></data>
+  <data name="Group_SizeSmall" xml:space="preserve"><value>10–100 MB</value></data>
+  <data name="Group_SizeTiny" xml:space="preserve"><value>أقل من 10 MB</value></data>
+  <data name="Group_Empty" xml:space="preserve"><value>(فارغ)</value></data>
+  <data name="Pane_ListView" xml:space="preserve"><value>عرض القائمة</value></data>
+  <data name="Pane_Highlight" xml:space="preserve"><value>التمييز</value></data>
+  <data name="Pane_Checkboxes" xml:space="preserve"><value>خانات الاختيار</value></data>
+  <data name="Pane_Groups" xml:space="preserve"><value>المجموعات</value></data>
+  <data name="Pane_Certified" xml:space="preserve"><value>برامج إزالة موقَّعة</value></data>
+  <data name="Pane_Missing" xml:space="preserve"><value>برامج إزالة مفقودة</value></data>
+  <data name="Pane_Special" xml:space="preserve"><value>برامج إزالة خاصة</value></data>
+  <data name="Pane_ColorBlind" xml:space="preserve"><value>ألوان لعمى الألوان</value></data>
+  <data name="Pane_Checkboxes_Tip" xml:space="preserve"><value>تحديد التطبيقات بخانات الاختيار. إيقاف: تعمل العمليات على الصفوف المحددة (Ctrl / Shift + نقر).</value></data>
+  <data name="Pane_Groups_Tip" xml:space="preserve"><value>تجميع القائمة حسب العمود المفروزة به.</value></data>
+  <data name="Group_NoPublisher" xml:space="preserve"><value>بلا ناشر</value></data>
+  <data name="Group_NoVersion" xml:space="preserve"><value>بلا إصدار</value></data>
+  <data name="Group_Version" xml:space="preserve"><value>الإصدار {0}</value></data>
+  <data name="Sources_None" xml:space="preserve"><value>لا شيء</value></data>
+  <data name="Sources_None_Tip" xml:space="preserve"><value>ألغِ تأشير كل المصادر، ثم أشّر ما تحتاجه فقط</value></data>
+  <data name="Sources_Multi_Tip" xml:space="preserve"><value>يحدد Ctrl + نقر عدة مصادر، وShift + نقر نطاقًا؛ عندها ينطبق النقر على خانة مصدر محدد على كل المصادر المحددة.</value></data>
+  <data name="Sources_All_Tip" xml:space="preserve"><value>تأشير كل المصادر</value></data>
+  <data name="Sources_Invert_Tip" xml:space="preserve"><value>عكس: تصبح المصادر المؤشَّرة غير مؤشَّرة والعكس</value></data>
+  <data name="Sources_Reset_Tip" xml:space="preserve"><value>إعادة كل عوامل التصفية إلى الافتراضي</value></data>
+  <data name="SizeBox_FromPlaceholder" xml:space="preserve"><value>0</value></data>
+  <data name="SizeBox_ToPlaceholder" xml:space="preserve"><value>بلا حد</value></data>
+  <data name="SizeBox_Tip" xml:space="preserve"><value>حجم مثل 150 أو 150 MB أو 1,5 GB أو 2 TB (الرقم وحده بالميغابايت). فارغ: بلا حد.</value></data>
+  <data name="SizeUnit_Tip" xml:space="preserve"><value>وحدة الرقم المجرد؛ والوحدة المكتوبة في الحقل لها الأولوية</value></data>
+  <data name="ColumnFilter_Tip" xml:space="preserve"><value>التصفية حسب قيم هذا العمود</value></data>
+  <data name="ColumnFilter_Search" xml:space="preserve"><value>البحث في القيم</value></data>
+  <data name="ColumnFilter_Clear" xml:space="preserve"><value>إظهار الكل</value></data>
+  <data name="ColumnFilter_All" xml:space="preserve"><value>تأشير كل القيم (التي يعرضها البحث)</value></data>
+  <data name="ColumnFilter_None" xml:space="preserve"><value>إلغاء تأشير كل القيم (التي يعرضها البحث)</value></data>
+  <data name="Tb_Modify_Tip" xml:space="preserve"><value>تشغيل برنامج التثبيت في وضع التغيير: إضافة مكونات أو إزالتها أو الإصلاح. فقط للتطبيقات التي توفر ذلك.</value></data>
+  <data name="Wizard_Skip" xml:space="preserve"><value>تخطي</value></data>
+  <data name="Wizard_Terminate" xml:space="preserve"><value>إنهاء قسري</value></data>
+  <data name="Wizard_TerminateTitle" xml:space="preserve"><value>هل تريد إنهاء برنامج الإزالة قسرًا؟</value></data>
+  <data name="Wizard_TerminateText" xml:space="preserve"><value>سيُنهى برنامج إزالة «{0}» قسرًا. قد تترك الإزالة غير المكتملة التطبيق معطوبًا؛ استخدم هذا فقط عندما يتجمد برنامج الإزالة.</value></data>
+  <data name="Wizard_RunAgain" xml:space="preserve"><value>تشغيل برنامج الإزالة مجددًا</value></data>
+  <data name="Wizard_RunAgain_Tip" xml:space="preserve"><value>إعادة برنامج إزالة منتظر أو فاشل أو متخطى إلى قائمة الانتظار، مع نافذته الخاصة.</value></data>
+  <data name="Wizard_Manual" xml:space="preserve"><value>إلغاء التثبيت يدويًا</value></data>
+  <data name="Wizard_Manual_Tip" xml:space="preserve"><value>تأجيل هذا، والبحث عن بقاياه وإزالتها بنفسك (لبرنامج إزالة معطوب).</value></data>
+  <data name="Wizard_OpenFolder" xml:space="preserve"><value>فتح مجلد التثبيت</value></data>
+  <data name="Wizard_ModeQuiet" xml:space="preserve"><value>بصمت</value></data>
+  <data name="Wizard_ModeLoud" xml:space="preserve"><value>مع نافذته</value></data>
+  <data name="Wizard_SleepWhenDone" xml:space="preserve"><value>إسبات الكمبيوتر عند الانتهاء</value></data>
+  <data name="Wizard_SleepWhenDone_Tip" xml:space="preserve"><value>بعد انتهاء برامج الإزالة (والبحث عن البقايا)، يدخل الكمبيوتر في السكون بعد عد تنازلي مدته 30 ثانية يمكنك إلغاؤه. وتنتظرك مراجعة البقايا.</value></data>
+  <data name="Wizard_SleepCountdown" xml:space="preserve"><value>سيدخل الكمبيوتر في السكون خلال {0} ث.</value></data>
+  <data name="Wizard_SleepCancel" xml:space="preserve"><value>عدم السكون</value></data>
+  <data name="Wizard_RowMenuHint" xml:space="preserve"><value>انقر بالزر الأيمن على تطبيق للمزيد: إنهاء قسري، تشغيل مجددًا، إزالة يدوية، المجلد، الخصائص.</value></data>
+  <data name="Leftovers_Open" xml:space="preserve"><value>فتح الموقع</value></data>
+  <data name="Leftovers_Copy" xml:space="preserve"><value>نسخ</value></data>
+  <data name="Leftovers_ExportMenu" xml:space="preserve"><value>تصدير القائمة المعروضة إلى ملف نصي…</value></data>
+  <data name="Leftovers_Export" xml:space="preserve"><value>تصدير البقايا</value></data>
+  <data name="Leftovers_ExportFilter" xml:space="preserve"><value>ملف نصي (*.txt)|*.txt</value></data>
+  <data name="Leftovers_ExportFailed" xml:space="preserve"><value>تعذر حفظ القائمة: {0}</value></data>
+  <data name="Status_Certificates" xml:space="preserve"><value>جارٍ التحقق من التواقيع…</value></data>
+  <data name="Status_Updates" xml:space="preserve"><value>جارٍ تحميل تحديثات Windows…</value></data>
+  <data name="Op_CopyAdvanced" xml:space="preserve"><value>متقدم…</value></data>
+  <data name="CopyPattern_Title" xml:space="preserve"><value>نسخ متقدم</value></data>
+  <data name="CopyPattern_Text" xml:space="preserve"><value>اكتب نمطًا؛ تُملأ العناصر النائبة {Property} لكل تطبيق محدد، كل واحد في سطر. اختر خاصية من القائمة لإدراجها عند المؤشر.</value></data>
+  <data name="CopyPattern_Insert" xml:space="preserve"><value>إدراج خاصية…</value></data>
+  <data name="CopyPattern_Unescape" xml:space="preserve"><value>تحويل رموز الهروب</value></data>
+  <data name="CopyPattern_Unescape_Tip" xml:space="preserve"><value>تحويل \n, \t, \" وما شابهها إلى فواصل أسطر وعلامات جدولة واقتباس فعلية.</value></data>
+  <data name="CopyPattern_Preview" xml:space="preserve"><value>النتيجة</value></data>
+  <data name="CopyPattern_Copy" xml:space="preserve"><value>نسخ</value></data>
+  <data name="Help_SetupWizard" xml:space="preserve"><value>معالج الإعداد…</value></data>
+  <data name="Setup_Title" xml:space="preserve"><value>الإعداد</value></data>
+  <data name="Setup_Page" xml:space="preserve"><value>الخطوة {0} من {1}</value></data>
+  <data name="Setup_Back" xml:space="preserve"><value>رجوع</value></data>
+  <data name="Setup_Next" xml:space="preserve"><value>التالي</value></data>
+  <data name="Setup_Finish" xml:space="preserve"><value>إنهاء</value></data>
+  <data name="Setup_Skip" xml:space="preserve"><value>تخطي</value></data>
+  <data name="Setup_Skip_Tip" xml:space="preserve"><value>الإبقاء على الإعدادات الحالية؛ يمكن تغيير كل شيء لاحقًا في الإعدادات.</value></data>
+  <data name="Setup_WelcomeTitle" xml:space="preserve"><value>مرحبًا بك في Mass Package Purger</value></data>
+  <data name="Setup_WelcomeText" xml:space="preserve"><value>بعض الاختيارات قبل الفحص الأول. يمكن تغيير كل شيء هنا لاحقًا في الإعدادات (Ctrl+P).</value></data>
+  <data name="Setup_RestartNote" xml:space="preserve"><value>تُطبَّق اللغة الجديدة بعد إعادة التشغيل.</value></data>
+  <data name="Setup_ListTitle" xml:space="preserve"><value>ما تعرضه القائمة</value></data>
+  <data name="Setup_ListText" xml:space="preserve"><value>بعض الإدخالات مخفية افتراضيًا لأن إزالتها قد تعطل Windows أو تطبيقات أخرى. أظهرها فقط إن كنت تعرف ما هي.</value></data>
+  <data name="Setup_IgnoreProtection" xml:space="preserve"><value>السماح بإلغاء تثبيت التطبيقات المحمية</value></data>
+  <data name="Setup_IgnoreProtection_Desc" xml:space="preserve"><value>برامج التشغيل وبيئات التشغيل وأجزاء Windows محمية من الإزالة. فعّل هذا فقط إن احتجت إلى إزالة أحدها.</value></data>
+  <data name="Setup_ViewTitle" xml:space="preserve"><value>شكل القائمة</value></data>
+  <data name="Setup_ViewText" xml:space="preserve"><value>خانات اختيار أو تحديد عادي، والمجموعات، والتطبيقات التي تظهر أسماؤها ملونة.</value></data>
+  <data name="Setup_DoneText" xml:space="preserve"><value>هذا كل شيء. يبدأ «إنهاء» الفحص.</value></data>
+  <data name="Wizard_MoveTop" xml:space="preserve"><value>نقل إلى الأعلى تمامًا</value></data>
+  <data name="Wizard_MoveUp" xml:space="preserve"><value>نقل لأعلى</value></data>
+  <data name="Wizard_MoveDown" xml:space="preserve"><value>نقل لأسفل</value></data>
+  <data name="Wizard_MoveBottom" xml:space="preserve"><value>نقل إلى الأسفل تمامًا</value></data>
+  <data name="Wizard_DragHint" xml:space="preserve"><value>اسحب لتغيير الترتيب (تعمل من الأعلى إلى الأسفل)؛ انقر بالزر الأيمن للمزيد.</value></data>
+  <data name="View_Treemap" xml:space="preserve"><value>إظهار خريطة الأحجام</value></data>
+  <data name="Help_Open" xml:space="preserve"><value>فتح المساعدة</value></data>
+  <data name="Wizard_Concurrent" xml:space="preserve"><value>عدة برامج معًا</value></data>
+  <data name="Wizard_Concurrent_Tip" xml:space="preserve"><value>تشغيل ما يصل إلى {0} من برامج الإزالة الصامتة معًا (ذات النوافذ الخاصة تعمل واحدًا تلو الآخر). مثل الإعدادات → إلغاء التثبيت.</value></data>
+  <data name="Col_DisplayIcon" xml:space="preserve"><value>أيقونة العرض</value></data>
+  <data name="Col_DateSource" xml:space="preserve"><value>مصدر تاريخ التثبيت</value></data>
+  <data name="DateSource_Reported" xml:space="preserve"><value>برنامج تثبيت</value></data>
+  <data name="DateSource_FileTime" xml:space="preserve"><value>أوقات الملفات</value></data>
+  <data name="Automation_Title" xml:space="preserve"><value>إلغاء تثبيت تلقائي</value></data>
+  <data name="Automation_Heading" xml:space="preserve"><value>جارٍ إلغاء التثبيت نيابةً عنك</value></data>
+  <data name="Automation_Hint" xml:space="preserve"><value>ليس لبرنامج الإزالة هذا وضع صامت، لذا تُضغط أزراره نيابةً عنك. يُرجى عدم الكتابة حتى ينتهي: فهو يستخدم لوحة المفاتيح.</value></data>
+  <data name="Automation_ShowUninstaller" xml:space="preserve"><value>إظهار نافذة برنامج الإزالة نفسه</value></data>
+  <data name="Automation_Stop" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="Automation_Stopping" xml:space="preserve"><value>جارٍ الإيقاف…</value></data>
+  <data name="Automation_BadArguments" xml:space="preserve"><value>تم تشغيل المساعد بوسائط خاطئة.</value></data>
+  <data name="Automation_NotSupported" xml:space="preserve"><value>لا يمكن أتمتة برامج الإزالة من النوع «{0}».</value></data>
+  <data name="Automation_NotFound" xml:space="preserve"><value>برنامج الإزالة غير موجود: {0}</value></data>
+  <data name="Automation_NotStarted" xml:space="preserve"><value>لم يبدأ برنامج الإزالة.</value></data>
+  <data name="Automation_ProcessNotFound" xml:space="preserve"><value>لم يُعثر على برنامج إزالة NSIS بعد فك ضغطه.</value></data>
+  <data name="Automation_Unpacking" xml:space="preserve"><value>جارٍ انتظار فك ضغط برنامج الإزالة…</value></data>
+  <data name="Automation_Attached" xml:space="preserve"><value>جارٍ العمل مع «{0}»</value></data>
+  <data name="Automation_Searching" xml:space="preserve"><value>جارٍ البحث عن نافذته…</value></data>
+  <data name="Automation_Window" xml:space="preserve"><value>عُثر على النافذة «{0}»</value></data>
+  <data name="Automation_WindowClosed" xml:space="preserve"><value>أُغلقت النافذة</value></data>
+  <data name="Automation_Popup" xml:space="preserve"><value>عُثر على سؤال: «{0}»</value></data>
+  <data name="Automation_PopupAgain" xml:space="preserve"><value>يكرر برنامج الإزالة السؤال نفسه.</value></data>
+  <data name="Automation_Buttons" xml:space="preserve"><value>جارٍ البحث عن زر للضغط عليه…</value></data>
+  <data name="Automation_Press" xml:space="preserve"><value>جارٍ الضغط على «{0}»</value></data>
+  <data name="Automation_Option" xml:space="preserve"><value>جارٍ اختيار «{0}»</value></data>
+  <data name="Automation_Daemon" xml:space="preserve"><value>جاهز لمساعدة برامج الإزالة في نوافذها</value></data>
+  <data name="Automation_Done" xml:space="preserve"><value>تم</value></data>
+  <data name="Automation_Failed" xml:space="preserve"><value>فشل إلغاء التثبيت التلقائي: {0}</value></data>
+  <data name="Automation_Stopped" xml:space="preserve"><value>أوقفته أنت</value></data>
+  <data name="FolderRemoval_Title" xml:space="preserve"><value>حذف «{0}»</value></data>
+  <data name="FolderRemoval_Text" xml:space="preserve"><value>ليس لهذا التطبيق برنامج إزالة يعمل، لذا يُحذف مجلده بدلًا من ذلك. ألغِ تأشير ما تريد الاحتفاظ به.</value></data>
+  <data name="FolderRemoval_Reading" xml:space="preserve"><value>جارٍ قراءة المجلد…</value></data>
+  <data name="FolderRemoval_Deleting" xml:space="preserve"><value>جارٍ حذف {0}</value></data>
+  <data name="FolderRemoval_Whole" xml:space="preserve"><value>سيُحذف المجلد بأكمله نهائيًا، {0}</value></data>
+  <data name="FolderRemoval_Part" xml:space="preserve"><value>العناصر التي ستُحذف نهائيًا: {0}، {1}</value></data>
+  <data name="FolderRemoval_Nothing" xml:space="preserve"><value>لم يُؤشَّر أي شيء</value></data>
+  <data name="FolderRemoval_Delete" xml:space="preserve"><value>حذف</value></data>
+  <data name="FolderRemoval_SelectAll" xml:space="preserve"><value>تأشير الكل</value></data>
+  <data name="FolderRemoval_SelectNone" xml:space="preserve"><value>إلغاء تأشير الكل</value></data>
+  <data name="FolderRemoval_Collapse" xml:space="preserve"><value>طي</value></data>
+  <data name="FolderRemoval_Open" xml:space="preserve"><value>إظهار في المستكشف</value></data>
+  <data name="FolderRemoval_Link" xml:space="preserve"><value>ارتباط، يُحذف الارتباط نفسه فقط</value></data>
+  <data name="FolderRemoval_Failed_Title" xml:space="preserve"><value>لم يُحذف كل شيء</value></data>
+  <data name="FolderRemoval_Failed" xml:space="preserve"><value>الملفات أو المجلدات التي تعذر حذفها: {0}. ربما تكون قيد الاستخدام.</value></data>
+  <data name="FolderRemoval_BadArguments" xml:space="preserve"><value>أعطِ المسار الكامل للمجلد المراد حذفه، واختياريًا /q لحذفه دون سؤال.</value></data>
+  <data name="FolderRemoval_Protected" xml:space="preserve"><value>هذا المجلد محمي ولن يُحذف:
+{0}</value></data>
+  <data name="FolderRemoval_Gone" xml:space="preserve"><value>لم يعد المجلد موجودًا:
+{0}</value></data>
+  <data name="App_Title" xml:space="preserve"><value>Mass Package Purger</value></data>
+  <data name="Problems_Status" xml:space="preserve"><value>المشكلات: {0}</value></data>
+  <data name="Problems_Title" xml:space="preserve"><value>تم تخطي بعض الأشياء</value></data>
+  <data name="Problems_Text" xml:space="preserve"><value>استمر الفحص، لكن هذه الأجزاء فشلت:</value></data>
+  <data name="Leftover_Cat_Files" xml:space="preserve"><value>ملفات ومجلدات</value></data>
+  <data name="Leftover_Cat_UninstallerFolder" xml:space="preserve"><value>مجلد برنامج الإزالة</value></data>
+  <data name="Leftover_Cat_SteamCache" xml:space="preserve"><value>ذاكرة Steam المؤقتة</value></data>
+  <data name="Leftover_Cat_ErrorReports" xml:space="preserve"><value>تقارير أخطاء Windows</value></data>
+  <data name="Leftover_Cat_Prefetch" xml:space="preserve"><value>Prefetch</value></data>
+  <data name="Leftover_Cat_Shortcut" xml:space="preserve"><value>اختصار</value></data>
+  <data name="Leftover_Cat_Startup" xml:space="preserve"><value>التشغيل التلقائي</value></data>
+  <data name="Leftover_Cat_CleanupCommand" xml:space="preserve"><value>إدخال مدير الحزم</value></data>
+  <data name="Leftover_Cat_Registry" xml:space="preserve"><value>السجل</value></data>
+  <data name="Leftover_Cat_UninstallerKey" xml:space="preserve"><value>إدخال في قائمة التطبيقات المثبتة</value></data>
+  <data name="Leftover_Cat_InstallerFolders" xml:space="preserve"><value>قائمة مجلدات Windows Installer</value></data>
+  <data name="Leftover_Cat_RegisteredApps" xml:space="preserve"><value>تسجيل التطبيقات الافتراضية</value></data>
+  <data name="Leftover_Cat_Com" xml:space="preserve"><value>فئات COM</value></data>
+  <data name="Leftover_Cat_EventLog" xml:space="preserve"><value>مصدر سجل الأحداث</value></data>
+  <data name="Leftover_Cat_Tracing" xml:space="preserve"><value>إعدادات التتبع</value></data>
+  <data name="Leftover_Cat_HeapLeaks" xml:space="preserve"><value>كشف تسرب الذاكرة</value></data>
+  <data name="Leftover_Cat_Firewall" xml:space="preserve"><value>قاعدة جدار الحماية</value></data>
+  <data name="Leftover_Cat_Compatibility" xml:space="preserve"><value>إعدادات التوافق</value></data>
+  <data name="Leftover_Cat_UserAssist" xml:space="preserve"><value>قائمة استخدام قائمة ابدأ</value></data>
+  <data name="Leftover_Cat_AudioPolicy" xml:space="preserve"><value>إعدادات خالط الصوت</value></data>
+  <data name="Leftover_Reason_UninstallerKey" xml:space="preserve"><value>إدخال التطبيق نفسه في قائمة التطبيقات المثبتة</value></data>
+  <data name="Leftover_Reason_PointsToApp" xml:space="preserve"><value>يشير إلى التطبيق أو يحمل اسمه</value></data>
+  <data name="Leftover_Reason_StartupMatched" xml:space="preserve"><value>يشغّل هذا التطبيق</value></data>
+  <data name="Leftover_Reason_ExactName" xml:space="preserve"><value>الاسم يطابق التطبيق</value></data>
+  <data name="Leftover_Reason_LooseName" xml:space="preserve"><value>الاسم يطابق التطبيق تقريبًا فقط</value></data>
+  <data name="Leftover_Reason_PublisherFolder" xml:space="preserve"><value>داخل مجلد أو مفتاح لناشر التطبيق</value></data>
+  <data name="Leftover_Reason_AllSubfoldersMatched" xml:space="preserve"><value>سيصبح فارغًا بعد التنظيف</value></data>
+  <data name="Leftover_Reason_EmptyFolder" xml:space="preserve"><value>مجلد فارغ</value></data>
+  <data name="Leftover_Reason_NoSubfolders" xml:space="preserve"><value>بلا مجلدات فرعية</value></data>
+  <data name="Leftover_Reason_FilesPresent" xml:space="preserve"><value>يحتوي على ملفات</value></data>
+  <data name="Leftover_Reason_ExecutablesPresent" xml:space="preserve"><value>يحتوي على برامج</value></data>
+  <data name="Leftover_Reason_ManyFiles" xml:space="preserve"><value>يحتوي على ملفات كثيرة</value></data>
+  <data name="Leftover_Reason_InKnownFolder" xml:space="preserve"><value>مباشرةً في أحد مجلدات Windows</value></data>
+  <data name="Leftover_Reason_IsPublisherName" xml:space="preserve"><value>يحمل اسم الناشر: قد يحتوي على بيانات تطبيقات أخرى</value></data>
+  <data name="Leftover_Reason_GenericName" xml:space="preserve"><value>الاسم عام جدًا</value></data>
+  <data name="Leftover_Reason_SimilarApp" xml:space="preserve"><value>قد يخص تطبيقًا آخر باسم مشابه</value></data>
+  <data name="Leftover_Reason_NameStillUsed" xml:space="preserve"><value>يوجد تطبيق مثبت بهذا الاسم</value></data>
+  <data name="Leftover_Reason_PublisherStillUsed" xml:space="preserve"><value>للناشر تطبيقات أخرى مثبتة</value></data>
+  <data name="Leftover_Reason_FolderStillUsed" xml:space="preserve"><value>يستخدم تطبيق مثبت آخر هذا المجلد</value></data>
+  <data name="Leftover_Reason_RunOnce" xml:space="preserve"><value>يعمل مرة واحدة فقط: ربما هو تنظيف برنامج الإزالة نفسه</value></data>
+  <data name="Leftover_Reason_StoreApp" xml:space="preserve"><value>يدير Windows بيانات تطبيقات المتجر</value></data>
+  <data name="Leftovers_Removing" xml:space="preserve"><value>جارٍ إزالة البقايا…</value></data>
+</root>

@@ -11,10 +11,7 @@ namespace VR.MassPackagePurger.UI.Shared.Helpers
         /// </summary>
         public static void Apply(AppLanguage language)
         {
-            var culture = CultureInfo.GetCultureInfo("en");
-
-            if (language == AppLanguage.Ukrainian)
-                culture = CultureInfo.GetCultureInfo("uk");
+            var culture = CultureInfo.GetCultureInfo(AppLanguageInfo.Of(language).Code);
 
             CultureInfo.DefaultThreadCurrentUICulture = culture;
             CultureInfo.CurrentUICulture = culture;

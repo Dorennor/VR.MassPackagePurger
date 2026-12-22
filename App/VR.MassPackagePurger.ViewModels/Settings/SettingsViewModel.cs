@@ -106,11 +106,7 @@ namespace VR.MassPackagePurger.ViewModels.Settings
             new(AccentPreset.Windows, Loc.Get("Accent_Windows")),
         ];
 
-        public IReadOnlyList<ChoiceOption<AppLanguage>> LanguageOptions { get; } =
-        [
-            new(AppLanguage.English, "English"),
-            new(AppLanguage.Ukrainian, "Українська"),
-        ];
+        public IReadOnlyList<ChoiceOption<AppLanguage>> LanguageOptions { get; } = LanguageChoices.All;
 
         public InterfaceSettings Interface { get; }
 

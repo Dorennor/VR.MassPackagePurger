@@ -6,7 +6,7 @@
     <!--  The uninstall commands of the scan (and of exported lists) name this exe.  -->
     <AssemblyName>StoreAppHelper</AssemblyName>
     <AssemblyTitle>Mass Package Purger: uninstalls Store apps</AssemblyTitle>
-    <ApplicationIcon>icon.ico</ApplicationIcon>
+    <ApplicationIcon>..\..\..\App\VR.MassPackagePurger.UI.Shared\Assets\AppIcon.Dark.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>

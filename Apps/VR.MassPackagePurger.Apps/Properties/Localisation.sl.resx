@@ -574,4 +574,7 @@
   <data name="UninstallerType_PowerShell" xml:space="preserve">
     <value>PowerShell skripta</value>
   </data>
+  <data name="Progress_AppStores_Scoop" xml:space="preserve">
+    <value>Iskanje paketov Scoop</value>
+  </data>
 </root>

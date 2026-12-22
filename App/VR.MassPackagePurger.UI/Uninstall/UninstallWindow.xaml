@@ -358,7 +358,7 @@
                                                 DockPanel.Dock="Left"
                                                 Source="{Binding Icon}" />
                                             <StackPanel VerticalAlignment="Center">
-                                                <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock HorizontalAlignment="Left" FlowDirection="LeftToRight" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
                                                 <TextBlock
                                                     FontSize="12"
                                                     Foreground="{DynamicResource TextFillColorSecondaryBrush}"
@@ -450,6 +450,8 @@
                                             <Run Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding WindowTitle, Mode=OneWay}" />
                                         </TextBlock>
                                         <TextBlock
+                                            HorizontalAlignment="Left"
+                                            FlowDirection="LeftToRight"
                                             FontSize="12"
                                             Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                             Text="{Binding Path}"
@@ -760,7 +762,7 @@
                                     Text="{Binding ConfidenceText}" />
                             </Border>
                             <StackPanel>
-                                <TextBlock Text="{Binding Location}" TextTrimming="CharacterEllipsis" />
+                                <TextBlock HorizontalAlignment="Left" FlowDirection="LeftToRight" Text="{Binding Location}" TextTrimming="CharacterEllipsis" />
                                 <TextBlock
                                     FontSize="12"
                                     Foreground="{DynamicResource TextFillColorTertiaryBrush}"

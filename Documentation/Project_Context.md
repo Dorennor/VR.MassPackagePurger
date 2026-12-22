@@ -10,15 +10,17 @@ Leftovers Uninstaller" (DLU: `VR.DLUninstaller.*`, `DLUninstaller.exe`, `DLU-con
 Versions (user 2026-12-18): bump properly from now on — 0.2.0 = this rename + the UI speed work; minor for features or
 renames, patch for fixes.
 Licence of our code: Apache-2.0 like BCU (root LICENSE). GitHub repo `Dorennor/VR.MassPackagePurger`, public since
-2026-12-17 (was `VR.BulkUninstaller`, then `VR.DLUninstaller`); local folder `D:\Documents\My Projects\VR.MassPackagePurger`. Icon (user pick 2026-12-17, concept "I"): dark rounded plate with a blue rim, apps falling into an open bin, sparkles and orange leftover crumbs; drawn by tools/IconGen/IconArt.cs (concepts A-I in its git history). Trying since 2026-12-18 (user design, SVG in tools/IconGen/Svg, light + dark variant; *.Small.svg for <= 64 px: the same design bigger: thicker frame, bigger glyph on the top edge, bigger MPP cubes; user: letters must stay cubes, keep the top glyph): title bar by app theme, taskbar by the Windows taskbar theme (Helpers/ThemedAppIcon); the exe file still has icon I. User decisions 2026-12-17: personal test rework for now,
+2026-12-17 (was `VR.BulkUninstaller`, then `VR.DLUninstaller`); local folder `D:\Documents\My Projects\VR.MassPackagePurger`. Icon: the MPP cubes (user design, SVG in tools/IconGen/Svg, light + dark variant; *.Small.svg for <= 64 px: the same design bigger; user: letters must stay cubes, keep the top glyph): title bar by app theme, taskbar by the Windows taskbar theme (Helpers/ThemedAppIcon), every exe file (app, console, all helpers) has the dark one since 0.2.15 (user, 2026-12-22). The first icon (apps falling into a bin) is gone. User decisions 2026-12-17: personal test rework for now,
 always credit the original (About, Help → Credits, NOTICE, README, headers of changed BCU files); later maybe a proper
 fork of BCU + upstream PRs in a separate repo (following the author's docs/standards/icons there).
 
 ## Current status and next steps (resume here)
 
-**Resume here (2026-12-22, 0.2.14).** No BCU project is left; the code is ours, by theme (README "Solution layout"). Next, in this order:
-1. All languages BCU has, for our own interface: BCU's translations where the text is the same, our new texts translated, Ukrainian
-   complete. BCU's texts with their translations are kept in `Common/.../Properties/*.resx` and the other `Localisation*.resx`.
+**Resume here (2026-12-22, 0.2.15).** No BCU project is left; the code is ours, by theme (README "Solution layout"). Next, in this order:
+1. Help pages (`UI/Help/Help.<code>.html`) in the other 21 languages; English and Ukrainian exist, the rest open the English one.
+   A new text goes into `Strings.resx` and all 22 `Strings.<code>.resx`; `TranslationTests` fails when one is missing or loses a
+   placeholder. No native speaker has checked the translations yet, except Ukrainian. Arabic windows are mirrored
+   (`WindowDirection`); names, paths and sizes stay left to right (style `CellText`).
 2. Steam uninstalls, tested together with the user.
 3. Smarter leftover analysis (Plan.md stage 3).
 
@@ -27,6 +29,7 @@ How it is tested: unit tests, tests with fakes, a scan compared with an older ve
 (`uninstall.yml`). Never tested for real: Windows Update and Oculus uninstalls.
 
 Versions:
+- 0.2.15: the interface in all 23 languages of BCU (list in `AppLanguageInfo`); every exe file has the MPP icon.
 - 0.2.14: documentation, credits and licences match what is really in the program; licence texts of the libraries are shipped.
 - 0.2.13: our own projects in `App/`, sorted by theme inside (`Main` for the main window); the namespace follows the folder. The install
   date of an app without one comes from its uninstaller again (it was the folder's since 0.2.9).
@@ -84,7 +87,7 @@ Scan speed (measured on the user's PC, 24 cores, ~660 entries; `Logs\MassPackage
 lines per step and source): BCU scan ≈ 5.4 s (was ≈ 9.9 s) after the MSI lookup from Installer registry
 data, parallel merge scoring and the NSIS byte search; Windows updates load separately and join the list later.
 
-Small known issues: "Оновлення Windows" is cut in the filter pane (Ukrainian); size units stay MB/GB in Ukrainian.
+Small known issues: size units stay MB/GB in Ukrainian.
 
 Working notes: strings live in App/VR.MassPackagePurger.ViewModels/Resources/Strings(.uk).resx (XAML `{helpers:Tr Key}`, code
 `Loc.Get/Format`); column layout keys = attached `helpers:ColumnLayout.Key`. Screenshots for checks: copy the output

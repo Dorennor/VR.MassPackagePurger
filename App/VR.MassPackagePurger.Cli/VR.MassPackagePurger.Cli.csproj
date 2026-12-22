@@ -8,7 +8,7 @@
     <OutputType>Exe</OutputType>
     <RootNamespace>VR.MassPackagePurger.Cli</RootNamespace>
     <AssemblyName>MPP-console</AssemblyName>
-    <ApplicationIcon>..\VR.MassPackagePurger.UI.Shared\Assets\AppIcon.ico</ApplicationIcon>
+    <ApplicationIcon>..\VR.MassPackagePurger.UI.Shared\Assets\AppIcon.Dark.ico</ApplicationIcon>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>
     <DebugType>embedded</DebugType>

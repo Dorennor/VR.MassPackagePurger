@@ -679,6 +679,8 @@
                                             <StackPanel Margin="0,0,16,0">
                                                 <TextBlock Style="{StaticResource SettingTitle}" Text="{Binding Reason}" />
                                                 <TextBlock
+                                                    HorizontalAlignment="Left"
+                                                    FlowDirection="LeftToRight"
                                                     Style="{StaticResource SettingDesc}"
                                                     Text="{Binding Path}"
                                                     TextTrimming="CharacterEllipsis" />

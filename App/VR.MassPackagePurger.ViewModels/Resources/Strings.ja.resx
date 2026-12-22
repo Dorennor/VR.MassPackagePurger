@@ -1,0 +1,837 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>  <data name="Rescan" xml:space="preserve"><value>再スキャン</value></data>
+  <data name="Rescan_Tip" xml:space="preserve"><value>インストール済みアプリをもう一度検索します (F5)</value></data>
+  <data name="Appearance" xml:space="preserve"><value>外観</value></data>
+  <data name="Theme" xml:space="preserve"><value>テーマ</value></data>
+  <data name="Accent" xml:space="preserve"><value>アクセント</value></data>
+  <data name="Panes" xml:space="preserve"><value>ペイン</value></data>
+  <data name="Language" xml:space="preserve"><value>言語</value></data>
+  <data name="RestartToApply" xml:space="preserve"><value>新しい言語は再起動後に適用されます。</value></data>
+  <data name="Restart" xml:space="preserve"><value>今すぐ再起動</value></data>
+  <data name="Pane_Filters" xml:space="preserve"><value>フィルター</value></data>
+  <data name="Pane_Details" xml:space="preserve"><value>詳細</value></data>
+  <data name="Stat_AppsShown" xml:space="preserve"><value>個のアプリを表示</value></data>
+  <data name="Stat_DiskSpace" xml:space="preserve"><value>ディスク容量</value></data>
+  <data name="Stat_Selected" xml:space="preserve"><value>選択中</value></data>
+  <data name="Sources" xml:space="preserve"><value>ソース</value></data>
+  <data name="Reset" xml:space="preserve"><value>リセット</value></data>
+  <data name="SizeHeader" xml:space="preserve"><value>サイズ</value></data>
+  <data name="InstalledHeader" xml:space="preserve"><value>インストール日</value></data>
+  <data name="AlsoShow" xml:space="preserve"><value>追加で表示</value></data>
+  <data name="SystemComponents" xml:space="preserve"><value>システム コンポーネント</value></data>
+  <data name="Updates" xml:space="preserve"><value>更新プログラム</value></data>
+  <data name="ProtectedApps" xml:space="preserve"><value>保護されたアプリ</value></data>
+  <data name="From" xml:space="preserve"><value>最小</value></data>
+  <data name="To" xml:space="preserve"><value>最大</value></data>
+  <data name="NoLimit" xml:space="preserve"><value>制限なし</value></data>
+  <data name="CheckAllShown" xml:space="preserve"><value>表示中のアプリをすべてチェック</value></data>
+  <data name="UncheckAll" xml:space="preserve"><value>すべてのチェックを外す</value></data>
+  <data name="Columns_Tip" xml:space="preserve"><value>列を選択 (または列見出しを右クリック)</value></data>
+  <data name="Search_Placeholder" xml:space="preserve"><value>名前、発行元、フォルダーで検索</value></data>
+  <data name="ClearSearch_Tip" xml:space="preserve"><value>クリア (Esc)</value></data>
+  <data name="Col_Name" xml:space="preserve"><value>名前</value></data>
+  <data name="Col_Publisher" xml:space="preserve"><value>発行元</value></data>
+  <data name="Col_Version" xml:space="preserve"><value>バージョン</value></data>
+  <data name="Col_Installed" xml:space="preserve"><value>インストール日</value></data>
+  <data name="Col_Size" xml:space="preserve"><value>サイズ</value></data>
+  <data name="Col_Source" xml:space="preserve"><value>ソース</value></data>
+  <data name="Col_InstallFolder" xml:space="preserve"><value>インストール先フォルダー</value></data>
+  <data name="Col_UninstallCommand" xml:space="preserve"><value>アンインストール コマンド</value></data>
+  <data name="Col_QuietUninstallCommand" xml:space="preserve"><value>サイレント アンインストール コマンド</value></data>
+  <data name="Col_RegistryKey" xml:space="preserve"><value>レジストリ キー</value></data>
+  <data name="Details_Empty" xml:space="preserve"><value>アプリを選択すると詳細が表示されます</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>フォルダーを開く</value></data>
+  <data name="Registry" xml:space="preserve"><value>レジストリ</value></data>
+  <data name="QuietWhenPossible" xml:space="preserve"><value>可能ならサイレント</value></data>
+  <data name="Quiet_Tip" xml:space="preserve"><value>アンインストーラーにサイレント モードがあれば使用します</value></data>
+  <data name="Clear" xml:space="preserve"><value>クリア</value></data>
+  <data name="Uninstall" xml:space="preserve"><value>アンインストール</value></data>
+  <data name="Loading" xml:space="preserve"><value>インストール済みアプリを検索中…</value></data>
+  <data name="Unknown" xml:space="preserve"><value>不明</value></data>
+  <data name="DateFromFiles" xml:space="preserve"><value>{0} (ファイルの日付から推定: アプリの日付が未登録か、ありえない日付です)</value></data>
+  <data name="Custom" xml:space="preserve"><value>カスタム</value></data>
+  <data name="Size_Any" xml:space="preserve"><value>すべてのサイズ</value></data>
+  <data name="Size_Over100Mb" xml:space="preserve"><value>100 MB 超</value></data>
+  <data name="Size_Over1Gb" xml:space="preserve"><value>1 GB 超</value></data>
+  <data name="Size_Over10Gb" xml:space="preserve"><value>10 GB 超</value></data>
+  <data name="Size_Unknown" xml:space="preserve"><value>サイズ不明</value></data>
+  <data name="Date_Any" xml:space="preserve"><value>すべての期間</value></data>
+  <data name="Date_Last7Days" xml:space="preserve"><value>過去 7 日間</value></data>
+  <data name="Date_Last30Days" xml:space="preserve"><value>過去 30 日間</value></data>
+  <data name="Date_LastYear" xml:space="preserve"><value>過去 1 年間</value></data>
+  <data name="Date_OlderThanYear" xml:space="preserve"><value>1 年以上前</value></data>
+  <data name="Date_Unknown" xml:space="preserve"><value>日付不明</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Windows に合わせる</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>ダーク</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>ライト</value></data>
+  <data name="Accent_Teal" xml:space="preserve"><value>ティール</value></data>
+  <data name="Accent_Violet" xml:space="preserve"><value>バイオレット</value></data>
+  <data name="Accent_Coral" xml:space="preserve"><value>コーラル</value></data>
+  <data name="Accent_Blue" xml:space="preserve"><value>ブルー</value></data>
+  <data name="Accent_Amber" xml:space="preserve"><value>アンバー</value></data>
+  <data name="Accent_Windows" xml:space="preserve"><value>Windows のアクセント</value></data>
+  <data name="Source_Registry" xml:space="preserve"><value>インストーラー</value></data>
+  <data name="Source_Msi" xml:space="preserve"><value>MSI</value></data>
+  <data name="Source_Store" xml:space="preserve"><value>Store</value></data>
+  <data name="Source_WindowsFeature" xml:space="preserve"><value>Windows の機能</value></data>
+  <data name="Source_WindowsUpdate" xml:space="preserve"><value>Windows 更新プログラム</value></data>
+  <data name="Source_Orphan" xml:space="preserve"><value>孤立フォルダー</value></data>
+  <data name="Source_Unknown" xml:space="preserve"><value>その他</value></data>
+  <data name="State_Uninstalling" xml:space="preserve"><value>アンインストール中…</value></data>
+  <data name="State_Completed" xml:space="preserve"><value>完了</value></data>
+  <data name="State_Failed" xml:space="preserve"><value>失敗</value></data>
+  <data name="State_Skipped" xml:space="preserve"><value>スキップ済み</value></data>
+  <data name="State_Protected" xml:space="preserve"><value>保護のためスキップ</value></data>
+  <data name="State_Invalid" xml:space="preserve"><value>すでに存在しません</value></data>
+  <data name="State_Paused" xml:space="preserve"><value>一時停止中</value></data>
+  <data name="State_Waiting" xml:space="preserve"><value>待機中</value></data>
+  <data name="Confidence_VeryGood" xml:space="preserve"><value>非常に確実</value></data>
+  <data name="Confidence_Good" xml:space="preserve"><value>確実</value></data>
+  <data name="Confidence_Questionable" xml:space="preserve"><value>不確か</value></data>
+  <data name="Confidence_Bad" xml:space="preserve"><value>可能性が低い</value></data>
+  <data name="Wizard_TitleOne" xml:space="preserve"><value>{0} をアンインストール</value></data>
+  <data name="Wizard_TitleMany" xml:space="preserve"><value>{0} 個のアプリをアンインストール</value></data>
+  <data name="Wizard_ReadyTitle" xml:space="preserve"><value>アンインストールの準備完了</value></data>
+  <data name="Wizard_ReadyText" xml:space="preserve"><value>アンインストーラーは 1 つずつ実行されます。その後、削除したアプリの残留物を検索し、削除するものを選択できます。</value></data>
+  <data name="Wizard_SimTitle" xml:space="preserve"><value>シミュレーション モード</value></data>
+  <data name="Wizard_SimText" xml:space="preserve"><value>何も削除されません。アンインストーラーは起動せず、残留物も削除しません。</value></data>
+  <data name="Wizard_ProtTitle" xml:space="preserve"><value>保護されたアプリはスキップされます</value></data>
+  <data name="Wizard_ProtText" xml:space="preserve"><value>選択したアプリの一部は、インストーラーによって削除不可に設定されています。</value></data>
+  <data name="Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="Wizard_UninstallingTitle" xml:space="preserve"><value>アンインストール中…</value></data>
+  <data name="Wizard_UninstallingText" xml:space="preserve"><value>開いたアンインストーラーのウィンドウに応答してください。止まってしまった場合や閉じてしまった場合は、スキップしてください。</value></data>
+  <data name="SkipCurrent" xml:space="preserve"><value>現在のものをスキップ</value></data>
+  <data name="StopAfterCurrent" xml:space="preserve"><value>現在のもので停止</value></data>
+  <data name="Wizard_LeftoversTitle" xml:space="preserve"><value>残留物が見つかりました</value></data>
+  <data name="Wizard_LeftoversText" xml:space="preserve"><value>検索で確実と判断した項目がチェックされています。ファイルとフォルダーはごみ箱に移動し、レジストリ項目は先に .reg にバックアップされます。</value></data>
+  <data name="ShowUnlikely" xml:space="preserve"><value>可能性の低い項目を表示</value></data>
+  <data name="KeepAll" xml:space="preserve"><value>すべて残す</value></data>
+  <data name="RemoveItems" xml:space="preserve"><value>{0} 個の項目を削除</value></data>
+  <data name="DoubleClickHint" xml:space="preserve"><value>項目をダブルクリックすると開きます。</value></data>
+  <data name="OpenBackupFolder" xml:space="preserve"><value>バックアップ フォルダーを開く</value></data>
+  <data name="Close" xml:space="preserve"><value>閉じる</value></data>
+  <data name="Wizard_Searching" xml:space="preserve"><value>残留物を検索中…</value></data>
+  <data name="Wizard_Removing" xml:space="preserve"><value>残留物を削除中…</value></data>
+  <data name="Summary_Done" xml:space="preserve"><value>{1} 個中 {0} 個をアンインストールしました</value></data>
+  <data name="Summary_Simulation" xml:space="preserve"><value>{0} (シミュレーション: 実際には何も削除されていません)</value></data>
+  <data name="Summary_Removed" xml:space="preserve"><value>{0} 個の残留物を削除しました。ファイルとフォルダーはごみ箱にあり、レジストリ項目は先にエクスポート済みです。</value></data>
+  <data name="Summary_NoneRemoved" xml:space="preserve"><value>残留物は削除されませんでした。</value></data>
+  <data name="Summary_ProtectedSkipped" xml:space="preserve"><value>保護のため対象外: {0}</value></data>
+  <data name="Summary_NotRemoved" xml:space="preserve"><value>未削除: {0}</value></data>
+  <data name="Summary_Failed" xml:space="preserve"><value>失敗: {0} {1}</value></data>
+  <data name="Wizard_WaitStep" xml:space="preserve"><value>この手順が終わるまでお待ちください (または現在のアンインストーラーをスキップしてください)。</value></data>
+  <data name="Error_Title" xml:space="preserve"><value>Mass Package Purger — エラー</value></data>
+  <data name="UpdatesLoading" xml:space="preserve"><value>Windows 更新プログラムを読み込んでいます (Windows Update サービスは遅いことがあります)</value></data>
+  <data name="Settings" xml:space="preserve"><value>設定</value></data>
+  <data name="Settings_Tip" xml:space="preserve"><value>設定: スキャン対象、アンインストール、残留物、保護フォルダー</value></data>
+  <data name="Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Browse" xml:space="preserve"><value>参照…</value></data>
+  <data name="Remove" xml:space="preserve"><value>削除</value></data>
+  <data name="ResetDefaults" xml:space="preserve"><value>既定値に戻す</value></data>
+  <data name="Set_TabScan" xml:space="preserve"><value>スキャン</value></data>
+  <data name="Set_TabUninstall" xml:space="preserve"><value>アンインストール</value></data>
+  <data name="Set_TabLeftovers" xml:space="preserve"><value>残留物</value></data>
+  <data name="Set_TabProtection" xml:space="preserve"><value>保護フォルダー</value></data>
+  <data name="Set_TabCommands" xml:space="preserve"><value>コマンド</value></data>
+  <data name="Set_GroupSources" xml:space="preserve"><value>アプリの検索場所</value></data>
+  <data name="Set_GroupFolders" xml:space="preserve"><value>プログラム フォルダー</value></data>
+  <data name="Set_GroupQuiet" xml:space="preserve"><value>サイレント モード</value></data>
+  <data name="Set_GroupParallel" xml:space="preserve"><value>複数を同時に</value></data>
+  <data name="Set_GroupSafety" xml:space="preserve"><value>安全性</value></data>
+  <data name="Set_GroupSearch" xml:space="preserve"><value>検索</value></data>
+  <data name="Set_GroupBackup" xml:space="preserve"><value>バックアップ</value></data>
+  <data name="Set_GroupBuiltIn" xml:space="preserve"><value>組み込み</value></data>
+  <data name="Set_GroupOwn" xml:space="preserve"><value>ユーザー指定フォルダー</value></data>
+  <data name="Set_Registry" xml:space="preserve"><value>インストール済みプログラム (レジストリ)</value></data>
+  <data name="Set_Registry_Desc" xml:space="preserve"><value>Windows の「インストールされているアプリ」に登録されたプログラム。ほぼ常に必要です。</value></data>
+  <data name="Set_Store" xml:space="preserve"><value>Microsoft Store アプリ</value></data>
+  <data name="Set_Store_Desc" xml:space="preserve"><value>Store からインストールしたアプリ (UWP / MSIX)。</value></data>
+  <data name="Set_Steam" xml:space="preserve"><value>Steam ゲーム</value></data>
+  <data name="Set_Steam_Desc" xml:space="preserve"><value>すべての Steam ライブラリのゲーム。</value></data>
+  <data name="Set_Features" xml:space="preserve"><value>Windows の機能</value></data>
+  <data name="Set_Features_Desc" xml:space="preserve"><value>Windows のオプション コンポーネント (「システム」フィルターで表示)。</value></data>
+  <data name="Set_Updates" xml:space="preserve"><value>Windows 更新プログラム</value></data>
+  <data name="Set_Updates_Desc" xml:space="preserve"><value>インストール済みの KB 更新プログラム。Windows Update サービスは遅いことがあり、準備ができしだい一覧に加わります。</value></data>
+  <data name="Set_Chocolatey" xml:space="preserve"><value>Chocolatey パッケージ</value></data>
+  <data name="Set_Chocolatey_Desc" xml:space="preserve"><value>Chocolatey がインストールされている場合のみ。</value></data>
+  <data name="Set_Scoop" xml:space="preserve"><value>Scoop アプリ</value></data>
+  <data name="Set_Scoop_Desc" xml:space="preserve"><value>Scoop がインストールされている場合のみ。</value></data>
+  <data name="Set_Oculus" xml:space="preserve"><value>Oculus / Meta アプリ</value></data>
+  <data name="Set_Oculus_Desc" xml:space="preserve"><value>Oculus アプリがインストールされている場合のみ。</value></data>
+  <data name="Set_PreDefined" xml:space="preserve"><value>組み込みのアンインストーラーと調整</value></data>
+  <data name="Set_PreDefined_Desc" xml:space="preserve"><value>独自のアンインストーラーはないが、このアプリで削除できるもの (Windows の調整など)。</value></data>
+  <data name="Set_Drives" xml:space="preserve"><value>アンインストーラーのないプログラム フォルダー</value></data>
+  <data name="Set_Drives_Desc" xml:space="preserve"><value>どこにも登録されていないアプリをプログラム フォルダーから探します (「孤立」と表示)。</value></data>
+  <data name="Set_AutoFolders" xml:space="preserve"><value>プログラム フォルダーを自動検出</value></data>
+  <data name="Set_AutoFolders_Desc" xml:space="preserve"><value>Program Files のほか、インストール済みアプリがあるフォルダーも確認します (例: D:\Games)。</value></data>
+  <data name="Set_Removable" xml:space="preserve"><value>リムーバブル ドライブを含める</value></data>
+  <data name="Set_Removable_Desc" xml:space="preserve"><value>USB ドライブやメモリ カードも検索します。</value></data>
+  <data name="Set_AddProgramFolder" xml:space="preserve"><value>プログラム フォルダーを追加</value></data>
+  <data name="Set_PreferQuiet" xml:space="preserve"><value>可能ならサイレント</value></data>
+  <data name="Set_PreferQuiet_Desc" xml:space="preserve"><value>アンインストール ウィンドウの既定値: 対応していればウィンドウを出さずにアンインストーラーを実行します。</value></data>
+  <data name="Set_RetryQuiet" xml:space="preserve"><value>失敗したサイレント アンインストールを通常モードで再試行</value></data>
+  <data name="Set_RetryQuiet_Desc" xml:space="preserve"><value>サイレント モードが失敗したら、ウィンドウありでもう一度実行します。</value></data>
+  <data name="Set_KillStuck" xml:space="preserve"><value>止まったサイレント アンインストーラーを停止</value></data>
+  <data name="Set_KillStuck_Desc" xml:space="preserve"><value>長時間何もしないサイレント アンインストーラーを閉じます。</value></data>
+  <data name="Set_ClickThrough" xml:space="preserve"><value>アンインストーラーを自動クリック</value></data>
+  <data name="Set_ClickThrough_Desc" xml:space="preserve"><value>サイレント モードのないアンインストーラー用に「次へ / アンインストール / 完了」を代わりに押します。クリックを受ける可能性のある他のアプリは閉じてください。</value></data>
+  <data name="Set_KillClickThrough" xml:space="preserve"><value>自動クリックが止まったら中止</value></data>
+  <data name="Set_KillClickThrough_Desc" xml:space="preserve"><value>自動クリックを続行できない場合、アンインストーラーを閉じます。</value></data>
+  <data name="Set_Daemon" xml:space="preserve"><value>共有のクリック ヘルパーを 1 つ使う</value></data>
+  <data name="Set_Daemon_Desc" xml:space="preserve"><value>アプリが多いときに高速です。Bulk Crap Uninstaller の自動クリックと同時に実行しないでください。</value></data>
+  <data name="Set_Concurrent" xml:space="preserve"><value>複数のアンインストーラーを同時に実行</value></data>
+  <data name="Set_Concurrent_Desc" xml:space="preserve"><value>競合しないものだけを同時に実行します (別々のフォルダー、MSI は 1 つまで)。</value></data>
+  <data name="Set_MaxConcurrent" xml:space="preserve"><value>同時実行の上限</value></data>
+  <data name="Set_MaxConcurrent_Desc" xml:space="preserve"><value>同時に実行できるアンインストーラーの数。</value></data>
+  <data name="Set_OneLoud" xml:space="preserve"><value>ウィンドウのあるアンインストーラーは一度に 1 つだけ</value></data>
+  <data name="Set_OneLoud_Desc" xml:space="preserve"><value>2 つのウィンドウが同時に出ると紛らわしく、クリックを奪い合うことがあります。</value></data>
+  <data name="Set_RestorePoint" xml:space="preserve"><value>システムの復元ポイント</value></data>
+  <data name="Set_RestorePoint_Desc" xml:space="preserve"><value>アンインストールの前に作成します。「確認する」ではアンインストール ウィンドウにスイッチが表示されます。Windows が作成するのは 24 時間に 1 つまでです。</value></data>
+  <data name="RestorePoint_Ask" xml:space="preserve"><value>確認する</value></data>
+  <data name="RestorePoint_Always" xml:space="preserve"><value>常に</value></data>
+  <data name="RestorePoint_Never" xml:space="preserve"><value>しない</value></data>
+  <data name="Set_PreventSleep" xml:space="preserve"><value>アンインストール中は PC をスリープさせない</value></data>
+  <data name="Set_PreventSleep_Desc" xml:space="preserve"><value>最後のアンインストーラーが終わるまでスリープを防ぎます。</value></data>
+  <data name="Set_IgnoreProtection" xml:space="preserve"><value>保護されたシステム項目のアンインストールを許可</value></data>
+  <data name="Set_IgnoreProtection_Desc" xml:space="preserve"><value>一部の Windows コンポーネントは保護されておりスキップされます。何を削除するか理解している場合のみオンにしてください。</value></data>
+  <data name="Set_Simulate" xml:space="preserve"><value>シミュレーション (何も削除しない)</value></data>
+  <data name="Set_Simulate_Desc" xml:space="preserve"><value>アンインストーラーの実行や削除をせずに、アンインストールと残留物の処理を最後まで進めます。</value></data>
+  <data name="Set_SearchAfter" xml:space="preserve"><value>アンインストール後に残留物を検索</value></data>
+  <data name="Set_SearchAfter_Desc" xml:space="preserve"><value>アンインストーラーが残したファイル、フォルダー、レジストリ エントリ。削除前に確認できます。</value></data>
+  <data name="Set_Preselect" xml:space="preserve"><value>残留物を自動でチェックする確実さ</value></data>
+  <data name="Set_Preselect_Desc" xml:space="preserve"><value>この確実さ以上の項目は最初からチェックされます。残りは自分でチェックします。</value></data>
+  <data name="Set_ShowRisky" xml:space="preserve"><value>可能性の低い残留物を表示</value></data>
+  <data name="Set_ShowRisky_Desc" xml:space="preserve"><value>検索でほとんど確信のない項目を「可能性の低い項目を表示」スイッチで一覧に出します (チェックはされません)。</value></data>
+  <data name="Set_BackupRegistry" xml:space="preserve"><value>削除前にレジストリの残留物をエクスポート</value></data>
+  <data name="Set_BackupRegistry_Desc" xml:space="preserve"><value>ダブルクリックで復元できる .reg ファイルを保存します。「しない」ではバックアップなしでレジストリ エントリを削除します。ファイルとフォルダーは常にごみ箱に移動します。</value></data>
+  <data name="Set_BackupFolder" xml:space="preserve"><value>バックアップ フォルダー</value></data>
+  <data name="Set_BackupFolder_Desc" xml:space="preserve"><value>.reg の保存先 (削除ごとにサブフォルダーを作成)。</value></data>
+  <data name="Set_BackupFolder_Default" xml:space="preserve"><value>既定値: アプリのデータ フォルダー</value></data>
+  <data name="Set_Protection_Intro" xml:space="preserve"><value>これらのフォルダー内の残留物は、提示も削除もされません。Vortex のステージング フォルダーは、場所を問わず目印ファイルで判別します。</value></data>
+  <data name="Set_AddProtectedFolder" xml:space="preserve"><value>保護フォルダーを追加</value></data>
+  <data name="Set_RunCommands" xml:space="preserve"><value>アンインストールの前後に自分のコマンドを実行</value></data>
+  <data name="Set_RunCommands_Desc" xml:space="preserve"><value>たとえば、先に同期アプリを停止し、後で再び起動できます。各コマンドは前のコマンドの終了を待ちます。</value></data>
+  <data name="Set_BeforeCommands" xml:space="preserve"><value>最初のアンインストーラーの前</value></data>
+  <data name="Set_BeforeCommands_Desc" xml:space="preserve"><value>1 行に 1 コマンド: プログラムのパスと引数。</value></data>
+  <data name="Set_AfterCommands" xml:space="preserve"><value>最後のアンインストーラーの後</value></data>
+  <data name="Set_AfterCommands_Desc" xml:space="preserve"><value>残留物の検索前に実行されます。</value></data>
+  <data name="RestorePoint" xml:space="preserve"><value>復元ポイント</value></data>
+  <data name="RestorePoint_Tip" xml:space="preserve"><value>アンインストール前にシステムの復元ポイントを作成</value></data>
+  <data name="Wizard_RestorePoint" xml:space="preserve"><value>復元ポイントを作成中…</value></data>
+  <data name="Wizard_BeforeCommands" xml:space="preserve"><value>コマンドを実行中…</value></data>
+  <data name="Wizard_AfterCommands" xml:space="preserve"><value>コマンドを実行中…</value></data>
+  <data name="Wizard_Finishing" xml:space="preserve"><value>仕上げ中…</value></data>
+  <data name="Summary_RestorePointFailed" xml:space="preserve"><value>復元ポイントなし: {0}</value></data>
+  <data name="Summary_CommandFailed" xml:space="preserve"><value>コマンド失敗: {0}</value></data>
+  <data name="Col_QuietCommand" xml:space="preserve"><value>サイレント アンインストール コマンド</value></data>
+  <data name="Col_UninstallerKind" xml:space="preserve"><value>インストーラー</value></data>
+  <data name="Col_Architecture" xml:space="preserve"><value>ビット数</value></data>
+  <data name="Col_Startup" xml:space="preserve"><value>自動起動</value></data>
+  <data name="Col_Certificate" xml:space="preserve"><value>証明書</value></data>
+  <data name="Col_Integrity" xml:space="preserve"><value>アンインストーラー</value></data>
+  <data name="Col_SystemComponent" xml:space="preserve"><value>システム コンポーネント</value></data>
+  <data name="Col_Protected" xml:space="preserve"><value>保護</value></data>
+  <data name="Col_ProductCode" xml:space="preserve"><value>製品コード</value></data>
+  <data name="Col_AboutUrl" xml:space="preserve"><value>Web サイト</value></data>
+  <data name="Col_InstallSource" xml:space="preserve"><value>インストール元</value></data>
+  <data name="Col_UninstallerLocation" xml:space="preserve"><value>アンインストーラーのフォルダー</value></data>
+  <data name="Col_ModifyCommand" xml:space="preserve"><value>変更コマンド</value></data>
+  <data name="Col_Comment" xml:space="preserve"><value>コメント</value></data>
+  <data name="Col_Note" xml:space="preserve"><value>マイ メモ</value></data>
+  <data name="Yes" xml:space="preserve"><value>はい</value></data>
+  <data name="Integrity_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Integrity_Missing" xml:space="preserve"><value>なし</value></data>
+  <data name="StartupPartly" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Cert_Verified" xml:space="preserve"><value>✓ {0}</value></data>
+  <data name="Cert_Unverified" xml:space="preserve"><value>{0} (未検証)</value></data>
+  <data name="Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Set_TabInterface" xml:space="preserve"><value>インターフェイス</value></data>
+  <data name="Set_GroupAppList" xml:space="preserve"><value>アプリ一覧</value></data>
+  <data name="Set_DoubleClick" xml:space="preserve"><value>アプリのダブルクリック</value></data>
+  <data name="Set_DoubleClick_Desc" xml:space="preserve"><value>一覧の行をダブルクリックしたときの動作。</value></data>
+  <data name="DoubleClick_ToggleCheck" xml:space="preserve"><value>チェック / チェック解除</value></data>
+  <data name="DoubleClick_Uninstall" xml:space="preserve"><value>アンインストール</value></data>
+  <data name="DoubleClick_OpenFolder" xml:space="preserve"><value>インストール先フォルダーを開く</value></data>
+  <data name="DoubleClick_Nothing" xml:space="preserve"><value>何もしない</value></data>
+  <data name="InvertChecks" xml:space="preserve"><value>表示中のアプリのチェックを反転</value></data>
+  <data name="Action_ErrorTitle" xml:space="preserve"><value>問題が発生しました</value></data>
+  <data name="Action_Protected" xml:space="preserve"><value>「{0}」は保護されています (削除不可に設定)。変更するには、設定 → アンインストールで保護された項目のアンインストールを許可してください。</value></data>
+  <data name="Search_Title" xml:space="preserve"><value>オンラインで検索</value></data>
+  <data name="Search_Confirm" xml:space="preserve"><value>{1} で {0} 件の検索ページを開きますか?</value></data>
+  <data name="Search_Open" xml:space="preserve"><value>開く</value></data>
+  <data name="Note_Title" xml:space="preserve"><value>マイ メモ</value></data>
+  <data name="Note_MessageOne" xml:space="preserve"><value>「{0}」のメモ (「マイ メモ」列に表示。空にすると削除):</value></data>
+  <data name="Note_Message" xml:space="preserve"><value>{0} 個のアプリのメモ (空にすると削除):</value></data>
+  <data name="Rename_Title" xml:space="preserve"><value>名前の変更</value></data>
+  <data name="Rename_Message" xml:space="preserve"><value>「{0}」の新しい名前。変わるのはアンインストール一覧の名前 (レジストリの DisplayName) だけで、アプリ自体には影響しません。</value></data>
+  <data name="Rename_Invalid" xml:space="preserve"><value>名前が空か、使用できない文字が含まれています。</value></data>
+  <data name="Autostart_Title" xml:space="preserve"><value>自動起動</value></data>
+  <data name="Autostart_Done" xml:space="preserve"><value>{0} 個の自動起動エントリを無効にしました。スタートアップ マネージャーで再び有効にできます。</value></data>
+  <data name="DeleteKey_Title" xml:space="preserve"><value>レジストリ エントリを削除</value></data>
+  <data name="DeleteKey_Confirm" xml:space="preserve"><value>{0} 個のアプリのアンインストール用レジストリ エントリを削除しますか? インストール済みプログラムの一覧から消えますが、ファイルはディスクに残り、アンインストーラーも表示されなくなります。不安な場合は先にバックアップしてください (Ctrl+B)。</value></data>
+  <data name="DeleteKey_Skipped" xml:space="preserve"><value>保護されたアプリ {0} 個をスキップします。</value></data>
+  <data name="DeleteKey_Ok" xml:space="preserve"><value>エントリを削除</value></data>
+  <data name="Backup_Title" xml:space="preserve"><value>レジストリ エントリをバックアップ</value></data>
+  <data name="Backup_Filter" xml:space="preserve"><value>レジストリ ファイル (*.reg)|*.reg</value></data>
+  <data name="Backup_Nothing" xml:space="preserve"><value>エクスポートするものがありません。選択したアプリにレジストリ エントリがありません。</value></data>
+  <data name="Ownership_Title" xml:space="preserve"><value>所有権を取得</value></data>
+  <data name="Ownership_Confirm" xml:space="preserve"><value>Administrators をこのフォルダーの所有者にし、フル アクセスを与えますか? アクセス許可のためにフォルダーを削除できないときに使います。</value></data>
+  <data name="Ownership_Ok" xml:space="preserve"><value>所有権を取得</value></data>
+  <data name="Op_Uninstall" xml:space="preserve"><value>アンインストール</value></data>
+  <data name="Op_UninstallQuietly" xml:space="preserve"><value>サイレント アンインストール</value></data>
+  <data name="Op_Modify" xml:space="preserve"><value>変更</value></data>
+  <data name="Op_Copy" xml:space="preserve"><value>クリップボードにコピー</value></data>
+  <data name="Op_CopyFull" xml:space="preserve"><value>すべての情報</value></data>
+  <data name="Op_CopyName" xml:space="preserve"><value>プログラム名</value></data>
+  <data name="Op_CopyProductCode" xml:space="preserve"><value>製品コード (GUID)</value></data>
+  <data name="Op_CopyRegistryPath" xml:space="preserve"><value>レジストリのフル パス</value></data>
+  <data name="Op_CopyUninstallString" xml:space="preserve"><value>アンインストール コマンド</value></data>
+  <data name="Op_OpenInExplorer" xml:space="preserve"><value>エクスプローラーで開く</value></data>
+  <data name="Op_OpenInstallFolder" xml:space="preserve"><value>インストール先</value></data>
+  <data name="Op_OpenUninstallerFolder" xml:space="preserve"><value>アンインストーラーの場所</value></data>
+  <data name="Op_OpenSourceFolder" xml:space="preserve"><value>インストール元</value></data>
+  <data name="Op_OpenWebPage" xml:space="preserve"><value>Web ページを開く</value></data>
+  <data name="Op_SearchOnline" xml:space="preserve"><value>オンラインで検索</value></data>
+  <data name="Op_Run" xml:space="preserve"><value>実行</value></data>
+  <data name="Op_Note" xml:space="preserve"><value>マイ メモ…</value></data>
+  <data name="Op_MsiExec" xml:space="preserve"><value>MsiExec でアンインストール</value></data>
+  <data name="Op_MsiConfigure" xml:space="preserve"><value>インストールまたは構成 (/I)</value></data>
+  <data name="Op_MsiUninstall" xml:space="preserve"><value>アンインストール (/X)</value></data>
+  <data name="Op_MsiQuiet" xml:space="preserve"><value>サイレント アンインストール (/X /qb)</value></data>
+  <data name="Op_Rename" xml:space="preserve"><value>名前の変更…</value></data>
+  <data name="Op_DisableAutostart" xml:space="preserve"><value>自動起動を無効にする</value></data>
+  <data name="Op_DeleteKey" xml:space="preserve"><value>レジストリ エントリを削除…</value></data>
+  <data name="Op_Backup" xml:space="preserve"><value>レジストリ エントリをバックアップ…</value></data>
+  <data name="Op_Regedit" xml:space="preserve"><value>Regedit で開く</value></data>
+  <data name="Op_TakeOwnership" xml:space="preserve"><value>所有権を取得</value></data>
+  <data name="Menu_File" xml:space="preserve"><value>ファイル</value></data>
+  <data name="Menu_Reload" xml:space="preserve"><value>アプリを再読み込み</value></data>
+  <data name="Menu_Exit" xml:space="preserve"><value>終了</value></data>
+  <data name="Menu_View" xml:space="preserve"><value>表示</value></data>
+  <data name="Menu_Search" xml:space="preserve"><value>検索</value></data>
+  <data name="Menu_AutoResize" xml:space="preserve"><value>列幅を自動調整</value></data>
+  <data name="Menu_Selection" xml:space="preserve"><value>選択</value></data>
+  <data name="Menu_BasicOps" xml:space="preserve"><value>基本操作</value></data>
+  <data name="Menu_AdvancedOps" xml:space="preserve"><value>高度な操作</value></data>
+  <data name="Menu_Tools" xml:space="preserve"><value>ツール</value></data>
+  <data name="Set_DetailsView" xml:space="preserve"><value>アプリの詳細</value></data>
+  <data name="Set_DetailsView_Desc" xml:space="preserve"><value>スライド: 一覧の上にパネルが重なり、他の場所をクリックすると閉じます。固定: 一覧の横のペインに選択中のアプリを表示します。オフ: 詳細はプロパティ ウィンドウで開きます。</value></data>
+  <data name="DetailsView_SlideOver" xml:space="preserve"><value>スライド</value></data>
+  <data name="DetailsView_Docked" xml:space="preserve"><value>固定</value></data>
+  <data name="DetailsView_Off" xml:space="preserve"><value>オフ</value></data>
+  <data name="DoubleClick_ShowDetails" xml:space="preserve"><value>詳細を表示</value></data>
+  <data name="DoubleClick_Properties" xml:space="preserve"><value>プロパティを開く</value></data>
+  <data name="Menu_Details" xml:space="preserve"><value>アプリの詳細</value></data>
+  <data name="Op_ShowDetails" xml:space="preserve"><value>詳細を表示</value></data>
+  <data name="Op_Properties" xml:space="preserve"><value>プロパティ</value></data>
+  <data name="Details_Title" xml:space="preserve"><value>詳細</value></data>
+  <data name="Details_Hide" xml:space="preserve"><value>詳細ペインを隠す</value></data>
+  <data name="Details_Close" xml:space="preserve"><value>閉じる (Esc)</value></data>
+  <data name="Details_Copy" xml:space="preserve"><value>コピー</value></data>
+  <data name="Details_Open" xml:space="preserve"><value>開く</value></data>
+  <data name="Details_SectionUninstall" xml:space="preserve"><value>アンインストール</value></data>
+  <data name="Details_SectionLocations" xml:space="preserve"><value>場所</value></data>
+  <data name="Details_SectionAutostart" xml:space="preserve"><value>自動起動</value></data>
+  <data name="Details_SectionSignature" xml:space="preserve"><value>署名</value></data>
+  <data name="Details_Commands" xml:space="preserve"><value>コマンド</value></data>
+  <data name="Details_UninstallVia" xml:space="preserve"><value>アンインストール方法: {0}</value></data>
+  <data name="Details_UnknownUninstaller" xml:space="preserve"><value>不明なアンインストーラー</value></data>
+  <data name="Details_QuietAvailable" xml:space="preserve"><value>サイレント実行可能</value></data>
+  <data name="Details_QuietMissing" xml:space="preserve"><value>サイレント モードなし、ウィンドウで質問されます</value></data>
+  <data name="Details_DisableAll" xml:space="preserve"><value>すべて無効にする</value></data>
+  <data name="Details_NoSignature" xml:space="preserve"><value>署名がないか、まだ確認中です。</value></data>
+  <data name="Details_EditNote" xml:space="preserve"><value>メモを編集</value></data>
+  <data name="Details_Google" xml:space="preserve"><value>Google で検索</value></data>
+  <data name="Autostart_Enabled" xml:space="preserve"><value>オン</value></data>
+  <data name="Autostart_Disabled" xml:space="preserve"><value>オフ</value></data>
+  <data name="Notice_UninstallerMissing" xml:space="preserve"><value>アンインストーラーのファイルがありません。通常のアンインストールは失敗します。代わりに手動アンインストール (残留物の削除) を使ってください。</value></data>
+  <data name="Notice_Protected" xml:space="preserve"><value>保護: アプリ自身が削除不可 (NoRemove) に設定しています。設定で保護された項目のアンインストールを許可しない限りスキップされます。</value></data>
+  <data name="Notice_Orphaned" xml:space="preserve"><value>孤立フォルダー: もう登録されていないアプリのファイルです。削除するとフォルダーが消えます。</value></data>
+  <data name="Notice_SystemComponent" xml:space="preserve"><value>システム コンポーネント: Windows の「プログラムと機能」には表示されません。通常は別のアプリの一部です。</value></data>
+  <data name="Notice_Update" xml:space="preserve"><value>別のアプリの更新プログラムです。削除するとそのアプリが以前の状態に戻ります。</value></data>
+  <data name="Notice_Tweak" xml:space="preserve"><value>Windows の調整: 「アンインストール」すると Windows の設定が変わります。</value></data>
+  <data name="Prop_Title" xml:space="preserve"><value>プロパティ</value></data>
+  <data name="Prop_TabOverview" xml:space="preserve"><value>概要</value></data>
+  <data name="Prop_TabUninstaller" xml:space="preserve"><value>アンインストーラー ファイル</value></data>
+  <data name="Prop_TabRegistry" xml:space="preserve"><value>レジストリ</value></data>
+  <data name="Prop_TabCertificate" xml:space="preserve"><value>証明書</value></data>
+  <data name="Prop_TabAutostart" xml:space="preserve"><value>自動起動</value></data>
+  <data name="Prop_Name" xml:space="preserve"><value>名前</value></data>
+  <data name="Prop_Value" xml:space="preserve"><value>値</value></data>
+  <data name="Prop_CopyAll" xml:space="preserve"><value>タブをコピー</value></data>
+  <data name="Prop_Save" xml:space="preserve"><value>ファイルに保存…</value></data>
+  <data name="Prop_SaveTitle" xml:space="preserve"><value>プロパティを保存</value></data>
+  <data name="Prop_SaveFilter" xml:space="preserve"><value>テキスト ファイル (*.txt)|*.txt</value></data>
+  <data name="Prop_CopyValue" xml:space="preserve"><value>値をコピー</value></data>
+  <data name="Prop_CopyRows" xml:space="preserve"><value>行をコピー</value></data>
+  <data name="Prop_NoAutostart" xml:space="preserve"><value>このアプリに自動起動エントリはありません。</value></data>
+  <data name="Prop_Failed" xml:space="preserve"><value>読み取れませんでした: {0}</value></data>
+  <data name="Prop_UninstallerMissing" xml:space="preserve"><value>アンインストーラー ファイルが存在しません: {0}</value></data>
+  <data name="Prop_NoUninstaller" xml:space="preserve"><value>このアプリにはアンインストーラー ファイルがありません。</value></data>
+  <data name="Prop_MsiUninstaller" xml:space="preserve"><value>このアプリは Windows Installer (msiexec) がアンインストールします。個別のアンインストーラー ファイルはありません。</value></data>
+  <data name="Prop_NotInRegistry" xml:space="preserve"><value>このアプリのアンインストール エントリはレジストリにありません。</value></data>
+  <data name="Prop_NoCertificate" xml:space="preserve"><value>アンインストーラーにもアプリのファイルにも署名が見つかりませんでした。</value></data>
+  <data name="CertProp_Signer" xml:space="preserve"><value>署名者</value></data>
+  <data name="CertProp_Trusted" xml:space="preserve"><value>Windows による信頼</value></data>
+  <data name="CertProp_IssuedBy" xml:space="preserve"><value>発行者名</value></data>
+  <data name="CertProp_ValidFrom" xml:space="preserve"><value>有効期間の開始</value></data>
+  <data name="CertProp_ValidTo" xml:space="preserve"><value>有効期間の終了</value></data>
+  <data name="CertProp_Subject" xml:space="preserve"><value>サブジェクト</value></data>
+  <data name="CertProp_Issuer" xml:space="preserve"><value>発行者</value></data>
+  <data name="CertProp_SerialNumber" xml:space="preserve"><value>シリアル番号</value></data>
+  <data name="CertProp_Thumbprint" xml:space="preserve"><value>拇印</value></data>
+  <data name="CertProp_SignatureAlgorithm" xml:space="preserve"><value>署名アルゴリズム</value></data>
+  <data name="CertProp_Version" xml:space="preserve"><value>バージョン</value></data>
+  <data name="Search_Contains" xml:space="preserve"><value>含む</value></data>
+  <data name="Search_AnyWord" xml:space="preserve"><value>いずれかの単語</value></data>
+  <data name="Search_Equals" xml:space="preserve"><value>等しい</value></data>
+  <data name="Search_StartsWith" xml:space="preserve"><value>で始まる</value></data>
+  <data name="Search_EndsWith" xml:space="preserve"><value>で終わる</value></data>
+  <data name="Search_Regex" xml:space="preserve"><value>正規表現</value></data>
+  <data name="Search_Inverted" xml:space="preserve"><value>反転</value></data>
+  <data name="Search_Match" xml:space="preserve"><value>一致方法</value></data>
+  <data name="Search_In" xml:space="preserve"><value>検索対象</value></data>
+  <data name="Search_Invert" xml:space="preserve"><value>結果を反転 (一致を隠す)</value></data>
+  <data name="Search_ResetOptions" xml:space="preserve"><value>検索オプションをリセット</value></data>
+  <data name="Search_Options_Tip" xml:space="preserve"><value>検索オプション</value></data>
+  <data name="Search_BadRegex" xml:space="preserve"><value>無効な正規表現</value></data>
+  <data name="SearchIn_Default" xml:space="preserve"><value>名前、発行元、フォルダー</value></data>
+  <data name="SearchIn_Everything" xml:space="preserve"><value>すべてのプロパティ</value></data>
+  <data name="SearchIn_Folder" xml:space="preserve"><value>インストール先フォルダー</value></data>
+  <data name="SearchIn_Commands" xml:space="preserve"><value>アンインストール コマンド</value></data>
+  <data name="SearchIn_Registry" xml:space="preserve"><value>レジストリ キー</value></data>
+  <data name="Menu_QuickFilters" xml:space="preserve"><value>クイック フィルター</value></data>
+  <data name="QF_Default" xml:space="preserve"><value>既定のフィルター</value></data>
+  <data name="QF_BasicOnly" xml:space="preserve"><value>基本的なアプリのみ</value></data>
+  <data name="QF_SystemOnly" xml:space="preserve"><value>システム コンポーネントのみ</value></data>
+  <data name="QF_Everything" xml:space="preserve"><value>すべて</value></data>
+  <data name="QF_Autostart" xml:space="preserve"><value>自動起動するもののみ</value></data>
+  <data name="QF_WebBrowsers" xml:space="preserve"><value>Web ブラウザーのみ</value></data>
+  <data name="QF_Tweaks" xml:space="preserve"><value>調整</value></data>
+  <data name="QF_Unregistered" xml:space="preserve"><value>未登録 (孤立フォルダー)</value></data>
+  <data name="QF_Updates" xml:space="preserve"><value>更新プログラム</value></data>
+  <data name="QF_Invalid" xml:space="preserve"><value>アンインストーラーなし</value></data>
+  <data name="QF_WindowsFeatures" xml:space="preserve"><value>Windows の機能</value></data>
+  <data name="QF_StoreApps" xml:space="preserve"><value>Store アプリ</value></data>
+  <data name="QF_View" xml:space="preserve"><value>これだけ表示</value></data>
+  <data name="ShowOnly_SystemComponents" xml:space="preserve"><value>システム コンポーネントのみ</value></data>
+  <data name="ShowOnly_Autostart" xml:space="preserve"><value>自動起動するもののみ</value></data>
+  <data name="ShowOnly_WebBrowsers" xml:space="preserve"><value>Web ブラウザーのみ</value></data>
+  <data name="ShowOnly_Tweaks" xml:space="preserve"><value>調整のみ</value></data>
+  <data name="ShowOnly_Updates" xml:space="preserve"><value>更新プログラムのみ</value></data>
+  <data name="ShowOnly_Invalid" xml:space="preserve"><value>アンインストーラーなしのみ</value></data>
+  <data name="ShowOnly_Clear_Tip" xml:space="preserve"><value>すべて再表示</value></data>
+  <data name="Filter_Tweaks" xml:space="preserve"><value>調整</value></data>
+  <data name="Filter_Invalid" xml:space="preserve"><value>アンインストーラーなし</value></data>
+  <data name="Filter_HideMicrosoft" xml:space="preserve"><value>Microsoft のアプリを隠す</value></data>
+  <data name="DontSave" xml:space="preserve"><value>保存しない</value></data>
+  <data name="Delete" xml:space="preserve"><value>削除</value></data>
+  <data name="List_Header" xml:space="preserve"><value>アンインストール リスト</value></data>
+  <data name="List_Unsaved" xml:space="preserve"><value>未保存のリスト</value></data>
+  <data name="List_Unsaved_Tip" xml:space="preserve"><value>未保存の変更</value></data>
+  <data name="List_Open" xml:space="preserve"><value>アンインストール リストを開く…</value></data>
+  <data name="List_Save" xml:space="preserve"><value>リストを保存</value></data>
+  <data name="List_SaveAs" xml:space="preserve"><value>名前を付けてリストを保存…</value></data>
+  <data name="List_SaveDefault" xml:space="preserve"><value>既定のリストとして保存</value></data>
+  <data name="List_DeleteDefault" xml:space="preserve"><value>既定のリストを削除</value></data>
+  <data name="List_AddSelected" xml:space="preserve"><value>選択したアプリをフィルターに追加</value></data>
+  <data name="List_More_Tip" xml:space="preserve"><value>その他</value></data>
+  <data name="List_Close" xml:space="preserve"><value>リストを閉じる (フィルターに戻る)</value></data>
+  <data name="List_Close_Tip" xml:space="preserve"><value>リストを閉じて通常のフィルターに戻ります</value></data>
+  <data name="List_FromFilters" xml:space="preserve"><value>高度なフィルター (現在のフィルターからリストを作成)</value></data>
+  <data name="List_FromFilters_Tip" xml:space="preserve"><value>現在のフィルターと検索を、編集して保存できるアンインストール リストに変換します</value></data>
+  <data name="List_AdvancedFiltering" xml:space="preserve"><value>高度なフィルター…</value></data>
+  <data name="List_Hint" xml:space="preserve"><value>「含める」フィルターに一致し、「除外」フィルターに一致しないアプリが表示されます。フィルターは、すべての条件を満たすと一致します。リストは BCU と互換性があります (.bcul)。</value></data>
+  <data name="List_Empty" xml:space="preserve"><value>フィルターがありません。下で追加するか、アプリを右クリック → リストに含めるを選んでください。</value></data>
+  <data name="List_AddFilter" xml:space="preserve"><value>フィルターを追加</value></data>
+  <data name="List_NewFilter" xml:space="preserve"><value>新しいフィルター</value></data>
+  <data name="List_AddCondition" xml:space="preserve"><value>条件</value></data>
+  <data name="List_RemoveFilter" xml:space="preserve"><value>フィルターを削除</value></data>
+  <data name="List_RemoveCondition" xml:space="preserve"><value>条件を削除</value></data>
+  <data name="List_Enabled_Tip" xml:space="preserve"><value>フィルターはオンです</value></data>
+  <data name="List_IncludeShort" xml:space="preserve"><value>含める</value></data>
+  <data name="List_ExcludeShort" xml:space="preserve"><value>除外</value></data>
+  <data name="List_InvertCondition" xml:space="preserve"><value>反転</value></data>
+  <data name="List_InvertCondition_Tip" xml:space="preserve"><value>この条件を満たさないアプリに一致</value></data>
+  <data name="List_Include" xml:space="preserve"><value>リストに含める</value></data>
+  <data name="List_Exclude" xml:space="preserve"><value>リストから除外</value></data>
+  <data name="List_FileFilter" xml:space="preserve"><value>アンインストール リスト (*.bcul)|*.bcul|すべてのファイル (*.*)|*.*</value></data>
+  <data name="List_OpenTitle" xml:space="preserve"><value>アンインストール リストを開く</value></data>
+  <data name="List_SaveAsTitle" xml:space="preserve"><value>アンインストール リストを保存</value></data>
+  <data name="List_SaveTitle" xml:space="preserve"><value>未保存のアンインストール リスト</value></data>
+  <data name="List_SaveQuestion" xml:space="preserve"><value>「{0}」への変更を保存しますか?</value></data>
+  <data name="List_OpenError" xml:space="preserve"><value>アンインストール リストを開けませんでした</value></data>
+  <data name="List_SaveError" xml:space="preserve"><value>アンインストール リストを保存できませんでした</value></data>
+  <data name="List_DeleteDefaultTitle" xml:space="preserve"><value>既定のリストを削除</value></data>
+  <data name="List_DeleteDefaultQuestion" xml:space="preserve"><value>既定のアンインストール リストを削除しますか? 起動時に読み込まれなくなります。</value></data>
+  <data name="Set_AutoLoadList" xml:space="preserve"><value>起動時に既定のアンインストール リストを読み込む</value></data>
+  <data name="Set_AutoLoadList_Desc" xml:space="preserve"><value>アプリの起動時に Default.bcul (「既定のリストとして保存」で保存) を開きます。</value></data>
+  <data name="Set_TabAppearance" xml:space="preserve"><value>外観</value></data>
+  <data name="Set_Language_Desc" xml:space="preserve"><value>再起動後に有効になります。保存時に再起動を提案します。</value></data>
+  <data name="Language_RestartTitle" xml:space="preserve"><value>言語を変更しました</value></data>
+  <data name="Set_Theme" xml:space="preserve"><value>テーマ</value></data>
+  <data name="Set_Accent" xml:space="preserve"><value>アクセント カラー</value></data>
+  <data name="Set_Language" xml:space="preserve"><value>言語</value></data>
+  <data name="Export_Data" xml:space="preserve"><value>選択したアプリのデータをエクスポート…</value></data>
+  <data name="Export_Batch" xml:space="preserve"><value>バッチ アンインストール スクリプトにエクスポート…</value></data>
+  <data name="Export_Store" xml:space="preserve"><value>Store アプリ用の PowerShell 削除スクリプトを作成…</value></data>
+  <data name="Export_DataTitle" xml:space="preserve"><value>アプリのデータをエクスポート</value></data>
+  <data name="Export_DataFilter" xml:space="preserve"><value>XML、BCU 形式 (*.xml)|*.xml|Excel 用 CSV (*.csv)|*.csv|JSON (*.json)|*.json</value></data>
+  <data name="Export_BatchTitle" xml:space="preserve"><value>バッチ アンインストール スクリプトをエクスポート</value></data>
+  <data name="Export_BatchFilter" xml:space="preserve"><value>バッチ ファイル (*.bat)|*.bat</value></data>
+  <data name="Export_StoreTitle" xml:space="preserve"><value>PowerShell 削除スクリプトを作成</value></data>
+  <data name="Export_StoreFilter" xml:space="preserve"><value>PowerShell スクリプト (*.ps1)|*.ps1</value></data>
+  <data name="Export_Error" xml:space="preserve"><value>エクスポートできませんでした</value></data>
+  <data name="Menu_Help" xml:space="preserve"><value>ヘルプ</value></data>
+  <data name="Tools_RestorePoint" xml:space="preserve"><value>復元ポイントを作成</value></data>
+  <data name="Tools_RestorePointName" xml:space="preserve"><value>Mass Package Purger: 手動の復元ポイント</value></data>
+  <data name="Tools_RestorePointDone" xml:space="preserve"><value>復元ポイントを作成しました。</value></data>
+  <data name="Tools_Recovery" xml:space="preserve"><value>システムの復元を開く</value></data>
+  <data name="Tools_DiskCleanup" xml:space="preserve"><value>ディスク クリーンアップを起動</value></data>
+  <data name="Tools_Troubleshooter" xml:space="preserve"><value>アンインストールの問題を解決 (Microsoft)</value></data>
+  <data name="Tools_ShowHideUpdates" xml:space="preserve"><value>更新プログラムの表示または非表示 (Microsoft)</value></data>
+  <data name="Tools_NetFx3" xml:space="preserve"><value>.NET Framework 3.5 をインストール</value></data>
+  <data name="Tools_NetFx3_Question" xml:space="preserve"><value>DISM で .NET Framework 3.5 を有効にしますか? 古いアプリに必要です。Windows が Windows Update からファイルをダウンロードします。進行状況はコンソール ウィンドウに表示されます。</value></data>
+  <data name="Tools_Install" xml:space="preserve"><value>インストール</value></data>
+  <data name="Tools_ProgramsAndFeatures" xml:space="preserve"><value>「プログラムと機能」を開く</value></data>
+  <data name="Help_Logs" xml:space="preserve"><value>ログ フォルダーを開く</value></data>
+  <data name="Help_ResetSettings" xml:space="preserve"><value>すべての設定をリセット</value></data>
+  <data name="Help_ResetSettings_Question" xml:space="preserve"><value>すべての設定 (フィルター、列、外観、保護フォルダー) を既定値に戻しますか? アプリは再起動します。</value></data>
+  <data name="Help_UninstallSelf" xml:space="preserve"><value>Mass Package Purger をアンインストール</value></data>
+  <data name="Help_UninstallSelf_Question" xml:space="preserve"><value>このアプリを閉じて、アンインストーラーを起動しますか?</value></data>
+  <data name="About_Title" xml:space="preserve"><value>Mass Package Purger について</value></data>
+  <data name="About_Text" xml:space="preserve"><value>Mass Package Purger {0} 作者: Dorennor\nMarcin Szeniak 作 Bulk Crap Uninstaller の非公式フォークかつ近代化版です。機能を書き直し、インターフェイスを一新しました。BCU がなければ、このアプリは存在しませんでした。\n元のプロジェクト: https://github.com/Klocman/Bulk-Crap-Uninstaller\nBCU の公式リリースではありません。このフォークの問題を BCU プロジェクトに報告しないでください。</value></data>
+  <data name="About_Licences" xml:space="preserve"><value>Bulk Crap Uninstaller — Apache License 2.0, © Marcin Szeniak; 書き直し、変更したファイルには印があります (BCU-Licence.txt, BCU-NOTICE.txt)\nWPF-UI — MIT, © Leszek Pomianowski\nCommunityToolkit.Mvvm — MIT, © .NET Foundation\nTaskScheduler — MIT, © David Hall\nFlaUI — MIT, © Roemer\n.NET, Microsoft.Extensions, CsWin32 — MIT, © .NET Foundation, Microsoft\nDebloat-Windows-10 — Beer-ware, W4RH4WK\nSift4 — Siderite\n全文: Third-Party-Licences.txt。すべてのファイルはプログラムと同じ場所にあります。</value></data>
+  <data name="Startup_Title" xml:space="preserve"><value>スタートアップ マネージャー</value></data>
+  <data name="Startup_OpenFile" xml:space="preserve"><value>ファイルの場所を開く</value></data>
+  <data name="Startup_OpenDefinition" xml:space="preserve"><value>定義されている場所を開く (レジストリ、フォルダー、タスク スケジューラ)</value></data>
+  <data name="Startup_Run" xml:space="preserve"><value>コマンドを実行</value></data>
+  <data name="Startup_Copy" xml:space="preserve"><value>詳細をコピー</value></data>
+  <data name="Startup_Backup" xml:space="preserve"><value>バックアップを作成…</value></data>
+  <data name="Startup_MoveToRegistry" xml:space="preserve"><value>レジストリに移動</value></data>
+  <data name="Startup_AllUsers" xml:space="preserve"><value>すべてのユーザーで実行</value></data>
+  <data name="Startup_Enabled" xml:space="preserve"><value>有効</value></data>
+  <data name="Startup_Delete" xml:space="preserve"><value>削除</value></data>
+  <data name="Startup_Export" xml:space="preserve"><value>エクスポート…</value></data>
+  <data name="Startup_Export_Tip" xml:space="preserve"><value>選択したエントリ (または表示中のすべて) をテキスト ファイルに保存します</value></data>
+  <data name="Startup_Search" xml:space="preserve"><value>エントリを検索</value></data>
+  <data name="Startup_On" xml:space="preserve"><value>オン</value></data>
+  <data name="Startup_Kind" xml:space="preserve"><value>種類</value></data>
+  <data name="Startup_Location" xml:space="preserve"><value>場所</value></data>
+  <data name="Startup_Command" xml:space="preserve"><value>コマンド</value></data>
+  <data name="Startup_Count" xml:space="preserve"><value>エントリ {0} 件、有効 {1} 件</value></data>
+  <data name="StartupKind_All" xml:space="preserve"><value>すべて</value></data>
+  <data name="StartupKind_Startup" xml:space="preserve"><value>スタートアップ</value></data>
+  <data name="StartupKind_ScheduledTask" xml:space="preserve"><value>スケジュールされたタスク</value></data>
+  <data name="StartupKind_Service" xml:space="preserve"><value>サービス</value></data>
+  <data name="StartupKind_BrowserHelper" xml:space="preserve"><value>ブラウザー ヘルパー</value></data>
+  <data name="Startup_DeleteTitle" xml:space="preserve"><value>自動起動エントリを削除</value></data>
+  <data name="Startup_DeleteQuestion" xml:space="preserve"><value>これらのエントリを完全に削除しますか? 通常は無効にするだけで十分です。不安な場合は先に「バックアップを作成」を使ってください。</value></data>
+  <data name="Startup_AlreadyExists" xml:space="preserve"><value>「{0}」は移動されませんでした。移動先に同じ名前のエントリがあります。</value></data>
+  <data name="Startup_BackupTitle" xml:space="preserve"><value>バックアップ先のフォルダー</value></data>
+  <data name="Startup_ExportTitle" xml:space="preserve"><value>自動起動エントリをエクスポート</value></data>
+  <data name="Startup_ExportFilter" xml:space="preserve"><value>テキスト ファイル (*.txt)|*.txt</value></data>
+  <data name="Startup_Error" xml:space="preserve"><value>自動起動エントリを変更できませんでした</value></data>
+  <data name="Target_Title" xml:space="preserve"><value>ウィンドウ、ショートカット、ファイルからアンインストール</value></data>
+  <data name="Target_Menu" xml:space="preserve"><value>ウィンドウ、ショートカット、ファイルからアンインストール…</value></data>
+  <data name="Target_Intro" xml:space="preserve"><value>削除したいプログラムを指定してください。そのフォルダーからインストール済みアプリを探し、アンインストール ウィザードに渡します。</value></data>
+  <data name="Target_Drag" xml:space="preserve"><value>これをプログラムのウィンドウにドラッグ</value></data>
+  <data name="Target_DragHint" xml:space="preserve"><value>左ボタンを押したままウィンドウの上に移動し、離します</value></data>
+  <data name="Target_PickFile" xml:space="preserve"><value>ファイルまたはショートカットを選択…</value></data>
+  <data name="Target_PickFolder" xml:space="preserve"><value>フォルダーを選択…</value></data>
+  <data name="Target_DropHint" xml:space="preserve"><value>…または、ファイル、ショートカット、フォルダーをここにドロップ</value></data>
+  <data name="Target_FileFilter" xml:space="preserve"><value>プログラムとショートカット (*.exe;*.lnk)|*.exe;*.lnk|すべてのファイル (*.*)|*.*</value></data>
+  <data name="Target_NoFolder" xml:space="preserve"><value>これらの対象からは使用できるフォルダーが見つかりません (システム フォルダーとユーザー フォルダーはスキップされます)。</value></data>
+  <data name="FromDir_Menu" xml:space="preserve"><value>フォルダーからアンインストール…</value></data>
+  <data name="FromDir_Pick" xml:space="preserve"><value>削除するプログラムのフォルダー</value></data>
+  <data name="FromDir_Searching" xml:space="preserve"><value>フォルダー内のプログラムを検索中…</value></data>
+  <data name="FromDir_NothingTitle" xml:space="preserve"><value>アンインストールするものがありません</value></data>
+  <data name="FromDir_Nothing" xml:space="preserve"><value>このフォルダーにはインストール済みプログラムもアンインストーラーも見つかりませんでした。</value></data>
+  <data name="FromDir_SomeNothing" xml:space="preserve"><value>これらのフォルダーでは何も見つかりませんでした。残りは続行します。</value></data>
+  <data name="ProgramFiles_Title" xml:space="preserve"><value>Program Files を整理</value></data>
+  <data name="Manual_TitleOne" xml:space="preserve"><value>手動アンインストール: {0}</value></data>
+  <data name="Manual_TitleMany" xml:space="preserve"><value>手動アンインストール: {0} 個のプログラム</value></data>
+  <data name="Op_Manual" xml:space="preserve"><value>手動でアンインストール</value></data>
+  <data name="Summary_CleanupDone" xml:space="preserve"><value>クリーンアップ完了</value></data>
+  <data name="Summary_NothingFound" xml:space="preserve"><value>残留物は見つかりませんでした。</value></data>
+  <data name="Orphan_Title" xml:space="preserve"><value>孤立フォルダーを検索</value></data>
+  <data name="Orphan_Menu" xml:space="preserve"><value>孤立フォルダーを検索…</value></data>
+  <data name="Orphan_Search" xml:space="preserve"><value>検索</value></data>
+  <data name="Orphan_Intro" xml:space="preserve"><value>削除済みプログラムが残したフォルダーを探します。確認なしに削除されることはなく、ファイルはごみ箱に移動します。</value></data>
+  <data name="Leftover_Cat_ProgramFiles" xml:space="preserve"><value>Program Files</value></data>
+  <data name="Leftover_Cat_ProgramData" xml:space="preserve"><value>ProgramData</value></data>
+  <data name="Leftover_Cat_AppDataRoaming" xml:space="preserve"><value>AppData\Roaming</value></data>
+  <data name="Leftover_Cat_AppDataLocal" xml:space="preserve"><value>AppData\Local</value></data>
+  <data name="Leftover_Cat_AppDataLocalLow" xml:space="preserve"><value>AppData\LocalLow</value></data>
+  <data name="Leftover_Cat_GameSaves" xml:space="preserve"><value>ゲームのセーブ (Saved Games, My Games)</value></data>
+  <data name="Leftover_Cat_SteamLibraries" xml:space="preserve"><value>Steam ライブラリ</value></data>
+  <data name="Orphan_Note_ProgramFiles" xml:space="preserve"><value>インストール済みプログラムのないプログラム フォルダー。</value></data>
+  <data name="Orphan_Note_ProgramData" xml:space="preserve"><value>プログラムの共有データ。空のフォルダーだけがチェックされます。</value></data>
+  <data name="Orphan_Note_AppDataRoaming" xml:space="preserve"><value>プログラムの設定。空のフォルダーだけがチェックされます。残りは確認してください。</value></data>
+  <data name="Orphan_Note_AppDataLocal" xml:space="preserve"><value>キャッシュとローカル データ。空のフォルダーだけがチェックされます。残りは確認してください。</value></data>
+  <data name="Orphan_Note_AppDataLocalLow" xml:space="preserve"><value>主にゲームとブラウザー プラグインのデータ。空のフォルダーだけがチェックされます。</value></data>
+  <data name="Orphan_Note_GameSaves" xml:space="preserve"><value>もうインストールされていないゲームのセーブ。チェックされることはありません。</value></data>
+  <data name="Orphan_Note_SteamLibraries" xml:space="preserve"><value>インストール済みのどの Steam ゲームも使っていない、ゲーム、ワークショップ、シェーダー キャッシュのフォルダー。</value></data>
+  <data name="Leftover_Reason_NoInstalledApp" xml:space="preserve"><value>この名前のインストール済みプログラムはありません</value></data>
+  <data name="Leftover_Reason_ChangedRecently" xml:space="preserve"><value>過去 30 日以内に変更: まだ使われている可能性があります</value></data>
+  <data name="Leftover_Reason_GameSaves" xml:space="preserve"><value>ゲームのセーブ: 自分で確認してください</value></data>
+  <data name="Leftover_Reason_NoSteamManifest" xml:space="preserve"><value>このフォルダーを使うインストール済みの Steam ゲームはありません</value></data>
+  <data name="Back" xml:space="preserve"><value>戻る</value></data>
+  <data name="Wizard_Summary" xml:space="preserve"><value>削除対象 {0} 個 · {1}</value></data>
+  <data name="Wizard_RelatedTitle" xml:space="preserve"><value>これらも削除しますか</value></data>
+  <data name="Wizard_RelatedText" xml:space="preserve"><value>上記に関連するプログラム (同じ製品ファミリー、更新プログラム、アドオン)。追加しない限り削除されません。</value></data>
+  <data name="Wizard_AddRelated" xml:space="preserve"><value>追加</value></data>
+  <data name="Processes_Title" xml:space="preserve"><value>実行中のプログラムを閉じてください</value></data>
+  <data name="Processes_Text" xml:space="preserve"><value>これらのプログラムは、削除するファイルを使用しています。確実に削除できるよう閉じてください。閉じるとウィザードは自動的に続行します。</value></data>
+  <data name="Processes_Continue" xml:space="preserve"><value>このまま続行</value></data>
+  <data name="Processes_KillAll" xml:space="preserve"><value>すべて終了</value></data>
+  <data name="Processes_Close" xml:space="preserve"><value>閉じる</value></data>
+  <data name="Processes_Close_Tip" xml:space="preserve"><value>プログラムに終了を求めます (保存を確認される場合があります)。ウィンドウのないプログラムは強制終了します。</value></data>
+  <data name="Processes_Waiting" xml:space="preserve"><value>プログラムが閉じるのを待っています…</value></data>
+  <data name="Processes_StillRunning" xml:space="preserve"><value>実行中のまま続行: {0}</value></data>
+  <data name="Processes_KillFailed" xml:space="preserve"><value>{0} を終了できませんでした: {1}</value></data>
+  <data name="Wizard_RowQuiet" xml:space="preserve"><value>サイレント</value></data>
+  <data name="Wizard_RowLoud" xml:space="preserve"><value>独自のウィンドウを表示</value></data>
+  <data name="Wizard_RowLoud_Tip" xml:space="preserve"><value>このプログラムにはサイレント アンインストーラーがありません。独自のウィンドウが開き、質問されることがあります。</value></data>
+  <data name="Wizard_LoudTitle" xml:space="preserve"><value>サイレント実行できないものがあります</value></data>
+  <data name="Wizard_LoudNotice" xml:space="preserve"><value>サイレント アンインストーラーなし: {0}。独自のウィンドウが開きます。今回は除外して、後で削除することもできます。</value></data>
+  <data name="Wizard_LeaveOutLoud" xml:space="preserve"><value>除外する</value></data>
+  <data name="Set_IntelligentSort" xml:space="preserve"><value>スマートなアンインストール順</value></data>
+  <data name="Set_IntelligentSort_Desc" xml:space="preserve"><value>独自ウィンドウのあるプログラムを最初に、大きいものと MSI を早めに、更新プログラムと単純なフォルダー削除を最後に実行します。</value></data>
+  <data name="Ask_Always" xml:space="preserve"><value>常に</value></data>
+  <data name="Ask_Ask" xml:space="preserve"><value>毎回確認する</value></data>
+  <data name="Ask_Never" xml:space="preserve"><value>しない</value></data>
+  <data name="Set_GroupFilters" xml:space="preserve"><value>一覧に表示するもの</value></data>
+  <data name="Set_GroupFilters_Desc" xml:space="preserve"><value>フィルター ペインと同じスイッチです。どちらでも変更できます。</value></data>
+  <data name="Set_F_HideMicrosoft" xml:space="preserve"><value>Microsoft 発行のアプリを隠す</value></data>
+  <data name="Set_F_Unregistered" xml:space="preserve"><value>未登録のアプリを表示 (ディスク上でのみ検出)</value></data>
+  <data name="Set_F_SystemComponents" xml:space="preserve"><value>システム コンポーネントを表示</value></data>
+  <data name="Set_F_Protected" xml:space="preserve"><value>保護されたアプリを表示</value></data>
+  <data name="Set_F_Tweaks" xml:space="preserve"><value>調整を表示</value></data>
+  <data name="Set_F_Updates" xml:space="preserve"><value>更新プログラムを表示</value></data>
+  <data name="Set_F_Features" xml:space="preserve"><value>Windows の機能を表示</value></data>
+  <data name="Set_F_Store" xml:space="preserve"><value>Microsoft Store アプリを表示</value></data>
+  <data name="Set_F_Invalid" xml:space="preserve"><value>アンインストーラーのないアプリを表示</value></data>
+  <data name="Set_PreventShutdown" xml:space="preserve"><value>アンインストール中はシャットダウンと再起動を防ぐ</value></data>
+  <data name="Set_PreventShutdown_Desc" xml:space="preserve"><value>アプリを閉じる前に Windows が確認するため、アンインストールが途中で中断されません。</value></data>
+  <data name="Set_WarnLoud" xml:space="preserve"><value>サイレント アンインストーラーのないアプリを知らせる</value></data>
+  <data name="Set_WarnLoud_Desc" xml:space="preserve"><value>サイレント アンインストールの前に、独自のウィンドウを開くアプリを表示し、除外できるようにします。</value></data>
+  <data name="Shutdown_Reason" xml:space="preserve"><value>アプリをアンインストール中です。終わるまでお待ちください。</value></data>
+  <data name="Leftovers_AskTitle" xml:space="preserve"><value>残留物を検索しますか?</value></data>
+  <data name="Leftovers_AskText" xml:space="preserve"><value>アンインストーラーが終了しました。残されたファイル、フォルダー、レジストリ エントリを検索しますか? 削除前にすべて確認できます。</value></data>
+  <data name="Leftovers_AskSearch" xml:space="preserve"><value>検索</value></data>
+  <data name="Backup_AskTitle" xml:space="preserve"><value>先にレジストリ エントリをエクスポートしますか?</value></data>
+  <data name="Backup_AskText" xml:space="preserve"><value>チェックしたレジストリ エントリを、削除前に .reg ファイルに保存しますか? そのファイルをダブルクリックすると元に戻せます。</value></data>
+  <data name="Backup_AskYes" xml:space="preserve"><value>エクスポート</value></data>
+  <data name="Tb_Uninstall_Tip" xml:space="preserve"><value>チェックしたアプリ、または選択中のアプリをアンインストールします (Del)</value></data>
+  <data name="Tb_UninstallQuietly_Tip" xml:space="preserve"><value>可能ならアンインストーラーのウィンドウを出さずに実行します (Shift+Del)</value></data>
+  <data name="Tb_Properties_Tip" xml:space="preserve"><value>選択したアプリのすべての情報 (Alt+Enter)</value></data>
+  <data name="Tb_Settings_Tip" xml:space="preserve"><value>設定 (Ctrl+P)</value></data>
+  <data name="Tb_Target" xml:space="preserve"><value>ターゲット アンインストール</value></data>
+  <data name="ListView_Header" xml:space="preserve"><value>一覧の表示</value></data>
+  <data name="ListView_Checkboxes" xml:space="preserve"><value>チェック ボックスで選択</value></data>
+  <data name="ListView_Groups" xml:space="preserve"><value>項目をグループで表示</value></data>
+  <data name="ListView_Certified" xml:space="preserve"><value>証明書付きアンインストーラーを強調</value></data>
+  <data name="ListView_Certified_Tip" xml:space="preserve"><value>緑: 署名を検証済み。青: 署名はあるが検証できませんでした。</value></data>
+  <data name="ListView_Missing" xml:space="preserve"><value>存在しないアンインストーラーを強調</value></data>
+  <data name="ListView_Missing_Tip" xml:space="preserve"><value>灰色: アンインストーラーがもうありません。残留物だけを削除できます。</value></data>
+  <data name="ListView_Special" xml:space="preserve"><value>特殊なアンインストーラーを強調</value></data>
+  <data name="ListView_Special_Tip" xml:space="preserve"><value>オレンジ: 未登録のアプリ (ディスク上でのみ検出)。紫: Store、Steam、Windows の機能、更新プログラム、パッケージ マネージャー、スクリプト。</value></data>
+  <data name="ListView_ColorBlind" xml:space="preserve"><value>色覚サポート モード</value></data>
+  <data name="ListView_ColorBlind_Tip" xml:space="preserve"><value>赤と緑の区別が難しい場合でも見分けられる強調色です。</value></data>
+  <data name="Group_NoDate" xml:space="preserve"><value>インストール日なし</value></data>
+  <data name="Group_SizeUnknown" xml:space="preserve"><value>サイズが不明</value></data>
+  <data name="Group_SizeHuge" xml:space="preserve"><value>10 GB 以上</value></data>
+  <data name="Group_SizeLarge" xml:space="preserve"><value>1–10 GB</value></data>
+  <data name="Group_SizeMedium" xml:space="preserve"><value>100 MB – 1 GB</value></data>
+  <data name="Group_SizeSmall" xml:space="preserve"><value>10–100 MB</value></data>
+  <data name="Group_SizeTiny" xml:space="preserve"><value>10 MB 未満</value></data>
+  <data name="Group_Empty" xml:space="preserve"><value>(空)</value></data>
+  <data name="Pane_ListView" xml:space="preserve"><value>一覧の表示</value></data>
+  <data name="Pane_Highlight" xml:space="preserve"><value>強調表示</value></data>
+  <data name="Pane_Checkboxes" xml:space="preserve"><value>チェック ボックス</value></data>
+  <data name="Pane_Groups" xml:space="preserve"><value>グループ</value></data>
+  <data name="Pane_Certified" xml:space="preserve"><value>署名付きアンインストーラー</value></data>
+  <data name="Pane_Missing" xml:space="preserve"><value>存在しないアンインストーラー</value></data>
+  <data name="Pane_Special" xml:space="preserve"><value>特殊なアンインストーラー</value></data>
+  <data name="Pane_ColorBlind" xml:space="preserve"><value>色覚サポート カラー</value></data>
+  <data name="Pane_Checkboxes_Tip" xml:space="preserve"><value>チェック ボックスでアプリを選択します。オフ: 選択した行が操作の対象になります (Ctrl / Shift + クリック)。</value></data>
+  <data name="Pane_Groups_Tip" xml:space="preserve"><value>並べ替えに使っている列で一覧をグループ化します。</value></data>
+  <data name="Group_NoPublisher" xml:space="preserve"><value>発行元なし</value></data>
+  <data name="Group_NoVersion" xml:space="preserve"><value>バージョンなし</value></data>
+  <data name="Group_Version" xml:space="preserve"><value>バージョン {0}</value></data>
+  <data name="Sources_None" xml:space="preserve"><value>なし</value></data>
+  <data name="Sources_None_Tip" xml:space="preserve"><value>すべてのソースのチェックを外してから、必要なものだけをチェックします</value></data>
+  <data name="Sources_Multi_Tip" xml:space="preserve"><value>Ctrl + クリックで複数のソース、Shift + クリックで範囲を選択します。選択したソースのチェック ボックスをクリックすると、選択したすべてに適用されます。</value></data>
+  <data name="Sources_All_Tip" xml:space="preserve"><value>すべてのソースをチェック</value></data>
+  <data name="Sources_Invert_Tip" xml:space="preserve"><value>反転: チェック済みのソースを外し、未チェックのものをチェックします</value></data>
+  <data name="Sources_Reset_Tip" xml:space="preserve"><value>すべてのフィルターを既定値に戻す</value></data>
+  <data name="SizeBox_FromPlaceholder" xml:space="preserve"><value>0</value></data>
+  <data name="SizeBox_ToPlaceholder" xml:space="preserve"><value>制限なし</value></data>
+  <data name="SizeBox_Tip" xml:space="preserve"><value>150、150 MB、1,5 GB、2 TB のようなサイズ (数字だけの場合はメガバイト)。空: 制限なし。</value></data>
+  <data name="SizeUnit_Tip" xml:space="preserve"><value>数字だけのときの単位。欄に入力した単位が優先されます</value></data>
+  <data name="ColumnFilter_Tip" xml:space="preserve"><value>この列の値でフィルター</value></data>
+  <data name="ColumnFilter_Search" xml:space="preserve"><value>値を検索</value></data>
+  <data name="ColumnFilter_Clear" xml:space="preserve"><value>すべて表示</value></data>
+  <data name="ColumnFilter_All" xml:space="preserve"><value>すべての値をチェック (検索で表示中のもの)</value></data>
+  <data name="ColumnFilter_None" xml:space="preserve"><value>すべての値のチェックを外す (検索で表示中のもの)</value></data>
+  <data name="Tb_Modify_Tip" xml:space="preserve"><value>インストーラーを変更モードで実行します: コンポーネントの追加、削除、または修復。対応しているアプリのみ。</value></data>
+  <data name="Wizard_Skip" xml:space="preserve"><value>スキップ</value></data>
+  <data name="Wizard_Terminate" xml:space="preserve"><value>強制終了</value></data>
+  <data name="Wizard_TerminateTitle" xml:space="preserve"><value>アンインストーラーを強制終了しますか?</value></data>
+  <data name="Wizard_TerminateText" xml:space="preserve"><value>「{0}」のアンインストーラーを強制終了します。途中で止めたアンインストールはアプリを壊すことがあります。アンインストーラーが固まった場合のみ使ってください。</value></data>
+  <data name="Wizard_RunAgain" xml:space="preserve"><value>アンインストーラーを再実行</value></data>
+  <data name="Wizard_RunAgain_Tip" xml:space="preserve"><value>待機中、失敗、またはスキップしたアンインストーラーを、独自のウィンドウ付きで再び待ち行列に入れます。</value></data>
+  <data name="Wizard_Manual" xml:space="preserve"><value>手動でアンインストール</value></data>
+  <data name="Wizard_Manual_Tip" xml:space="preserve"><value>これを保留し、残留物を検索して自分で削除します (アンインストーラーが壊れている場合)。</value></data>
+  <data name="Wizard_OpenFolder" xml:space="preserve"><value>インストール先フォルダーを開く</value></data>
+  <data name="Wizard_ModeQuiet" xml:space="preserve"><value>サイレント</value></data>
+  <data name="Wizard_ModeLoud" xml:space="preserve"><value>ウィンドウあり</value></data>
+  <data name="Wizard_SleepWhenDone" xml:space="preserve"><value>完了したら PC をスリープ</value></data>
+  <data name="Wizard_SleepWhenDone_Tip" xml:space="preserve"><value>アンインストーラー (と残留物の検索) が終わると、30 秒のカウントダウン後に PC がスリープします。カウントダウンは取り消せます。残留物の確認画面はそのまま待機します。</value></data>
+  <data name="Wizard_SleepCountdown" xml:space="preserve"><value>{0} 秒後に PC がスリープします。</value></data>
+  <data name="Wizard_SleepCancel" xml:space="preserve"><value>スリープしない</value></data>
+  <data name="Wizard_RowMenuHint" xml:space="preserve"><value>アプリを右クリックするとその他の操作があります: 強制終了、再実行、手動アンインストール、フォルダー、プロパティ。</value></data>
+  <data name="Leftovers_Open" xml:space="preserve"><value>場所を開く</value></data>
+  <data name="Leftovers_Copy" xml:space="preserve"><value>コピー</value></data>
+  <data name="Leftovers_ExportMenu" xml:space="preserve"><value>表示中の一覧をテキスト ファイルにエクスポート…</value></data>
+  <data name="Leftovers_Export" xml:space="preserve"><value>残留物をエクスポート</value></data>
+  <data name="Leftovers_ExportFilter" xml:space="preserve"><value>テキスト ファイル (*.txt)|*.txt</value></data>
+  <data name="Leftovers_ExportFailed" xml:space="preserve"><value>一覧を保存できませんでした: {0}</value></data>
+  <data name="Status_Certificates" xml:space="preserve"><value>署名を確認中…</value></data>
+  <data name="Status_Updates" xml:space="preserve"><value>Windows 更新プログラムを読み込み中…</value></data>
+  <data name="Op_CopyAdvanced" xml:space="preserve"><value>詳細設定…</value></data>
+  <data name="CopyPattern_Title" xml:space="preserve"><value>高度なコピー</value></data>
+  <data name="CopyPattern_Text" xml:space="preserve"><value>パターンを入力してください。{Property} の部分は選択したアプリごとに置き換えられ、1 行ずつ出力されます。一覧からプロパティを選ぶと、カーソル位置に挿入されます。</value></data>
+  <data name="CopyPattern_Insert" xml:space="preserve"><value>プロパティを挿入…</value></data>
+  <data name="CopyPattern_Unescape" xml:space="preserve"><value>エスケープを変換</value></data>
+  <data name="CopyPattern_Unescape_Tip" xml:space="preserve"><value>\n, \t, \" などを実際の改行、タブ、引用符に変換します。</value></data>
+  <data name="CopyPattern_Preview" xml:space="preserve"><value>結果</value></data>
+  <data name="CopyPattern_Copy" xml:space="preserve"><value>コピー</value></data>
+  <data name="Help_SetupWizard" xml:space="preserve"><value>セットアップ ウィザード…</value></data>
+  <data name="Setup_Title" xml:space="preserve"><value>セットアップ</value></data>
+  <data name="Setup_Page" xml:space="preserve"><value>手順 {0} / {1}</value></data>
+  <data name="Setup_Back" xml:space="preserve"><value>戻る</value></data>
+  <data name="Setup_Next" xml:space="preserve"><value>次へ</value></data>
+  <data name="Setup_Finish" xml:space="preserve"><value>完了</value></data>
+  <data name="Setup_Skip" xml:space="preserve"><value>スキップ</value></data>
+  <data name="Setup_Skip_Tip" xml:space="preserve"><value>現在の設定を維持します。後で設定からすべて変更できます。</value></data>
+  <data name="Setup_WelcomeTitle" xml:space="preserve"><value>Mass Package Purger へようこそ</value></data>
+  <data name="Setup_WelcomeText" xml:space="preserve"><value>最初のスキャンの前にいくつか選択してください。ここでの内容はすべて、後で設定 (Ctrl+P) から変更できます。</value></data>
+  <data name="Setup_RestartNote" xml:space="preserve"><value>新しい言語は再起動後に適用されます。</value></data>
+  <data name="Setup_ListTitle" xml:space="preserve"><value>一覧に表示するもの</value></data>
+  <data name="Setup_ListText" xml:space="preserve"><value>削除すると Windows や他のアプリが壊れるおそれのある項目は、既定で非表示です。内容がわかる場合のみ表示してください。</value></data>
+  <data name="Setup_IgnoreProtection" xml:space="preserve"><value>保護されたアプリのアンインストールを許可</value></data>
+  <data name="Setup_IgnoreProtection_Desc" xml:space="preserve"><value>ドライバー、ランタイム、Windows の構成要素は保護されています。それらを削除する必要がある場合のみオンにしてください。</value></data>
+  <data name="Setup_ViewTitle" xml:space="preserve"><value>一覧の見た目</value></data>
+  <data name="Setup_ViewText" xml:space="preserve"><value>チェック ボックスか通常の選択か、グループ化、名前に色を付けるアプリ。</value></data>
+  <data name="Setup_DoneText" xml:space="preserve"><value>以上です。「完了」を押すとスキャンを開始します。</value></data>
+  <data name="Wizard_MoveTop" xml:space="preserve"><value>一番上へ移動</value></data>
+  <data name="Wizard_MoveUp" xml:space="preserve"><value>上へ移動</value></data>
+  <data name="Wizard_MoveDown" xml:space="preserve"><value>下へ移動</value></data>
+  <data name="Wizard_MoveBottom" xml:space="preserve"><value>一番下へ移動</value></data>
+  <data name="Wizard_DragHint" xml:space="preserve"><value>ドラッグで順序を変更できます (上から順に実行)。右クリックでその他の操作。</value></data>
+  <data name="View_Treemap" xml:space="preserve"><value>ツリーマップを表示</value></data>
+  <data name="Help_Open" xml:space="preserve"><value>ヘルプを開く</value></data>
+  <data name="Wizard_Concurrent" xml:space="preserve"><value>複数を同時に</value></data>
+  <data name="Wizard_Concurrent_Tip" xml:space="preserve"><value>サイレント アンインストーラーを最大 {0} 個まで同時に実行します (独自のウィンドウがあるものは 1 つずつ)。設定 → アンインストールと同じです。</value></data>
+  <data name="Col_DisplayIcon" xml:space="preserve"><value>表示アイコン</value></data>
+  <data name="Col_DateSource" xml:space="preserve"><value>インストール日の取得元</value></data>
+  <data name="DateSource_Reported" xml:space="preserve"><value>インストーラー</value></data>
+  <data name="DateSource_FileTime" xml:space="preserve"><value>ファイルの日時</value></data>
+  <data name="Automation_Title" xml:space="preserve"><value>自動アンインストール</value></data>
+  <data name="Automation_Heading" xml:space="preserve"><value>代わりにアンインストール中</value></data>
+  <data name="Automation_Hint" xml:space="preserve"><value>このアンインストーラーにはサイレント モードがないため、ボタンを代わりに押しています。キーボードを使用するので、終わるまで入力しないでください。</value></data>
+  <data name="Automation_ShowUninstaller" xml:space="preserve"><value>アンインストーラー自体のウィンドウを表示</value></data>
+  <data name="Automation_Stop" xml:space="preserve"><value>停止</value></data>
+  <data name="Automation_Stopping" xml:space="preserve"><value>停止中…</value></data>
+  <data name="Automation_BadArguments" xml:space="preserve"><value>ヘルパーが誤った引数で起動されました。</value></data>
+  <data name="Automation_NotSupported" xml:space="preserve"><value>種類が「{0}」のアンインストーラーは自動化できません。</value></data>
+  <data name="Automation_NotFound" xml:space="preserve"><value>アンインストーラーが存在しません: {0}</value></data>
+  <data name="Automation_NotStarted" xml:space="preserve"><value>アンインストーラーが起動しませんでした。</value></data>
+  <data name="Automation_ProcessNotFound" xml:space="preserve"><value>展開された NSIS アンインストーラーが見つかりませんでした。</value></data>
+  <data name="Automation_Unpacking" xml:space="preserve"><value>アンインストーラーの展開を待っています…</value></data>
+  <data name="Automation_Attached" xml:space="preserve"><value>「{0}」を処理中</value></data>
+  <data name="Automation_Searching" xml:space="preserve"><value>ウィンドウを検索中…</value></data>
+  <data name="Automation_Window" xml:space="preserve"><value>ウィンドウ「{0}」を検出</value></data>
+  <data name="Automation_WindowClosed" xml:space="preserve"><value>ウィンドウが閉じました</value></data>
+  <data name="Automation_Popup" xml:space="preserve"><value>質問を検出: 「{0}」</value></data>
+  <data name="Automation_PopupAgain" xml:space="preserve"><value>アンインストーラーが同じ質問を繰り返しています。</value></data>
+  <data name="Automation_Buttons" xml:space="preserve"><value>押すボタンを検索中…</value></data>
+  <data name="Automation_Press" xml:space="preserve"><value>「{0}」を押しています</value></data>
+  <data name="Automation_Option" xml:space="preserve"><value>「{0}」を選択しています</value></data>
+  <data name="Automation_Daemon" xml:space="preserve"><value>アンインストーラーのウィンドウ操作を手伝う準備ができました</value></data>
+  <data name="Automation_Done" xml:space="preserve"><value>完了</value></data>
+  <data name="Automation_Failed" xml:space="preserve"><value>自動アンインストールに失敗しました: {0}</value></data>
+  <data name="Automation_Stopped" xml:space="preserve"><value>ユーザーが停止</value></data>
+  <data name="FolderRemoval_Title" xml:space="preserve"><value>「{0}」を削除</value></data>
+  <data name="FolderRemoval_Text" xml:space="preserve"><value>このアプリには使えるアンインストーラーがないため、代わりにフォルダーを削除します。残したいもののチェックを外してください。</value></data>
+  <data name="FolderRemoval_Reading" xml:space="preserve"><value>フォルダーを読み取り中…</value></data>
+  <data name="FolderRemoval_Deleting" xml:space="preserve"><value>{0} を削除中</value></data>
+  <data name="FolderRemoval_Whole" xml:space="preserve"><value>フォルダー全体が完全に削除されます、{0}</value></data>
+  <data name="FolderRemoval_Part" xml:space="preserve"><value>完全に削除する項目: {0}、{1}</value></data>
+  <data name="FolderRemoval_Nothing" xml:space="preserve"><value>何もチェックされていません</value></data>
+  <data name="FolderRemoval_Delete" xml:space="preserve"><value>削除</value></data>
+  <data name="FolderRemoval_SelectAll" xml:space="preserve"><value>すべてチェック</value></data>
+  <data name="FolderRemoval_SelectNone" xml:space="preserve"><value>すべてのチェックを外す</value></data>
+  <data name="FolderRemoval_Collapse" xml:space="preserve"><value>折りたたむ</value></data>
+  <data name="FolderRemoval_Open" xml:space="preserve"><value>エクスプローラーで表示</value></data>
+  <data name="FolderRemoval_Link" xml:space="preserve"><value>リンク、リンク自体だけを削除</value></data>
+  <data name="FolderRemoval_Failed_Title" xml:space="preserve"><value>一部を削除できませんでした</value></data>
+  <data name="FolderRemoval_Failed" xml:space="preserve"><value>削除できなかったファイルまたはフォルダー: {0}。使用中の可能性があります。</value></data>
+  <data name="FolderRemoval_BadArguments" xml:space="preserve"><value>削除するフォルダーのフル パスを指定してください。確認なしで削除するには /q を付けます。</value></data>
+  <data name="FolderRemoval_Protected" xml:space="preserve"><value>このフォルダーは保護されているため削除されません:
+{0}</value></data>
+  <data name="FolderRemoval_Gone" xml:space="preserve"><value>フォルダーはすでにありません:
+{0}</value></data>
+  <data name="App_Title" xml:space="preserve"><value>Mass Package Purger</value></data>
+  <data name="Problems_Status" xml:space="preserve"><value>問題: {0}</value></data>
+  <data name="Problems_Title" xml:space="preserve"><value>一部がスキップされました</value></data>
+  <data name="Problems_Text" xml:space="preserve"><value>スキャンは続行しましたが、次の部分が失敗しました:</value></data>
+  <data name="Leftover_Cat_Files" xml:space="preserve"><value>ファイルとフォルダー</value></data>
+  <data name="Leftover_Cat_UninstallerFolder" xml:space="preserve"><value>アンインストーラーのフォルダー</value></data>
+  <data name="Leftover_Cat_SteamCache" xml:space="preserve"><value>Steam キャッシュ</value></data>
+  <data name="Leftover_Cat_ErrorReports" xml:space="preserve"><value>Windows エラー報告</value></data>
+  <data name="Leftover_Cat_Prefetch" xml:space="preserve"><value>Prefetch</value></data>
+  <data name="Leftover_Cat_Shortcut" xml:space="preserve"><value>ショートカット</value></data>
+  <data name="Leftover_Cat_Startup" xml:space="preserve"><value>自動起動</value></data>
+  <data name="Leftover_Cat_CleanupCommand" xml:space="preserve"><value>パッケージ マネージャーのエントリ</value></data>
+  <data name="Leftover_Cat_Registry" xml:space="preserve"><value>レジストリ</value></data>
+  <data name="Leftover_Cat_UninstallerKey" xml:space="preserve"><value>インストール済みアプリ一覧のエントリ</value></data>
+  <data name="Leftover_Cat_InstallerFolders" xml:space="preserve"><value>Windows Installer のフォルダー一覧</value></data>
+  <data name="Leftover_Cat_RegisteredApps" xml:space="preserve"><value>既定のアプリの登録</value></data>
+  <data name="Leftover_Cat_Com" xml:space="preserve"><value>COM クラス</value></data>
+  <data name="Leftover_Cat_EventLog" xml:space="preserve"><value>イベント ログのソース</value></data>
+  <data name="Leftover_Cat_Tracing" xml:space="preserve"><value>トレース設定</value></data>
+  <data name="Leftover_Cat_HeapLeaks" xml:space="preserve"><value>メモリ リーク検出</value></data>
+  <data name="Leftover_Cat_Firewall" xml:space="preserve"><value>ファイアウォール規則</value></data>
+  <data name="Leftover_Cat_Compatibility" xml:space="preserve"><value>互換性設定</value></data>
+  <data name="Leftover_Cat_UserAssist" xml:space="preserve"><value>スタート メニューの使用履歴</value></data>
+  <data name="Leftover_Cat_AudioPolicy" xml:space="preserve"><value>音量ミキサーの設定</value></data>
+  <data name="Leftover_Reason_UninstallerKey" xml:space="preserve"><value>インストール済みアプリ一覧にあるこのアプリ自身のエントリ</value></data>
+  <data name="Leftover_Reason_PointsToApp" xml:space="preserve"><value>アプリを指しているか、アプリの名前が付いています</value></data>
+  <data name="Leftover_Reason_StartupMatched" xml:space="preserve"><value>このアプリを起動します</value></data>
+  <data name="Leftover_Reason_ExactName" xml:space="preserve"><value>名前がアプリと一致します</value></data>
+  <data name="Leftover_Reason_LooseName" xml:space="preserve"><value>名前がアプリとおおまかに一致するだけです</value></data>
+  <data name="Leftover_Reason_PublisherFolder" xml:space="preserve"><value>アプリの発行元のフォルダーまたはキーの中にあります</value></data>
+  <data name="Leftover_Reason_AllSubfoldersMatched" xml:space="preserve"><value>クリーンアップ後に空になります</value></data>
+  <data name="Leftover_Reason_EmptyFolder" xml:space="preserve"><value>空のフォルダー</value></data>
+  <data name="Leftover_Reason_NoSubfolders" xml:space="preserve"><value>サブフォルダーなし</value></data>
+  <data name="Leftover_Reason_FilesPresent" xml:space="preserve"><value>ファイルを含みます</value></data>
+  <data name="Leftover_Reason_ExecutablesPresent" xml:space="preserve"><value>プログラムを含みます</value></data>
+  <data name="Leftover_Reason_ManyFiles" xml:space="preserve"><value>多数のファイルを含みます</value></data>
+  <data name="Leftover_Reason_InKnownFolder" xml:space="preserve"><value>Windows のフォルダーの直下にあります</value></data>
+  <data name="Leftover_Reason_IsPublisherName" xml:space="preserve"><value>発行元の名前です: 他のアプリのデータを含む可能性があります</value></data>
+  <data name="Leftover_Reason_GenericName" xml:space="preserve"><value>名前が一般的すぎます</value></data>
+  <data name="Leftover_Reason_SimilarApp" xml:space="preserve"><value>似た名前の別のアプリのものかもしれません</value></data>
+  <data name="Leftover_Reason_NameStillUsed" xml:space="preserve"><value>この名前のインストール済みアプリがあります</value></data>
+  <data name="Leftover_Reason_PublisherStillUsed" xml:space="preserve"><value>この発行元の他のアプリがインストールされています</value></data>
+  <data name="Leftover_Reason_FolderStillUsed" xml:space="preserve"><value>別のインストール済みアプリがこのフォルダーを使用しています</value></data>
+  <data name="Leftover_Reason_RunOnce" xml:space="preserve"><value>一度だけ実行されます: アンインストーラー自身の後片付けかもしれません</value></data>
+  <data name="Leftover_Reason_StoreApp" xml:space="preserve"><value>Store アプリのデータは Windows が管理します</value></data>
+  <data name="Leftovers_Removing" xml:space="preserve"><value>残留物を削除中…</value></data>
+</root>

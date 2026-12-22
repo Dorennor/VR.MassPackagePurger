@@ -1,0 +1,837 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>  <data name="Rescan" xml:space="preserve"><value>重新掃描</value></data>
+  <data name="Rescan_Tip" xml:space="preserve"><value>重新掃描已安裝的應用程式 (F5)</value></data>
+  <data name="Appearance" xml:space="preserve"><value>外觀</value></data>
+  <data name="Theme" xml:space="preserve"><value>佈景主題</value></data>
+  <data name="Accent" xml:space="preserve"><value>輔色</value></data>
+  <data name="Panes" xml:space="preserve"><value>窗格</value></data>
+  <data name="Language" xml:space="preserve"><value>語言</value></data>
+  <data name="RestartToApply" xml:space="preserve"><value>新語言會在重新啟動後套用。</value></data>
+  <data name="Restart" xml:space="preserve"><value>立即重新啟動</value></data>
+  <data name="Pane_Filters" xml:space="preserve"><value>篩選器</value></data>
+  <data name="Pane_Details" xml:space="preserve"><value>詳細資料</value></data>
+  <data name="Stat_AppsShown" xml:space="preserve"><value>個應用程式已顯示</value></data>
+  <data name="Stat_DiskSpace" xml:space="preserve"><value>磁碟空間</value></data>
+  <data name="Stat_Selected" xml:space="preserve"><value>已選取</value></data>
+  <data name="Sources" xml:space="preserve"><value>來源</value></data>
+  <data name="Reset" xml:space="preserve"><value>重設</value></data>
+  <data name="SizeHeader" xml:space="preserve"><value>大小</value></data>
+  <data name="InstalledHeader" xml:space="preserve"><value>安裝日期</value></data>
+  <data name="AlsoShow" xml:space="preserve"><value>同時顯示</value></data>
+  <data name="SystemComponents" xml:space="preserve"><value>系統元件</value></data>
+  <data name="Updates" xml:space="preserve"><value>更新</value></data>
+  <data name="ProtectedApps" xml:space="preserve"><value>受保護的應用程式</value></data>
+  <data name="From" xml:space="preserve"><value>最小</value></data>
+  <data name="To" xml:space="preserve"><value>最大</value></data>
+  <data name="NoLimit" xml:space="preserve"><value>無限制</value></data>
+  <data name="CheckAllShown" xml:space="preserve"><value>勾選所有顯示的應用程式</value></data>
+  <data name="UncheckAll" xml:space="preserve"><value>全部取消勾選</value></data>
+  <data name="Columns_Tip" xml:space="preserve"><value>選擇欄位（或在欄位標題上按右鍵）</value></data>
+  <data name="Search_Placeholder" xml:space="preserve"><value>依名稱、發行者或資料夾搜尋</value></data>
+  <data name="ClearSearch_Tip" xml:space="preserve"><value>清除 (Esc)</value></data>
+  <data name="Col_Name" xml:space="preserve"><value>名稱</value></data>
+  <data name="Col_Publisher" xml:space="preserve"><value>發行者</value></data>
+  <data name="Col_Version" xml:space="preserve"><value>版本</value></data>
+  <data name="Col_Installed" xml:space="preserve"><value>安裝日期</value></data>
+  <data name="Col_Size" xml:space="preserve"><value>大小</value></data>
+  <data name="Col_Source" xml:space="preserve"><value>來源</value></data>
+  <data name="Col_InstallFolder" xml:space="preserve"><value>安裝資料夾</value></data>
+  <data name="Col_UninstallCommand" xml:space="preserve"><value>解除安裝命令</value></data>
+  <data name="Col_QuietUninstallCommand" xml:space="preserve"><value>無訊息解除安裝命令</value></data>
+  <data name="Col_RegistryKey" xml:space="preserve"><value>登錄機碼</value></data>
+  <data name="Details_Empty" xml:space="preserve"><value>選取應用程式以查看其詳細資料</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>開啟資料夾</value></data>
+  <data name="Registry" xml:space="preserve"><value>登錄</value></data>
+  <data name="QuietWhenPossible" xml:space="preserve"><value>盡可能無訊息執行</value></data>
+  <data name="Quiet_Tip" xml:space="preserve"><value>解除安裝程式有無訊息模式時使用該模式</value></data>
+  <data name="Clear" xml:space="preserve"><value>清除</value></data>
+  <data name="Uninstall" xml:space="preserve"><value>解除安裝</value></data>
+  <data name="Loading" xml:space="preserve"><value>正在尋找已安裝的應用程式…</value></data>
+  <data name="Unknown" xml:space="preserve"><value>未知</value></data>
+  <data name="DateFromFiles" xml:space="preserve"><value>{0}（根據檔案日期：應用程式未提供日期或日期不合理）</value></data>
+  <data name="Custom" xml:space="preserve"><value>自訂</value></data>
+  <data name="Size_Any" xml:space="preserve"><value>任何大小</value></data>
+  <data name="Size_Over100Mb" xml:space="preserve"><value>超過 100 MB</value></data>
+  <data name="Size_Over1Gb" xml:space="preserve"><value>超過 1 GB</value></data>
+  <data name="Size_Over10Gb" xml:space="preserve"><value>超過 10 GB</value></data>
+  <data name="Size_Unknown" xml:space="preserve"><value>大小未知</value></data>
+  <data name="Date_Any" xml:space="preserve"><value>任何時間</value></data>
+  <data name="Date_Last7Days" xml:space="preserve"><value>最近 7 天</value></data>
+  <data name="Date_Last30Days" xml:space="preserve"><value>最近 30 天</value></data>
+  <data name="Date_LastYear" xml:space="preserve"><value>最近一年</value></data>
+  <data name="Date_OlderThanYear" xml:space="preserve"><value>一年以前</value></data>
+  <data name="Date_Unknown" xml:space="preserve"><value>日期未知</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>跟隨 Windows</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>深色</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>淺色</value></data>
+  <data name="Accent_Teal" xml:space="preserve"><value>藍綠色</value></data>
+  <data name="Accent_Violet" xml:space="preserve"><value>紫色</value></data>
+  <data name="Accent_Coral" xml:space="preserve"><value>珊瑚色</value></data>
+  <data name="Accent_Blue" xml:space="preserve"><value>藍色</value></data>
+  <data name="Accent_Amber" xml:space="preserve"><value>琥珀色</value></data>
+  <data name="Accent_Windows" xml:space="preserve"><value>Windows 輔色</value></data>
+  <data name="Source_Registry" xml:space="preserve"><value>安裝程式</value></data>
+  <data name="Source_Msi" xml:space="preserve"><value>MSI</value></data>
+  <data name="Source_Store" xml:space="preserve"><value>Store</value></data>
+  <data name="Source_WindowsFeature" xml:space="preserve"><value>Windows 功能</value></data>
+  <data name="Source_WindowsUpdate" xml:space="preserve"><value>Windows 更新</value></data>
+  <data name="Source_Orphan" xml:space="preserve"><value>孤立資料夾</value></data>
+  <data name="Source_Unknown" xml:space="preserve"><value>其他</value></data>
+  <data name="State_Uninstalling" xml:space="preserve"><value>正在解除安裝…</value></data>
+  <data name="State_Completed" xml:space="preserve"><value>完成</value></data>
+  <data name="State_Failed" xml:space="preserve"><value>失敗</value></data>
+  <data name="State_Skipped" xml:space="preserve"><value>已略過</value></data>
+  <data name="State_Protected" xml:space="preserve"><value>受保護，已略過</value></data>
+  <data name="State_Invalid" xml:space="preserve"><value>已不存在</value></data>
+  <data name="State_Paused" xml:space="preserve"><value>已暫停</value></data>
+  <data name="State_Waiting" xml:space="preserve"><value>等候中</value></data>
+  <data name="Confidence_VeryGood" xml:space="preserve"><value>非常確定</value></data>
+  <data name="Confidence_Good" xml:space="preserve"><value>確定</value></data>
+  <data name="Confidence_Questionable" xml:space="preserve"><value>不確定</value></data>
+  <data name="Confidence_Bad" xml:space="preserve"><value>可能性低</value></data>
+  <data name="Wizard_TitleOne" xml:space="preserve"><value>解除安裝 {0}</value></data>
+  <data name="Wizard_TitleMany" xml:space="preserve"><value>解除安裝 {0} 個應用程式</value></data>
+  <data name="Wizard_ReadyTitle" xml:space="preserve"><value>準備解除安裝</value></data>
+  <data name="Wizard_ReadyText" xml:space="preserve"><value>解除安裝程式會依序執行。之後會尋找已移除應用程式的殘留項目，由您選擇要刪除的內容。</value></data>
+  <data name="Wizard_SimTitle" xml:space="preserve"><value>模擬模式</value></data>
+  <data name="Wizard_SimText" xml:space="preserve"><value>不會移除任何內容：不啟動解除安裝程式，也不刪除殘留項目。</value></data>
+  <data name="Wizard_ProtTitle" xml:space="preserve"><value>受保護的應用程式會略過</value></data>
+  <data name="Wizard_ProtText" xml:space="preserve"><value>部分選取的應用程式已由其安裝程式標示為無法移除。</value></data>
+  <data name="Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Wizard_UninstallingTitle" xml:space="preserve"><value>正在解除安裝…</value></data>
+  <data name="Wizard_UninstallingText" xml:space="preserve"><value>請回應開啟的解除安裝程式視窗。如果某個視窗卡住或您已將其關閉，請略過它。</value></data>
+  <data name="SkipCurrent" xml:space="preserve"><value>略過目前項目</value></data>
+  <data name="StopAfterCurrent" xml:space="preserve"><value>目前項目完成後停止</value></data>
+  <data name="Wizard_LeftoversTitle" xml:space="preserve"><value>找到殘留項目</value></data>
+  <data name="Wizard_LeftoversText" xml:space="preserve"><value>搜尋確定的項目已勾選。檔案和資料夾會移至資源回收筒；登錄項目會先匯出為 .reg 備份。</value></data>
+  <data name="ShowUnlikely" xml:space="preserve"><value>顯示可能性低的相符項目</value></data>
+  <data name="KeepAll" xml:space="preserve"><value>全部保留</value></data>
+  <data name="RemoveItems" xml:space="preserve"><value>移除 {0} 個項目</value></data>
+  <data name="DoubleClickHint" xml:space="preserve"><value>按兩下項目即可開啟。</value></data>
+  <data name="OpenBackupFolder" xml:space="preserve"><value>開啟備份資料夾</value></data>
+  <data name="Close" xml:space="preserve"><value>關閉</value></data>
+  <data name="Wizard_Searching" xml:space="preserve"><value>正在尋找殘留項目…</value></data>
+  <data name="Wizard_Removing" xml:space="preserve"><value>正在移除殘留項目…</value></data>
+  <data name="Summary_Done" xml:space="preserve"><value>已解除安裝 {0} 個，共 {1} 個</value></data>
+  <data name="Summary_Simulation" xml:space="preserve"><value>{0}（模擬：實際上未移除任何內容）</value></data>
+  <data name="Summary_Removed" xml:space="preserve"><value>已移除 {0} 個殘留項目。檔案和資料夾在資源回收筒中；登錄項目已先行匯出。</value></data>
+  <data name="Summary_NoneRemoved" xml:space="preserve"><value>未移除任何殘留項目。</value></data>
+  <data name="Summary_ProtectedSkipped" xml:space="preserve"><value>受保護，未列出：{0}</value></data>
+  <data name="Summary_NotRemoved" xml:space="preserve"><value>未移除：{0}</value></data>
+  <data name="Summary_Failed" xml:space="preserve"><value>失敗：{0} {1}</value></data>
+  <data name="Wizard_WaitStep" xml:space="preserve"><value>請等候此步驟完成（或略過目前的解除安裝程式）。</value></data>
+  <data name="Error_Title" xml:space="preserve"><value>Mass Package Purger — 錯誤</value></data>
+  <data name="UpdatesLoading" xml:space="preserve"><value>Windows 更新仍在載入（Windows Update 服務可能較慢）</value></data>
+  <data name="Settings" xml:space="preserve"><value>設定</value></data>
+  <data name="Settings_Tip" xml:space="preserve"><value>設定：掃描來源、解除安裝、殘留項目、受保護的資料夾</value></data>
+  <data name="Save" xml:space="preserve"><value>儲存</value></data>
+  <data name="Browse" xml:space="preserve"><value>瀏覽…</value></data>
+  <data name="Remove" xml:space="preserve"><value>移除</value></data>
+  <data name="ResetDefaults" xml:space="preserve"><value>還原預設值</value></data>
+  <data name="Set_TabScan" xml:space="preserve"><value>掃描</value></data>
+  <data name="Set_TabUninstall" xml:space="preserve"><value>解除安裝</value></data>
+  <data name="Set_TabLeftovers" xml:space="preserve"><value>殘留項目</value></data>
+  <data name="Set_TabProtection" xml:space="preserve"><value>受保護的資料夾</value></data>
+  <data name="Set_TabCommands" xml:space="preserve"><value>命令</value></data>
+  <data name="Set_GroupSources" xml:space="preserve"><value>在哪裡尋找應用程式</value></data>
+  <data name="Set_GroupFolders" xml:space="preserve"><value>程式資料夾</value></data>
+  <data name="Set_GroupQuiet" xml:space="preserve"><value>無訊息模式</value></data>
+  <data name="Set_GroupParallel" xml:space="preserve"><value>同時執行多個</value></data>
+  <data name="Set_GroupSafety" xml:space="preserve"><value>安全</value></data>
+  <data name="Set_GroupSearch" xml:space="preserve"><value>搜尋</value></data>
+  <data name="Set_GroupBackup" xml:space="preserve"><value>備份</value></data>
+  <data name="Set_GroupBuiltIn" xml:space="preserve"><value>內建</value></data>
+  <data name="Set_GroupOwn" xml:space="preserve"><value>您的資料夾</value></data>
+  <data name="Set_Registry" xml:space="preserve"><value>已安裝的程式（登錄）</value></data>
+  <data name="Set_Registry_Desc" xml:space="preserve"><value>在 Windows「已安裝的應用程式」中登錄的程式。幾乎總是需要。</value></data>
+  <data name="Set_Store" xml:space="preserve"><value>Microsoft Store 應用程式</value></data>
+  <data name="Set_Store_Desc" xml:space="preserve"><value>從 Store 安裝的應用程式 (UWP / MSIX)。</value></data>
+  <data name="Set_Steam" xml:space="preserve"><value>Steam 遊戲</value></data>
+  <data name="Set_Steam_Desc" xml:space="preserve"><value>所有 Steam 收藏庫中的遊戲。</value></data>
+  <data name="Set_Features" xml:space="preserve"><value>Windows 功能</value></data>
+  <data name="Set_Features_Desc" xml:space="preserve"><value>選用的 Windows 元件（以「系統」篩選器顯示）。</value></data>
+  <data name="Set_Updates" xml:space="preserve"><value>Windows 更新</value></data>
+  <data name="Set_Updates_Desc" xml:space="preserve"><value>已安裝的 KB 更新。Windows Update 服務可能較慢；準備好後會加入清單。</value></data>
+  <data name="Set_Chocolatey" xml:space="preserve"><value>Chocolatey 套件</value></data>
+  <data name="Set_Chocolatey_Desc" xml:space="preserve"><value>僅在已安裝 Chocolatey 時。</value></data>
+  <data name="Set_Scoop" xml:space="preserve"><value>Scoop 應用程式</value></data>
+  <data name="Set_Scoop_Desc" xml:space="preserve"><value>僅在已安裝 Scoop 時。</value></data>
+  <data name="Set_Oculus" xml:space="preserve"><value>Oculus / Meta 應用程式</value></data>
+  <data name="Set_Oculus_Desc" xml:space="preserve"><value>僅在已安裝 Oculus 應用程式時。</value></data>
+  <data name="Set_PreDefined" xml:space="preserve"><value>內建解除安裝程式與系統調整</value></data>
+  <data name="Set_PreDefined_Desc" xml:space="preserve"><value>沒有自己的解除安裝程式，但本應用程式知道如何移除的內容（例如 Windows 調整）。</value></data>
+  <data name="Set_Drives" xml:space="preserve"><value>沒有解除安裝程式的程式資料夾</value></data>
+  <data name="Set_Drives_Desc" xml:space="preserve"><value>在程式資料夾中尋找未在任何地方登錄的應用程式（顯示為「孤立」）。</value></data>
+  <data name="Set_AutoFolders" xml:space="preserve"><value>自動尋找程式資料夾</value></data>
+  <data name="Set_AutoFolders_Desc" xml:space="preserve"><value>除了 Program Files，也會檢查已安裝應用程式所在的資料夾（例如 D:\Games）。</value></data>
+  <data name="Set_Removable" xml:space="preserve"><value>包含卸除式磁碟機</value></data>
+  <data name="Set_Removable_Desc" xml:space="preserve"><value>也在 USB 磁碟機和記憶卡上尋找。</value></data>
+  <data name="Set_AddProgramFolder" xml:space="preserve"><value>新增程式資料夾</value></data>
+  <data name="Set_PreferQuiet" xml:space="preserve"><value>盡可能無訊息執行</value></data>
+  <data name="Set_PreferQuiet_Desc" xml:space="preserve"><value>解除安裝視窗的預設值：解除安裝程式支援時，不顯示其視窗。</value></data>
+  <data name="Set_RetryQuiet" xml:space="preserve"><value>無訊息解除安裝失敗後以一般方式重試</value></data>
+  <data name="Set_RetryQuiet_Desc" xml:space="preserve"><value>如果無訊息模式失敗，則顯示視窗再執行一次解除安裝程式。</value></data>
+  <data name="Set_KillStuck" xml:space="preserve"><value>停止卡住的無訊息解除安裝程式</value></data>
+  <data name="Set_KillStuck_Desc" xml:space="preserve"><value>長時間沒有任何動作的無訊息解除安裝程式會被關閉。</value></data>
+  <data name="Set_ClickThrough" xml:space="preserve"><value>自動點選解除安裝程式</value></data>
+  <data name="Set_ClickThrough_Desc" xml:space="preserve"><value>用於沒有無訊息模式的解除安裝程式：替您按「下一步 / 解除安裝 / 完成」。請關閉可能收到點選的其他應用程式。</value></data>
+  <data name="Set_KillClickThrough" xml:space="preserve"><value>自動點選卡住時停止</value></data>
+  <data name="Set_KillClickThrough_Desc" xml:space="preserve"><value>如果自動點選無法繼續，則關閉解除安裝程式。</value></data>
+  <data name="Set_Daemon" xml:space="preserve"><value>使用一個共用的點選協助程式</value></data>
+  <data name="Set_Daemon_Desc" xml:space="preserve"><value>應用程式較多時更快。請勿同時執行 Bulk Crap Uninstaller 的自動點選。</value></data>
+  <data name="Set_Concurrent" xml:space="preserve"><value>同時執行多個解除安裝程式</value></data>
+  <data name="Set_Concurrent_Desc" xml:space="preserve"><value>只有不會衝突的解除安裝程式才會同時執行（資料夾不同，最多一個 MSI）。</value></data>
+  <data name="Set_MaxConcurrent" xml:space="preserve"><value>最多同時執行</value></data>
+  <data name="Set_MaxConcurrent_Desc" xml:space="preserve"><value>可以同時執行的解除安裝程式數量。</value></data>
+  <data name="Set_OneLoud" xml:space="preserve"><value>一次只執行一個有視窗的解除安裝程式</value></data>
+  <data name="Set_OneLoud_Desc" xml:space="preserve"><value>同時出現兩個解除安裝視窗容易混淆，也可能搶走點選。</value></data>
+  <data name="Set_RestorePoint" xml:space="preserve"><value>系統還原點</value></data>
+  <data name="Set_RestorePoint_Desc" xml:space="preserve"><value>在解除安裝之前建立。「詢問」會在解除安裝視窗中顯示一個開關。Windows 每 24 小時最多建立一個。</value></data>
+  <data name="RestorePoint_Ask" xml:space="preserve"><value>詢問</value></data>
+  <data name="RestorePoint_Always" xml:space="preserve"><value>一律</value></data>
+  <data name="RestorePoint_Never" xml:space="preserve"><value>永不</value></data>
+  <data name="Set_PreventSleep" xml:space="preserve"><value>解除安裝期間讓電腦保持喚醒</value></data>
+  <data name="Set_PreventSleep_Desc" xml:space="preserve"><value>在最後一個解除安裝程式完成之前防止睡眠。</value></data>
+  <data name="Set_IgnoreProtection" xml:space="preserve"><value>允許解除安裝受保護的系統項目</value></data>
+  <data name="Set_IgnoreProtection_Desc" xml:space="preserve"><value>部分 Windows 元件標示為受保護並會略過。僅在清楚要移除什麼時開啟。</value></data>
+  <data name="Set_Simulate" xml:space="preserve"><value>模擬（不移除任何內容）</value></data>
+  <data name="Set_Simulate_Desc" xml:space="preserve"><value>走完整個解除安裝和殘留項目流程，但不執行解除安裝程式，也不刪除任何內容。</value></data>
+  <data name="Set_SearchAfter" xml:space="preserve"><value>解除安裝後尋找殘留項目</value></data>
+  <data name="Set_SearchAfter_Desc" xml:space="preserve"><value>解除安裝程式留下的檔案、資料夾和登錄項目。移除任何內容之前由您檢閱。</value></data>
+  <data name="Set_Preselect" xml:space="preserve"><value>自動勾選殘留項目的最低把握</value></data>
+  <data name="Set_Preselect_Desc" xml:space="preserve"><value>達到此把握或更高的項目會預先勾選；其餘由您自行勾選。</value></data>
+  <data name="Set_ShowRisky" xml:space="preserve"><value>顯示可能性低的殘留項目</value></data>
+  <data name="Set_ShowRisky_Desc" xml:space="preserve"><value>搜尋幾乎沒有把握的項目會透過「顯示可能性低的相符項目」開關列出（永不勾選）。</value></data>
+  <data name="Set_BackupRegistry" xml:space="preserve"><value>移除前匯出登錄殘留項目</value></data>
+  <data name="Set_BackupRegistry_Desc" xml:space="preserve"><value>儲存 .reg 檔案，按兩下即可還原。「永不」會在沒有備份的情況下移除登錄項目。檔案和資料夾一律移至資源回收筒。</value></data>
+  <data name="Set_BackupFolder" xml:space="preserve"><value>備份資料夾</value></data>
+  <data name="Set_BackupFolder_Desc" xml:space="preserve"><value>.reg 匯出檔的儲存位置（每次移除一個子資料夾）。</value></data>
+  <data name="Set_BackupFolder_Default" xml:space="preserve"><value>預設：應用程式的資料資料夾</value></data>
+  <data name="Set_Protection_Intro" xml:space="preserve"><value>這些資料夾中的殘留項目絕不會列出，也絕不會刪除。Vortex 暫存資料夾無論在哪裡，都會依其標記檔案辨識。</value></data>
+  <data name="Set_AddProtectedFolder" xml:space="preserve"><value>新增受保護的資料夾</value></data>
+  <data name="Set_RunCommands" xml:space="preserve"><value>在解除安裝前後執行我的命令</value></data>
+  <data name="Set_RunCommands_Desc" xml:space="preserve"><value>例如，先停止同步應用程式，之後再重新啟動。每個命令都會等候上一個完成。</value></data>
+  <data name="Set_BeforeCommands" xml:space="preserve"><value>在第一個解除安裝程式之前</value></data>
+  <data name="Set_BeforeCommands_Desc" xml:space="preserve"><value>每行一個命令：程式路徑和引數。</value></data>
+  <data name="Set_AfterCommands" xml:space="preserve"><value>在最後一個解除安裝程式之後</value></data>
+  <data name="Set_AfterCommands_Desc" xml:space="preserve"><value>在尋找殘留項目之前執行。</value></data>
+  <data name="RestorePoint" xml:space="preserve"><value>還原點</value></data>
+  <data name="RestorePoint_Tip" xml:space="preserve"><value>解除安裝前建立系統還原點</value></data>
+  <data name="Wizard_RestorePoint" xml:space="preserve"><value>正在建立還原點…</value></data>
+  <data name="Wizard_BeforeCommands" xml:space="preserve"><value>正在執行您的命令…</value></data>
+  <data name="Wizard_AfterCommands" xml:space="preserve"><value>正在執行您的命令…</value></data>
+  <data name="Wizard_Finishing" xml:space="preserve"><value>正在完成…</value></data>
+  <data name="Summary_RestorePointFailed" xml:space="preserve"><value>沒有還原點：{0}</value></data>
+  <data name="Summary_CommandFailed" xml:space="preserve"><value>命令失敗：{0}</value></data>
+  <data name="Col_QuietCommand" xml:space="preserve"><value>無訊息解除安裝命令</value></data>
+  <data name="Col_UninstallerKind" xml:space="preserve"><value>安裝程式</value></data>
+  <data name="Col_Architecture" xml:space="preserve"><value>位元數</value></data>
+  <data name="Col_Startup" xml:space="preserve"><value>自動啟動</value></data>
+  <data name="Col_Certificate" xml:space="preserve"><value>憑證</value></data>
+  <data name="Col_Integrity" xml:space="preserve"><value>解除安裝程式</value></data>
+  <data name="Col_SystemComponent" xml:space="preserve"><value>系統元件</value></data>
+  <data name="Col_Protected" xml:space="preserve"><value>受保護</value></data>
+  <data name="Col_ProductCode" xml:space="preserve"><value>產品代碼</value></data>
+  <data name="Col_AboutUrl" xml:space="preserve"><value>網站</value></data>
+  <data name="Col_InstallSource" xml:space="preserve"><value>安裝來源</value></data>
+  <data name="Col_UninstallerLocation" xml:space="preserve"><value>解除安裝程式資料夾</value></data>
+  <data name="Col_ModifyCommand" xml:space="preserve"><value>修改命令</value></data>
+  <data name="Col_Comment" xml:space="preserve"><value>註解</value></data>
+  <data name="Col_Note" xml:space="preserve"><value>我的筆記</value></data>
+  <data name="Yes" xml:space="preserve"><value>是</value></data>
+  <data name="Integrity_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Integrity_Missing" xml:space="preserve"><value>遺失</value></data>
+  <data name="StartupPartly" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Cert_Verified" xml:space="preserve"><value>✓ {0}</value></data>
+  <data name="Cert_Unverified" xml:space="preserve"><value>{0}（未驗證）</value></data>
+  <data name="Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Set_TabInterface" xml:space="preserve"><value>介面</value></data>
+  <data name="Set_GroupAppList" xml:space="preserve"><value>應用程式清單</value></data>
+  <data name="Set_DoubleClick" xml:space="preserve"><value>按兩下應用程式</value></data>
+  <data name="Set_DoubleClick_Desc" xml:space="preserve"><value>在清單中按兩下某一列時執行的動作。</value></data>
+  <data name="DoubleClick_ToggleCheck" xml:space="preserve"><value>勾選 / 取消勾選</value></data>
+  <data name="DoubleClick_Uninstall" xml:space="preserve"><value>解除安裝</value></data>
+  <data name="DoubleClick_OpenFolder" xml:space="preserve"><value>開啟安裝資料夾</value></data>
+  <data name="DoubleClick_Nothing" xml:space="preserve"><value>不執行任何動作</value></data>
+  <data name="InvertChecks" xml:space="preserve"><value>反轉所顯示應用程式的勾選</value></data>
+  <data name="Action_ErrorTitle" xml:space="preserve"><value>發生問題</value></data>
+  <data name="Action_Protected" xml:space="preserve"><value>「{0}」受保護（標示為無法移除）。若要變更，請在「設定 → 解除安裝」中允許解除安裝受保護的項目。</value></data>
+  <data name="Search_Title" xml:space="preserve"><value>線上搜尋</value></data>
+  <data name="Search_Confirm" xml:space="preserve"><value>在 {1} 上開啟 {0} 個搜尋頁面？</value></data>
+  <data name="Search_Open" xml:space="preserve"><value>開啟</value></data>
+  <data name="Note_Title" xml:space="preserve"><value>我的筆記</value></data>
+  <data name="Note_MessageOne" xml:space="preserve"><value>「{0}」的筆記（顯示在「我的筆記」欄；留空則移除）：</value></data>
+  <data name="Note_Message" xml:space="preserve"><value>{0} 個應用程式的筆記（留空則移除）：</value></data>
+  <data name="Rename_Title" xml:space="preserve"><value>重新命名</value></data>
+  <data name="Rename_Message" xml:space="preserve"><value>「{0}」的新名稱。只變更解除安裝清單中的名稱（登錄 DisplayName）；應用程式本身不受影響。</value></data>
+  <data name="Rename_Invalid" xml:space="preserve"><value>名稱空白或包含不允許的字元。</value></data>
+  <data name="Autostart_Title" xml:space="preserve"><value>自動啟動</value></data>
+  <data name="Autostart_Done" xml:space="preserve"><value>已停用 {0} 個自動啟動項目。可以在啟動管理員中重新啟用。</value></data>
+  <data name="DeleteKey_Title" xml:space="preserve"><value>刪除登錄項目</value></data>
+  <data name="DeleteKey_Confirm" xml:space="preserve"><value>刪除 {0} 個應用程式的解除安裝登錄項目？它們會從已安裝程式清單中消失，但檔案仍留在磁碟上，其解除安裝程式也不再列出。如果不確定，請先備份 (Ctrl+B)。</value></data>
+  <data name="DeleteKey_Skipped" xml:space="preserve"><value>已略過 {0} 個受保護的應用程式。</value></data>
+  <data name="DeleteKey_Ok" xml:space="preserve"><value>刪除項目</value></data>
+  <data name="Backup_Title" xml:space="preserve"><value>備份登錄項目</value></data>
+  <data name="Backup_Filter" xml:space="preserve"><value>登錄檔案 (*.reg)|*.reg</value></data>
+  <data name="Backup_Nothing" xml:space="preserve"><value>未匯出任何內容：選取的應用程式沒有登錄項目。</value></data>
+  <data name="Ownership_Title" xml:space="preserve"><value>取得擁有權</value></data>
+  <data name="Ownership_Confirm" xml:space="preserve"><value>將 Administrators 設為此資料夾的擁有者並授予完整存取權？當資料夾因權限而無法刪除時使用。</value></data>
+  <data name="Ownership_Ok" xml:space="preserve"><value>取得擁有權</value></data>
+  <data name="Op_Uninstall" xml:space="preserve"><value>解除安裝</value></data>
+  <data name="Op_UninstallQuietly" xml:space="preserve"><value>無訊息解除安裝</value></data>
+  <data name="Op_Modify" xml:space="preserve"><value>修改</value></data>
+  <data name="Op_Copy" xml:space="preserve"><value>複製到剪貼簿</value></data>
+  <data name="Op_CopyFull" xml:space="preserve"><value>完整資訊</value></data>
+  <data name="Op_CopyName" xml:space="preserve"><value>程式名稱</value></data>
+  <data name="Op_CopyProductCode" xml:space="preserve"><value>產品代碼 (GUID)</value></data>
+  <data name="Op_CopyRegistryPath" xml:space="preserve"><value>完整登錄路徑</value></data>
+  <data name="Op_CopyUninstallString" xml:space="preserve"><value>解除安裝命令</value></data>
+  <data name="Op_OpenInExplorer" xml:space="preserve"><value>在檔案總管中開啟</value></data>
+  <data name="Op_OpenInstallFolder" xml:space="preserve"><value>安裝位置</value></data>
+  <data name="Op_OpenUninstallerFolder" xml:space="preserve"><value>解除安裝程式位置</value></data>
+  <data name="Op_OpenSourceFolder" xml:space="preserve"><value>安裝來源</value></data>
+  <data name="Op_OpenWebPage" xml:space="preserve"><value>開啟網頁</value></data>
+  <data name="Op_SearchOnline" xml:space="preserve"><value>線上搜尋</value></data>
+  <data name="Op_Run" xml:space="preserve"><value>執行</value></data>
+  <data name="Op_Note" xml:space="preserve"><value>我的筆記…</value></data>
+  <data name="Op_MsiExec" xml:space="preserve"><value>使用 MsiExec 解除安裝</value></data>
+  <data name="Op_MsiConfigure" xml:space="preserve"><value>安裝或設定 (/I)</value></data>
+  <data name="Op_MsiUninstall" xml:space="preserve"><value>解除安裝 (/X)</value></data>
+  <data name="Op_MsiQuiet" xml:space="preserve"><value>無訊息解除安裝 (/X /qb)</value></data>
+  <data name="Op_Rename" xml:space="preserve"><value>重新命名…</value></data>
+  <data name="Op_DisableAutostart" xml:space="preserve"><value>停用自動啟動</value></data>
+  <data name="Op_DeleteKey" xml:space="preserve"><value>刪除登錄項目…</value></data>
+  <data name="Op_Backup" xml:space="preserve"><value>備份登錄項目…</value></data>
+  <data name="Op_Regedit" xml:space="preserve"><value>在 Regedit 中開啟</value></data>
+  <data name="Op_TakeOwnership" xml:space="preserve"><value>取得擁有權</value></data>
+  <data name="Menu_File" xml:space="preserve"><value>檔案</value></data>
+  <data name="Menu_Reload" xml:space="preserve"><value>重新載入應用程式</value></data>
+  <data name="Menu_Exit" xml:space="preserve"><value>結束</value></data>
+  <data name="Menu_View" xml:space="preserve"><value>檢視</value></data>
+  <data name="Menu_Search" xml:space="preserve"><value>搜尋</value></data>
+  <data name="Menu_AutoResize" xml:space="preserve"><value>自動調整欄寬</value></data>
+  <data name="Menu_Selection" xml:space="preserve"><value>選取</value></data>
+  <data name="Menu_BasicOps" xml:space="preserve"><value>基本操作</value></data>
+  <data name="Menu_AdvancedOps" xml:space="preserve"><value>進階操作</value></data>
+  <data name="Menu_Tools" xml:space="preserve"><value>工具</value></data>
+  <data name="Set_DetailsView" xml:space="preserve"><value>應用程式詳細資料</value></data>
+  <data name="Set_DetailsView_Desc" xml:space="preserve"><value>滑出：面板滑出覆蓋在清單上，按一下其他位置即關閉。停駐：清單旁的窗格會隨選取的應用程式變化。關閉：詳細資料在「內容」視窗中開啟。</value></data>
+  <data name="DetailsView_SlideOver" xml:space="preserve"><value>滑出</value></data>
+  <data name="DetailsView_Docked" xml:space="preserve"><value>停駐</value></data>
+  <data name="DetailsView_Off" xml:space="preserve"><value>關閉</value></data>
+  <data name="DoubleClick_ShowDetails" xml:space="preserve"><value>顯示詳細資料</value></data>
+  <data name="DoubleClick_Properties" xml:space="preserve"><value>開啟內容</value></data>
+  <data name="Menu_Details" xml:space="preserve"><value>應用程式詳細資料</value></data>
+  <data name="Op_ShowDetails" xml:space="preserve"><value>顯示詳細資料</value></data>
+  <data name="Op_Properties" xml:space="preserve"><value>內容</value></data>
+  <data name="Details_Title" xml:space="preserve"><value>詳細資料</value></data>
+  <data name="Details_Hide" xml:space="preserve"><value>隱藏詳細資料窗格</value></data>
+  <data name="Details_Close" xml:space="preserve"><value>關閉 (Esc)</value></data>
+  <data name="Details_Copy" xml:space="preserve"><value>複製</value></data>
+  <data name="Details_Open" xml:space="preserve"><value>開啟</value></data>
+  <data name="Details_SectionUninstall" xml:space="preserve"><value>解除安裝</value></data>
+  <data name="Details_SectionLocations" xml:space="preserve"><value>位置</value></data>
+  <data name="Details_SectionAutostart" xml:space="preserve"><value>自動啟動</value></data>
+  <data name="Details_SectionSignature" xml:space="preserve"><value>簽章</value></data>
+  <data name="Details_Commands" xml:space="preserve"><value>命令</value></data>
+  <data name="Details_UninstallVia" xml:space="preserve"><value>解除安裝方式：{0}</value></data>
+  <data name="Details_UnknownUninstaller" xml:space="preserve"><value>未知的解除安裝程式</value></data>
+  <data name="Details_QuietAvailable" xml:space="preserve"><value>可以無訊息執行</value></data>
+  <data name="Details_QuietMissing" xml:space="preserve"><value>沒有無訊息模式，其視窗會提出問題</value></data>
+  <data name="Details_DisableAll" xml:space="preserve"><value>全部停用</value></data>
+  <data name="Details_NoSignature" xml:space="preserve"><value>未簽署，或簽章仍在檢查中。</value></data>
+  <data name="Details_EditNote" xml:space="preserve"><value>編輯筆記</value></data>
+  <data name="Details_Google" xml:space="preserve"><value>用 Google 搜尋</value></data>
+  <data name="Autostart_Enabled" xml:space="preserve"><value>開</value></data>
+  <data name="Autostart_Disabled" xml:space="preserve"><value>關</value></data>
+  <data name="Notice_UninstallerMissing" xml:space="preserve"><value>解除安裝程式檔案遺失。一般解除安裝會失敗；請改用手動解除安裝（移除殘留項目）。</value></data>
+  <data name="Notice_Protected" xml:space="preserve"><value>受保護：應用程式將自己標示為無法移除 (NoRemove)。除非在設定中允許解除安裝受保護的項目，否則會略過。</value></data>
+  <data name="Notice_Orphaned" xml:space="preserve"><value>孤立資料夾：不再登錄的應用程式的檔案。移除它會刪除該資料夾。</value></data>
+  <data name="Notice_SystemComponent" xml:space="preserve"><value>系統元件：Windows 在「程式和功能」中隱藏它；通常是其他應用程式的一部分。</value></data>
+  <data name="Notice_Update" xml:space="preserve"><value>其他應用程式的更新；移除它會使該應用程式回到先前的狀態。</value></data>
+  <data name="Notice_Tweak" xml:space="preserve"><value>Windows 調整：「解除安裝」它會變更一項 Windows 設定。</value></data>
+  <data name="Prop_Title" xml:space="preserve"><value>內容</value></data>
+  <data name="Prop_TabOverview" xml:space="preserve"><value>概觀</value></data>
+  <data name="Prop_TabUninstaller" xml:space="preserve"><value>解除安裝程式檔案</value></data>
+  <data name="Prop_TabRegistry" xml:space="preserve"><value>登錄</value></data>
+  <data name="Prop_TabCertificate" xml:space="preserve"><value>憑證</value></data>
+  <data name="Prop_TabAutostart" xml:space="preserve"><value>自動啟動</value></data>
+  <data name="Prop_Name" xml:space="preserve"><value>名稱</value></data>
+  <data name="Prop_Value" xml:space="preserve"><value>值</value></data>
+  <data name="Prop_CopyAll" xml:space="preserve"><value>複製索引標籤</value></data>
+  <data name="Prop_Save" xml:space="preserve"><value>儲存到檔案…</value></data>
+  <data name="Prop_SaveTitle" xml:space="preserve"><value>儲存內容</value></data>
+  <data name="Prop_SaveFilter" xml:space="preserve"><value>文字檔 (*.txt)|*.txt</value></data>
+  <data name="Prop_CopyValue" xml:space="preserve"><value>複製值</value></data>
+  <data name="Prop_CopyRows" xml:space="preserve"><value>複製列</value></data>
+  <data name="Prop_NoAutostart" xml:space="preserve"><value>此應用程式沒有自動啟動項目。</value></data>
+  <data name="Prop_Failed" xml:space="preserve"><value>無法讀取：{0}</value></data>
+  <data name="Prop_UninstallerMissing" xml:space="preserve"><value>解除安裝程式檔案不存在：{0}</value></data>
+  <data name="Prop_NoUninstaller" xml:space="preserve"><value>此應用程式沒有解除安裝程式檔案。</value></data>
+  <data name="Prop_MsiUninstaller" xml:space="preserve"><value>此應用程式由 Windows Installer (msiexec) 解除安裝；沒有個別的解除安裝程式檔案。</value></data>
+  <data name="Prop_NotInRegistry" xml:space="preserve"><value>此應用程式在登錄中沒有解除安裝項目。</value></data>
+  <data name="Prop_NoCertificate" xml:space="preserve"><value>在解除安裝程式和應用程式檔案上都找不到簽章。</value></data>
+  <data name="CertProp_Signer" xml:space="preserve"><value>簽署者</value></data>
+  <data name="CertProp_Trusted" xml:space="preserve"><value>受 Windows 信任</value></data>
+  <data name="CertProp_IssuedBy" xml:space="preserve"><value>發行單位</value></data>
+  <data name="CertProp_ValidFrom" xml:space="preserve"><value>有效期自</value></data>
+  <data name="CertProp_ValidTo" xml:space="preserve"><value>有效期至</value></data>
+  <data name="CertProp_Subject" xml:space="preserve"><value>主體</value></data>
+  <data name="CertProp_Issuer" xml:space="preserve"><value>簽發者</value></data>
+  <data name="CertProp_SerialNumber" xml:space="preserve"><value>序號</value></data>
+  <data name="CertProp_Thumbprint" xml:space="preserve"><value>憑證指紋</value></data>
+  <data name="CertProp_SignatureAlgorithm" xml:space="preserve"><value>簽章演算法</value></data>
+  <data name="CertProp_Version" xml:space="preserve"><value>版本</value></data>
+  <data name="Search_Contains" xml:space="preserve"><value>包含</value></data>
+  <data name="Search_AnyWord" xml:space="preserve"><value>任何一個字詞</value></data>
+  <data name="Search_Equals" xml:space="preserve"><value>等於</value></data>
+  <data name="Search_StartsWith" xml:space="preserve"><value>開頭是</value></data>
+  <data name="Search_EndsWith" xml:space="preserve"><value>結尾是</value></data>
+  <data name="Search_Regex" xml:space="preserve"><value>規則運算式</value></data>
+  <data name="Search_Inverted" xml:space="preserve"><value>已反轉</value></data>
+  <data name="Search_Match" xml:space="preserve"><value>比對</value></data>
+  <data name="Search_In" xml:space="preserve"><value>搜尋範圍</value></data>
+  <data name="Search_Invert" xml:space="preserve"><value>反轉結果（隱藏相符項目）</value></data>
+  <data name="Search_ResetOptions" xml:space="preserve"><value>重設搜尋選項</value></data>
+  <data name="Search_Options_Tip" xml:space="preserve"><value>搜尋選項</value></data>
+  <data name="Search_BadRegex" xml:space="preserve"><value>規則運算式無效</value></data>
+  <data name="SearchIn_Default" xml:space="preserve"><value>名稱、發行者、資料夾</value></data>
+  <data name="SearchIn_Everything" xml:space="preserve"><value>所有內容</value></data>
+  <data name="SearchIn_Folder" xml:space="preserve"><value>安裝資料夾</value></data>
+  <data name="SearchIn_Commands" xml:space="preserve"><value>解除安裝命令</value></data>
+  <data name="SearchIn_Registry" xml:space="preserve"><value>登錄機碼</value></data>
+  <data name="Menu_QuickFilters" xml:space="preserve"><value>快速篩選</value></data>
+  <data name="QF_Default" xml:space="preserve"><value>預設篩選器</value></data>
+  <data name="QF_BasicOnly" xml:space="preserve"><value>僅基本應用程式</value></data>
+  <data name="QF_SystemOnly" xml:space="preserve"><value>僅系統元件</value></data>
+  <data name="QF_Everything" xml:space="preserve"><value>所有項目</value></data>
+  <data name="QF_Autostart" xml:space="preserve"><value>僅自動啟動的</value></data>
+  <data name="QF_WebBrowsers" xml:space="preserve"><value>僅網頁瀏覽器</value></data>
+  <data name="QF_Tweaks" xml:space="preserve"><value>系統調整</value></data>
+  <data name="QF_Unregistered" xml:space="preserve"><value>未登錄（孤立資料夾）</value></data>
+  <data name="QF_Updates" xml:space="preserve"><value>更新</value></data>
+  <data name="QF_Invalid" xml:space="preserve"><value>缺少解除安裝程式</value></data>
+  <data name="QF_WindowsFeatures" xml:space="preserve"><value>Windows 功能</value></data>
+  <data name="QF_StoreApps" xml:space="preserve"><value>Store 應用程式</value></data>
+  <data name="QF_View" xml:space="preserve"><value>僅檢視</value></data>
+  <data name="ShowOnly_SystemComponents" xml:space="preserve"><value>僅系統元件</value></data>
+  <data name="ShowOnly_Autostart" xml:space="preserve"><value>僅自動啟動的</value></data>
+  <data name="ShowOnly_WebBrowsers" xml:space="preserve"><value>僅網頁瀏覽器</value></data>
+  <data name="ShowOnly_Tweaks" xml:space="preserve"><value>僅系統調整</value></data>
+  <data name="ShowOnly_Updates" xml:space="preserve"><value>僅更新</value></data>
+  <data name="ShowOnly_Invalid" xml:space="preserve"><value>僅缺少解除安裝程式的</value></data>
+  <data name="ShowOnly_Clear_Tip" xml:space="preserve"><value>重新顯示全部</value></data>
+  <data name="Filter_Tweaks" xml:space="preserve"><value>系統調整</value></data>
+  <data name="Filter_Invalid" xml:space="preserve"><value>缺少解除安裝程式</value></data>
+  <data name="Filter_HideMicrosoft" xml:space="preserve"><value>隱藏 Microsoft 應用程式</value></data>
+  <data name="DontSave" xml:space="preserve"><value>不儲存</value></data>
+  <data name="Delete" xml:space="preserve"><value>刪除</value></data>
+  <data name="List_Header" xml:space="preserve"><value>解除安裝清單</value></data>
+  <data name="List_Unsaved" xml:space="preserve"><value>未儲存的清單</value></data>
+  <data name="List_Unsaved_Tip" xml:space="preserve"><value>未儲存的變更</value></data>
+  <data name="List_Open" xml:space="preserve"><value>開啟解除安裝清單…</value></data>
+  <data name="List_Save" xml:space="preserve"><value>儲存清單</value></data>
+  <data name="List_SaveAs" xml:space="preserve"><value>另存清單…</value></data>
+  <data name="List_SaveDefault" xml:space="preserve"><value>儲存為預設清單</value></data>
+  <data name="List_DeleteDefault" xml:space="preserve"><value>刪除預設清單</value></data>
+  <data name="List_AddSelected" xml:space="preserve"><value>將選取的應用程式新增為篩選器</value></data>
+  <data name="List_More_Tip" xml:space="preserve"><value>更多</value></data>
+  <data name="List_Close" xml:space="preserve"><value>關閉清單（返回篩選器）</value></data>
+  <data name="List_Close_Tip" xml:space="preserve"><value>關閉清單並返回一般篩選器</value></data>
+  <data name="List_FromFilters" xml:space="preserve"><value>進階篩選（由目前的篩選器產生清單）</value></data>
+  <data name="List_FromFilters_Tip" xml:space="preserve"><value>將目前的篩選器和搜尋轉換為可編輯和儲存的解除安裝清單</value></data>
+  <data name="List_AdvancedFiltering" xml:space="preserve"><value>進階篩選…</value></data>
+  <data name="List_Hint" xml:space="preserve"><value>應用程式符合某個「包含」篩選器且不符合任何「排除」篩選器時會顯示。篩選器的所有條件都符合時才算符合。清單與 BCU 相容 (.bcul)。</value></data>
+  <data name="List_Empty" xml:space="preserve"><value>還沒有篩選器：請在下方新增，或在應用程式上按右鍵 → 包含到清單。</value></data>
+  <data name="List_AddFilter" xml:space="preserve"><value>新增篩選器</value></data>
+  <data name="List_NewFilter" xml:space="preserve"><value>新篩選器</value></data>
+  <data name="List_AddCondition" xml:space="preserve"><value>條件</value></data>
+  <data name="List_RemoveFilter" xml:space="preserve"><value>移除篩選器</value></data>
+  <data name="List_RemoveCondition" xml:space="preserve"><value>移除條件</value></data>
+  <data name="List_Enabled_Tip" xml:space="preserve"><value>篩選器已開啟</value></data>
+  <data name="List_IncludeShort" xml:space="preserve"><value>包含</value></data>
+  <data name="List_ExcludeShort" xml:space="preserve"><value>排除</value></data>
+  <data name="List_InvertCondition" xml:space="preserve"><value>反轉</value></data>
+  <data name="List_InvertCondition_Tip" xml:space="preserve"><value>比對不符合此條件的應用程式</value></data>
+  <data name="List_Include" xml:space="preserve"><value>包含到清單</value></data>
+  <data name="List_Exclude" xml:space="preserve"><value>從清單中排除</value></data>
+  <data name="List_FileFilter" xml:space="preserve"><value>解除安裝清單 (*.bcul)|*.bcul|所有檔案 (*.*)|*.*</value></data>
+  <data name="List_OpenTitle" xml:space="preserve"><value>開啟解除安裝清單</value></data>
+  <data name="List_SaveAsTitle" xml:space="preserve"><value>儲存解除安裝清單</value></data>
+  <data name="List_SaveTitle" xml:space="preserve"><value>未儲存的解除安裝清單</value></data>
+  <data name="List_SaveQuestion" xml:space="preserve"><value>將變更儲存到「{0}」？</value></data>
+  <data name="List_OpenError" xml:space="preserve"><value>無法開啟解除安裝清單</value></data>
+  <data name="List_SaveError" xml:space="preserve"><value>無法儲存解除安裝清單</value></data>
+  <data name="List_DeleteDefaultTitle" xml:space="preserve"><value>刪除預設清單</value></data>
+  <data name="List_DeleteDefaultQuestion" xml:space="preserve"><value>刪除預設解除安裝清單？啟動時將不再載入它。</value></data>
+  <data name="Set_AutoLoadList" xml:space="preserve"><value>啟動時載入預設解除安裝清單</value></data>
+  <data name="Set_AutoLoadList_Desc" xml:space="preserve"><value>應用程式啟動時開啟 Default.bcul（以「儲存為預設清單」儲存）。</value></data>
+  <data name="Set_TabAppearance" xml:space="preserve"><value>外觀</value></data>
+  <data name="Set_Language_Desc" xml:space="preserve"><value>重新啟動後生效；儲存時會提示您重新啟動。</value></data>
+  <data name="Language_RestartTitle" xml:space="preserve"><value>語言已變更</value></data>
+  <data name="Set_Theme" xml:space="preserve"><value>佈景主題</value></data>
+  <data name="Set_Accent" xml:space="preserve"><value>輔助色彩</value></data>
+  <data name="Set_Language" xml:space="preserve"><value>語言</value></data>
+  <data name="Export_Data" xml:space="preserve"><value>匯出選取應用程式的資料…</value></data>
+  <data name="Export_Batch" xml:space="preserve"><value>匯出為批次解除安裝指令碼…</value></data>
+  <data name="Export_Store" xml:space="preserve"><value>為 Store 應用程式建立 PowerShell 移除指令碼…</value></data>
+  <data name="Export_DataTitle" xml:space="preserve"><value>匯出應用程式資料</value></data>
+  <data name="Export_DataFilter" xml:space="preserve"><value>XML，BCU 格式 (*.xml)|*.xml|用於 Excel 的 CSV (*.csv)|*.csv|JSON (*.json)|*.json</value></data>
+  <data name="Export_BatchTitle" xml:space="preserve"><value>匯出批次解除安裝指令碼</value></data>
+  <data name="Export_BatchFilter" xml:space="preserve"><value>批次檔 (*.bat)|*.bat</value></data>
+  <data name="Export_StoreTitle" xml:space="preserve"><value>建立 PowerShell 移除指令碼</value></data>
+  <data name="Export_StoreFilter" xml:space="preserve"><value>PowerShell 指令碼 (*.ps1)|*.ps1</value></data>
+  <data name="Export_Error" xml:space="preserve"><value>無法匯出</value></data>
+  <data name="Menu_Help" xml:space="preserve"><value>說明</value></data>
+  <data name="Tools_RestorePoint" xml:space="preserve"><value>建立還原點</value></data>
+  <data name="Tools_RestorePointName" xml:space="preserve"><value>Mass Package Purger：手動還原點</value></data>
+  <data name="Tools_RestorePointDone" xml:space="preserve"><value>還原點已建立。</value></data>
+  <data name="Tools_Recovery" xml:space="preserve"><value>開啟系統還原</value></data>
+  <data name="Tools_DiskCleanup" xml:space="preserve"><value>啟動磁碟清理</value></data>
+  <data name="Tools_Troubleshooter" xml:space="preserve"><value>疑難排解解除安裝問題 (Microsoft)</value></data>
+  <data name="Tools_ShowHideUpdates" xml:space="preserve"><value>顯示或隱藏更新 (Microsoft)</value></data>
+  <data name="Tools_NetFx3" xml:space="preserve"><value>安裝 .NET Framework 3.5</value></data>
+  <data name="Tools_NetFx3_Question" xml:space="preserve"><value>使用 DISM 啟用 .NET Framework 3.5？較舊的應用程式需要它；Windows 會從 Windows Update 下載檔案。主控台視窗會顯示進度。</value></data>
+  <data name="Tools_Install" xml:space="preserve"><value>安裝</value></data>
+  <data name="Tools_ProgramsAndFeatures" xml:space="preserve"><value>開啟「程式和功能」</value></data>
+  <data name="Help_Logs" xml:space="preserve"><value>開啟記錄檔資料夾</value></data>
+  <data name="Help_ResetSettings" xml:space="preserve"><value>重設所有設定</value></data>
+  <data name="Help_ResetSettings_Question" xml:space="preserve"><value>將所有設定（篩選器、欄位、外觀、受保護的資料夾）還原為預設值？應用程式會重新啟動。</value></data>
+  <data name="Help_UninstallSelf" xml:space="preserve"><value>解除安裝 Mass Package Purger</value></data>
+  <data name="Help_UninstallSelf_Question" xml:space="preserve"><value>關閉此應用程式並啟動其解除安裝程式？</value></data>
+  <data name="About_Title" xml:space="preserve"><value>關於 Mass Package Purger</value></data>
+  <data name="About_Text" xml:space="preserve"><value>Mass Package Purger {0}，作者 Dorennor\n這是 Marcin Szeniak 所作 Bulk Crap Uninstaller 的非官方分支和現代化版本：功能重新撰寫，並配有全新介面。沒有 BCU，就不會有這一切。\n原始專案：https://github.com/Klocman/Bulk-Crap-Uninstaller\n這不是 BCU 官方版本：請勿向 BCU 專案回報此分支的問題。</value></data>
+  <data name="About_Licences" xml:space="preserve"><value>Bulk Crap Uninstaller — Apache License 2.0, © Marcin Szeniak; 重寫和變更過的檔案均有標示 (BCU-Licence.txt, BCU-NOTICE.txt)\nWPF-UI — MIT, © Leszek Pomianowski\nCommunityToolkit.Mvvm — MIT, © .NET Foundation\nTaskScheduler — MIT, © David Hall\nFlaUI — MIT, © Roemer\n.NET, Microsoft.Extensions, CsWin32 — MIT, © .NET Foundation, Microsoft\nDebloat-Windows-10 — Beer-ware, W4RH4WK\nSift4 — Siderite\n全文：Third-Party-Licences.txt。所有檔案都在程式旁邊。</value></data>
+  <data name="Startup_Title" xml:space="preserve"><value>啟動管理員</value></data>
+  <data name="Startup_OpenFile" xml:space="preserve"><value>開啟檔案位置</value></data>
+  <data name="Startup_OpenDefinition" xml:space="preserve"><value>開啟其定義位置（登錄、資料夾、工作排程器）</value></data>
+  <data name="Startup_Run" xml:space="preserve"><value>執行命令</value></data>
+  <data name="Startup_Copy" xml:space="preserve"><value>複製詳細資料</value></data>
+  <data name="Startup_Backup" xml:space="preserve"><value>建立備份…</value></data>
+  <data name="Startup_MoveToRegistry" xml:space="preserve"><value>移至登錄</value></data>
+  <data name="Startup_AllUsers" xml:space="preserve"><value>為所有使用者執行</value></data>
+  <data name="Startup_Enabled" xml:space="preserve"><value>已啟用</value></data>
+  <data name="Startup_Delete" xml:space="preserve"><value>刪除</value></data>
+  <data name="Startup_Export" xml:space="preserve"><value>匯出…</value></data>
+  <data name="Startup_Export_Tip" xml:space="preserve"><value>將選取的項目（或所有顯示的項目）儲存到文字檔</value></data>
+  <data name="Startup_Search" xml:space="preserve"><value>搜尋項目</value></data>
+  <data name="Startup_On" xml:space="preserve"><value>開啟</value></data>
+  <data name="Startup_Kind" xml:space="preserve"><value>類型</value></data>
+  <data name="Startup_Location" xml:space="preserve"><value>位置</value></data>
+  <data name="Startup_Command" xml:space="preserve"><value>命令</value></data>
+  <data name="Startup_Count" xml:space="preserve"><value>{0} 個項目，{1} 個已啟用</value></data>
+  <data name="StartupKind_All" xml:space="preserve"><value>全部</value></data>
+  <data name="StartupKind_Startup" xml:space="preserve"><value>啟動</value></data>
+  <data name="StartupKind_ScheduledTask" xml:space="preserve"><value>排定的工作</value></data>
+  <data name="StartupKind_Service" xml:space="preserve"><value>服務</value></data>
+  <data name="StartupKind_BrowserHelper" xml:space="preserve"><value>瀏覽器協助程式</value></data>
+  <data name="Startup_DeleteTitle" xml:space="preserve"><value>刪除自動啟動項目</value></data>
+  <data name="Startup_DeleteQuestion" xml:space="preserve"><value>永久刪除這些項目？通常停用就足夠了；如果不確定，請先使用「建立備份」。</value></data>
+  <data name="Startup_AlreadyExists" xml:space="preserve"><value>「{0}」未移動：新位置已有同名項目。</value></data>
+  <data name="Startup_BackupTitle" xml:space="preserve"><value>備份用的資料夾</value></data>
+  <data name="Startup_ExportTitle" xml:space="preserve"><value>匯出自動啟動項目</value></data>
+  <data name="Startup_ExportFilter" xml:space="preserve"><value>文字檔 (*.txt)|*.txt</value></data>
+  <data name="Startup_Error" xml:space="preserve"><value>無法變更自動啟動項目</value></data>
+  <data name="Target_Title" xml:space="preserve"><value>依視窗、捷徑或檔案解除安裝</value></data>
+  <data name="Target_Menu" xml:space="preserve"><value>依視窗、捷徑或檔案解除安裝…</value></data>
+  <data name="Target_Intro" xml:space="preserve"><value>指向要移除的程式：會在其資料夾中尋找已安裝的應用程式，然後交給解除安裝精靈。</value></data>
+  <data name="Target_Drag" xml:space="preserve"><value>將此圖示拖曳到程式視窗上</value></data>
+  <data name="Target_DragHint" xml:space="preserve"><value>按住左鍵，移到視窗上，然後放開</value></data>
+  <data name="Target_PickFile" xml:space="preserve"><value>選擇檔案或捷徑…</value></data>
+  <data name="Target_PickFolder" xml:space="preserve"><value>選擇資料夾…</value></data>
+  <data name="Target_DropHint" xml:space="preserve"><value>…或將檔案、捷徑或資料夾拖放到此處</value></data>
+  <data name="Target_FileFilter" xml:space="preserve"><value>程式和捷徑 (*.exe;*.lnk)|*.exe;*.lnk|所有檔案 (*.*)|*.*</value></data>
+  <data name="Target_NoFolder" xml:space="preserve"><value>這些目標沒有指向可用的資料夾（系統和使用者資料夾會略過）。</value></data>
+  <data name="FromDir_Menu" xml:space="preserve"><value>從資料夾解除安裝…</value></data>
+  <data name="FromDir_Pick" xml:space="preserve"><value>要移除的程式所在資料夾</value></data>
+  <data name="FromDir_Searching" xml:space="preserve"><value>正在資料夾中尋找程式…</value></data>
+  <data name="FromDir_NothingTitle" xml:space="preserve"><value>沒有可解除安裝的項目</value></data>
+  <data name="FromDir_Nothing" xml:space="preserve"><value>在此資料夾中找不到已安裝的程式或解除安裝程式。</value></data>
+  <data name="FromDir_SomeNothing" xml:space="preserve"><value>在這些資料夾中找不到任何項目；其餘的會繼續。</value></data>
+  <data name="ProgramFiles_Title" xml:space="preserve"><value>清理 Program Files</value></data>
+  <data name="Manual_TitleOne" xml:space="preserve"><value>手動解除安裝：{0}</value></data>
+  <data name="Manual_TitleMany" xml:space="preserve"><value>手動解除安裝：{0} 個程式</value></data>
+  <data name="Op_Manual" xml:space="preserve"><value>手動解除安裝</value></data>
+  <data name="Summary_CleanupDone" xml:space="preserve"><value>清理完成</value></data>
+  <data name="Summary_NothingFound" xml:space="preserve"><value>找不到殘留項目。</value></data>
+  <data name="Orphan_Title" xml:space="preserve"><value>尋找孤立資料夾</value></data>
+  <data name="Orphan_Menu" xml:space="preserve"><value>尋找孤立資料夾…</value></data>
+  <data name="Orphan_Search" xml:space="preserve"><value>搜尋</value></data>
+  <data name="Orphan_Intro" xml:space="preserve"><value>尋找已移除程式留下的資料夾。未經您檢閱不會移除任何內容；檔案會移至資源回收筒。</value></data>
+  <data name="Leftover_Cat_ProgramFiles" xml:space="preserve"><value>Program Files</value></data>
+  <data name="Leftover_Cat_ProgramData" xml:space="preserve"><value>ProgramData</value></data>
+  <data name="Leftover_Cat_AppDataRoaming" xml:space="preserve"><value>AppData\Roaming</value></data>
+  <data name="Leftover_Cat_AppDataLocal" xml:space="preserve"><value>AppData\Local</value></data>
+  <data name="Leftover_Cat_AppDataLocalLow" xml:space="preserve"><value>AppData\LocalLow</value></data>
+  <data name="Leftover_Cat_GameSaves" xml:space="preserve"><value>遊戲存檔 (Saved Games, My Games)</value></data>
+  <data name="Leftover_Cat_SteamLibraries" xml:space="preserve"><value>Steam 收藏庫</value></data>
+  <data name="Orphan_Note_ProgramFiles" xml:space="preserve"><value>沒有已安裝程式的程式資料夾。</value></data>
+  <data name="Orphan_Note_ProgramData" xml:space="preserve"><value>程式的共用資料。僅勾選空資料夾。</value></data>
+  <data name="Orphan_Note_AppDataRoaming" xml:space="preserve"><value>您的程式設定。僅勾選空資料夾；其餘請自行檢閱。</value></data>
+  <data name="Orphan_Note_AppDataLocal" xml:space="preserve"><value>快取和本機資料。僅勾選空資料夾；其餘請自行檢閱。</value></data>
+  <data name="Orphan_Note_AppDataLocalLow" xml:space="preserve"><value>主要是遊戲和瀏覽器外掛程式資料。僅勾選空資料夾。</value></data>
+  <data name="Orphan_Note_GameSaves" xml:space="preserve"><value>已不再安裝的遊戲的存檔。永不勾選。</value></data>
+  <data name="Orphan_Note_SteamLibraries" xml:space="preserve"><value>沒有任何已安裝 Steam 遊戲使用的遊戲、工作坊和著色器快取資料夾。</value></data>
+  <data name="Leftover_Reason_NoInstalledApp" xml:space="preserve"><value>沒有已安裝的程式使用此名稱</value></data>
+  <data name="Leftover_Reason_ChangedRecently" xml:space="preserve"><value>最近 30 天內有變更：可能仍在使用</value></data>
+  <data name="Leftover_Reason_GameSaves" xml:space="preserve"><value>遊戲存檔：請自行檢閱</value></data>
+  <data name="Leftover_Reason_NoSteamManifest" xml:space="preserve"><value>沒有已安裝的 Steam 遊戲使用此資料夾</value></data>
+  <data name="Back" xml:space="preserve"><value>上一步</value></data>
+  <data name="Wizard_Summary" xml:space="preserve"><value>要移除 {0} 個 · {1}</value></data>
+  <data name="Wizard_RelatedTitle" xml:space="preserve"><value>您可能也想移除</value></data>
+  <data name="Wizard_RelatedText" xml:space="preserve"><value>與上述程式相關的程式（相同產品系列、更新、附加元件）。除非您新增，否則不會移除。</value></data>
+  <data name="Wizard_AddRelated" xml:space="preserve"><value>新增</value></data>
+  <data name="Processes_Title" xml:space="preserve"><value>關閉執行中的程式</value></data>
+  <data name="Processes_Text" xml:space="preserve"><value>這些程式正在使用即將移除的檔案。請關閉它們，以便順利完成移除；關閉後精靈會自動繼續。</value></data>
+  <data name="Processes_Continue" xml:space="preserve"><value>仍要繼續</value></data>
+  <data name="Processes_KillAll" xml:space="preserve"><value>全部結束</value></data>
+  <data name="Processes_Close" xml:space="preserve"><value>關閉</value></data>
+  <data name="Processes_Close_Tip" xml:space="preserve"><value>要求程式關閉（可能會詢問是否儲存）；沒有視窗的程式會被結束。</value></data>
+  <data name="Processes_Waiting" xml:space="preserve"><value>正在等候程式關閉…</value></data>
+  <data name="Processes_StillRunning" xml:space="preserve"><value>仍在執行時繼續：{0}</value></data>
+  <data name="Processes_KillFailed" xml:space="preserve"><value>無法結束 {0}：{1}</value></data>
+  <data name="Wizard_RowQuiet" xml:space="preserve"><value>無訊息</value></data>
+  <data name="Wizard_RowLoud" xml:space="preserve"><value>顯示自己的視窗</value></data>
+  <data name="Wizard_RowLoud_Tip" xml:space="preserve"><value>此程式沒有無訊息解除安裝程式：會開啟它自己的解除安裝視窗，並可能提出問題。</value></data>
+  <data name="Wizard_LoudTitle" xml:space="preserve"><value>並非所有程式都能無訊息執行</value></data>
+  <data name="Wizard_LoudNotice" xml:space="preserve"><value>沒有無訊息解除安裝程式：{0}。會開啟它們自己的解除安裝視窗；您可以先排除它們，稍後再移除。</value></data>
+  <data name="Wizard_LeaveOutLoud" xml:space="preserve"><value>排除它們</value></data>
+  <data name="Set_IntelligentSort" xml:space="preserve"><value>智慧解除安裝順序</value></data>
+  <data name="Set_IntelligentSort_Desc" xml:space="preserve"><value>有自己視窗的程式最先，大型程式和 MSI 較早，更新和簡單的資料夾刪除最後。</value></data>
+  <data name="Ask_Always" xml:space="preserve"><value>一律</value></data>
+  <data name="Ask_Ask" xml:space="preserve"><value>每次詢問</value></data>
+  <data name="Ask_Never" xml:space="preserve"><value>永不</value></data>
+  <data name="Set_GroupFilters" xml:space="preserve"><value>清單顯示的內容</value></data>
+  <data name="Set_GroupFilters_Desc" xml:space="preserve"><value>與篩選窗格中的開關相同：在任一處變更皆可。</value></data>
+  <data name="Set_F_HideMicrosoft" xml:space="preserve"><value>隱藏 Microsoft 發行的應用程式</value></data>
+  <data name="Set_F_Unregistered" xml:space="preserve"><value>顯示未登錄的應用程式（僅在磁碟上找到）</value></data>
+  <data name="Set_F_SystemComponents" xml:space="preserve"><value>顯示系統元件</value></data>
+  <data name="Set_F_Protected" xml:space="preserve"><value>顯示受保護的應用程式</value></data>
+  <data name="Set_F_Tweaks" xml:space="preserve"><value>顯示系統調整</value></data>
+  <data name="Set_F_Updates" xml:space="preserve"><value>顯示更新</value></data>
+  <data name="Set_F_Features" xml:space="preserve"><value>顯示 Windows 功能</value></data>
+  <data name="Set_F_Store" xml:space="preserve"><value>顯示 Microsoft Store 應用程式</value></data>
+  <data name="Set_F_Invalid" xml:space="preserve"><value>顯示缺少解除安裝程式的應用程式</value></data>
+  <data name="Set_PreventShutdown" xml:space="preserve"><value>解除安裝期間阻止關機和重新啟動</value></data>
+  <data name="Set_PreventShutdown_Desc" xml:space="preserve"><value>Windows 會在關閉應用程式前詢問，因此解除安裝不會中途中斷。</value></data>
+  <data name="Set_WarnLoud" xml:space="preserve"><value>指出沒有無訊息解除安裝程式的應用程式</value></data>
+  <data name="Set_WarnLoud_Desc" xml:space="preserve"><value>無訊息解除安裝前，顯示哪些應用程式會開啟自己的視窗，並讓您排除它們。</value></data>
+  <data name="Shutdown_Reason" xml:space="preserve"><value>正在解除安裝應用程式。請等候完成。</value></data>
+  <data name="Leftovers_AskTitle" xml:space="preserve"><value>尋找殘留項目？</value></data>
+  <data name="Leftovers_AskText" xml:space="preserve"><value>解除安裝程式已完成。要尋找它們留下的檔案、資料夾和登錄項目嗎？移除前您可以檢閱所有內容。</value></data>
+  <data name="Leftovers_AskSearch" xml:space="preserve"><value>搜尋</value></data>
+  <data name="Backup_AskTitle" xml:space="preserve"><value>先匯出登錄項目？</value></data>
+  <data name="Backup_AskText" xml:space="preserve"><value>移除前將勾選的登錄項目儲存為 .reg 檔案？按兩下該檔案即可還原項目。</value></data>
+  <data name="Backup_AskYes" xml:space="preserve"><value>匯出</value></data>
+  <data name="Tb_Uninstall_Tip" xml:space="preserve"><value>解除安裝勾選的應用程式或選取的應用程式 (Del)</value></data>
+  <data name="Tb_UninstallQuietly_Tip" xml:space="preserve"><value>盡可能不顯示解除安裝程式自己的視窗進行解除安裝 (Shift+Del)</value></data>
+  <data name="Tb_Properties_Tip" xml:space="preserve"><value>選取應用程式的所有已知資訊 (Alt+Enter)</value></data>
+  <data name="Tb_Settings_Tip" xml:space="preserve"><value>設定 (Ctrl+P)</value></data>
+  <data name="Tb_Target" xml:space="preserve"><value>指定目標解除安裝</value></data>
+  <data name="ListView_Header" xml:space="preserve"><value>清單檢視</value></data>
+  <data name="ListView_Checkboxes" xml:space="preserve"><value>使用核取方塊選取</value></data>
+  <data name="ListView_Groups" xml:space="preserve"><value>以群組顯示項目</value></data>
+  <data name="ListView_Certified" xml:space="preserve"><value>醒目提示有憑證的解除安裝程式</value></data>
+  <data name="ListView_Certified_Tip" xml:space="preserve"><value>綠色：簽章已驗證。藍色：已簽署，但無法驗證簽章。</value></data>
+  <data name="ListView_Missing" xml:space="preserve"><value>醒目提示遺失的解除安裝程式</value></data>
+  <data name="ListView_Missing_Tip" xml:space="preserve"><value>灰色：解除安裝程式已不存在；只能移除殘留項目。</value></data>
+  <data name="ListView_Special" xml:space="preserve"><value>醒目提示特殊的解除安裝程式</value></data>
+  <data name="ListView_Special_Tip" xml:space="preserve"><value>橙色：未登錄的應用程式（僅在磁碟上找到）。紫色：Store、Steam、Windows 功能、更新、套件管理員和指令碼。</value></data>
+  <data name="ListView_ColorBlind" xml:space="preserve"><value>色盲模式</value></data>
+  <data name="ListView_ColorBlind_Tip" xml:space="preserve"><value>紅綠色盲也能分辨的醒目提示色彩。</value></data>
+  <data name="Group_NoDate" xml:space="preserve"><value>沒有安裝日期</value></data>
+  <data name="Group_SizeUnknown" xml:space="preserve"><value>大小不明</value></data>
+  <data name="Group_SizeHuge" xml:space="preserve"><value>10 GB 以上</value></data>
+  <data name="Group_SizeLarge" xml:space="preserve"><value>1–10 GB</value></data>
+  <data name="Group_SizeMedium" xml:space="preserve"><value>100 MB – 1 GB</value></data>
+  <data name="Group_SizeSmall" xml:space="preserve"><value>10–100 MB</value></data>
+  <data name="Group_SizeTiny" xml:space="preserve"><value>小於 10 MB</value></data>
+  <data name="Group_Empty" xml:space="preserve"><value>（空白）</value></data>
+  <data name="Pane_ListView" xml:space="preserve"><value>清單檢視</value></data>
+  <data name="Pane_Highlight" xml:space="preserve"><value>醒目提示</value></data>
+  <data name="Pane_Checkboxes" xml:space="preserve"><value>核取方塊</value></data>
+  <data name="Pane_Groups" xml:space="preserve"><value>群組</value></data>
+  <data name="Pane_Certified" xml:space="preserve"><value>已簽署的解除安裝程式</value></data>
+  <data name="Pane_Missing" xml:space="preserve"><value>遺失的解除安裝程式</value></data>
+  <data name="Pane_Special" xml:space="preserve"><value>特殊的解除安裝程式</value></data>
+  <data name="Pane_ColorBlind" xml:space="preserve"><value>色盲友善色彩</value></data>
+  <data name="Pane_Checkboxes_Tip" xml:space="preserve"><value>使用核取方塊選取應用程式。關閉：操作會套用至選取的列（Ctrl / Shift + 按一下）。</value></data>
+  <data name="Pane_Groups_Tip" xml:space="preserve"><value>依排序所用的欄位將清單分組。</value></data>
+  <data name="Group_NoPublisher" xml:space="preserve"><value>無發行者</value></data>
+  <data name="Group_NoVersion" xml:space="preserve"><value>無版本</value></data>
+  <data name="Group_Version" xml:space="preserve"><value>版本 {0}</value></data>
+  <data name="Sources_None" xml:space="preserve"><value>無</value></data>
+  <data name="Sources_None_Tip" xml:space="preserve"><value>取消勾選所有來源，然後只勾選需要的</value></data>
+  <data name="Sources_Multi_Tip" xml:space="preserve"><value>Ctrl + 按一下可選取多個來源，Shift + 按一下可選取一個範圍；此時按一下任一選取來源的核取方塊會套用至所有選取的來源。</value></data>
+  <data name="Sources_All_Tip" xml:space="preserve"><value>勾選所有來源</value></data>
+  <data name="Sources_Invert_Tip" xml:space="preserve"><value>反轉：已勾選的來源變為未勾選，反之亦然</value></data>
+  <data name="Sources_Reset_Tip" xml:space="preserve"><value>將所有篩選器還原為預設值</value></data>
+  <data name="SizeBox_FromPlaceholder" xml:space="preserve"><value>0</value></data>
+  <data name="SizeBox_ToPlaceholder" xml:space="preserve"><value>無限制</value></data>
+  <data name="SizeBox_Tip" xml:space="preserve"><value>大小，例如 150、150 MB、1,5 GB 或 2 TB（只寫數字表示 MB）。留空：無限制。</value></data>
+  <data name="SizeUnit_Tip" xml:space="preserve"><value>只寫數字時使用的單位；在欄位中寫明的單位優先</value></data>
+  <data name="ColumnFilter_Tip" xml:space="preserve"><value>依此欄的值篩選</value></data>
+  <data name="ColumnFilter_Search" xml:space="preserve"><value>搜尋值</value></data>
+  <data name="ColumnFilter_Clear" xml:space="preserve"><value>顯示全部</value></data>
+  <data name="ColumnFilter_All" xml:space="preserve"><value>勾選所有值（搜尋顯示的值）</value></data>
+  <data name="ColumnFilter_None" xml:space="preserve"><value>取消勾選所有值（搜尋顯示的值）</value></data>
+  <data name="Tb_Modify_Tip" xml:space="preserve"><value>以變更模式執行安裝程式：新增或移除元件，或進行修復。僅適用於提供此功能的應用程式。</value></data>
+  <data name="Wizard_Skip" xml:space="preserve"><value>略過</value></data>
+  <data name="Wizard_Terminate" xml:space="preserve"><value>強制結束</value></data>
+  <data name="Wizard_TerminateTitle" xml:space="preserve"><value>強制結束解除安裝程式？</value></data>
+  <data name="Wizard_TerminateText" xml:space="preserve"><value>「{0}」的解除安裝程式將被強制結束。中途停止的解除安裝可能使應用程式損壞；僅在解除安裝程式沒有回應時使用。</value></data>
+  <data name="Wizard_RunAgain" xml:space="preserve"><value>重新執行解除安裝程式</value></data>
+  <data name="Wizard_RunAgain_Tip" xml:space="preserve"><value>將等候中、失敗或已略過的解除安裝程式重新加入佇列，並顯示其自己的視窗。</value></data>
+  <data name="Wizard_Manual" xml:space="preserve"><value>手動解除安裝</value></data>
+  <data name="Wizard_Manual_Tip" xml:space="preserve"><value>暫緩處理此項，尋找其殘留項目並自行移除（用於損壞的解除安裝程式）。</value></data>
+  <data name="Wizard_OpenFolder" xml:space="preserve"><value>開啟安裝資料夾</value></data>
+  <data name="Wizard_ModeQuiet" xml:space="preserve"><value>無訊息</value></data>
+  <data name="Wizard_ModeLoud" xml:space="preserve"><value>顯示視窗</value></data>
+  <data name="Wizard_SleepWhenDone" xml:space="preserve"><value>完成後讓電腦睡眠</value></data>
+  <data name="Wizard_SleepWhenDone_Tip" xml:space="preserve"><value>解除安裝程式（以及殘留項目尋找）完成後，電腦會在 30 秒倒數後睡眠，您可以取消。殘留項目檢閱會等您回來。</value></data>
+  <data name="Wizard_SleepCountdown" xml:space="preserve"><value>電腦將在 {0} 秒後睡眠。</value></data>
+  <data name="Wizard_SleepCancel" xml:space="preserve"><value>不睡眠</value></data>
+  <data name="Wizard_RowMenuHint" xml:space="preserve"><value>在應用程式上按右鍵可執行更多動作：強制結束、重新執行、手動解除安裝、資料夾、內容。</value></data>
+  <data name="Leftovers_Open" xml:space="preserve"><value>開啟位置</value></data>
+  <data name="Leftovers_Copy" xml:space="preserve"><value>複製</value></data>
+  <data name="Leftovers_ExportMenu" xml:space="preserve"><value>將顯示的清單匯出到文字檔…</value></data>
+  <data name="Leftovers_Export" xml:space="preserve"><value>匯出殘留項目</value></data>
+  <data name="Leftovers_ExportFilter" xml:space="preserve"><value>文字檔 (*.txt)|*.txt</value></data>
+  <data name="Leftovers_ExportFailed" xml:space="preserve"><value>無法儲存清單：{0}</value></data>
+  <data name="Status_Certificates" xml:space="preserve"><value>正在檢查簽章…</value></data>
+  <data name="Status_Updates" xml:space="preserve"><value>正在載入 Windows 更新…</value></data>
+  <data name="Op_CopyAdvanced" xml:space="preserve"><value>進階…</value></data>
+  <data name="CopyPattern_Title" xml:space="preserve"><value>進階複製</value></data>
+  <data name="CopyPattern_Text" xml:space="preserve"><value>輸入範本；{Property} 預留位置會為每個選取的應用程式填入，每個應用程式一行。從清單中選擇屬性可將其插入到游標處。</value></data>
+  <data name="CopyPattern_Insert" xml:space="preserve"><value>插入屬性…</value></data>
+  <data name="CopyPattern_Unescape" xml:space="preserve"><value>轉換逸出字元</value></data>
+  <data name="CopyPattern_Unescape_Tip" xml:space="preserve"><value>將 \n, \t, \" 等轉換為真正的換行、定位字元和引號。</value></data>
+  <data name="CopyPattern_Preview" xml:space="preserve"><value>結果</value></data>
+  <data name="CopyPattern_Copy" xml:space="preserve"><value>複製</value></data>
+  <data name="Help_SetupWizard" xml:space="preserve"><value>設定精靈…</value></data>
+  <data name="Setup_Title" xml:space="preserve"><value>初始設定</value></data>
+  <data name="Setup_Page" xml:space="preserve"><value>步驟 {0} / {1}</value></data>
+  <data name="Setup_Back" xml:space="preserve"><value>上一步</value></data>
+  <data name="Setup_Next" xml:space="preserve"><value>下一步</value></data>
+  <data name="Setup_Finish" xml:space="preserve"><value>完成設定</value></data>
+  <data name="Setup_Skip" xml:space="preserve"><value>略過</value></data>
+  <data name="Setup_Skip_Tip" xml:space="preserve"><value>保留目前的設定；之後可以在「設定」中變更所有內容。</value></data>
+  <data name="Setup_WelcomeTitle" xml:space="preserve"><value>歡迎使用 Mass Package Purger</value></data>
+  <data name="Setup_WelcomeText" xml:space="preserve"><value>首次掃描前請做幾個選擇。這裡的所有內容之後都可以在「設定」(Ctrl+P) 中變更。</value></data>
+  <data name="Setup_RestartNote" xml:space="preserve"><value>新語言會在重新啟動後套用。</value></data>
+  <data name="Setup_ListTitle" xml:space="preserve"><value>清單顯示的內容</value></data>
+  <data name="Setup_ListText" xml:space="preserve"><value>部分項目預設為隱藏，因為移除它們可能損壞 Windows 或其他應用程式。僅在知道它們是什麼時才顯示。</value></data>
+  <data name="Setup_IgnoreProtection" xml:space="preserve"><value>允許解除安裝受保護的應用程式</value></data>
+  <data name="Setup_IgnoreProtection_Desc" xml:space="preserve"><value>驅動程式、執行階段和 Windows 組成部分受到保護，不會被解除安裝。僅在需要移除其中之一時開啟。</value></data>
+  <data name="Setup_ViewTitle" xml:space="preserve"><value>清單的外觀</value></data>
+  <data name="Setup_ViewText" xml:space="preserve"><value>核取方塊或一般選取、群組，以及哪些應用程式的名稱會有色彩。</value></data>
+  <data name="Setup_DoneText" xml:space="preserve"><value>就是這樣。按「完成設定」開始掃描。</value></data>
+  <data name="Wizard_MoveTop" xml:space="preserve"><value>移至最上方</value></data>
+  <data name="Wizard_MoveUp" xml:space="preserve"><value>上移</value></data>
+  <data name="Wizard_MoveDown" xml:space="preserve"><value>下移</value></data>
+  <data name="Wizard_MoveBottom" xml:space="preserve"><value>移至最下方</value></data>
+  <data name="Wizard_DragHint" xml:space="preserve"><value>拖曳可變更順序（解除安裝程式由上而下執行）；按右鍵查看更多。</value></data>
+  <data name="View_Treemap" xml:space="preserve"><value>顯示樹狀圖</value></data>
+  <data name="Help_Open" xml:space="preserve"><value>開啟說明</value></data>
+  <data name="Wizard_Concurrent" xml:space="preserve"><value>同時執行多個</value></data>
+  <data name="Wizard_Concurrent_Tip" xml:space="preserve"><value>最多同時執行 {0} 個無訊息解除安裝程式（有自己視窗的仍逐一執行）。與「設定 → 解除安裝」相同。</value></data>
+  <data name="Col_DisplayIcon" xml:space="preserve"><value>顯示圖示</value></data>
+  <data name="Col_DateSource" xml:space="preserve"><value>安裝日期來源</value></data>
+  <data name="DateSource_Reported" xml:space="preserve"><value>安裝程式</value></data>
+  <data name="DateSource_FileTime" xml:space="preserve"><value>檔案時間</value></data>
+  <data name="Automation_Title" xml:space="preserve"><value>自動解除安裝</value></data>
+  <data name="Automation_Heading" xml:space="preserve"><value>正在替您解除安裝</value></data>
+  <data name="Automation_Hint" xml:space="preserve"><value>此解除安裝程式沒有無訊息模式，因此會替您按下其按鈕。它會使用鍵盤，完成之前請勿輸入。</value></data>
+  <data name="Automation_ShowUninstaller" xml:space="preserve"><value>顯示解除安裝程式自己的視窗</value></data>
+  <data name="Automation_Stop" xml:space="preserve"><value>停止</value></data>
+  <data name="Automation_Stopping" xml:space="preserve"><value>正在停止…</value></data>
+  <data name="Automation_BadArguments" xml:space="preserve"><value>協助程式啟動時的引數有誤。</value></data>
+  <data name="Automation_NotSupported" xml:space="preserve"><value>無法自動操作「{0}」類型的解除安裝程式。</value></data>
+  <data name="Automation_NotFound" xml:space="preserve"><value>解除安裝程式不存在：{0}</value></data>
+  <data name="Automation_NotStarted" xml:space="preserve"><value>解除安裝程式未啟動。</value></data>
+  <data name="Automation_ProcessNotFound" xml:space="preserve"><value>找不到解壓縮後的 NSIS 解除安裝程式。</value></data>
+  <data name="Automation_Unpacking" xml:space="preserve"><value>正在等候解除安裝程式解壓縮…</value></data>
+  <data name="Automation_Attached" xml:space="preserve"><value>正在處理「{0}」</value></data>
+  <data name="Automation_Searching" xml:space="preserve"><value>正在尋找其視窗…</value></data>
+  <data name="Automation_Window" xml:space="preserve"><value>已找到視窗「{0}」</value></data>
+  <data name="Automation_WindowClosed" xml:space="preserve"><value>視窗已關閉</value></data>
+  <data name="Automation_Popup" xml:space="preserve"><value>發現問題：「{0}」</value></data>
+  <data name="Automation_PopupAgain" xml:space="preserve"><value>解除安裝程式一直重複同一個問題。</value></data>
+  <data name="Automation_Buttons" xml:space="preserve"><value>正在尋找要按的按鈕…</value></data>
+  <data name="Automation_Press" xml:space="preserve"><value>正在按「{0}」</value></data>
+  <data name="Automation_Option" xml:space="preserve"><value>正在選擇「{0}」</value></data>
+  <data name="Automation_Daemon" xml:space="preserve"><value>已準備好協助處理解除安裝程式的視窗</value></data>
+  <data name="Automation_Done" xml:space="preserve"><value>完成</value></data>
+  <data name="Automation_Failed" xml:space="preserve"><value>自動解除安裝失敗：{0}</value></data>
+  <data name="Automation_Stopped" xml:space="preserve"><value>已由您停止</value></data>
+  <data name="FolderRemoval_Title" xml:space="preserve"><value>刪除「{0}」</value></data>
+  <data name="FolderRemoval_Text" xml:space="preserve"><value>此應用程式沒有可用的解除安裝程式，因此改為刪除其資料夾。請取消勾選要保留的內容。</value></data>
+  <data name="FolderRemoval_Reading" xml:space="preserve"><value>正在讀取資料夾…</value></data>
+  <data name="FolderRemoval_Deleting" xml:space="preserve"><value>正在刪除 {0}</value></data>
+  <data name="FolderRemoval_Whole" xml:space="preserve"><value>整個資料夾將被永久刪除，{0}</value></data>
+  <data name="FolderRemoval_Part" xml:space="preserve"><value>要永久刪除的項目：{0}，{1}</value></data>
+  <data name="FolderRemoval_Nothing" xml:space="preserve"><value>未勾選任何項目</value></data>
+  <data name="FolderRemoval_Delete" xml:space="preserve"><value>刪除</value></data>
+  <data name="FolderRemoval_SelectAll" xml:space="preserve"><value>全部勾選</value></data>
+  <data name="FolderRemoval_SelectNone" xml:space="preserve"><value>取消全部勾選</value></data>
+  <data name="FolderRemoval_Collapse" xml:space="preserve"><value>摺疊</value></data>
+  <data name="FolderRemoval_Open" xml:space="preserve"><value>在檔案總管中顯示</value></data>
+  <data name="FolderRemoval_Link" xml:space="preserve"><value>連結，僅刪除連結本身</value></data>
+  <data name="FolderRemoval_Failed_Title" xml:space="preserve"><value>部分內容未刪除</value></data>
+  <data name="FolderRemoval_Failed" xml:space="preserve"><value>無法刪除的檔案或資料夾：{0}。它們可能正在使用中。</value></data>
+  <data name="FolderRemoval_BadArguments" xml:space="preserve"><value>請提供要刪除之資料夾的完整路徑，也可加上 /q 以不經詢問直接刪除。</value></data>
+  <data name="FolderRemoval_Protected" xml:space="preserve"><value>此資料夾受保護，不會被刪除：
+{0}</value></data>
+  <data name="FolderRemoval_Gone" xml:space="preserve"><value>資料夾已不存在：
+{0}</value></data>
+  <data name="App_Title" xml:space="preserve"><value>Mass Package Purger</value></data>
+  <data name="Problems_Status" xml:space="preserve"><value>問題：{0}</value></data>
+  <data name="Problems_Title" xml:space="preserve"><value>部分內容已略過</value></data>
+  <data name="Problems_Text" xml:space="preserve"><value>掃描已繼續，但以下部分失敗：</value></data>
+  <data name="Leftover_Cat_Files" xml:space="preserve"><value>檔案和資料夾</value></data>
+  <data name="Leftover_Cat_UninstallerFolder" xml:space="preserve"><value>解除安裝程式資料夾</value></data>
+  <data name="Leftover_Cat_SteamCache" xml:space="preserve"><value>Steam 快取</value></data>
+  <data name="Leftover_Cat_ErrorReports" xml:space="preserve"><value>Windows 錯誤報告</value></data>
+  <data name="Leftover_Cat_Prefetch" xml:space="preserve"><value>Prefetch</value></data>
+  <data name="Leftover_Cat_Shortcut" xml:space="preserve"><value>捷徑</value></data>
+  <data name="Leftover_Cat_Startup" xml:space="preserve"><value>自動啟動</value></data>
+  <data name="Leftover_Cat_CleanupCommand" xml:space="preserve"><value>套件管理員項目</value></data>
+  <data name="Leftover_Cat_Registry" xml:space="preserve"><value>登錄</value></data>
+  <data name="Leftover_Cat_UninstallerKey" xml:space="preserve"><value>已安裝應用程式清單中的項目</value></data>
+  <data name="Leftover_Cat_InstallerFolders" xml:space="preserve"><value>Windows Installer 資料夾清單</value></data>
+  <data name="Leftover_Cat_RegisteredApps" xml:space="preserve"><value>預設應用程式登錄</value></data>
+  <data name="Leftover_Cat_Com" xml:space="preserve"><value>COM 類別</value></data>
+  <data name="Leftover_Cat_EventLog" xml:space="preserve"><value>事件記錄來源</value></data>
+  <data name="Leftover_Cat_Tracing" xml:space="preserve"><value>追蹤設定</value></data>
+  <data name="Leftover_Cat_HeapLeaks" xml:space="preserve"><value>記憶體流失偵測</value></data>
+  <data name="Leftover_Cat_Firewall" xml:space="preserve"><value>防火牆規則</value></data>
+  <data name="Leftover_Cat_Compatibility" xml:space="preserve"><value>相容性設定</value></data>
+  <data name="Leftover_Cat_UserAssist" xml:space="preserve"><value>「開始」功能表使用記錄</value></data>
+  <data name="Leftover_Cat_AudioPolicy" xml:space="preserve"><value>音量混音程式設定</value></data>
+  <data name="Leftover_Reason_UninstallerKey" xml:space="preserve"><value>已安裝應用程式清單中該應用程式自己的項目</value></data>
+  <data name="Leftover_Reason_PointsToApp" xml:space="preserve"><value>指向該應用程式或以其命名</value></data>
+  <data name="Leftover_Reason_StartupMatched" xml:space="preserve"><value>啟動此應用程式</value></data>
+  <data name="Leftover_Reason_ExactName" xml:space="preserve"><value>名稱與應用程式相符</value></data>
+  <data name="Leftover_Reason_LooseName" xml:space="preserve"><value>名稱與應用程式僅大致相符</value></data>
+  <data name="Leftover_Reason_PublisherFolder" xml:space="preserve"><value>位於應用程式發行者的資料夾或機碼內</value></data>
+  <data name="Leftover_Reason_AllSubfoldersMatched" xml:space="preserve"><value>清理後將為空</value></data>
+  <data name="Leftover_Reason_EmptyFolder" xml:space="preserve"><value>空資料夾</value></data>
+  <data name="Leftover_Reason_NoSubfolders" xml:space="preserve"><value>沒有子資料夾</value></data>
+  <data name="Leftover_Reason_FilesPresent" xml:space="preserve"><value>包含檔案</value></data>
+  <data name="Leftover_Reason_ExecutablesPresent" xml:space="preserve"><value>包含程式</value></data>
+  <data name="Leftover_Reason_ManyFiles" xml:space="preserve"><value>包含許多檔案</value></data>
+  <data name="Leftover_Reason_InKnownFolder" xml:space="preserve"><value>直接位於 Windows 的資料夾中</value></data>
+  <data name="Leftover_Reason_IsPublisherName" xml:space="preserve"><value>以發行者命名：可能包含其他應用程式的資料</value></data>
+  <data name="Leftover_Reason_GenericName" xml:space="preserve"><value>名稱過於籠統</value></data>
+  <data name="Leftover_Reason_SimilarApp" xml:space="preserve"><value>可能屬於名稱相似的其他應用程式</value></data>
+  <data name="Leftover_Reason_NameStillUsed" xml:space="preserve"><value>有已安裝的應用程式使用此名稱</value></data>
+  <data name="Leftover_Reason_PublisherStillUsed" xml:space="preserve"><value>該發行者還有其他已安裝的應用程式</value></data>
+  <data name="Leftover_Reason_FolderStillUsed" xml:space="preserve"><value>另一個已安裝的應用程式正在使用此資料夾</value></data>
+  <data name="Leftover_Reason_RunOnce" xml:space="preserve"><value>僅執行一次：可能是解除安裝程式本身的清理</value></data>
+  <data name="Leftover_Reason_StoreApp" xml:space="preserve"><value>Store 應用程式的資料由 Windows 管理</value></data>
+  <data name="Leftovers_Removing" xml:space="preserve"><value>正在移除殘留項目…</value></data>
+</root>

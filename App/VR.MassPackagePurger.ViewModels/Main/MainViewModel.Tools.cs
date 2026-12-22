@@ -108,17 +108,16 @@ namespace VR.MassPackagePurger.ViewModels.Main
         }
 
         /// <summary>
-        /// BCU Help → Open help: the local help page in the UI language.
+        /// BCU Help → Open help: the local help page in the UI language, or in English when there is none.
         /// </summary>
         [RelayCommand]
         private void OpenHelp()
         {
-            var language = "en";
+            var folder = Path.Combine(AppContext.BaseDirectory, "Help");
+            var page = Path.Combine(folder, "Help." + AppLanguageInfo.Of(this.Settings.Language).Code + ".html");
 
-            if (this.Settings.Language == AppLanguage.Ukrainian)
-                language = "uk";
-
-            var page = Path.Combine(AppContext.BaseDirectory, "Help", "Help." + language + ".html");
+            if (!File.Exists(page))
+                page = Path.Combine(folder, "Help.en.html");
 
             if (File.Exists(page))
                 this.TryRun(() => this.shellService.StartFile(page));
