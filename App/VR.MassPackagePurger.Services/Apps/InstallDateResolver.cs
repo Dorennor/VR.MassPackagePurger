@@ -1,3 +1,4 @@
+using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Interfaces.Apps;
 using VR.MassPackagePurger.Models.Apps;
 
@@ -14,9 +15,11 @@ namespace VR.MassPackagePurger.Services.Apps
 
         private readonly IFileTimes fileTimes;
         private readonly TimeProvider timeProvider;
+        private readonly HelperPrograms helpers;
 
-        public InstallDateResolver(IFileTimes fileTimes, TimeProvider timeProvider)
+        public InstallDateResolver(IFileTimes fileTimes, TimeProvider timeProvider, HelperPrograms helpers)
         {
+            this.helpers = helpers;
             this.fileTimes = fileTimes;
             this.timeProvider = timeProvider;
         }
@@ -24,6 +27,10 @@ namespace VR.MassPackagePurger.Services.Apps
         public InstallDateResult Resolve(DateTime reported, string? rawRegistryValue, string? uninstallerPath, string? installLocation,
             DateTime? registryKeyWriteTime = null)
         {
+            // Our helpers remove what has no uninstaller of its own (tweaks, updates): their date is that of our installation.
+            if (this.helpers.All.Contains(uninstallerPath, StringComparer.OrdinalIgnoreCase))
+                uninstallerPath = null;
+
             var fromFolder = this.fileTimes.GetDirectoryCreationTime(installLocation);
 
             // An uninstaller outside the app's folder is a shared one (Steam games: steam.exe); its creation time says when

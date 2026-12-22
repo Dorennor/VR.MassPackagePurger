@@ -16,7 +16,7 @@ fork of BCU + upstream PRs in a separate repo (following the author's docs/stand
 
 ## Current status and next steps (resume here)
 
-**Resume here (2026-12-22, 0.2.17).** No BCU project is left; the code is ours, by theme (README "Solution layout"). Next, in this order:
+**Resume here (2026-12-22, 0.2.18).** No BCU project is left; the code is ours, by theme (README "Solution layout"). Next, in this order:
 1. Steam uninstalls, tested together with the user.
 2. Smarter leftover analysis (Plan.md stage 3).
 
@@ -34,6 +34,7 @@ included). Settings.json, Backups and Logs stay on update and uninstall. First G
 when the user asks. In-app updates are still to do.
 
 Versions:
+- 0.2.18: Windows tweaks and updates without a date no longer show the date of our own helper programs.
 - 0.2.17: no more floods of caught exceptions in the debugger (unsigned programs, hidden parts of Windows, the column header).
 - 0.2.16: the help page in all 23 languages.
 - 0.2.15: the interface in all 23 languages of BCU (list in `AppLanguageInfo`); every exe file has the MPP icon.

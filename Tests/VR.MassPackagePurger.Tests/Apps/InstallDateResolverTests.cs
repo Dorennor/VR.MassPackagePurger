@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Time.Testing;
 
+using VR.MassPackagePurger.Apps;
 using VR.MassPackagePurger.Models.Apps;
 using VR.MassPackagePurger.Services.Apps;
 
@@ -19,7 +20,7 @@ namespace VR.MassPackagePurger.Tests.Apps
             this.fileTimes = new();
             var time = new FakeTimeProvider(new DateTimeOffset(2026, 12, 15, 12, 0, 0, TimeSpan.Zero));
             time.SetLocalTimeZone(TimeZoneInfo.Utc);
-            this.resolver = new(this.fileTimes, time);
+            this.resolver = new(this.fileTimes, time, new HelperPrograms(@"C:\Mpp"));
         }
 
         [Test]
@@ -132,6 +133,18 @@ namespace VR.MassPackagePurger.Tests.Apps
 
             Assert.That(result.Date, Is.EqualTo(new DateTime(2025, 6, 1, 18, 40, 0)));
             Assert.That(result.Source, Is.EqualTo(InstallDateSource.FileTime));
+        }
+
+        [Test]
+        public void DateOfOurOwnHelperIsNotUsed()
+        {
+            const string helper = @"C:\MPP\ScriptHelper.exe";
+            this.fileTimes.Files[helper] = new(2026, 12, 14, 20, 22, 0);
+
+            var result = this.resolver.Resolve(DateTime.MinValue, null, helper, null);
+
+            Assert.That(result.Date, Is.Null);
+            Assert.That(result.Source, Is.EqualTo(InstallDateSource.Unknown));
         }
 
         [TestCase("20261210", ExpectedResult = false)]
