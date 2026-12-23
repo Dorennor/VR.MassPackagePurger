@@ -2,6 +2,7 @@ CSIDL_PRINTHOOD
 CertFreeCertificateContext
 CreateToolhelp32Snapshot
 DestroyIcon
+EnumDisplayMonitors
 ExtractAssociatedIcon
 FOLDERID_AppCaptures
 FOLDERID_CameraRoll
@@ -19,6 +20,7 @@ FOLDERID_SavedPictures
 FOLDERID_SavedSearches
 FOLDERID_UserProgramFiles
 FileOperation
+GetMonitorInfo
 GetProcessIoCounters
 GetVolumeNameForVolumeMountPoint
 GetVolumePathName
@@ -27,6 +29,7 @@ IFileOperationProgressSink
 IPersistFile
 IShellItem
 IShellLinkW
+MonitorFromWindow
 MsiEnumComponents
 MsiEnumProducts
 MsiGetComponentPath

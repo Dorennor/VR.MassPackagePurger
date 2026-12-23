@@ -1,8 +1,8 @@
-using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Media;
 
+using VR.MassPackagePurger.Native.Screens;
 using VR.MassPackagePurger.UI.Shared.Helpers.Native;
 
 namespace VR.MassPackagePurger.UI.Shared.Helpers
@@ -25,6 +25,8 @@ namespace VR.MassPackagePurger.UI.Shared.Helpers
         public static readonly DependencyProperty IsAtRightEdgeProperty = DependencyProperty.RegisterAttached(
             "IsAtRightEdge", typeof(bool), typeof(WindowFit), new PropertyMetadata(false));
 
+        private static bool followsMainProgram;
+
         public static bool GetIsAtRightEdge(Window window)
         {
             return (bool)window.GetValue(IsAtRightEdgeProperty);
@@ -40,6 +42,14 @@ namespace VR.MassPackagePurger.UI.Shared.Helpers
             EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent, new RoutedEventHandler(OnWindowLoaded));
         }
 
+        /// <summary>
+        /// For the helper programs: their windows open on the monitor of the main program, wherever the mouse is.
+        /// </summary>
+        public static void FollowMainProgram()
+        {
+            followsMainProgram = true;
+        }
+
         private static void OnWindowLoaded(object sender, RoutedEventArgs e)
         {
             if (sender is Window window && ReferenceEquals(e.OriginalSource, window))
@@ -48,6 +58,11 @@ namespace VR.MassPackagePurger.UI.Shared.Helpers
 
         private static void Fit(Window window)
         {
+            var isCentered = followsMainProgram && window.Owner is null && window.WindowState == WindowState.Normal;
+
+            if (isCentered)
+                MoveToMainProgram(window);
+
             if (GetWorkArea(window) is not { } work)
                 return;
 
@@ -79,17 +94,21 @@ namespace VR.MassPackagePurger.UI.Shared.Helpers
             var height = Math.Min(window.ActualHeight, maxHeight);
 
             // A shrunk dialog stays centred where it was meant to be.
-            if (width < oldWidth)
-                window.Left += (oldWidth - width) / 2;
+            var left = window.Left + (Math.Max(0, oldWidth - width) / 2);
+            var top = window.Top + (Math.Max(0, oldHeight - height) / 2);
 
-            if (height < oldHeight)
-                window.Top += (oldHeight - height) / 2;
+            if (isCentered)
+            {
+                left = work.Left + ((work.Width - width) / 2);
+                top = work.Top + ((work.Height - height) / 2);
+            }
 
             if (GetIsAtRightEdge(window))
-                window.Left = work.Right;
+                left = work.Right;
 
-            window.Left = Math.Clamp(window.Left, work.Left + Gap, Math.Max(work.Left + Gap, work.Right - width - Gap));
-            window.Top = Math.Clamp(window.Top, work.Top + Gap, Math.Max(work.Top + Gap, work.Bottom - height - Gap));
+            // Set once: on its way over the edge the window would get the scaling of the next monitor and stay there
+            window.Left = Math.Clamp(left, work.Left + Gap, Math.Max(work.Left + Gap, work.Right - width - Gap));
+            window.Top = Math.Clamp(top, work.Top + Gap, Math.Max(work.Top + Gap, work.Bottom - height - Gap));
         }
 
         /// <summary>
@@ -101,7 +120,23 @@ namespace VR.MassPackagePurger.UI.Shared.Helpers
                 return;
 
             window.StateChanged -= OnFirstRestored;
-            Fit(window);
+
+            // Windows is still restoring it and would put it back
+            window.Dispatcher.BeginInvoke(() => Fit(window));
+        }
+
+        /// <summary>
+        /// In pixels, because the scaling of the other monitor counts only once the window is there.
+        /// </summary>
+        private static void MoveToMainProgram(Window window)
+        {
+            var handle = new WindowInteropHelper(window).Handle;
+
+            if (handle == IntPtr.Zero || ScreenList.OfMainProgram() is not { } main || main == ScreenList.Of(handle))
+                return;
+
+            NativeMethods.SetWindowPos(handle, IntPtr.Zero, main.Work.X + (main.Work.Width / 4), main.Work.Y + (main.Work.Height / 4), 0, 0,
+                NativeMethods.NoSize | NativeMethods.NoZOrder | NativeMethods.NoActivate);
         }
 
         /// <summary>
@@ -111,17 +146,11 @@ namespace VR.MassPackagePurger.UI.Shared.Helpers
         {
             var handle = new WindowInteropHelper(window).Handle;
 
-            if (handle == IntPtr.Zero)
-                return null;
-
-            var monitor = NativeMethods.MonitorFromWindow(handle, NativeMethods.MonitorDefaultToNearest);
-            var info = new MonitorInfo { Size = Marshal.SizeOf<MonitorInfo>() };
-
-            if (monitor == IntPtr.Zero || !NativeMethods.GetMonitorInfo(monitor, ref info))
+            if (handle == IntPtr.Zero || ScreenList.Of(handle) is not { } screen)
                 return null;
 
             var dpi = VisualTreeHelper.GetDpi(window);
-            var work = info.Work;
+            var work = screen.Work;
 
             return new Rect(work.Left / dpi.DpiScaleX, work.Top / dpi.DpiScaleY,
                 (work.Right - work.Left) / dpi.DpiScaleX, (work.Bottom - work.Top) / dpi.DpiScaleY);

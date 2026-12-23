@@ -1,36 +1,38 @@
+using System.Drawing;
+
 using FlaUI.Core.AutomationElements;
 
 using VR.MassPackagePurger.Helpers.Automatizer.Native;
+using VR.MassPackagePurger.Native.Screens;
 
 namespace VR.MassPackagePurger.Helpers.Automatizer
 {
     /// <summary>
-    /// Moves an uninstaller's windows out of sight and back.
+    /// Moves an uninstaller's windows out of sight and back, to the monitor of the main program.
     /// </summary>
     internal static class UninstallerWindows
     {
-        /// <summary>
-        /// One pixel stays on screen: UI Automation does not work on windows that are fully outside.
-        /// </summary>
         public static void Hide(Window window)
         {
-            Move(window, NativeMethods.GetSystemMetrics(NativeMethods.ScreenWidth) - 1, NativeMethods.GetSystemMetrics(NativeMethods.ScreenHeight) - 1);
+            if (ScreenList.OfMainProgram() is { } main)
+                Move(window, HiddenPlace.Find(window.BoundingRectangle.Size, [main, .. ScreenList.GetAll().Where(screen => screen != main)]));
         }
 
         public static void Center(Window window)
         {
+            if (ScreenList.OfMainProgram() is not { } main)
+                return;
+
             var size = window.BoundingRectangle;
-            var x = (NativeMethods.GetSystemMetrics(NativeMethods.ScreenWidth) - size.Width) / 2;
-            var y = (NativeMethods.GetSystemMetrics(NativeMethods.ScreenHeight) - size.Height) / 2;
-            Move(window, x, y);
+            Move(window, new(main.Work.X + ((main.Work.Width - size.Width) / 2), main.Work.Y + ((main.Work.Height - size.Height) / 2)));
         }
 
-        private static void Move(Window window, int x, int y)
+        private static void Move(Window window, Point place)
         {
             var handle = window.Properties.NativeWindowHandle.ValueOrDefault;
 
             if (handle != IntPtr.Zero)
-                NativeMethods.SetWindowPos(handle, IntPtr.Zero, x, y, 0, 0, NativeMethods.NoSize | NativeMethods.NoZOrder | NativeMethods.NoActivate);
+                NativeMethods.SetWindowPos(handle, IntPtr.Zero, place.X, place.Y, 0, 0, NativeMethods.NoSize | NativeMethods.NoZOrder | NativeMethods.NoActivate);
         }
     }
 }

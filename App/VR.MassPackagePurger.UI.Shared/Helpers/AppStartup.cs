@@ -37,11 +37,12 @@ namespace VR.MassPackagePurger.UI.Shared.Helpers
         }
 
         /// <summary>
-        /// For the helper exes: language, theme and accent from the app's Settings.json (same folder; only read).
+        /// For the helper exes: language, theme and accent from the app's Settings.json (same folder; only read). Their windows open on its monitor.
         /// </summary>
         public static AppSettings ApplySettings()
         {
             AppLogging.StartForHelper();
+            WindowFit.FollowMainProgram();
             var settings = new JsonSettingsStore(new AppPaths(AppContext.BaseDirectory)).Load();
             AppLanguages.Apply(settings.Language);
             new ThemeService().Preview(settings.Theme, settings.Accent);
